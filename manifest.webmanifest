@@ -1,7 +1,7 @@
 {
   "name": "大阪行程規劃",
   "short_name": "大阪行程",
-  "start_url": "./",
+  "start_url": "./?v=6",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

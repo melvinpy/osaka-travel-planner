@@ -94,10 +94,10 @@ ul{list-style:none;margin:0;padding:0}
       <button id="locBtn">顯示我的位置</button>
       <button id="fitBtn">看整條行程</button>
       <button id="seeMeBtn" hidden>看我現在在哪</button>
-      <button id="fakeBtn" hidden>假裝我在大阪（測試）</button>
+      <button id="fakeBtn">假裝我在大阪（測試）</button>
       <a class="btn" id="gmMe" href="https://www.google.com/maps/search/?api=1&query=%E9%A7%85" target="_blank" rel="noopener">用 Google 地圖找附近車站</a>
     </div>
-    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在大阪時可用「假裝我在大阪」試）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
+    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在大阪時，按「假裝我在大阪（測試）」試）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
   </div>
   <div>
     <section id="pick">
@@ -129,6 +129,7 @@ ul{list-style:none;margin:0;padding:0}
     </section>
   </div>
 </main>
+<footer style="max-width:1240px;margin:0 auto;padding:0 16px 32px" class="note">版本 v2026.12.25-6 · 地圖 © OpenStreetMap contributors</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -379,7 +380,7 @@ $('locBtn').onclick=()=>{
  const m=$('locMsg'),fake=$('fakeBtn');
  const fail=e=>{
   const c=e&&e.code;
-  if(c==1)m.innerHTML='位置權限被擋住了（錯誤：拒絕）。iPhone 有兩個地方要開：<br>1. 設定 > 隱私權與安全性 > 定位服務 > Safari 網站：使用 App 期間。<br>2. 在 Safari 打開這個網址，按網址列左邊的「aA」或選單 > 網站設定 > 位置，改成「允許」或「詢問」（也可以在 設定 > App > Safari > 位置 改）。<br>從主畫面圖示打開的話，改完要把它完全關掉（從多工畫面滑掉）再開；還是不行就刪掉主畫面圖示，在 Safari 重新「加入主畫面」。';
+  if(c==1)m.innerHTML='位置權限被擋住了（錯誤：拒絕）。iPhone 有兩個地方要開：<br>1. 設定 > 隱私權與安全性 > 定位服務 > Safari 網站：使用 App 期間。<br>2. 在 Safari 打開這個網址，按網址左邊的「≡」按鈕（舊版 iOS 是「aA」）> 網站設定 > 位置，改成「允許」或「詢問」（也可以在 設定 > App > Safari > 位置 改）。<br>從主畫面圖示打開的話，改完要把它完全關掉（從多工畫面滑掉）再開；還是不行就刪掉主畫面圖示，在 Safari 重新「加入主畫面」。';
   else if(c==3)m.textContent='定位逾時（GPS 太久沒回應）。到窗邊或室外再按一次。';
   else if(c==2)m.textContent='手機暫時算不出位置（錯誤：無法取得）。確認定位服務有開，稍後再試。';
   else m.textContent='這個瀏覽器不支援定位。';
