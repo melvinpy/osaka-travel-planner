@@ -1,0 +1,237 @@
+// JAPAN FREE Walking：群組（朋友一起丟想去的點）
+// 只有 config.js 裡 groups:true 而且填了 Supabase 網址和金鑰時才會出現。
+(function(){
+'use strict';
+const CFG=window.JFW_CONFIG||{};
+const J=window.JFW;
+if(!J||!CFG.groups||!CFG.supabaseUrl||!CFG.supabaseKey)return;
+const URL_=String(CFG.supabaseUrl).replace(/\/+$/,''),KEY=String(CFG.supabaseKey);
+// 保險：管理用的金鑰絕對不能放進網頁，偵測到就整個功能停用
+(function(){
+ if(/^sb_secret_/.test(KEY))throw new Error('JFW groups: secret key in config.js, refusing to run');
+ if(/^eyJ/.test(KEY)){try{const p=JSON.parse(atob(KEY.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));if(p.role&&p.role!=='anon')throw 0}catch(e){throw new Error('JFW groups: config.js key is not an anon key, refusing to run')}}
+})();
+
+const $=i=>document.getElementById(i),esc=J.esc;
+const SKEY='jfw-groups';
+let ST={cur:null,list:{}};
+try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&s.list)ST=s}catch(e){}
+const saveST=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}};
+let DATA=null,busy=false,lastAt=0,mapLayer=null,newInfo=null;
+
+const ERR={
+ bad_code:'加入碼不對，或這個群組已經刪除。請跟朋友再確認一次。',
+ too_many_attempts:'加入碼錯太多次，請 15 分鐘後再試。',
+ too_many_groups:'這支手機（或這個網路）1 小時內建了太多群組，請晚點再試。',
+ bad_name:'名稱要 1 到 40 個字。',bad_nickname:'暱稱要 1 到 20 個字。',
+ group_full:'這個群組已經 50 人，滿了。',not_member:'你已經不在這個群組裡（可能已離開，或群組已永久刪除）。',
+ group_deleted:'這個群組已刪除，不能再加地點。',too_many_spots:'這個群組已經有 300 個點，先刪掉一些。',
+ already_added:'這個地方已經在群組裡了。',no_spot:'這個點已經被移除了。',
+ bad_admin:'管理碼不對。',admin_locked:'管理碼錯太多次，請 15 分鐘後再試。',no_group:'找不到這個群組。',
+ network:'連不上群組資料庫。可能是網路不穩，或資料庫閒置太久被暫停了（建立群組的人到 Supabase 後台按 Resume 就會恢復）。'
+};
+const errMsg=e=>ERR[e&&e.message]||ERR.network;
+
+async function rpc(fn,args){
+ const h={'Content-Type':'application/json',apikey:KEY};
+ if(/^eyJ/.test(KEY))h.Authorization='Bearer '+KEY;
+ let r;
+ try{r=await fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)})}catch(e){throw new Error('network')}
+ const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok)throw new Error(d&&ERR[d.message]?d.message:'network');
+ if(d&&typeof d=='object'&&d.error)throw new Error(d.error);
+ return d;
+}
+
+const cur=()=>ST.cur&&ST.list[ST.cur]?ST.list[ST.cur]:null;
+const fmtCode=c=>c?String(c).replace(/(.{4})(?=.)/g,'$1-'):'';
+const inviteUrl=c=>location.origin+location.pathname+'#join='+String(c).replace(/[^A-Z0-9]/gi,'');
+const cityName=k=>CITIES[k]?CITIES[k].n:k;
+const when=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+// ---------- section skeleton ----------
+const sec=document.createElement('section');
+sec.id='group';sec.style.marginTop='22px';
+const air=$('airport');air.parentNode.insertBefore(sec,air);
+const msg=(t,bad)=>{const m=$('gMsg');if(m){m.textContent=t||'';m.style.color=bad?'var(--red)':''}};
+
+function shell(){
+ const g=cur(),ids=Object.keys(ST.list);
+ let h='<h2 id="gH">'+(g?'群組：'+esc(g.name):'群組')+'</h2>';
+ if(ids.length>1||(!g&&ids.length))h+='<div class="row"><div style="grid-column:1/-1"><label for="gSel">我的群組</label><select id="gSel">'+(g?'':'<option value="">選一個群組</option>')+ids.map(i=>'<option value="'+i+'"'+(i==ST.cur?' selected':'')+'>'+esc(ST.list[i].name)+'</option>').join('')+'<option value="__new">＋ 建立或加入其他群組</option></select></div></div>';
+ h+='<p class="msg" id="gMsg" role="status"></p>';
+ if(newInfo)h+=newBox();
+ h+=g?groupView():joinView();
+ sec.innerHTML=h;
+}
+function newBox(){
+ return '<div class="air" id="gNew"><h3>群組建好了</h3><ul>'+
+ '<li><b>加入碼：'+esc(fmtCode(newInfo.join))+'</b><br><span class="note">給朋友的。用下面的「分享到 LINE」最方便。</span></li>'+
+ '<li><b>管理碼：'+esc(fmtCode(newInfo.admin))+'</b><br><span class="note">只有你有。刪除群組、刪別人加的點、換加入碼都要用。已經記在這支手機，換手機就看不到，請另外截圖或抄下來，不要傳給別人。</span></li>'+
+ '</ul><div class="acts"><button id="gNewOk">我記好了</button></div></div>';
+}
+function joinView(){
+ const nick=Object.values(ST.list)[0]?.nick||'';
+ return '<p class="note">跟朋友一起丟想去的點。群組是私密的，只有拿到邀請連結或加入碼的人看得到。不用註冊，只要打一個暱稱。</p>'+
+ '<div class="air"><h3>加入朋友的群組</h3>'+
+ '<label for="gCode">加入碼</label><input id="gCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例如 AB12-CD34" maxlength="12">'+
+ '<label for="gNick1" style="margin-top:8px">你的暱稱</label><input id="gNick1" maxlength="20" value="'+esc(nick)+'">'+
+ '<div class="acts"><button class="pri" id="gJoinBtn">加入</button></div></div>'+
+ '<div class="air"><h3>建立新群組</h3>'+
+ '<label for="gName">群組名稱</label><input id="gName" maxlength="40" placeholder="例如 大阪五人行">'+
+ '<label for="gNick2" style="margin-top:8px">你的暱稱</label><input id="gNick2" maxlength="20" value="'+esc(nick)+'">'+
+ '<div class="acts"><button id="gCreateBtn">建立</button></div></div>';
+}
+function groupView(){
+ const g=cur();
+ return '<div id="gBody"><p class="empty">讀取中…</p></div>'+
+ '<div class="air"><h3>邀請朋友</h3>'+
+ (g.join?'<p class="note" style="margin:0 0 6px">加入碼 <b>'+esc(fmtCode(g.join))+'</b>。如果管理者換過加入碼，這組就不能用了。</p>':'<p class="note" style="margin:0 0 6px">這支手機沒有記到加入碼，請管理者分享。</p>')+
+ (g.join?'<div class="acts"><button class="pri" id="gLine" style="background:#06c755;border-color:#06c755">分享到 LINE</button>'+(navigator.share?'<button id="gShare">用其他 App 分享</button>':'')+'<button id="gCopy">複製邀請連結</button></div>':'')+
+ '</div>'+
+ '<div class="air"><h3>加一個自訂地點</h3><p class="note" style="margin:0 0 6px">網站清單裡沒有的店也可以加。先把地圖移到那個地方，地點會放在地圖正中間。網站清單裡的地方，直接在上面清單按「群組」就好。</p>'+
+ '<label for="gPin">名稱</label><input id="gPin" maxlength="60" placeholder="例如 朋友推的拉麵店">'+
+ '<label for="gPinNote" style="margin-top:8px">備註（可不填）</label><input id="gPinNote" maxlength="200">'+
+ '<div class="acts"><button id="gPinBtn">加到群組</button></div></div>'+
+ '<details class="air"><summary style="cursor:pointer;font-weight:600">管理和離開</summary>'+
+ '<label for="gAdmin" style="margin-top:8px">管理碼（只有建立的人有）</label><input id="gAdmin" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(fmtCode(g.admin||''))+'">'+
+ '<div class="acts"><button id="gRotate">換一組加入碼</button><button id="gDel" style="color:var(--red)">刪除群組</button></div>'+
+ '<p class="note">刪除後 7 天內可以用管理碼救回，之後才永久清除。換加入碼後，舊的邀請連結就失效，已加入的人不受影響。</p>'+
+ '<div class="acts"><button id="gLeave">離開這個群組</button></div>'+
+ '<p class="note">離開會刪掉你的暱稱，你加過的點會留著。</p></details>';
+}
+
+// ---------- dynamic body ----------
+function body(){
+ const b=$('gBody'),g=cur();if(!b||!g)return;
+ if(!DATA){b.innerHTML='<p class="empty">讀取中…</p>';return}
+ if(DATA.deleted_at){
+  const until=new Date(new Date(DATA.deleted_at).getTime()+7*864e5);
+  b.innerHTML='<p class="empty">這個群組已經刪除，會在 '+(until.getMonth()+1)+'/'+until.getDate()+' 永久清除。建立的人可以在下面「管理和離開」輸入管理碼救回。</p><div class="acts"><button id="gRestore">用管理碼救回</button><button id="gForget">從這支手機移除</button></div>';
+  return;
+ }
+ const ck=J.city,mine=DATA.spots.filter(s=>s.city==ck),others={};
+ DATA.spots.forEach(s=>{if(s.city!=ck)others[s.city]=(others[s.city]||0)+1});
+ let h='<p class="note" style="margin-top:0">成員：'+DATA.members.map(m=>esc(m.nickname)+(m.id==DATA.me?'（你）':'')).join('、')+'</p>';
+ h+='<h3 style="font-size:17px;margin:6px 0">'+esc(cityName(ck))+'想去的點（'+mine.length+'）</h3>';
+ if(!mine.length)h+='<p class="empty">還沒有人加'+esc(cityName(ck))+'的點。在上面清單按「群組」，或在下面加自訂地點。</p>';
+ else h+='<ul>'+mine.map(s=>{
+  const p=s.place_id&&J.P[s.place_id]&&J.P[s.place_id].city==ck?J.P[s.place_id]:null,on=p&&J.S.items.includes(p.id);
+  const gm=p?J.gmPlace(p):'https://www.google.com/maps/search/?api=1&query='+s.lat+','+s.lng;
+  return '<li class="place"><span class="dot" style="background:var(--purple)"></span><div class="t"><b>'+esc(s.name)+'</b>'+
+  (s.note?'<small>'+esc(s.note)+'</small>':'')+
+  '<small>'+esc(s.nickname)+' 加的 · '+when(s.created_at)+' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a></small></div>'+
+  (p?'<button data-gtrip="'+esc(p.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':'')+
+  '<button data-grm="'+esc(s.id)+'" aria-label="從群組移除 '+esc(s.name)+'">×</button></li>'}).join('')+'</ul>';
+ const ok=Object.keys(others);
+ if(ok.length)h+='<p class="note">其他都市：'+ok.map(k=>esc(cityName(k))+' '+others[k]+' 個').join('、')+'。上面切換都市就看得到。</p>';
+ h+='<div class="acts"><button id="gRefresh">重新整理</button><span class="note" style="align-self:center">'+(lastAt?'更新於 '+when(lastAt):'')+'</span></div>';
+ b.innerHTML=h;
+}
+function decorateList(){
+ const g=cur(),ids=new Set(DATA&&!DATA.deleted_at?DATA.spots.filter(s=>s.city==J.city).map(s=>s.place_id):[]);
+ document.querySelectorAll('#list li.place').forEach(li=>{
+  const add=li.querySelector('button[data-add]');if(!add)return;
+  let gb=li.querySelector('button[data-gadd]');
+  if(!g||!DATA||DATA.deleted_at){gb&&gb.remove();return}
+  if(!gb){gb=document.createElement('button');gb.className='gbtn';gb.dataset.gadd=add.dataset.add;li.insertBefore(gb,add)}
+  const inG=ids.has(add.dataset.add),n=J.P[add.dataset.add]?.n||'';
+  gb.textContent=inG?'群組 ✓':'群組';gb.classList.toggle('on',inG);gb.disabled=inG;
+  gb.setAttribute('aria-label',inG?n+' 已在群組':'把 '+n+' 丟到群組');
+ });
+}
+function drawMap(){
+ const m=J.map;if(!m||typeof L=='undefined')return;
+ try{
+  if(!mapLayer)mapLayer=L.layerGroup().addTo(m);
+  mapLayer.clearLayers();
+  if(!cur()||!DATA||DATA.deleted_at)return;
+  DATA.spots.filter(s=>s.city==J.city).forEach(s=>{
+   const p=s.place_id&&J.P[s.place_id];const ll=p?p.ll:(s.lat!=null?[s.lat,s.lng]:null);if(!ll)return;
+   const mk=L.circleMarker(ll,{radius:p?11:9,color:'#7a3cff',weight:3,fillColor:'#7a3cff',fillOpacity:p?.15:.85,interactive:!p}).addTo(mapLayer);
+   if(!p)mk.bindPopup('<b>'+esc(s.name)+'</b><br>'+esc(s.nickname)+' 加的（群組自訂地點）'+(s.note?'<br>'+esc(s.note):''));
+  });
+ }catch(e){}
+}
+function paint(){body();decorateList();drawMap()}
+J.onRender.push(()=>{decorateList();if(cur()){body();drawMap()}});
+
+// ---------- data ----------
+async function load(quiet){
+ const g=cur();if(!g||busy)return;
+ busy=true;if(!quiet)msg('');
+ try{const d=await rpc('jfw_get_group',{p_group_id:ST.cur,p_member_token:g.token});
+  if(ST.cur!==d.id)return;
+  DATA=d;lastAt=Date.now();if(d.name&&d.name!==g.name){g.name=d.name;saveST();const h=$('gH');h&&(h.textContent='群組：'+d.name)}
+ }catch(e){
+  if(e.message=='not_member'){const n=g.name;delete ST.list[ST.cur];ST.cur=null;saveST();DATA=null;shell();msg('「'+n+'」'+ERR.not_member,1);return}
+  if(!quiet)msg(errMsg(e),1);
+ }finally{busy=false}
+ paint();
+}
+function select(id){ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
+const adminCode=()=>($('gAdmin')?.value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+const need=(v,t)=>{if(!v){msg(t,1);return false}return true};
+async function act(btn,fn){if(btn)btn.disabled=true;try{await fn()}catch(e){msg(errMsg(e),1)}finally{if(btn&&document.body.contains(btn))btn.disabled=false}}
+
+// ---------- events ----------
+sec.addEventListener('change',e=>{if(e.target.id=='gSel'){const v=e.target.value;if(v=='__new'){ST.cur=null;saveST();DATA=null;shell();paint()}else select(v)}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.gadd){const p=J.P[b.dataset.gadd],g=cur();if(!p||!g)return;
+  act(b,async()=>{await rpc('jfw_add_spot',{p_group_id:ST.cur,p_member_token:g.token,p_city:p.city,p_place_id:p.id,p_name:p.n,p_lat:null,p_lng:null,p_note:null});msg('已把「'+p.n+'」丟到群組。');await load(1)});return}
+ if(!sec.contains(b))return;
+ const g=cur();
+ if(b.dataset.gtrip){J.toggle(b.dataset.gtrip);return}
+ if(b.dataset.grm){const s=DATA&&DATA.spots.find(x=>x.id==b.dataset.grm);if(!s)return;
+  const own=s.member_id==DATA.me,ac=adminCode();
+  if(!own&&!ac){msg('「'+s.name+'」是 '+s.nickname+' 加的，要管理碼才能移除。請在下面「管理和離開」輸入管理碼。',1);sec.querySelector('details').open=true;return}
+  if(!confirm('從群組移除「'+s.name+'」？'))return;
+  act(b,async()=>{await rpc('jfw_remove_spot',{p_group_id:ST.cur,p_member_token:g.token,p_spot_id:s.id,p_admin_code:own?null:ac});msg('已移除「'+s.name+'」。');await load(1)});return}
+ switch(b.id){
+  case 'gJoinBtn':{const code=$('gCode').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase(),nick=$('gNick1').value.trim();
+   if(!need(code.length>=6,'請輸入朋友給你的加入碼。')||!need(nick,'請打一個暱稱，朋友才知道是誰加的。'))return;
+   act(b,async()=>{msg('加入中…');const d=await rpc('jfw_join_group',{p_join_code:code,p_nickname:nick});
+    ST.list[d.group_id]={name:d.name,token:d.member_token,nick,join:code};saveST();select(d.group_id);msg('已加入「'+d.name+'」。')});return}
+  case 'gCreateBtn':{const name=$('gName').value.trim(),nick=$('gNick2').value.trim();
+   if(!need(name,'請取一個群組名稱。')||!need(nick,'請打一個暱稱。'))return;
+   act(b,async()=>{msg('建立中…');const d=await rpc('jfw_create_group',{p_name:name,p_nickname:nick});
+    ST.list[d.group_id]={name:d.name,token:d.member_token,nick,join:d.join_code,admin:d.admin_code};saveST();
+    select(d.group_id);newInfo={join:d.join_code,admin:d.admin_code};shell();paint();$('gNew')?.scrollIntoView({behavior:'smooth',block:'center'})});return}
+  case 'gNewOk':newInfo=null;$('gNew')?.remove();return;
+  case 'gRefresh':load();return;
+  case 'gLine':case 'gShare':case 'gCopy':{
+   const url=inviteUrl(g.join),text='一起來排「'+g.name+'」想去的地方！打開連結就能加入：'+url+'\n（加入碼 '+fmtCode(g.join)+'）';
+   if(b.id=='gLine'){window.open('https://line.me/R/share?text='+encodeURIComponent(text),'_blank','noopener');return}
+   if(b.id=='gShare'){navigator.share({title:'JAPAN FREE Walking 群組',text:'一起來排「'+g.name+'」想去的地方！',url}).catch(()=>{});return}
+   (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>msg('邀請連結已複製。'),()=>{prompt('複製這個連結：',url)});return}
+  case 'gPinBtn':{const name=$('gPin').value.trim(),note=$('gPinNote').value.trim();
+   if(!need(name,'請打地點名稱。'))return;
+   const m=J.map;if(!need(m,'地圖沒載入，沒辦法放自訂地點。'))return;
+   const c=m.getCenter();
+   act(b,async()=>{await rpc('jfw_add_spot',{p_group_id:ST.cur,p_member_token:g.token,p_city:J.city,p_place_id:null,p_name:name,p_lat:c.lat,p_lng:c.lng,p_note:note||null});
+    $('gPin').value='';$('gPinNote').value='';msg('已加入「'+name+'」，地圖上紫色實心的點就是。');await load(1)});return}
+  case 'gRotate':{const ac=adminCode();if(!need(ac,'請先輸入管理碼。'))return;
+   if(!confirm('換一組新的加入碼？舊的邀請連結會失效。'))return;
+   act(b,async()=>{const d=await rpc('jfw_new_join_code',{p_group_id:ST.cur,p_admin_code:ac});g.join=d.join_code;g.admin=ac;saveST();shell();paint();msg('新的加入碼是 '+fmtCode(d.join_code)+'，舊的已經失效。');load(1)});return}
+  case 'gDel':{const ac=adminCode();if(!need(ac,'請先輸入管理碼。'))return;
+   if(!confirm('刪除「'+g.name+'」？所有人都會看不到。7 天內可以用管理碼救回。'))return;
+   act(b,async()=>{await rpc('jfw_delete_group',{p_group_id:ST.cur,p_admin_code:ac});g.admin=ac;saveST();msg('已刪除，7 天內可以救回。');await load(1)});return}
+  case 'gRestore':{const ac=adminCode();if(!ac){msg('請在下面「管理和離開」輸入管理碼，再按一次救回。',1);sec.querySelector('details').open=true;return}
+   act(b,async()=>{await rpc('jfw_restore_group',{p_group_id:ST.cur,p_admin_code:ac});g.admin=ac;saveST();msg('群組救回來了。');await load(1)});return}
+  case 'gForget':{const n=g.name;delete ST.list[ST.cur];ST.cur=null;saveST();DATA=null;shell();paint();msg('已從這支手機移除「'+n+'」。');return}
+  case 'gLeave':{if(!confirm('離開「'+g.name+'」？要再加入得重新輸入加入碼。'))return;
+   act(b,async()=>{await rpc('jfw_leave_group',{p_group_id:ST.cur,p_member_token:g.token});const n=g.name;delete ST.list[ST.cur];ST.cur=null;saveST();DATA=null;shell();paint();msg('已離開「'+n+'」。')});return}
+ }
+});
+
+// ---------- start ----------
+const jm=/(?:^#|&)join=([A-Za-z0-9-]{6,20})/.exec(location.hash);
+if(!cur()&&ST.cur)ST.cur=null;
+if(jm){const code=jm[1].replace(/-/g,'').toUpperCase();history.replaceState(null,'',location.pathname+location.search);
+ const have=Object.keys(ST.list).find(i=>ST.list[i].join==code);
+ if(have){select(have)}else{ST.cur=null;shell();$('gCode').value=fmtCode(code);msg('朋友邀請你加入群組。打一個暱稱，按「加入」。');setTimeout(()=>sec.scrollIntoView({behavior:'smooth'}),400)}
+}else{shell();paint();if(ST.cur)load()}
+setInterval(()=>{if(cur()&&document.visibilityState=='visible')load(1)},30000);
+document.addEventListener('visibilitychange',()=>{if(cur()&&document.visibilityState=='visible'&&Date.now()-lastAt>10000)load(1)});
+})();

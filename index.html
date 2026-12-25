@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#eef1f5);--mute:light-dark(#5b6470,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--orange:#f08300;--map:light-dark(#f7f8fa,#121820)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#eef1f5);--mute:light-dark(#5b6470,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--orange:#f08300;--purple:#7a3cff;--map:light-dark(#f7f8fa,#121820)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -78,6 +78,11 @@ ul{list-style:none;margin:0;padding:0}
 .air li b{font-weight:600}
 .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;color:#fff;margin-right:6px;vertical-align:1px}
 .note{font-size:13px;color:var(--mute)}
+input{font:inherit;font-size:16px;min-height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.place button.gbtn{font-size:13px;padding:0 10px;color:var(--purple);border-color:var(--purple)}
+.place button.gbtn.on{background:var(--purple);color:#fff;opacity:1}
+#group details summary{min-height:28px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -135,10 +140,11 @@ ul{list-style:none;margin:0;padding:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="cities.js?v=9"></script>
+<script src="config.js?v=10"></script>
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
-const VERSION='v2026.12.25-9';
+const VERSION='v2026.12.25-10';
 // ---- index (all cities) ----
 const P={};
 for(const [ck,c] of Object.entries(CITIES)){
@@ -233,6 +239,7 @@ function renderPick(){
  ps.forEach(p=>p.m=dist(o,p.ll));
  ps.sort(S.sort=='near'?(x,y)=>x.m-y.m:(x,y)=>x.t.localeCompare(y.t)||x.m-y.m);
  $('list').innerHTML=ps.map(p=>{const on=S.items.includes(p.id);return '<li class="place"><span class="dot" style="background:'+C[p.t].c+'"></span><div class="t"><b>'+esc(p.n)+'</b><small>'+esc(p.j)+' · '+esc(p.d)+'</small><small>離'+esc(P[S.st].n.replace(/（.*）/,''))+' '+fmt(p.m)+'，'+how(p.m)+' · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">營業時間與位置</a></small></div><button data-add="'+p.id+'" class="'+(on?'on':'')+'" aria-label="'+(on?'移除 ':'加入 ')+esc(p.n)+'">'+(on?'✓':'＋')+'</button></li>'}).join('');
+ hook();
 }
 function renderPlan(){
  $('planH').textContent='我的'+CITY.n+'行程';
@@ -255,7 +262,10 @@ function renderAir(){
  const T={rail:['電車','var(--red)'],bus:['巴士','var(--green)'],car:['計程車','var(--mute)']};
  $('airList').innerHTML=CITY.air.map(x=>'<div class="air"><h3>'+x.n+'</h3><ul>'+x.opt.map(o=>'<li><span class="tag" style="background:'+T[o[0]][1]+'">'+T[o[0]][0]+'</span><b>'+o[1]+'</b><br><span class="note">'+o[2]+'</span>'+(o[3]&&P[o[3]]?' · <a href="'+gmDir(x.p,P[o[3]].ll,'transit')+'" target="_blank" rel="noopener">查路線</a>':'')+'</li>').join('')+'</ul><div class="acts"><button data-start="air-'+x.id+'">把這個機場設為行程起點</button></div></div>').join('');
 }
-function render(fit){renderCities();renderAreas();renderPick();renderPlan();drawMap(fit);drawRoute();save()}
+function render(fit){renderCities();renderAreas();renderPick();renderPlan();drawMap(fit);drawRoute();save();hook()}
+// 給 groups.js 用的介面
+const JFW=window.JFW={P,esc,gmPlace,toggle:id=>toggle(id),get city(){return G.city},get S(){return S},get map(){return map},onRender:[]};
+function hook(){JFW.onRender.forEach(f=>{try{f()}catch(e){}})}
 function switchCity(ck){
  if(!CITIES[ck]||ck==G.city)return;
  G.city=ck;S=G.c[ck];CITY=CITIES[ck];undo=null;$('undoBtn').hidden=true;
@@ -343,5 +353,6 @@ addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow'
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>map&&map.invalidateSize(),200)});
 }
 </script>
+<script src="groups.js?v=10"></script>
 </body>
 </html>
