@@ -1,0 +1,1931 @@
+{
+ "checked": "2026-12-25",
+ "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ百名店/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄",
+ "groups": {
+  "t": "台灣",
+  "j": "日本在地",
+  "e": "英文圈"
+ },
+ "places": {
+  "p-sanban": {
+   "area": "kita",
+   "name": "阪急三番街",
+   "ja": "阪急三番街",
+   "type": "food",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Listed in funliday 2026/09 and MATCHA 2026; tabelog shop tags 2026",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/6196",
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/18772/"
+    ]
+   }
+  },
+  "p-tenjin": {
+   "area": "kita",
+   "name": "天神橋筋商店街",
+   "ja": "天神橋筋商店街",
+   "type": "food",
+   "groups": "te",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "MATCHA 2026 guide; Inside Osaka 2026/11",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/18633",
+     "https://travel.yam.com/article/113557"
+    ],
+    "en": [
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-shinume": {
+   "area": "kita",
+   "name": "新梅田食道街",
+   "ja": "新梅田食道街",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Shops inside (Kiji, Matsuba) listed in 2025-2026 sources",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/6196"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/18075/"
+    ],
+    "en": [
+     "https://insideosaka.com/kita-and-umeda-area/",
+     "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda"
+    ]
+   }
+  },
+  "p-kiji": {
+   "area": "kita",
+   "name": "きじ 本店",
+   "ja": "お好み焼 きじ 本店",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog 百名店 2025; Inside Osaka page updated 2026/08 lists hours",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2023-osaka-umeda-food-recommendation/",
+     "https://www.bring-you.info/?p=25278"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/18075/",
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://insideosaka.com/kiji/",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-takimi": {
+   "area": "kita",
+   "name": "瀧見小路",
+   "ja": "滝見小路",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "funliday 2026/05 update; japan-guide Sky Building page; coords = Umeda Sky Building (Wikipedia), alley is in its B1",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-gourmet-temma-umeda-1day-eating-tirp/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/spot/80028160"
+    ],
+    "en": [
+     "https://insideosaka.com/kita-and-umeda-area/",
+     "https://www.japan-guide.com/e/e4002.html?cpno=iybbwjnvw"
+    ]
+   }
+  },
+  "p-mazura": {
+   "area": "kita",
+   "name": "喫茶 Mazura",
+   "ja": "喫茶マヅラ",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Time Out Umeda guide 2025/04 recommends it; funliday updated 2025/02",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2023-osaka-umeda-food-recommendation/"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/article/125777/"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda"
+    ]
+   }
+  },
+  "p-yukari": {
+   "area": "kita",
+   "name": "大阪燒 ゆかり 曾根崎本店",
+   "ja": "お好み焼 ゆかり 曽根崎本店",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "yam article updated 2026/04; Inside Osaka 2026/11 (lists Yukari, chain)",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/97352"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/18075/"
+    ],
+    "en": [
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-harukoma": {
+   "area": "kita",
+   "name": "春駒 本店",
+   "ja": "春駒 本店",
+   "type": "food",
+   "groups": "te",
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "MATCHA 2026 Tenjinbashi guide; Inside Osaka 2026/11",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/18633"
+    ],
+    "en": [
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-lucua": {
+   "area": "kita",
+   "name": "LUCUA osaka",
+   "ja": "ルクア大阪",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09 shopping guide lists it",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-daimaru-u": {
+   "area": "kita",
+   "name": "大丸梅田店",
+   "ja": "大丸梅田店",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09 notes Pokémon Center 13F",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/",
+     "https://matcha-jp.com/tw/6196"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4009.html"
+    ]
+   }
+  },
+  "p-hankyu": {
+   "area": "kita",
+   "name": "阪急百貨店梅田本店",
+   "ja": "阪急うめだ本店",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09; Inside Osaka updated 2026/11",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/",
+     "https://matcha-jp.com/tw/6196"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4009.html",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-hanshin": {
+   "area": "kita",
+   "name": "阪神百貨店梅田本店",
+   "ja": "阪神梅田本店",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09 (Loft reopened 2025/05); Time Out 2025/01",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/shopping/hanshin-department-store-umeda-main-store",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-gfo": {
+   "area": "kita",
+   "name": "GRAND FRONT OSAKA",
+   "ja": "グランフロント大阪",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09; japan-guide",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/",
+     "https://matcha-jp.com/tw/6196"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4009.html",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-ggo": {
+   "area": "kita",
+   "name": "GRAND GREEN OSAKA",
+   "ja": "グラングリーン大阪",
+   "type": "shop",
+   "groups": "te",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Opened 2024/09 (park) and 2025/03 (south bldg) per funliday 2026/09; full completion 2027 per japan-guide",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4009.html",
+     "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda"
+    ]
+   }
+  },
+  "p-yodo": {
+   "area": "kita",
+   "name": "Yodobashi 梅田",
+   "ja": "ヨドバシ梅田",
+   "type": "shop",
+   "groups": "te",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09 (LINKS UMEDA); Inside Osaka 2026/11",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4009.html",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-hep": {
+   "area": "kita",
+   "name": "HEP FIVE",
+   "ja": "HEP FIVE",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09 (TAMLO food area opened 2023)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/",
+     "https://matcha-jp.com/tw/6196"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4009.html",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-kitte": {
+   "area": "kita",
+   "name": "KITTE 大阪",
+   "ja": "KITTE大阪",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Opened 2024/07/31; listed in funliday 2026/09",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4009.html"
+    ]
+   }
+  },
+  "p-sky": {
+   "area": "kita",
+   "name": "梅田藍天大廈",
+   "ja": "梅田スカイビル",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "Time Out 2025/04; japan-guide current hours/fees",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/6196",
+     "https://www.funliday.com/posts/osaka-gourmet-temma-umeda-1day-eating-tirp/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4009.html",
+     "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-tenmangu": {
+   "area": "kita",
+   "name": "大阪天滿宮",
+   "ja": "大阪天満宮",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "Active shrine; MATCHA 2026, Inside Osaka 2026/11",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/18633",
+     "https://travel.yam.com/article/113557"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010100/spot/"
+    ],
+    "en": [
+     "https://insideosaka.com/kita-and-umeda-area/",
+     "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda"
+    ]
+   }
+  },
+  "p-ohatsu": {
+   "area": "kita",
+   "name": "露天神社（阿初天神）",
+   "ja": "露天神社（お初天神）",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Time Out 2025/03 gives daily hours",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/6196",
+     "https://www.funliday.com/posts/osaka-gourmet-temma-umeda-1day-eating-tirp/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/spot/80028088"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/attractions/ohatsu-tenjin-shrine"
+    ]
+   }
+  },
+  "p-imakokan": {
+   "area": "kita",
+   "name": "大阪生活今昔館",
+   "ja": "大阪くらしの今昔館",
+   "type": "sight",
+   "groups": "te",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "MATCHA 2026; Inside Osaka 2026/11. Near Tenjinbashisuji 6-chome stn, ~1.3 km N of Tenma",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/18633",
+     "https://travel.yam.com/article/113557"
+    ],
+    "en": [
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "p-dotonbori": {
+   "area": "minami",
+   "name": "道頓堀（固力果看板）",
+   "ja": "道頓堀",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "2026 Time Out and Walkerplus pages describe it as active (Glico sign renewed)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-namba/",
+     "https://travel.yam.com/article/136484"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/kanko/namba/",
+     "https://matcha-jp.com/jp/6260"
+    ],
+    "en": [
+     "https://timeout.com/osaka/things-to-do/best-things-to-do-in-dotonbori",
+     "https://japan-guide.com/e/e4001.html"
+    ]
+   }
+  },
+  "p-kuromon": {
+   "area": "minami",
+   "name": "黑門市場",
+   "ja": "黒門市場",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09 update lists current shops and hours; some shops close Sun/Mon",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-kuromon-food/",
+     "https://today.line.me/tw/v3/article/wJykXK0"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/kanko/namba/",
+     "https://matcha-jp.com/jp/6260"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi",
+     "https://japan-guide.com/e/e4001.html"
+    ]
+   }
+  },
+  "p-mizuno": {
+   "area": "minami",
+   "name": "美津の",
+   "ja": "美津の",
+   "type": "food",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog お好み焼き百名店2025; rurubu article updated 2026-05",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/WB5jw7E",
+     "https://travel.yam.com/article/136484"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/28268/",
+     "https://rurubu.jp/andmore/article/23519"
+    ]
+   }
+  },
+  "p-jiyuken": {
+   "area": "minami",
+   "name": "自由軒 難波本店",
+   "ja": "自由軒 難波本店",
+   "type": "food",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-05 and LINE TODAY 2025-12 list it as current",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/WB5jw7E",
+     "https://travel.yam.com/article/136484"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/23519",
+     "https://matcha-jp.com/jp/6260"
+    ]
+   }
+  },
+  "p-551": {
+   "area": "minami",
+   "name": "551蓬萊 本店",
+   "ja": "551蓬莱 本店",
+   "type": "food",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "JAL ontrip updated 2025-01; yam updated 2026-01 (en Time Out names 551 only chain-wide, not counted)",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/136484",
+     "https://www.funliday.com/posts/osaka-namba/"
+    ],
+    "jp": [
+     "https://www.jal.co.jp/ja-jp/ontrip/kansai-nanki/17602029.html",
+     "https://matcha-jp.com/jp/6260"
+    ]
+   }
+  },
+  "p-kanidoraku": {
+   "area": "minami",
+   "name": "蟹道樂 道頓堀本店",
+   "ja": "かに道楽 道頓堀本店",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you updated 2026-10, yam 2026-01; en counts only via japan-guide naming its sign as a landmark (weak)",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/136484",
+     "https://www.bring-you.info/?p=25587"
+    ],
+    "jp": [
+     "https://www.jal.co.jp/ja-jp/ontrip/kansai-nanki/17602029.html"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4001.html"
+    ]
+   }
+  },
+  "p-akaoni": {
+   "area": "minami",
+   "name": "道頓堀赤鬼",
+   "ja": "たこ焼 道頓堀赤鬼",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Time Out takoyaki list dated 2026-01; bring-you 2026-10",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/136484",
+     "https://www.bring-you.info/?p=25587"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/6260"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/restaurants/best-takoyaki-in-osaka"
+    ]
+   }
+  },
+  "p-kogaryu": {
+   "area": "minami",
+   "name": "甲賀流 本店",
+   "ja": "甲賀流 本店",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Time Out 2026-01 list; tw source is LIVE JAPAN zh-tw via LINE TODAY (2021, older)",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/XQ0W7X"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/6260"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/restaurants/best-takoyaki-in-osaka",
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
+    ]
+   }
+  },
+  "p-suji": {
+   "area": "minami",
+   "name": "心齋橋筋商店街",
+   "ja": "心斎橋筋商店街",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, aumo 2026-07",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-namba/",
+     "https://today.line.me/tw/v3/article/GgmzMVy"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/6260",
+     "https://aumo.jp/articles/31553"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi",
+     "https://www.japan-guide.com/e/e4013.html"
+    ]
+   }
+  },
+  "p-ame": {
+   "area": "minami",
+   "name": "美國村",
+   "ja": "アメリカ村",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "district; listed in 2025-2026 guides",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/XQ0W7X"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/6260",
+     "https://aumo.jp/articles/31553"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi",
+     "https://japan-guide.com/e/e4001.html"
+    ]
+   }
+  },
+  "p-donki": {
+   "area": "minami",
+   "name": "唐吉訶德 道頓堀店",
+   "ja": "ドン・キホーテ道頓堀店",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "store open; Ebisu Tower ferris wheel hours were cut to 16-22 in 2023 and could not confirm 2026 hours",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-namba/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010202/spot/"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
+    ]
+   }
+  },
+  "p-denden": {
+   "area": "minami",
+   "name": "日本橋電器街",
+   "ja": "でんでんタウン",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "district; funliday 2026-09",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-namba/"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/kanko/namba/",
+     "https://matcha-jp.com/jp/6260"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4001.html"
+    ]
+   }
+  },
+  "p-parks": {
+   "area": "minami",
+   "name": "難波 Parks",
+   "ja": "なんばパークス",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "Time Out 2025-04 notes Parks South expansion; tw source is a 2019 KKday article on bella.tw (older)",
+   "sources": {
+    "tw": [
+     "https://www.bella.tw/articles/travel&foodies/18298"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/kanko/namba/",
+     "https://matcha-jp.com/jp/6260"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi",
+     "https://japan-guide.com/e/e4001.html"
+    ]
+   }
+  },
+  "p-taka": {
+   "area": "minami",
+   "name": "高島屋大阪店",
+   "ja": "髙島屋大阪店",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-07, Walkerplus 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.bella.tw/articles/travel&foodies/18298"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/kanko/namba/",
+     "https://matcha-jp.com/jp/6260",
+     "https://aumo.jp/articles/31553"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4013.html"
+    ]
+   }
+  },
+  "p-daimaru-s": {
+   "area": "minami",
+   "name": "大丸心齋橋店",
+   "ja": "大丸心斎橋店",
+   "type": "shop",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you updated 2025-06; MATCHA rewrite 2025-06",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=293676",
+     "https://www.bella.tw/articles/travel&foodies/18298"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/6260"
+    ]
+   }
+  },
+  "p-parco": {
+   "area": "minami",
+   "name": "心齋橋 PARCO",
+   "ja": "心斎橋PARCO",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Time Out 2025-04 recommends its Neon Restaurant Street; jp via Mapple listing 心斎橋ネオン食堂街 (in PARCO)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=293676"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010202/spot/"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
+    ]
+   }
+  },
+  "p-dogu": {
+   "area": "minami",
+   "name": "千日前道具屋筋商店街",
+   "ja": "千日前道具屋筋商店街",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Walkerplus 2026-10; tw source is LIVE JAPAN zh-tw via LINE TODAY (2021)",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/XQ0W7X"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/kanko/namba/",
+     "https://matcha-jp.com/jp/6260"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4013.html",
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
+    ]
+   }
+  },
+  "p-hozenji": {
+   "area": "minami",
+   "name": "法善寺橫丁",
+   "ja": "法善寺横丁",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Time Out 2026-04, aumo 2026-07",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-namba/"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/kanko/namba/",
+     "https://aumo.jp/articles/31553"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4001.html",
+     "https://timeout.com/osaka/things-to-do/best-things-to-do-in-dotonbori"
+    ]
+   }
+  },
+  "p-yasaka": {
+   "area": "minami",
+   "name": "難波八阪神社",
+   "ja": "難波八阪神社",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-07, LINE TODAY 2025-12",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/GgmzMVy"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/6260",
+     "https://aumo.jp/articles/31553"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
+    ]
+   }
+  },
+  "p-cruise": {
+   "area": "minami",
+   "name": "道頓堀水上觀光船",
+   "ja": "とんぼりリバークルーズ",
+   "type": "sight",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "osaka-info.jp booking page lists current hours and fares (no suspension notice)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-namba/"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/6260",
+     "https://www.mapple.net/region/a0503010202/spot/"
+    ]
+   }
+  },
+  "p-kuidaore": {
+   "area": "minami",
+   "name": "食倒太郎（中座食倒大樓）",
+   "ja": "くいだおれ太郎（中座くいだおれビル）",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Time Out 2026-04 recommends Ichibirian at Nakaza Kuidaore Building",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-namba/"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/6260"
+    ],
+    "en": [
+     "https://timeout.com/osaka/things-to-do/best-things-to-do-in-dotonbori"
+    ]
+   }
+  },
+  "p-ukiyo": {
+   "area": "minami",
+   "name": "浮世小路",
+   "ja": "浮世小路",
+   "type": "sight",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "listed on funliday 2026-09 and jalan ranking; no closure found",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-namba/"
+    ],
+    "jp": [
+     "https://www.jalan.net/kankou/sta_021178/g1_13/"
+    ]
+   }
+  },
+  "p-yaekatsu": {
+   "area": "tennoji",
+   "name": "八重勝 串炸",
+   "ja": "八重勝",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Listed in funliday (updated 2026-09), mapple (updated 2026-08), insideosaka (modified 2026-08); coords approximated from address 恵美須東3-4-13",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026-osaka-kushikatsu-10/",
+     "https://uptogo.com.tw/美食/大阪新世界吃什麼？/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/4588/",
+     "https://www.walkerplus.com/article/188893/"
+    ],
+    "en": [
+     "https://insideosaka.com/best-kushikatsu-in-osaka",
+     "https://www.jocjapantravel.com/kansai-osaka-tsutenkaku-tower/"
+    ]
+   }
+  },
+  "p-daruma": {
+   "area": "tennoji",
+   "name": "串炸達摩 新世界總本店",
+   "ja": "元祖串かつ だるま 新世界総本店",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "In funliday 2026 list, uptogo 2026-07, mapple updated 2026-08; coords from Gurunavi map marker (not OSM)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026-osaka-kushikatsu-10/",
+     "https://uptogo.com.tw/美食/大阪新世界吃什麼？/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/4588/",
+     "https://www.walkerplus.com/article/188893/"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/pois/1551818",
+     "https://insideosaka.com/best-kushikatsu-in-osaka"
+    ]
+   }
+  },
+  "p-tengu": {
+   "area": "tennoji",
+   "name": "天狗 串炸",
+   "ja": "串かつ てんぐ",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "In funliday (updated 2026-09) and mapple (updated 2026-08) lists; coords approximated (next to Yaekatsu in Jan-jan Yokocho)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026-osaka-kushikatsu-10/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/4588/",
+     "https://www.walkerplus.com/article/188893/"
+    ],
+    "en": [
+     "https://insideosaka.com/best-kushikatsu-in-osaka"
+    ]
+   }
+  },
+  "p-janjan": {
+   "area": "tennoji",
+   "name": "鏘鏘橫丁",
+   "ja": "ジャンジャン横丁",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Shopping street; in bring-you (updated 2026-11), JOC (2025) and OCTB 2026 area map",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=50142"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503012000/spot/"
+    ],
+    "en": [
+     "https://www.jocjapantravel.com/kansai-osaka-tsutenkaku-tower/",
+     "https://osaka-info.jp/en/spot/janjan-yokocho-alley"
+    ]
+   }
+  },
+  "p-yamachan": {
+   "area": "tennoji",
+   "name": "阿倍野章魚燒 山將 本店",
+   "ja": "あべのたこ焼き やまちゃん 本店",
+   "type": "food",
+   "groups": "je",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog page shows 2026 reviews and current hours (indoor seating suspended, takeaway); insideosaka modified 2026-11; coords approximated from 阿倍野筋1-2-34",
+   "sources": {
+    "jp": [
+     "https://tabelog.com/matome/15520/",
+     "https://tabelog.com/matome/3463/"
+    ],
+    "en": [
+     "https://insideosaka.com/abeno-takoyaki-yamachan/"
+    ]
+   }
+  },
+  "p-sennariya": {
+   "area": "tennoji",
+   "name": "千成屋咖啡",
+   "ja": "千成屋珈琲",
+   "type": "food",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Listed in uptogo (2026-07) and mapple spot list; English coverage exists (LIVE JAPAN, haveagood-holiday) but those are Japanese-run, not counted; coords approximate",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/大阪新世界吃什麼？/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503012000/spot/"
+    ]
+   }
+  },
+  "p-harukas": {
+   "area": "tennoji",
+   "name": "阿倍野 HARUKAS 近鐵本店",
+   "ja": "あべのハルカス近鉄本店",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "japan-guide (updated 2026-10) and bring-you (2026-11) list it; observation deck split out as p-harukas300",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=50142",
+     "https://www.funliday.com/posts/2023-osaka-tennoji-1day-trip/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503012001/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4025.html"
+    ]
+   }
+  },
+  "p-mio": {
+   "area": "tennoji",
+   "name": "天王寺 MIO",
+   "ja": "天王寺ミオ",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide 2026-10 gives current hours 10:30-20:30; kept existing coords",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=50142"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503012001/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4025.html"
+    ]
+   }
+  },
+  "p-qs": {
+   "area": "tennoji",
+   "name": "阿倍野 Q's MALL",
+   "ja": "あべのキューズモール",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide 2026-10 lists hours 10:00-21:00; kept existing coords",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2023-osaka-tennoji-1day-trip/",
+     "https://www.bring-you.info/?p=50142"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/19067"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4025.html"
+    ]
+   }
+  },
+  "p-tsutenkaku": {
+   "area": "tennoji",
+   "name": "通天閣・新世界",
+   "ja": "通天閣",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "japan-guide (updated 2026-09) gives current hours; entry is timed-reservation",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=50142",
+     "https://www.funliday.com/posts/2023-osaka-tennoji-1day-trip/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503012000/spot/",
+     "https://www.nap-camp.com/mag/19067"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4012.html",
+     "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
+    ]
+   }
+  },
+  "p-harukas300": {
+   "area": "tennoji",
+   "name": "HARUKAS 300 展望台",
+   "ja": "ハルカス300（展望台）",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "japan-guide 2026-10 lists hours 9:00-22:00; same building as p-harukas",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=50142"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503012001/spot/"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji",
+     "https://www.japan-guide.com/e/e4025.html"
+    ]
+   }
+  },
+  "p-shitennoji": {
+   "area": "tennoji",
+   "name": "四天王寺",
+   "ja": "四天王寺",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "japan-guide 2026-10 and nap-camp 2026-10 list it",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2023-osaka-tennoji-1day-trip/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/19067",
+     "https://www.mapple.net/region/a0503012001/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4025.html",
+     "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
+    ]
+   }
+  },
+  "p-zoo": {
+   "area": "tennoji",
+   "name": "天王寺動物園",
+   "ja": "天王寺動物園",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "In bring-you 2026-11 and nap-camp 2026-10; Wikipedia coords are site center (gates are at Shinsekai and Tennoji sides)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=50142",
+     "https://www.funliday.com/posts/2023-osaka-tennoji-1day-trip/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/19067"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
+    ]
+   }
+  },
+  "p-teshiba": {
+   "area": "tennoji",
+   "name": "天王寺公園 天芝",
+   "ja": "てんしば",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-11 and nap-camp 2026-10 (PANZA てんしば i:na); kept existing coords",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=50142"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503012001/spot/",
+     "https://www.nap-camp.com/mag/19067"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
+    ]
+   }
+  },
+  "p-art": {
+   "area": "tennoji",
+   "name": "大阪市立美術館・慶澤園",
+   "ja": "大阪市立美術館",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Renovation closure ended; reopened March 2025 (search results: fashion-press, bijutsutecho; fetch of fashion-press refused). Time Out Aug 2025 recommends it with Keitakuen garden",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2023-osaka-tennoji-1day-trip/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/19067"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
+    ]
+   }
+  },
+  "p-spaworld": {
+   "area": "tennoji",
+   "name": "Spa World 世界大溫泉",
+   "ja": "スパワールド",
+   "type": "sight",
+   "groups": "je",
+   "coord_src": "mapcarta",
+   "status": "open",
+   "status_note": "japan-guide (updated 2026-09) gives current hours and fees; irregular inspection closures",
+   "sources": {
+    "jp": [
+     "https://www.nap-camp.com/mag/19067",
+     "https://www.mapple.net/region/a0503012000/spot/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4012.html"
+    ]
+   }
+  },
+  "p-ekimaru": {
+   "area": "shinosaka",
+   "name": "EKI MARCHÉ 新大阪",
+   "ja": "エキマルシェ新大阪",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09 update; Inside Osaka 2026/08",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2025-shinosakaeki-top10-omiyage/"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/article/1145235"
+    ],
+    "en": [
+     "https://insideosaka.com/shin-osaka-area/"
+    ]
+   }
+  },
+  "p-arde": {
+   "area": "shinosaka",
+   "name": "arde 新大阪",
+   "ja": "アルデ新大阪",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09 gives hours 11:00-22:00; Inside Osaka 2026/08",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2025-shinosakaeki-top10-omiyage/"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/article/1145235"
+    ],
+    "en": [
+     "https://insideosaka.com/shin-osaka-area/"
+    ]
+   }
+  },
+  "p-jinrui": {
+   "area": "shinosaka",
+   "name": "人類みな麺類 本店",
+   "ja": "人類みな麺類",
+   "type": "food",
+   "groups": "je",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog ラーメンOSAKA百名店 2026; nippon.com 2025/09",
+   "sources": {
+    "jp": [
+     "https://tabelog.com/matome/16430/"
+    ],
+    "en": [
+     "https://www.nippon.com/en/articles/-/13817"
+    ]
+   }
+  },
+  "p-uroko": {
+   "area": "shinosaka",
+   "name": "らーめん鱗 西中島店",
+   "ja": "らーめん鱗 西中島店",
+   "type": "food",
+   "groups": "je",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog matome updated 2026/10 lists it; Inside Osaka 2026/08",
+   "sources": {
+    "jp": [
+     "https://tabelog.com/matome/16430/"
+    ],
+    "en": [
+     "https://insideosaka.com/shin-osaka-area/"
+    ]
+   }
+  },
+  "p-toyo": {
+   "area": "castle",
+   "name": "居酒屋 とよ",
+   "ja": "屋台居酒屋 とよ",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "Time Out says founder recently retired but successors keep it running (Tue/Wed/Fri 13-19, Sat 12-19); TVBS 2026-08 still features it; confirm hours before going",
+   "sources": {
+    "tw": [
+     "https://supertaste.tvbs.com.tw/food/360986"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/trend/matome/article/99278/"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/bars-and-pubs/izakaya-toyo"
+    ]
+   }
+  },
+  "p-jo": {
+   "area": "castle",
+   "name": "JO-TERRACE OSAKA",
+   "ja": "ジョー・テラス・オオサカ",
+   "type": "food",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog matome 2025-05 lists current tenants; rurubu 2025-10",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-castle/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/28724/",
+     "https://rurubu.jp/andmore/article/17991"
+    ]
+   }
+  },
+  "p-miraiza": {
+   "area": "castle",
+   "name": "MIRAIZA OSAKA-JO",
+   "ja": "ミライザ大阪城",
+   "type": "food",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "osaka-info.jp lists hours 9:00-22:00 (rooftop terrace closes Dec-Feb); Tabelog matome 2025-05",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-kansai/in-pref-osaka/in-osaka-castle_tenmabashi_kyobashi/article-a2000118/",
+     "https://www.tsunagujapan.com/zh-hant/wow_01673/"
+    ],
+    "jp": [
+     "https://osaka-info.jp/spot/miraiza-osaka-jo",
+     "https://tabelog.com/matome/28724/"
+    ]
+   }
+  },
+  "p-karahori": {
+   "area": "castle",
+   "name": "空堀商店街",
+   "ja": "空堀商店街",
+   "type": "shop",
+   "groups": "je",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "active shopping street (osaka-info.jp listing); no single operator to check, so confirmation is from the listing only",
+   "sources": {
+    "jp": [
+     "https://osaka-info.jp/experience/ja/osaka/spot/520"
+    ],
+    "en": [
+     "https://www.nonprod.lonelyplanet.com/points-of-interest/karahori-shotengai/1552189"
+    ]
+   }
+  },
+  "p-castle": {
+   "area": "castle",
+   "name": "大阪城天守閣",
+   "ja": "大阪城天守閣",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide updated 2026-02 lists hours 9:00-18:00, closed Dec 28-Jan 1",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-castle/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/17991"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4000.html"
+    ]
+   }
+  },
+  "p-nishinomaru": {
+   "area": "castle",
+   "name": "西之丸庭園",
+   "ja": "大阪城西の丸庭園",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide (2026-02) gives 2026 hours incl. sakura-season night opening; closed Mondays",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-castle/",
+     "https://www.bring-you.info/?p=16633"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/17991"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4000.html",
+     "https://www.klook.com/en-US/blog/osaka-castle"
+    ]
+   }
+  },
+  "p-ishigaki": {
+   "area": "castle",
+   "name": "豐臣石垣館",
+   "ja": "大阪城 豊臣石垣館",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "opened April 2025 (rurubu 2025-10); japan-guide 2026 says included in keep ticket",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=16633"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/17991"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4000.html"
+    ]
+   }
+  },
+  "p-hokoku": {
+   "area": "castle",
+   "name": "豐國神社",
+   "ja": "豊國神社",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "listed in 2025-2026 guides (bring-you 2026-06, rurubu 2025-10); en group is japan-guide mention of the Hideyoshi shrine in the park (not by name)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-castle/",
+     "https://www.bring-you.info/?p=16633"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/17991"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4000.html"
+    ]
+   }
+  },
+  "p-gozabune": {
+   "area": "castle",
+   "name": "大阪城御座船",
+   "ja": "大阪城 御座船",
+   "type": "sight",
+   "groups": "te",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you (updated 2026-06) gives current seasonal schedule; may stop in strong wind",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-castle/",
+     "https://www.bring-you.info/?p=16633"
+    ],
+    "en": [
+     "https://www.klook.com/en-US/blog/osaka-castle"
+    ]
+   }
+  },
+  "p-museum": {
+   "area": "castle",
+   "name": "大阪歷史博物館",
+   "ja": "大阪歴史博物館",
+   "type": "sight",
+   "groups": "te",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "recommended in bring-you 2026-06 and Klook 2025-10; no closure notice seen",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=16633"
+    ],
+    "en": [
+     "https://en.wikivoyage.org/wiki/Osaka/Osaka_castle",
+     "https://www.klook.com/en-US/blog/osaka-castle"
+    ]
+   }
+  },
+  "p-mint": {
+   "area": "castle",
+   "name": "造幣局櫻花通道",
+   "ja": "造幣局 桜の通り抜け",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "seasonal: 2026 edition ran Apr 9-15 with advance online booking (tabi-mag); only open that week",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=16633"
+    ],
+    "jp": [
+     "https://tabi-mag.jp/osakamint-sakura"
+    ],
+    "en": [
+     "https://www.timeout.com/osaka/things-to-do/japan-mint-cherry-blossom-viewing"
+    ]
+   }
+  },
+  "p-takopa": {
+   "area": "bay",
+   "name": "章魚燒樂園 TAKOPA",
+   "ja": "たこやきパーク TAKOPA",
+   "type": "food",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "tw article 2026-07 lists 6 shops; en blog 2026-10 recommends it",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%a4%a7%e9%98%aa%e7%92%b0%e7%90%83%e5%bd%b1%e5%9f%8e%e9%99%84%e8%bf%91%e7%be%8e%e9%a3%9f%ef%bc%9f/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ],
+    "en": [
+     "https://insideosaka.com/takopa-takoyaki-park/",
+     "https://thatmumtravellife.com/2026/10/30/universal-citywalk-osaka/"
+    ]
+   }
+  },
+  "p-ucw": {
+   "area": "bay",
+   "name": "Universal CityWalk",
+   "ja": "ユニバーサル・シティウォーク大阪",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "2026 articles (tw 2026-07, en 2026-10)",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%a4%a7%e9%98%aa%e7%92%b0%e7%90%83%e5%bd%b1%e5%9f%8e%e9%99%84%e8%bf%91%e7%be%8e%e9%a3%9f%ef%bc%9f/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ],
+    "en": [
+     "https://thatmumtravellife.com/2026/10/30/universal-citywalk-osaka/"
+    ]
+   }
+  },
+  "p-tempo": {
+   "area": "bay",
+   "name": "天保山 Marketplace",
+   "ja": "天保山マーケットプレース",
+   "type": "shop",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "open; note its food hall なにわ食いしんぼ横丁 is closed for renovation 2026-09-29 to late Mar 2027 (japan-guide)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=61559"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4010.html"
+    ]
+   }
+  },
+  "p-atc": {
+   "area": "bay",
+   "name": "ATC",
+   "ja": "ATC アジア太平洋トレードセンター",
+   "type": "shop",
+   "groups": "te",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2025-02 and japan-guide 2026-09 list it as operating",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/osaka-outlet-top11/"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4010.html"
+    ]
+   }
+  },
+  "p-usj": {
+   "area": "bay",
+   "name": "日本環球影城",
+   "ja": "ユニバーサル・スタジオ・ジャパン",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "japan-guide bay page updated 2026-09",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%a4%a7%e9%98%aa%e7%92%b0%e7%90%83%e5%bd%b1%e5%9f%8e%e9%99%84%e8%bf%91%e7%be%8e%e9%a3%9f%ef%bc%9f/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4010.html"
+    ]
+   }
+  },
+  "p-kaiyukan": {
+   "area": "bay",
+   "name": "海遊館",
+   "ja": "海遊館",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide 2026-09: open, closes on a few irregular days",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=61559"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4010.html"
+    ]
+   }
+  },
+  "p-wheel": {
+   "area": "bay",
+   "name": "天保山大摩天輪",
+   "ja": "天保山大観覧車",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-06 gives current hours; japan-guide 2026-09 lists it",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=61559"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4010.html"
+    ]
+   }
+  },
+  "p-santamaria": {
+   "area": "bay",
+   "name": "聖瑪麗亞號觀光船",
+   "ja": "大阪港帆船型観光船 サンタマリア",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-06: day cruises run, evening cruises weekends only; suspended on charter days",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=61559"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ],
+    "en": [
+     "https://en.japantravel.com/osaka/santa-maria-cruise/27513"
+    ]
+   }
+  },
+  "p-cosmo": {
+   "area": "bay",
+   "name": "咲洲宇宙塔展望台",
+   "ja": "さきしまコスモタワー展望台",
+   "type": "sight",
+   "groups": "tje",
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "japan-guide 2026-09: closed Mondays (or next day if holiday)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=61559"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e4010.html"
+    ]
+   }
+  },
+  "p-lego": {
+   "area": "bay",
+   "name": "樂高探索中心",
+   "ja": "レゴランド・ディスカバリー・センター大阪",
+   "type": "sight",
+   "groups": "tj",
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-06 gives current hours; kids must come with an adult",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=61559"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0503010500/spot/"
+    ]
+   }
+  }
+ },
+ "dropped": [
+  {
+   "area": "kita",
+   "id": "はなだこ (Hanadako)",
+   "reason": "Meets bar (tw funliday, jp mapple, en Inside Osaka) but sits inside 新梅田食道街; folded into p-shinume to avoid duplicates"
+  },
+  {
+   "area": "kita",
+   "id": "うまい屋 (Umaiya takoyaki)",
+   "reason": "Meets bar (tw MATCHA/funliday, jp mapple) but omitted to keep food count ~8; can add"
+  },
+  {
+   "area": "kita",
+   "id": "Whity うめだ",
+   "reason": "Meets bar (tw funliday, en japan-guide/Inside Osaka) but omitted to keep shop count reasonable; can add"
+  },
+  {
+   "area": "kita",
+   "id": "ZEN LABORATORY",
+   "reason": "tw (yam/LINE TODAY) + en (Time Out) only for one ramen shop; borderline, not added"
+  },
+  {
+   "area": "kita",
+   "id": "Time Out Market Osaka",
+   "reason": "Only recommended by Time Out itself (own venue), no tw/jp support found"
+  },
+  {
+   "area": "minami",
+   "id": "p-city",
+   "reason": "Only one source group (aumo, jp) recommends it; mostly a station-side mall."
+  },
+  {
+   "area": "minami",
+   "id": "p-bic",
+   "reason": "Only funliday (tw) recommends the Namba branch; no jp/en page recommending this branch found."
+  },
+  {
+   "area": "minami",
+   "id": "大阪松竹座",
+   "reason": "Recommended by MATCHA/aumo/Time Out, but Time Out (2026-04) says it closes indefinitely after its May 2026 run."
+  },
+  {
+   "area": "minami",
+   "id": "わなか / 元祖串かつだるま / 金龍ラーメン",
+   "reason": "Recommended in tw and jp, but sources point to different branches (rule 4)."
+  },
+  {
+   "area": "minami",
+   "id": "國立文樂劇場 / 上方浮世繪館 / 北極星 / 十八番 / たこ梅",
+   "reason": "Only en sources (Time Out, japan-guide) recommend them."
+  },
+  {
+   "area": "minami",
+   "id": "Edion 難波本店",
+   "reason": "Only tw sources (funliday, JAPANKURU)."
+  },
+  {
+   "area": "minami",
+   "id": "なんばグランド花月",
+   "reason": "jp (MATCHA, aumo) plus only a 2021 LIVE JAPAN repost in tw; left out for weak support."
+  },
+  {
+   "area": "tennoji",
+   "id": "p-newstar",
+   "name": "Smartball New Star",
+   "reason": "找不到 2025–26 年仍營業的確認，座標也只是估計"
+  },
+  {
+   "area": "tennoji",
+   "id": "p-ittoku (新世界 串カツ いっとく)",
+   "reason": "Only Taiwanese sources (funliday, bring-you); chain with 4 Shinsekai shops, no jp/en recommendation of a specific branch found"
+  },
+  {
+   "area": "tennoji",
+   "id": "Grill Bon 新世界グリル梵",
+   "reason": "Only one source group found (tw: uptogo)"
+  },
+  {
+   "area": "tennoji",
+   "id": "古潭拉麵 阿倍野地下店",
+   "reason": "Chain; only tw sources (funliday, bring-you) recommend this branch"
+  },
+  {
+   "area": "tennoji",
+   "id": "Rainbow Buddha curry / Yosozake / Doremi / Voyage Kids",
+   "reason": "Only Time Out (en) recommends them"
+  },
+  {
+   "area": "tennoji",
+   "id": "Kushikatsu Murafuji (串かつ むら藤)",
+   "reason": "Marked permanently closed (japancheapo)"
+  },
+  {
+   "area": "shinosaka",
+   "id": "ねぎ焼やまもと 新大阪店 / 551蓬莱 etc.",
+   "reason": "Individual station shops covered under p-ekimaru / p-arde"
+  },
+  {
+   "area": "shinosaka",
+   "id": "らーめんキング",
+   "reason": "jp+en (tabelog matome, Inside Osaka) but novelty ramen; not added"
+  },
+  {
+   "area": "castle",
+   "id": "p-kmall",
+   "reason": "Only recommended by its operator Keihan (tw page) and a Tabelog lunch list of its tenants; a station commuter mall, no independent tw/en recommendation"
+  },
+  {
+   "area": "castle",
+   "id": "p-kcity",
+   "reason": "Only recommended by its operator Keihan; commuter mall with UNIQLO/GU/MUJI that travellers can find anywhere, no independent tw/en/jp travel recommendation found"
+  },
+  {
+   "area": "castle",
+   "id": "p-aqua",
+   "reason": "Aqualiner: jp guides list it (rurubu, mapple), but tw mention is only the operator Keihan's own page and en hits are booking/listing sites; fails 2-group rule"
+  },
+  {
+   "area": "castle",
+   "id": "Ramen 辻 (天満橋)",
+   "reason": "Tabelog Ramen 百名店 2026 (jp) but no tw or en recommendation found"
+  },
+  {
+   "area": "castle",
+   "id": "得正 森之宮店",
+   "reason": "tw blogs (funliday, bring-you) recommend it, but no jp/en source for that branch"
+  },
+  {
+   "area": "castle",
+   "id": "大阪城梅林",
+   "reason": "tw (funliday) + jp (rurubu) but seasonal part of the park; folded into park visit rather than listed separately (could be added if wanted)"
+  },
+  {
+   "area": "bay",
+   "id": "なにわ食いしんぼ横丁",
+   "reason": "Recommended by jp (mapple) and en (japan-guide), but closed for renovation from 2026-09-29 until late March 2027; add back after reopening"
+  },
+  {
+   "area": "bay",
+   "id": "551蓬莱 ユニバーサルシティ店",
+   "reason": "Chain takeaway branch; listed by mapple and a tw article, but is a minor snack stop, left out to keep list focused (optional add)"
+  }
+ ]
+}
