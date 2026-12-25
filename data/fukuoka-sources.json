@@ -1,0 +1,2270 @@
+{
+ "checked": "2026-12-25",
+ "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄。必去＝三種來源都推，且三邊各2篇熱門推薦清單(共6篇)中至少4篇點名。",
+ "groups": [
+  "t",
+  "j",
+  "e"
+ ],
+ "places": {
+  "f-ichibangai": {
+   "area": "hakata",
+   "name": "博多一番街",
+   "ja": "博多1番街",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "2026 uptogo/Retty list shops 'in 博多1番街'; Mapple guide updated 2025-01",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%8d%9a%e5%a4%9a%e8%bb%8a%e7%ab%99%e7%be%8e%e9%a3%9f%e6%8e%a8%e8%96%a6/",
+     "https://www.funliday.com/posts/?p=19912",
+     "https://www.bring-you.info/?p=44587"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/18903",
+     "https://www.mapple.net/article/7172/",
+     "https://retty.me/theme/200247768/"
+    ],
+    "en": [
+     "https://soranews24.com/2023/06/02/best-breakfast-ramen-in-southern-japan-taste-testing-fukuokas-super-convenient-morning-ramen/"
+    ]
+   }
+  },
+  "f-issou": {
+   "area": "hakata",
+   "name": "博多一双 博多駅東本店",
+   "ja": "博多一双 博多駅東本店",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog ramen matome dated 2025-10 and aumo 2026 area ranking list it; willflyforfood updated 2026",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://tabelog.com/matome/3251/",
+     "https://tabelog.com/matome/14751/",
+     "https://tabelog.com/en/matome/27963/",
+     "https://aumo.jp/areas/1480"
+    ],
+    "en": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/"
+    ]
+   }
+  },
+  "f-tetsunabe-gion": {
+   "area": "hakata",
+   "name": "博多祇園鉄なべ",
+   "ja": "博多祇園鉄なべ",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-08 and Funliday 2025-02 list it; address 祇園町2-20",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=19912",
+     "https://today.line.me/tw/v3/article/JPg8e6X",
+     "https://today.line.me/tw/v3/article/BEJz7Kj"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/3251/",
+     "https://aumo.jp/articles/2439443",
+     "https://tabelog.com/matome/14751/",
+     "https://tabelog.com/matome/17576/"
+    ],
+    "en": [
+     "https://www.fukuoka-now.com/en/food/tetsunabe"
+    ]
+   }
+  },
+  "f-hanamidori": {
+   "area": "hakata",
+   "name": "博多華味鳥 博多駅前店",
+   "ja": "博多華味鳥 博多駅前店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-08 lists 博多駅前店; uptogo 2026",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%8d%9a%e5%a4%9a%e8%bb%8a%e7%ab%99%e7%be%8e%e9%a3%9f%e6%8e%a8%e8%96%a6/",
+     "https://today.line.me/tw/v3/article/JPg8e6X",
+     "https://today.line.me/tw/v3/article/BEJz7Kj"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/3251/",
+     "https://aumo.jp/articles/2439443"
+    ],
+    "en": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/"
+    ]
+   }
+  },
+  "f-ikkousha": {
+   "area": "hakata",
+   "name": "博多一幸舎 総本店",
+   "ja": "博多一幸舎 総本店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "gofunit 2026 recommends 總本店; Japanese-side support not found; branch-level 2025-26 check not done",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/",
+     "https://www.bring-you.info/?p=44587"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.mstravelsolo.com/best-fukuoka-food/",
+     "https://savorjapan.com/contents/discover-oishii-japan/12-popular-gourmet-spots-around-hakata-station",
+     "https://soranews24.com/2023/06/02/best-breakfast-ramen-in-southern-japan-taste-testing-fukuokas-super-convenient-morning-ramen/"
+    ]
+   }
+  },
+  "f-daichi": {
+   "area": "hakata",
+   "name": "大地のうどん 博多駅ちかてん",
+   "ja": "大地のうどん 博多駅ちかてん",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "uptogo 2026-07 and gofunit 2026-08 list it (朝日ビルB2)",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%8d%9a%e5%a4%9a%e8%bb%8a%e7%ab%99%e7%be%8e%e9%a3%9f%e6%8e%a8%e8%96%a6/",
+     "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/3251/"
+    ],
+    "en": []
+   }
+  },
+  "f-shinshin-deitos": {
+   "area": "hakata",
+   "name": "博多らーめん Shin-Shin 博多デイトス店",
+   "ja": "博多らーめん Shin-Shin 博多デイトス店",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "uptogo 2026-07 lists the DEITOS branch",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%8d%9a%e5%a4%9a%e8%bb%8a%e7%ab%99%e7%be%8e%e9%a3%9f%e6%8e%a8%e8%96%a6/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/14751/"
+    ],
+    "en": []
+   }
+  },
+  "f-amu": {
+   "area": "hakata",
+   "name": "AMU PLAZA 博多（JR博多城）",
+   "ja": "アミュプラザ博多",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you guide updated 2026-07; Mapple updated 2025-01",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44587",
+     "https://today.line.me/tw/v3/article/BEJz7Kj",
+     "https://www.tsunagujapan.com/zh-hant/wow_02222/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/18903",
+     "https://www.mapple.net/article/7172/"
+    ],
+    "en": [
+     "https://theculturetrip.com/asia/japan/fukuoka/articles/a-guide-to-shopping-in-fukuoka",
+     "https://hotels.com/go/japan/jp-best-places-shopping-fukuoka",
+     "https://www.cathaypacific.com/cx/en_MY/inspiration/shopping/shopping-in-fukuoka.html"
+    ]
+   }
+  },
+  "f-hankyu": {
+   "area": "hakata",
+   "name": "博多阪急",
+   "ja": "博多阪急",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-07; JAL ontrip 2025-03 names items sold at 博多阪急",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44587",
+     "https://today.line.me/tw/v3/article/BEJz7Kj"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/18903",
+     "https://www.mapple.net/article/7172/",
+     "https://www.jal.co.jp/ja-jp/ontrip/kyushu/17632981.html"
+    ],
+    "en": []
+   }
+  },
+  "f-kitte": {
+   "area": "hakata",
+   "name": "KITTE 博多・博多丸井",
+   "ja": "KITTE博多",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-07; Mapple 2025-01",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44587",
+     "https://today.line.me/tw/v3/article/BEJz7Kj",
+     "https://www.tsunagujapan.com/zh-hant/wow_02222/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/18903",
+     "https://www.mapple.net/article/7172/"
+    ],
+    "en": [
+     "https://theculturetrip.com/asia/japan/fukuoka/articles/a-guide-to-shopping-in-fukuoka"
+    ]
+   }
+  },
+  "f-ming": {
+   "area": "hakata",
+   "name": "マイング（站內伴手禮街）",
+   "ja": "マイング",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "JAL ontrip article updated 2025-03 names shops in マイング博多",
+   "sources": {
+    "tw": [
+     "https://www.mobile01.com/tourdetail.php?id=1701"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/18903",
+     "https://www.jal.co.jp/ja-jp/ontrip/kyushu/17632981.html"
+    ],
+    "en": []
+   }
+  },
+  "f-deitos": {
+   "area": "hakata",
+   "name": "博多デイトス・みやげもん市場",
+   "ja": "博多デイトス",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Mapple 2025-01; bring-you 2026-07",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44587"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/18903",
+     "https://www.mapple.net/article/7172/",
+     "https://www.jal.co.jp/ja-jp/ontrip/kyushu/17632981.html"
+    ],
+    "en": []
+   }
+  },
+  "f-tochoji": {
+   "area": "hakata",
+   "name": "東長寺",
+   "ja": "東長寺",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "NEWT 2026-02 and GLT updated 2026-12 recommend it",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20547/",
+     "https://blog.udn.com/kocj/57482684"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592091/",
+     "https://newt.net/jpn/fukuoka/mag-075014691"
+    ],
+    "en": [
+     "https://www.fukuoka-now.com/en/temple-trek/",
+     "https://www.frommers.com/destinations/fukuoka/attractions/overview"
+    ]
+   }
+  },
+  "f-sumiyoshi": {
+   "area": "hakata",
+   "name": "住吉神社",
+   "ja": "住吉神社",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "NEWT 2026-02, GLT 2026-12",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20547/",
+     "https://today.line.me/tw/v3/article/BEJz7Kj"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592091/",
+     "https://newt.net/jpn/fukuoka/mag-075014691"
+    ],
+    "en": [
+     "https://www.fukuoka-now.com/en/temple-trek/"
+    ]
+   }
+  },
+  "f-rakusuien": {
+   "area": "hakata",
+   "name": "楽水園",
+   "ja": "楽水園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "NEWT 2026-02, GLT 2026-12",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20547/"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592091/",
+     "https://newt.net/jpn/fukuoka/mag-075014691"
+    ],
+    "en": [
+     "https://www.fukuoka-now.com/en/temple-trek/"
+    ]
+   }
+  },
+  "f-tsubame": {
+   "area": "hakata",
+   "name": "つばめの杜ひろば（JR博多城頂樓）",
+   "ja": "つばめの杜ひろば",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-07; Jalan 2024-06",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44587"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592091/",
+     "https://rurubu.jp/andmore/article/18903"
+    ],
+    "en": []
+   }
+  },
+  "f-jotenji": {
+   "area": "hakata",
+   "name": "承天寺",
+   "ja": "承天寺",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "osm-nominatim",
+   "status": "unsure",
+   "status_note": "historic temple (certainly extant) but no 2025-26 page read; existing coord 33.5946,130.4143 looked ~200 m off (too close to 東長寺), new value is an estimate",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://allabout.co.jp/gm/gc/67192/2/"
+    ],
+    "en": [
+     "https://www.fukuoka-now.com/en/temple-trek/"
+    ]
+   }
+  },
+  "f-shofukuji": {
+   "area": "hakata",
+   "name": "聖福寺",
+   "ja": "聖福寺",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "osm-mapcarta",
+   "status": "unsure",
+   "status_note": "historic temple; no 2025-26 page read this round",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://allabout.co.jp/gm/gc/67192/2/"
+    ],
+    "en": [
+     "https://www.fukuoka-now.com/en/temple-trek/"
+    ]
+   }
+  },
+  "f-yatai-nakasu": {
+   "area": "nakasu",
+   "name": "中洲屋台",
+   "ja": "中洲屋台",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "gofunit 2026-08 names current stalls; NEWT 2026-02",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=19912",
+     "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/",
+     "https://www.tsunagujapan.com/zh-hant/wow_02222/",
+     "https://www.gltjp.com/zh-hant/article/item/20547/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010106_g03000000/spot/",
+     "https://newt.net/jpn/fukuoka/mag-075014691"
+    ],
+    "en": [
+     "https://www.mstravelsolo.com/best-fukuoka-food/",
+     "https://www.nationalgeographic.com/travel/article/how-to-spend-two-days-in-fukuoka-japan"
+    ]
+   }
+  },
+  "f-ichiran": {
+   "area": "nakasu",
+   "name": "一蘭 本社総本店",
+   "ja": "一蘭 本社総本店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "gofunit 2026-08 and willflyforfood (updated 2026) list it; 中洲5-3-2",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=19912",
+     "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/",
+     "https://today.line.me/tw/v2/article/6W9pYN"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/",
+     "https://www.mstravelsolo.com/best-fukuoka-food/"
+    ]
+   }
+  },
+  "f-nagano": {
+   "area": "nakasu",
+   "name": "水たき長野",
+   "ja": "水たき長野",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "osm-nominatim",
+   "status": "unsure",
+   "status_note": "listed in Mapple directory; no dated 2025-26 article confirmed",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v2/article/6W9pYN"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010106_g03000000/spot/"
+    ],
+    "en": [
+     "https://www.mstravelsolo.com/best-fukuoka-food/"
+    ]
+   }
+  },
+  "f-torida": {
+   "area": "nakasu",
+   "name": "とり田 博多本店",
+   "ja": "とり田 博多本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "gofunit 2026-08 and aumo 2026-08 list it",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010106_g03000000/spot/",
+     "https://aumo.jp/articles/2439443"
+    ],
+    "en": [
+     "https://www.mstravelsolo.com/best-fukuoka-food/"
+    ]
+   }
+  },
+  "f-yoshizuka": {
+   "area": "nakasu",
+   "name": "博多名代 吉塚うなぎ屋",
+   "ja": "吉塚うなぎ屋",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Retty 2026 and gofunit 2026-08 list it; 中洲2-8-27",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=19912",
+     "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/"
+    ],
+    "jp": [
+     "https://retty.me/theme/200245809/"
+    ],
+    "en": []
+   }
+  },
+  "f-mentaiju": {
+   "area": "nakasu",
+   "name": "元祖博多めんたい重",
+   "ja": "元祖博多めんたい重",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "gofunit 2026-08 and Funliday 2025-02 list it; 西中洲6-15",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=19912",
+     "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010106_g03000000/spot/"
+    ],
+    "en": [
+     "https://www.mstravelsolo.com/best-fukuoka-food/"
+    ]
+   }
+  },
+  "f-shuhide": {
+   "area": "nakasu",
+   "name": "天下の焼鳥 信秀本店",
+   "ja": "天下の焼鳥 信秀本店",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Mapple Kawabata article updated 2025-01 lists it",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v2/article/6W9pYN"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010106_g03000000/spot/",
+     "https://www.mapple.net/article/7374/"
+    ],
+    "en": []
+   }
+  },
+  "f-karonouron": {
+   "area": "nakasu",
+   "name": "かろのうろん",
+   "ja": "かろのうろん",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "Mapple directory lists it; no dated 2025-26 confirmation",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.mapple.net/region/a0701010106_g03000000/spot/",
+     "https://www.mapple.net/region/a0701010106/spot/"
+    ],
+    "en": [
+     "https://www.cathaypacific.com/cx/en_AU/inspiration/dining/where-to-eat-fukuoka.html"
+    ]
+   }
+  },
+  "f-akachokobe": {
+   "area": "nakasu",
+   "name": "博多あかちょこべ",
+   "ja": "博多あかちょこべ",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "address not re-checked; coordinates are an estimate near Nakasu-Kawabata",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/JPg8e6X"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/17576/"
+    ],
+    "en": [
+     "https://www.mstravelsolo.com/best-fukuoka-food/"
+    ]
+   }
+  },
+  "f-canal": {
+   "area": "nakasu",
+   "name": "博多運河城",
+   "ja": "キャナルシティ博多",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "NEWT 2026-02, Jalan 2024-06",
+   "sources": {
+    "tw": [
+     "https://www.tsunagujapan.com/zh-hant/wow_02222/",
+     "https://today.line.me/tw/v3/article/BEJz7Kj",
+     "https://blog.udn.com/kocj/57482684"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-075014691",
+     "https://www.jalan.net/news/article/592091/"
+    ],
+    "en": [
+     "https://theculturetrip.com/asia/japan/fukuoka/articles/a-guide-to-shopping-in-fukuoka",
+     "https://hotels.com/go/japan/jp-best-places-shopping-fukuoka",
+     "https://www.cathaypacific.com/cx/en_MY/inspiration/shopping/shopping-in-fukuoka.html",
+     "https://www.frommers.com/destinations/fukuoka/attractions/overview"
+    ]
+   }
+  },
+  "f-kawabata": {
+   "area": "nakasu",
+   "name": "川端通商店街（上川端商店街）",
+   "ja": "上川端商店街",
+   "type": "shop",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "NEWT 2026-02; NatGeo 2025-01",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.mapple.net/article/7374/",
+     "https://newt.net/jpn/fukuoka/mag-075014691",
+     "https://tabi-mag.jp/fu0203/"
+    ],
+    "en": [
+     "https://theculturetrip.com/asia/japan/fukuoka/articles/a-guide-to-shopping-in-fukuoka",
+     "https://hotels.com/go/japan/jp-best-places-shopping-fukuoka",
+     "https://www.nationalgeographic.com/travel/article/how-to-spend-two-days-in-fukuoka-japan",
+     "https://www.cathaypacific.com/cx/en_MY/inspiration/shopping/shopping-in-fukuoka.html",
+     "https://www.frommers.com/destinations/fukuoka/attractions/overview"
+    ]
+   }
+  },
+  "f-suzukake": {
+   "area": "nakasu",
+   "name": "鈴懸 本店",
+   "ja": "鈴懸本店",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Mapple article updated 2025-01; Funliday 2025-02",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/JPg8e6X",
+     "https://www.funliday.com/posts/?p=19912"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/7374/",
+     "https://www.mapple.net/region/a0701010106/spot/"
+    ],
+    "en": []
+   }
+  },
+  "f-kushidajinja": {
+   "area": "nakasu",
+   "name": "櫛田神社",
+   "ja": "櫛田神社",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "NEWT 2026-02, GLT 2026-12",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20547/",
+     "https://today.line.me/tw/v2/article/6W9pYN",
+     "https://today.line.me/tw/v3/article/BEJz7Kj",
+     "https://www.tsunagujapan.com/zh-hant/wow_02222/",
+     "https://blog.udn.com/kocj/57482684"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-075014691",
+     "https://www.mapple.net/article/7374/",
+     "https://www.mapple.net/region/a0701010106/spot/"
+    ],
+    "en": [
+     "https://www.frommers.com/destinations/fukuoka/attractions/overview",
+     "https://www.nationalgeographic.com/travel/article/how-to-spend-two-days-in-fukuoka-japan",
+     "https://www.fukuoka-now.com/en/temple-trek/"
+    ]
+   }
+  },
+  "f-machiya": {
+   "area": "nakasu",
+   "name": "「博多町家」ふるさと館",
+   "ja": "「博多町家」ふるさと館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "NEWT 2026-02, GLT 2026-12",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20547/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-075014691",
+     "https://www.mapple.net/article/7374/",
+     "https://www.mapple.net/region/a0701010106/spot/"
+    ],
+    "en": [
+     "https://www.frommers.com/destinations/fukuoka/attractions/overview",
+     "https://www.nationalgeographic.com/travel/article/how-to-spend-two-days-in-fukuoka-japan"
+    ]
+   }
+  },
+  "f-asianart": {
+   "area": "nakasu",
+   "name": "福岡亞洲美術館",
+   "ja": "福岡アジア美術館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "NEWT 2026-02 and Jalan 2024-06 list it",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v2/article/6W9pYN"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-075014691",
+     "https://www.jalan.net/news/article/592091/"
+    ],
+    "en": [
+     "https://www.frommers.com/destinations/fukuoka/attractions/overview"
+    ]
+   }
+  },
+  "f-shinshin-tenjin": {
+   "area": "tenjin",
+   "name": "博多拉麵 Shin-Shin 天神本店",
+   "ja": "博多らーめん Shin-Shin 天神本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "2026 UpToGo/TableJourney/WillFlyForFood list it as current",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/福岡天神美食/",
+     "https://today.line.me/tw/v3/article/JPg8e6X",
+     "https://www.bring-you.info/?p=348232",
+     "https://uptogo.com.tw/?p=42605"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010101_g03000000/spot/"
+    ],
+    "en": [
+     "https://tablejourney.com/neighborhood/fukuoka/tenjin/",
+     "https://www.willflyforfood.net/fukuoka-food-guide/"
+    ]
+   }
+  },
+  "f-kanetora": {
+   "area": "tenjin",
+   "name": "麵屋兼虎 天神本店",
+   "ja": "麺屋 兼虎 天神本店",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "UpToGo 2026-07 and Mapple 2026 listings",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/福岡天神美食/",
+     "https://today.line.me/tw/v3/article/JPg8e6X",
+     "https://www.bring-you.info/?p=348232"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010101_g03000000/spot/"
+    ],
+    "en": []
+   }
+  },
+  "f-setchan": {
+   "area": "tenjin",
+   "name": "元祖赤暖簾 節ちゃん拉麵",
+   "ja": "元祖赤のれん 節ちゃんラーメン 天神本店",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "UpToGo 2026-07; Tabelog matome updated 2025-01",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/福岡天神美食/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/25690/"
+    ],
+    "en": []
+   }
+  },
+  "f-rakutenchi-tenjin": {
+   "area": "tenjin",
+   "name": "元祖牛腸鍋 樂天地 天神今泉總本店",
+   "ja": "元祖もつ鍋 楽天地 天神今泉総本店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "UpToGo 2026; WillFlyForFood updated 2026-12",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/福岡天神美食/",
+     "https://today.line.me/tw/v3/article/JPg8e6X",
+     "https://uptogo.com.tw/?p=42605"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/"
+    ]
+   }
+  },
+  "f-hyotan-sushi": {
+   "area": "tenjin",
+   "name": "葫蘆迴轉壽司（Solaria Stage）",
+   "ja": "ひょうたんの回転寿司 天神",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Listed by UpToGo 2026 and Mapple 2026 (Solaria Stage B2)",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/福岡天神美食/",
+     "https://www.bring-you.info/?p=348232",
+     "https://uptogo.com.tw/?p=42605",
+     "https://www.bring-you.info/?p=44645"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010101_g03000000/spot/"
+    ],
+    "en": []
+   }
+  },
+  "f-yoshida-taicha": {
+   "area": "tenjin",
+   "name": "割烹よし田 天神本店",
+   "ja": "割烹よし田 天神本店",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Reopened 2025-06-10 at 天神1-14-14 (Walkerplus 2025-06)",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/福岡天神美食/",
+     "https://www.bring-you.info/?p=348232",
+     "https://uptogo.com.tw/?p=42605"
+    ],
+    "jp": [
+     "https://www.walkerplus.com/article/1269025/"
+    ],
+    "en": []
+   }
+  },
+  "f-yatai-tenjin": {
+   "area": "tenjin",
+   "name": "天神屋台",
+   "ja": "天神屋台",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Yatai listed in 2026 Funliday, Mapple, TableJourney",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/fukouka-5days/",
+     "https://www.thenewslens.com/article/205108"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010101_g03000000/spot/",
+     "https://www.gltjp.com/en/article/item/21349/"
+    ],
+    "en": [
+     "https://tablejourney.com/neighborhood/fukuoka/tenjin/",
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
+     "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
+    ]
+   }
+  },
+  "f-chikagai": {
+   "area": "tenjin",
+   "name": "天神地下街",
+   "ja": "天神地下街",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "All 2025–26 panels list it",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44645",
+     "https://uptogo.com.tw/娛樂/天神逛街/",
+     "https://www.funliday.com/posts/fukouka-5days/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://matcha-jp.com/jp/22283",
+     "https://www.jalan.net/news/article/592041"
+    ],
+    "en": [
+     "https://www.japan.travel/en/spot/2172",
+     "https://yokanavi.com/en/feature/45175",
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
+     "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
+    ]
+   }
+  },
+  "f-iwataya": {
+   "area": "tenjin",
+   "name": "岩田屋本店",
+   "ja": "岩田屋本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Listed in 2025–26 NEWT/UpToGo/BringYou",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44645",
+     "https://uptogo.com.tw/娛樂/天神逛街/",
+     "https://uptogo.com.tw/?p=42605"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://matcha-jp.com/jp/22283"
+    ],
+    "en": [
+     "https://yokanavi.com/en/feature/45175",
+     "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
+    ]
+   }
+  },
+  "f-daimaru": {
+   "area": "tenjin",
+   "name": "大丸福岡天神店",
+   "ja": "大丸福岡天神店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Listed in 2025–26 NEWT/UpToGo/BringYou",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44645",
+     "https://uptogo.com.tw/娛樂/天神逛街/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://matcha-jp.com/jp/22283"
+    ],
+    "en": [
+     "https://www.japan.travel/en/spot/2172",
+     "https://yokanavi.com/en/feature/45175"
+    ]
+   }
+  },
+  "f-mitsukoshi": {
+   "area": "tenjin",
+   "name": "福岡三越",
+   "ja": "福岡三越",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Open during phased remodel (spring 2026–autumn 2027, Fashionsnap)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=44645",
+     "https://uptogo.com.tw/娛樂/天神逛街/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://matcha-jp.com/jp/22283"
+    ],
+    "en": [
+     "https://www.japan.travel/en/spot/2172",
+     "https://yokanavi.com/en/feature/45175"
+    ]
+   }
+  },
+  "f-solaria": {
+   "area": "tenjin",
+   "name": "Solaria Plaza",
+   "ja": "ソラリアプラザ",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "NEWT 2025-07, GLT 2026-06 list it",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/娛樂/天神逛街/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://newt.net/jpn/fukuoka/mag-008936886",
+     "https://www.gltjp.com/en/article/item/21349/"
+    ],
+    "en": [
+     "https://www.japan.travel/en/spot/2172",
+     "https://yokanavi.com/en/feature/45175",
+     "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
+    ]
+   }
+  },
+  "f-mina": {
+   "area": "tenjin",
+   "name": "mina 天神",
+   "ja": "ミーナ天神",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "NEWT 2025-07, UpToGo 2026-07",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/娛樂/天神逛街/",
+     "https://uptogo.com.tw/?p=42605"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://matcha-jp.com/jp/22283",
+     "https://newt.net/jpn/fukuoka/mag-008936886"
+    ],
+    "en": [
+     "https://yokanavi.com/en/feature/45175"
+    ]
+   }
+  },
+  "f-onebldg": {
+   "area": "tenjin",
+   "name": "ONE FUKUOKA BLDG.",
+   "ja": "ONE FUKUOKA BLDG.（ワンビル）",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Opened 2025-04; NEWT/GLT 2025–26",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/娛樂/天神逛街/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://www.gltjp.com/en/article/item/21349/",
+     "https://www.gltjp.com/ja/article/item/20187/"
+    ],
+    "en": []
+   }
+  },
+  "f-daimyo": {
+   "area": "tenjin",
+   "name": "大名・天神西通",
+   "ja": "大名・天神西通り",
+   "type": "shop",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "District; NEWT 2025-07, JNTO page",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://newt.net/jpn/fukuoka/mag-008936886",
+     "https://www.gltjp.com/en/article/item/21349/"
+    ],
+    "en": [
+     "https://www.japan.travel/en/spot/2172"
+    ]
+   }
+  },
+  "f-kego": {
+   "area": "tenjin",
+   "name": "警固神社",
+   "ja": "警固神社",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Jalan 2026-01, UpToGo 2026-12",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/?p=42605",
+     "https://uptogo.com.tw/娛樂/天神逛街/"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592041",
+     "https://newt.net/jpn/fukuoka/mag-008936886",
+     "https://www.gltjp.com/en/article/item/21349/"
+    ],
+    "en": [
+     "https://yokanavi.com/en/route/29208",
+     "https://www.japan.travel/en/spot/2172"
+    ]
+   }
+  },
+  "f-suikyo": {
+   "area": "tenjin",
+   "name": "水鏡天滿宮",
+   "ja": "水鏡天満宮",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "Jalan 2026-01, UpToGo 2026-12",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/?p=42605"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592041",
+     "https://newt.net/jpn/fukuoka/mag-008936886",
+     "https://matcha-jp.com/jp/22283"
+    ],
+    "en": [
+     "https://yokanavi.com/en/route/29208"
+    ]
+   }
+  },
+  "f-acros": {
+   "area": "tenjin",
+   "name": "ACROS 福岡",
+   "ja": "アクロス福岡",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Jalan 2026-01, aumo 2026-11",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/?p=42605",
+     "https://uptogo.com.tw/娛樂/天神逛街/"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592041",
+     "https://newt.net/jpn/fukuoka/mag-008936886",
+     "https://aumo.jp/articles/19474"
+    ],
+    "en": [
+     "https://yokanavi.com/en/route/29208",
+     "https://www.japan.travel/en/spot/2172",
+     "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
+    ]
+   }
+  },
+  "f-tenjin-chuopark": {
+   "area": "tenjin",
+   "name": "天神中央公園・舊縣公會堂貴賓館",
+   "ja": "天神中央公園・旧福岡県公会堂貴賓館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Jalan 2026-01, GLT 2026-06",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/?p=42605",
+     "https://uptogo.com.tw/娛樂/天神逛街/"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592041",
+     "https://newt.net/jpn/fukuoka/mag-008936886",
+     "https://www.gltjp.com/en/article/item/21349/"
+    ],
+    "en": [
+     "https://yokanavi.com/en/route/29208",
+     "https://www.japan.travel/en/spot/2172"
+    ]
+   }
+  },
+  "f-akarenga": {
+   "area": "tenjin",
+   "name": "福岡市赤煉瓦文化館",
+   "ja": "福岡市赤煉瓦文化館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Jalan 2026-01, UpToGo 2026-12",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/?p=42605"
+    ],
+    "jp": [
+     "https://www.jalan.net/news/article/592041",
+     "https://newt.net/jpn/fukuoka/mag-008936886",
+     "https://www.gltjp.com/en/article/item/21349/"
+    ],
+    "en": [
+     "https://yokanavi.com/en/route/29208"
+    ]
+   }
+  },
+  "f-nagahamaya": {
+   "area": "ohori",
+   "name": "元祖長濱屋",
+   "ja": "元祖長浜屋",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "Tabelog: 長浜2-5-25, 6:00–翌1:45；All About 2026-06 review",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://ichioshi.allabout.co.jp/articles/limited/38557",
+     "https://tabelog.com/en/fukuoka/A4001/A400104/40006844/"
+    ],
+    "en": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/"
+    ]
+   }
+  },
+  "f-yatai-nagahama": {
+   "area": "ohori",
+   "name": "長濱屋台",
+   "ja": "長浜屋台",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Funliday 2026, WillFlyForFood 2026-12 list it",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/fukouka-5days/",
+     "https://www.thenewslens.com/article/205108"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/",
+     "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
+    ]
+   }
+  },
+  "f-yamanaka-akasaka": {
+   "area": "ohori",
+   "name": "博多牛腸鍋 山中 赤坂店",
+   "ja": "博多もつ鍋 やま中 赤坂店",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "赤坂1-9-1 サニー赤坂2F；WillFlyForFood 2026-12, TableJourney 2026",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://macaro-ni.jp/43236"
+    ],
+    "en": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/",
+     "https://tablejourney.com/neighborhood/fukuoka/akasaka/"
+    ]
+   }
+  },
+  "f-starbucks-ohori": {
+   "area": "ohori",
+   "name": "星巴克 大濠公園店",
+   "ja": "スターバックス コーヒー 福岡大濠公園店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Klook/NewsLens 2024; WillFlyForFood things-to-do",
+   "sources": {
+    "tw": [
+     "https://www.funtime.com.tw/blog/funtime/%E3%80%90%E7%A6%8F%E5%B2%A1%E6%97%85%E9%81%8A%E5%BF%85%E5%8E%BB%E3%80%91%E6%8F%AD%E7%A7%98%E7%A6%8F%E5%B2%A1%E6%99%AF%E9%BB%9Etop10%EF%BC%8C%E5%A5%BD%E5%90%83%E5%A5%BD%E7%8E%A9%E5%9C%A8%E9%80%99",
+     "https://www.thenewslens.com/article/205108"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/"
+    ]
+   }
+  },
+  "f-bimi": {
+   "area": "ohori",
+   "name": "珈琲美美",
+   "ja": "珈琲美美",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "official-address",
+   "status": "unsure",
+   "status_note": "赤坂2-6-27（護國神社對面）；sources 2019–2020, no 2025–26 article read",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://rurubu.jp/andmore/article/10337"
+    ],
+    "en": [
+     "https://www.fukuoka-now.com/en/coffee-bimi/"
+    ]
+   }
+  },
+  "f-markis": {
+   "area": "ohori",
+   "name": "MARK IS 福岡百道",
+   "ja": "MARK IS 福岡ももち",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Funliday 2026 itinerary lists it",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/fukouka-5days/"
+    ],
+    "jp": [],
+    "en": [
+     "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
+    ]
+   }
+  },
+  "f-ohoripark": {
+   "area": "ohori",
+   "name": "大濠公園",
+   "ja": "大濠公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "All 2025–26 panels list it",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/fukouka-5days/",
+     "https://www.funtime.com.tw/blog/funtime/%E3%80%90%E7%A6%8F%E5%B2%A1%E6%97%85%E9%81%8A%E5%BF%85%E5%8E%BB%E3%80%91%E6%8F%AD%E7%A7%98%E7%A6%8F%E5%B2%A1%E6%99%AF%E9%BB%9Etop10%EF%BC%8C%E5%A5%BD%E5%90%83%E5%A5%BD%E7%8E%A9%E5%9C%A8%E9%80%99",
+     "https://www.thenewslens.com/article/205108"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010105/spot/",
+     "https://www.gltjp.com/ja/article/item/20187/",
+     "https://www.jalan.net/news/article/592041"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4801.html",
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
+     "https://japan-guide.com/e/e4805.html"
+    ]
+   }
+  },
+  "f-castle": {
+   "area": "ohori",
+   "name": "福岡城跡・舞鶴公園",
+   "ja": "福岡城跡・舞鶴公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Jalan 2026-01, GLT 2026-12",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/fukouka-5days/",
+     "https://www.funtime.com.tw/blog/funtime/%E3%80%90%E7%A6%8F%E5%B2%A1%E6%97%85%E9%81%8A%E5%BF%85%E5%8E%BB%E3%80%91%E6%8F%AD%E7%A7%98%E7%A6%8F%E5%B2%A1%E6%99%AF%E9%BB%9Etop10%EF%BC%8C%E5%A5%BD%E5%90%83%E5%A5%BD%E7%8E%A9%E5%9C%A8%E9%80%99",
+     "https://www.thenewslens.com/article/205108"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010105/spot/",
+     "https://www.gltjp.com/ja/article/item/20187/",
+     "https://www.jalan.net/news/article/592041"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4801.html"
+    ]
+   }
+  },
+  "f-art": {
+   "area": "ohori",
+   "name": "福岡市美術館",
+   "ja": "福岡市美術館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Jalan 2026-01; japan-guide 2025-01",
+   "sources": {
+    "tw": [
+     "https://www.thenewslens.com/article/205108"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010105/spot/",
+     "https://www.jalan.net/news/article/592041",
+     "https://newt.net/jpn/fukuoka/mag-008936886"
+    ],
+    "en": [
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
+     "https://japan-guide.com/e/e4805.html"
+    ]
+   }
+  },
+  "f-ohori-garden": {
+   "area": "ohori",
+   "name": "大濠公園日本庭園",
+   "ja": "大濠公園日本庭園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide 2025-01 (250日圓), Mapple 2026",
+   "sources": {
+    "tw": [
+     "https://www.funtime.com.tw/blog/funtime/%E3%80%90%E7%A6%8F%E5%B2%A1%E6%97%85%E9%81%8A%E5%BF%85%E5%8E%BB%E3%80%91%E6%8F%AD%E7%A7%98%E7%A6%8F%E5%B2%A1%E6%99%AF%E9%BB%9Etop10%EF%BC%8C%E5%A5%BD%E5%90%83%E5%A5%BD%E7%8E%A9%E5%9C%A8%E9%80%99"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0701010105/spot/"
+    ],
+    "en": [
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
+     "https://japan-guide.com/e/e4805.html"
+    ]
+   }
+  },
+  "f-nishikoen": {
+   "area": "ohori",
+   "name": "西公園",
+   "ja": "西公園",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Mapple 2026 listing",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.mapple.net/region/a0701010105/spot/"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
+    ]
+   }
+  },
+  "f-tower": {
+   "area": "ohori",
+   "name": "福岡塔",
+   "ja": "福岡タワー",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Jalan 2026-01, aumo 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/fukouka-5days/",
+     "https://www.funtime.com.tw/blog/funtime/%E3%80%90%E7%A6%8F%E5%B2%A1%E6%97%85%E9%81%8A%E5%BF%85%E5%8E%BB%E3%80%91%E6%8F%AD%E7%A7%98%E7%A6%8F%E5%B2%A1%E6%99%AF%E9%BB%9Etop10%EF%BC%8C%E5%A5%BD%E5%90%83%E5%A5%BD%E7%8E%A9%E5%9C%A8%E9%80%99",
+     "https://www.thenewslens.com/article/205108"
+    ],
+    "jp": [
+     "https://www.gltjp.com/ja/article/item/20187/",
+     "https://www.jalan.net/news/article/592041",
+     "https://aumo.jp/articles/19474"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4801.html",
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
+     "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
+    ]
+   }
+  },
+  "f-momochi-beach": {
+   "area": "ohori",
+   "name": "百道濱海濱公園・Marizon",
+   "ja": "シーサイドももち海浜公園・マリゾン",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Funliday 2026; aumo 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/fukouka-5days/"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/19474"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e4801.html"
+    ]
+   }
+  },
+  "f-dome": {
+   "area": "ohori",
+   "name": "福岡 PayPay 巨蛋",
+   "ja": "みずほPayPayドーム福岡",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Funliday 2026; japan-guide",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/fukouka-5days/",
+     "https://www.thenewslens.com/article/205108"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.japan-guide.com/e/e4801.html"
+    ]
+   }
+  },
+  "f-bossezo": {
+   "area": "ohori",
+   "name": "BOSS E・ZO FUKUOKA",
+   "ja": "BOSS E・ZO FUKUOKA",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "2026 events listed (Walkerplus/gofukuoka); aumo item is PR",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.gltjp.com/ja/article/item/20187/",
+     "https://www.jalan.net/news/article/592041",
+     "https://aumo.jp/articles/19474"
+    ],
+    "en": [
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/"
+    ]
+   }
+  }
+ },
+ "panels": {
+  "hakata": {
+   "food": {
+    "t": [
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e5%8d%9a%e5%a4%9a%e8%bb%8a%e7%ab%99%e7%be%8e%e9%a3%9f%e6%8e%a8%e8%96%a6/",
+     "https://www.funliday.com/posts/?p=19912"
+    ],
+    "j": [
+     "https://tabelog.com/matome/3251/",
+     "https://aumo.jp/articles/2439443"
+    ],
+    "e": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/",
+     "https://www.mstravelsolo.com/best-fukuoka-food/"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/?p=44587",
+     "https://today.line.me/tw/v3/article/BEJz7Kj"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/18903",
+     "https://www.mapple.net/article/7172/"
+    ],
+    "e": [
+     "https://theculturetrip.com/asia/japan/fukuoka/articles/a-guide-to-shopping-in-fukuoka",
+     "https://hotels.com/go/japan/jp-best-places-shopping-fukuoka"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.gltjp.com/zh-hant/article/item/20547/",
+     "https://today.line.me/tw/v3/article/BEJz7Kj"
+    ],
+    "j": [
+     "https://www.jalan.net/news/article/592091/",
+     "https://newt.net/jpn/fukuoka/mag-075014691"
+    ],
+    "e": [
+     "https://www.fukuoka-now.com/en/temple-trek/",
+     "https://www.frommers.com/destinations/fukuoka/attractions/overview"
+    ]
+   }
+  },
+  "nakasu": {
+   "food": {
+    "t": [
+     "https://www.funliday.com/posts/?p=19912",
+     "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/"
+    ],
+    "j": [
+     "https://retty.me/theme/200245809/",
+     "https://www.mapple.net/region/a0701010106_g03000000/spot/"
+    ],
+    "e": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/",
+     "https://www.mstravelsolo.com/best-fukuoka-food/"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.tsunagujapan.com/zh-hant/wow_02222/",
+     "https://today.line.me/tw/v3/article/BEJz7Kj"
+    ],
+    "j": [
+     "https://www.mapple.net/article/7374/",
+     "https://newt.net/jpn/fukuoka/mag-075014691"
+    ],
+    "e": [
+     "https://theculturetrip.com/asia/japan/fukuoka/articles/a-guide-to-shopping-in-fukuoka",
+     "https://hotels.com/go/japan/jp-best-places-shopping-fukuoka"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.gltjp.com/zh-hant/article/item/20547/",
+     "https://today.line.me/tw/v2/article/6W9pYN"
+    ],
+    "j": [
+     "https://newt.net/jpn/fukuoka/mag-075014691",
+     "https://www.mapple.net/article/7374/"
+    ],
+    "e": [
+     "https://www.frommers.com/destinations/fukuoka/attractions/overview",
+     "https://www.nationalgeographic.com/travel/article/how-to-spend-two-days-in-fukuoka-japan"
+    ]
+   }
+  },
+  "tenjin": {
+   "food": {
+    "t": [
+     "https://uptogo.com.tw/美食/福岡天神美食/",
+     "https://today.line.me/tw/v3/article/JPg8e6X"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0701010101_g03000000/spot/",
+     "https://tabelog.com/matome/25690/"
+    ],
+    "e": [
+     "https://tablejourney.com/neighborhood/fukuoka/tenjin/",
+     "https://www.willflyforfood.net/fukuoka-food-guide/"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/?p=44645",
+     "https://uptogo.com.tw/娛樂/天神逛街/"
+    ],
+    "j": [
+     "https://newt.net/jpn/fukuoka/mag-603842940",
+     "https://matcha-jp.com/jp/22283"
+    ],
+    "e": [
+     "https://www.japan.travel/en/spot/2172",
+     "https://yokanavi.com/en/feature/45175"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://uptogo.com.tw/?p=42605",
+     "https://www.funliday.com/posts/fukouka-5days/"
+    ],
+    "j": [
+     "https://www.jalan.net/news/article/592041",
+     "https://newt.net/jpn/fukuoka/mag-008936886"
+    ],
+    "e": [
+     "https://yokanavi.com/en/route/29208",
+     "https://www.japan.travel/en/spot/2172"
+    ]
+   }
+  },
+  "ohori": {
+   "food": {
+    "t": [
+     "https://www.funliday.com/posts/?p=116702",
+     "https://uptogo.com.tw/%e7%be%8e%e9%a3%9f/%e7%a6%8f%e5%b2%a1%e9%a4%90%e5%bb%b3%e6%8e%a8%e8%96%a6/"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0701010105_g03000000/spot/",
+     "https://tabelog.com/matome/25690/"
+    ],
+    "e": [
+     "https://www.willflyforfood.net/fukuoka-food-guide/",
+     "https://tablejourney.com/neighborhood/fukuoka/akasaka/"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.funliday.com/posts/fukouka-5days/"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0701010105/spot/"
+    ],
+    "e": [
+     "https://yokanavi.com/en/feature/45175",
+     "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.funliday.com/posts/fukouka-5days/",
+     "https://www.funtime.com.tw/blog/funtime/%E3%80%90%E7%A6%8F%E5%B2%A1%E6%97%85%E9%81%8A%E5%BF%85%E5%8E%BB%E3%80%91%E6%8F%AD%E7%A7%98%E7%A6%8F%E5%B2%A1%E6%99%AF%E9%BB%9Etop10%EF%BC%8C%E5%A5%BD%E5%90%83%E5%A5%BD%E7%8E%A9%E5%9C%A8%E9%80%99"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0701010105/spot/",
+     "https://www.gltjp.com/ja/article/item/20187/"
+    ],
+    "e": [
+     "https://www.japan-guide.com/e/e4801.html",
+     "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/"
+    ]
+   }
+  }
+ },
+ "dropped": [
+  {
+   "area": "hakata",
+   "id": "もつ鍋 おおやま (KITTE/1番街)",
+   "reason": "Only Taiwanese pages (uptogo, Funliday, bring-you) recommend it in this area."
+  },
+  {
+   "area": "hakata",
+   "id": "ヨドバシ博多",
+   "reason": "Only one Taiwanese page (FUNTIME) names it."
+  },
+  {
+   "area": "hakata",
+   "id": "味処太郎源 / キャンベル・アーリー / 旭軒 駅前本店",
+   "reason": "Only Japanese pages (Tabelog matome, aumo)."
+  },
+  {
+   "area": "hakata",
+   "id": "かわ屋 祇園店",
+   "reason": "Taiwanese (Funliday) + English (mstravelsolo) name it, but branch address and 2025-26 operation could not be checked (fetch budget ran out) - candidate for re-check."
+  },
+  {
+   "area": "hakata",
+   "id": "THE FULL FULL HAKATA (bakery)",
+   "reason": "Taiwanese (FUNTIME/LINE) + English (mstravelsolo) name it, but address/area not verified - candidate for re-check."
+  },
+  {
+   "area": "nakasu",
+   "id": "f-riverain",
+   "reason": "Only Japanese side (Mapple Kawabata article) names the mall itself; English/Taiwanese pages mention it only as a passage or venue. Its Asian Art Museum is kept as a sight."
+  },
+  {
+   "area": "nakasu",
+   "id": "博多伝統工芸館",
+   "reason": "Only Taiwanese-language pages (GLT, Compathy) recommend it."
+  },
+  {
+   "area": "nakasu",
+   "id": "博多座",
+   "reason": "Only Japanese pages (NEWT, Mapple) name it; a theatre, not a drop-in sight."
+  },
+  {
+   "area": "nakasu",
+   "id": "川端ぜんざい広場",
+   "reason": "Only Japanese pages (Mapple, tabi-mag); opens weekends only. Mentioned in 川端商店街 desc instead."
+  },
+  {
+   "area": "nakasu",
+   "id": "博多味処 いろは 博多本店",
+   "reason": "Taiwanese (gofunit) + Japanese (Mapple) only, and address/coordinates not verified this round; left out rather than guessed."
+  },
+  {
+   "area": "nakasu",
+   "id": "寶雲亭 中洲本店",
+   "reason": "Only one 2020 Taiwanese page recommends it."
+  },
+  {
+   "area": "nakasu",
+   "id": "中洲川端 きりん / 博多川端どさんこ",
+   "reason": "Only Japanese (Retty / Tabelog) support."
+  },
+  {
+   "area": "tenjin",
+   "id": "f-parco",
+   "reason": "福岡PARCO 2027-02-28 最終營業（建物老朽・再開發），早於2027年中（Fashionsnap 2026-12, WWD 2026-01）"
+  },
+  {
+   "area": "tenjin",
+   "id": "新天町商店街",
+   "reason": "同一再開發區，2027-02 陸續閉店"
+  },
+  {
+   "area": "tenjin",
+   "id": "新三浦 天神店",
+   "reason": "只有日本來源（Mapple、食べログまとめ），台/英無推薦"
+  },
+  {
+   "area": "tenjin",
+   "id": "一蘭 天神西通り店",
+   "reason": "只有台灣來源；連鎖店"
+  },
+  {
+   "area": "tenjin",
+   "id": "Blue Bottle Coffee 福岡天神",
+   "reason": "只有台灣來源；連鎖咖啡"
+  },
+  {
+   "area": "tenjin",
+   "id": "博多だるま 総本店",
+   "reason": "只有英文來源（TableJourney），且位於渡辺通南端"
+  },
+  {
+   "area": "tenjin",
+   "id": "福岡県立美術館",
+   "reason": "只有日本來源（じゃらん、NEWT）"
+  },
+  {
+   "area": "tenjin",
+   "id": "I'm donut? 福岡",
+   "reason": "網紅甜甜圈（台+英提及），屬短期話題店不收"
+  },
+  {
+   "area": "tenjin",
+   "id": "Bic Camera 天神",
+   "reason": "只有台灣來源"
+  },
+  {
+   "area": "tenjin",
+   "id": "極味や 福岡PARCO店 / 大山 PARCO店",
+   "reason": "位於PARCO，2027-02隨館結束"
+  },
+  {
+   "area": "ohori",
+   "id": "橙（水炊き）",
+   "reason": "只有日本來源（Mapple、食べログまとめ）"
+  },
+  {
+   "area": "ohori",
+   "id": "鴻臚館跡展示館",
+   "reason": "只有日本來源（Mapple）"
+  },
+  {
+   "area": "ohori",
+   "id": "福岡市博物館",
+   "reason": "只有英文來源（japan-guide）"
+  },
+  {
+   "area": "ohori",
+   "id": "&LOCALS 大濠公園",
+   "reason": "只有日本來源（Mapple）；中文來源為香港網站"
+  },
+  {
+   "area": "ohori",
+   "id": "さばたろう 赤坂",
+   "reason": "台(Funliday)+日(Mapple)，但為新開話題早餐店，暫不收"
+  },
+  {
+   "area": "ohori",
+   "id": "元祖ラーメン長浜家",
+   "reason": "只有日本來源；與元祖長浜屋不同店"
+  }
+ ]
+}

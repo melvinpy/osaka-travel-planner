@@ -1,0 +1,5261 @@
+{
+ "checked": "2026-12-25",
+ "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄。必去＝三種來源都推，且三邊各2篇熱門推薦清單(共6篇)中至少4篇點名。",
+ "groups": [
+  "t",
+  "j",
+  "e"
+ ],
+ "places": {
+  "t-mn-ramenstreet": {
+   "area": "marunouchi",
+   "name": "東京拉麵街",
+   "ja": "東京ラーメンストリート",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "rurubu 2026-01 / gltjp 2026-04 / GoTokyo 2025-12 list it",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/27169/",
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/restaurants/10-best-restaurants-inside-tokyo-station",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.byfood.com/blog/tokyo/what-to-eat-in-tokyo-station",
+     "https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-tokyo_train_station/article-a0005431",
+     "https://tokyocheapo.com/food-and-drink/top-tokyo-station-restaurants"
+    ]
+   }
+  },
+  "t-mn-tstantan": {
+   "area": "marunouchi",
+   "name": "T's 擔擔麵",
+   "ja": "T'sたんたん グランスタ東京店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "rurubu 2026-12, gltjp 2026-04",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/21411",
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/restaurants/10-best-restaurants-inside-tokyo-station",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://tokyocheapo.com/food-and-drink/top-tokyo-station-restaurants",
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/nihombashi/restaurants"
+    ]
+   }
+  },
+  "t-nb-kaneko": {
+   "area": "marunouchi",
+   "name": "金子半之助 日本橋本店",
+   "ja": "日本橋 天丼 金子半之助 本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "MATCHA 2026-04 recommends 本店",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/15015/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/things-to-do/one-day-in-nihonbashi"
+    ]
+   }
+  },
+  "t-nb-tsujihan": {
+   "area": "marunouchi",
+   "name": "日本橋海鮮丼 つじ半",
+   "ja": "日本橋海鮮丼 つじ半",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "uptogo 2026-07 recommends it; not marked closed on Tabelog matome",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/丸之內吃什麼？/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/15015/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/things-to-do/one-day-in-nihonbashi"
+    ]
+   }
+  },
+  "t-nb-tamai": {
+   "area": "marunouchi",
+   "name": "日本橋 玉ゐ 本店",
+   "ja": "日本橋 玉ゐ 本店",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Retty: reviews 2026-10, listed open",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://tabelog.com/matome/15015/",
+     "https://retty.me/restaurant/100000006314/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/things-to-do/one-day-in-nihonbashi"
+    ]
+   }
+  },
+  "t-mn-kikukawa": {
+   "area": "marunouchi",
+   "name": "鰻魚四代目菊川",
+   "ja": "うなぎ四代目菊川 東京駅黒塀横丁店",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-12 lists it in GRANSTA八重北",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/丸之內吃什麼？/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/21411",
+     "https://tabelog.com/matome/27169/"
+    ],
+    "en": []
+   }
+  },
+  "t-mn-dancyu": {
+   "area": "marunouchi",
+   "name": "dancyu 食堂",
+   "ja": "dancyu食堂",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-12 lists it (八重北食堂 1F)",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://rurubu.jp/andmore/article/21411"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/restaurants/10-best-restaurants-inside-tokyo-station"
+    ]
+   }
+  },
+  "t-mn-okushiba": {
+   "area": "marunouchi",
+   "name": "奧芝商店 湯咖哩",
+   "ja": "スープカレー奥芝商店 東京駅浪漫号",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-12, gltjp 2026-04 list it (ヤエチカ)",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/21411",
+     "https://tabelog.com/matome/27169/"
+    ],
+    "en": []
+   }
+  },
+  "t-marubiru": {
+   "area": "marunouchi",
+   "name": "丸大樓",
+   "ja": "丸ビル",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-12 ranking, GoTokyo 2025-12",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/175/categories/a16",
+     "https://www.mapple.net/article/67107/",
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/nihombashi/things-to-do/shopping",
+     "https://www.tokyoweekender.com/japan-life/discover-the-soul-of-marunouchi-an-area-guide/"
+    ]
+   }
+  },
+  "t-kitte": {
+   "area": "marunouchi",
+   "name": "KITTE 丸之內",
+   "ja": "KITTE丸の内",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-01, GoTokyo 2025-12; Intermediatheque folded in here",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/",
+     "https://uptogo.com.tw/美食/丸之內吃什麼？/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/67107/",
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/nihombashi/things-to-do/shopping",
+     "https://www.tokyoweekender.com/japan-life/discover-the-soul-of-marunouchi-an-area-guide/"
+    ]
+   }
+  },
+  "t-ichibangai": {
+   "area": "marunouchi",
+   "name": "東京車站一番街",
+   "ja": "東京駅一番街",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-12, rurubu 2026-01 (キャラクターストリート/おかしランド)",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/",
+     "https://www.funliday.com/posts/2026-tokyostation-gifts/"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/175/categories/a16",
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.tokyoweekender.com/japan-life/discover-the-soul-of-marunouchi-an-area-guide/"
+    ]
+   }
+  },
+  "t-mn-gransta": {
+   "area": "marunouchi",
+   "name": "GRANSTA 東京",
+   "ja": "グランスタ東京",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, gltjp 2026-04; 駅弁屋 祭 included",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/",
+     "https://www.funliday.com/posts/2026-tokyostation-gifts/"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/175/categories/a16",
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.timeout.com/tokyo/things-to-do/30-things-to-do-at-tokyo-station"
+    ]
+   }
+  },
+  "t-daimaru": {
+   "area": "marunouchi",
+   "name": "大丸東京店",
+   "ja": "大丸東京店",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, GoTokyo 2025-12",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026-tokyostation-gifts/"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-tokyo_train_station/article-a0005431"
+    ]
+   }
+  },
+  "t-mitsukoshi": {
+   "area": "marunouchi",
+   "name": "日本橋三越本店",
+   "ja": "日本橋三越本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "MATCHA 2026-04, aumo 2026-12",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/175/categories/a16"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/nihombashi/things-to-do/shopping",
+     "https://tokyocheapo.com/locations/central-tokyo/nihonbashi/"
+    ]
+   }
+  },
+  "t-coredo": {
+   "area": "marunouchi",
+   "name": "COREDO 室町",
+   "ja": "コレド室町",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "MATCHA 2026-04 lists COREDO室町 1-3 and Terrace",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/nihombashi/things-to-do/shopping"
+    ]
+   }
+  },
+  "t-nb-takashimaya": {
+   "area": "marunouchi",
+   "name": "日本橋高島屋",
+   "ja": "日本橋高島屋S.C.",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "MATCHA 2026-04, aumo 2026-12",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/175/categories/a16"
+    ],
+    "en": []
+   }
+  },
+  "t-nb-haibara": {
+   "area": "marunouchi",
+   "name": "榛原 和紙",
+   "ja": "はいばら",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "MATCHA 2026-04, aumo 2026-12",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/175/categories/a16"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/nihombashi/things-to-do/shopping",
+     "https://www.timeout.com/tokyo/things-to-do/one-day-in-nihonbashi"
+    ]
+   }
+  },
+  "t-mn-maruzen": {
+   "area": "marunouchi",
+   "name": "丸善 丸之內本店",
+   "ja": "丸善 丸の内本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-01, gltjp 2026-04 (aumo hit = 丸の内オアゾ, its building)",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/175/categories/a16",
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/nihombashi/things-to-do/shopping"
+    ]
+   }
+  },
+  "t-mn-stationbldg": {
+   "area": "marunouchi",
+   "name": "東京車站丸之內站舍",
+   "ja": "東京駅丸の内駅舎",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "public landmark",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/24282",
+     "https://aumo.jp/leisure/areas/175/categories/a17"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.tokyoweekender.com/japan-life/discover-the-soul-of-marunouchi-an-area-guide/"
+    ]
+   }
+  },
+  "t-kokyo": {
+   "area": "marunouchi",
+   "name": "皇居外苑・二重橋",
+   "ja": "皇居外苑",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "public park",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.tokyoweekender.com/japan-life/discover-the-soul-of-marunouchi-an-area-guide/"
+    ]
+   }
+  },
+  "t-mn-higashigyoen": {
+   "area": "marunouchi",
+   "name": "皇居東御苑",
+   "ja": "皇居東御苑",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide 2025-11: free, closed Mon & Fri; coords = 大手門",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=30882"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/175/categories/a17"
+    ],
+    "en": [
+     "https://japan-guide.com/e/e3018.html"
+    ]
+   }
+  },
+  "t-nb-bridge": {
+   "area": "marunouchi",
+   "name": "日本橋",
+   "ja": "日本橋",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "public landmark",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/24282",
+     "https://aumo.jp/leisure/areas/175/categories/a17"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://tokyocheapo.com/locations/central-tokyo/nihonbashi/"
+    ]
+   }
+  },
+  "t-mn-ichigokan": {
+   "area": "marunouchi",
+   "name": "三菱一號館美術館",
+   "ja": "三菱一号館美術館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "reopened Nov 2024 after renovation (MATCHA 2025)",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/23841"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/24282",
+     "https://www.mapple.net/article/67107/"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.tokyoweekender.com/japan-life/discover-the-soul-of-marunouchi-an-area-guide/"
+    ]
+   }
+  },
+  "t-mn-stationgallery": {
+   "area": "marunouchi",
+   "name": "東京車站畫廊",
+   "ja": "東京ステーションギャラリー",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-01, gltjp 2026-04",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/things-to-do/30-things-to-do-at-tokyo-station"
+    ]
+   }
+  },
+  "t-mn-wadakura": {
+   "area": "marunouchi",
+   "name": "和田倉噴水公園",
+   "ja": "和田倉噴水公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "public park",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/24282"
+    ],
+    "en": [
+     "https://www.tokyoweekender.com/japan-life/discover-the-soul-of-marunouchi-an-area-guide/"
+    ]
+   }
+  },
+  "t-nb-fukutoku": {
+   "area": "marunouchi",
+   "name": "福德神社",
+   "ja": "福徳神社",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "MATCHA 2026-04",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.timeout.com/tokyo/things-to-do/one-day-in-nihonbashi"
+    ]
+   }
+  },
+  "t-tsukiji": {
+   "area": "ginza",
+   "name": "築地場外市場",
+   "ja": "築地場外市場",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide 2026-01: ~5:00-14:00, closed Sun/holidays & some Wed",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.funliday.com/posts/2025-tokyo-ginza-asakusa-tsukiji-onedaytrip/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/7124"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3021.html",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tsukiji/"
+    ]
+   }
+  },
+  "t-g-kagari": {
+   "area": "ginza",
+   "name": "銀座 篝 本店",
+   "ja": "銀座 篝 本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Retty updated 2026-12, address 銀座6-4-12 1F",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=401619",
+     "https://www.funliday.com/posts/ginza-restaurant/",
+     "https://www.bring-you.info/zh-tw/ginza"
+    ],
+    "jp": [
+     "https://retty.me/restaurant/100001440564/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/restaurants-in-ginza/"
+    ]
+   }
+  },
+  "t-g-hanayama": {
+   "area": "ginza",
+   "name": "五代目 花山烏龍麵",
+   "ja": "五代目 花山うどん 銀座店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-10 lists it",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=401619",
+     "https://www.funliday.com/posts/ginza-restaurant/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/14441/"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/restaurants/best-restaurants-in-ginza",
+     "https://jw-webmagazine.com/tips/restaurants-in-ginza/"
+    ]
+   }
+  },
+  "t-g-hachigo": {
+   "area": "ginza",
+   "name": "銀座 八五",
+   "ja": "銀座 八五",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog: 百名店 2019-2026, reviews Dec 2026; Mon closed",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=401619",
+     "https://www.funliday.com/posts/ginza-restaurant/"
+    ],
+    "jp": [
+     "https://tabelog.com/en/tokyo/A1301/A130101/13228602/"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/restaurants/best-restaurants-in-ginza",
+     "https://jw-webmagazine.com/tips/restaurants-in-ginza/",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html"
+    ]
+   }
+  },
+  "t-g-rengatei": {
+   "area": "ginza",
+   "name": "煉瓦亭",
+   "ja": "煉瓦亭",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-10 lists it",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=401619",
+     "https://www.bring-you.info/zh-tw/ginza"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/22963",
+     "https://tabelog.com/matome/20915/"
+    ],
+    "en": []
+   }
+  },
+  "t-g-chikuyotei": {
+   "area": "ginza",
+   "name": "竹葉亭 銀座店",
+   "ja": "竹葉亭 銀座店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-10, funliday 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/ginza-restaurant/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/22963",
+     "https://tabelog.com/matome/20915/"
+    ],
+    "en": [
+     "https://en.wikivoyage.org/wiki/Tokyo/Ginza"
+    ]
+   }
+  },
+  "t-g-kyubey": {
+   "area": "ginza",
+   "name": "銀座 久兵衛 本店",
+   "ja": "銀座 久兵衛 本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-10, jw-webmagazine 2026",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/ginza-restaurant/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/20915/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/restaurants-in-ginza/",
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/ginza/restaurants"
+    ]
+   }
+  },
+  "t-gsix": {
+   "area": "ginza",
+   "name": "GINZA SIX",
+   "ja": "GINZA SIX",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-07, GoTokyo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/22179",
+     "https://aumo.jp/articles/71122",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.japan.travel/en/story/shopping-in-ginza/",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html"
+    ]
+   }
+  },
+  "t-g-mitsukoshi": {
+   "area": "ginza",
+   "name": "銀座三越",
+   "ja": "銀座三越",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-07, GoTokyo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/22179",
+     "https://www.enjoytokyo.jp/theme/ranking/area1304/cat02/"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.japan.travel/en/story/shopping-in-ginza/",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html"
+    ]
+   }
+  },
+  "t-matsuya": {
+   "area": "ginza",
+   "name": "松屋銀座",
+   "ja": "松屋銀座",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-07, GoTokyo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/22179",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.japan.travel/en/story/shopping-in-ginza/",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html"
+    ]
+   }
+  },
+  "t-tokyuplaza": {
+   "area": "ginza",
+   "name": "GinzaNovo（原東急Plaza銀座）",
+   "ja": "GinzaNovo（旧 東急プラザ銀座）",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "renamed GinzaNovo 2025-12; phased renovation to late 2027-early 2028, stays open in part (ryutsuu 2026-06)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/22179",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html"
+    ]
+   }
+  },
+  "t-g-marronnier": {
+   "area": "ginza",
+   "name": "Marronnier Gate 銀座",
+   "ja": "マロニエゲート銀座",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide 2025-07, aumo 2026-07; coords between MG1 and MG2",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/22179"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.japan.travel/en/story/shopping-in-ginza/"
+    ]
+   }
+  },
+  "t-g-itoya": {
+   "area": "ginza",
+   "name": "G.Itoya 伊東屋",
+   "ja": "銀座 伊東屋 本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rakuten 2025-08, aumo 2026-09",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [
+     "https://www.enjoytokyo.jp/theme/ranking/area1304/cat02/",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza",
+     "https://aumo.jp/articles/71122"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.timeout.com/tokyo/things-to-do/50-best-shops-in-ginza"
+    ]
+   }
+  },
+  "t-g-muji": {
+   "area": "ginza",
+   "name": "無印良品 銀座",
+   "ja": "無印良品 銀座",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you & fun-japan 2024 list it",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.japan.travel/en/story/shopping-in-ginza/"
+    ]
+   }
+  },
+  "t-g-hakuhinkan": {
+   "area": "ginza",
+   "name": "博品館 TOY PARK",
+   "ja": "博品館TOY PARK 銀座本店",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "no 2025-26 page read confirming operation; fun-japan 2024",
+   "sources": {
+    "tw": [
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.japan.travel/en/story/shopping-in-ginza/",
+     "https://timeout.com/tokyo/shopping/the-best-shops-in-ginza"
+    ]
+   }
+  },
+  "t-kabukiza": {
+   "area": "ginza",
+   "name": "歌舞伎座",
+   "ja": "歌舞伎座",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "GoTokyo 2026-03, japan-guide 2025-07",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2025-tokyo-ginza-asakusa-tsukiji-onedaytrip/"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/71122",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html",
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.gotokyo.org/en/story/walks-and-tours/ginza/index.html"
+    ]
+   }
+  },
+  "t-wako": {
+   "area": "ginza",
+   "name": "SEIKO HOUSE GINZA（和光鐘樓）",
+   "ja": "セイコーハウス銀座（和光本館）",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "building now named セイコーハウス銀座 (rakuten 2025-08, japan-guide 2025-07)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.funliday.com/posts/2025-tokyo-ginza-asakusa-tsukiji-onedaytrip/",
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/71122",
+     "https://aumo.jp/articles/22179",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html",
+     "https://timeout.com/tokyo/shopping/the-best-shops-in-ginza"
+    ]
+   }
+  },
+  "t-g-artaquarium": {
+   "area": "ginza",
+   "name": "藝術水族館 GINZA",
+   "ja": "アートアクアリウム美術館 GINZA",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "2026 summer exhibition listed (enjoytokyo); ¥2,500-2,700",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/71122",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza",
+     "https://www.enjoytokyo.jp/event/2000519/"
+    ],
+    "en": []
+   }
+  },
+  "t-g-sonypark": {
+   "area": "ginza",
+   "name": "Ginza Sony Park",
+   "ja": "Ginza Sony Park",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "reopened 2025 as new building; GoTokyo 2026-03, aumo 2026-09",
+   "sources": {
+    "tw": [
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/71122"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html",
+     "https://en.wikivoyage.org/wiki/Tokyo/Ginza"
+    ]
+   }
+  },
+  "t-g-hongwanji": {
+   "area": "ginza",
+   "name": "築地本願寺",
+   "ja": "築地本願寺",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "GoTokyo 2025-12, funliday 2026-09",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2025-tokyo-ginza-asakusa-tsukiji-onedaytrip/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/17819",
+     "https://rurubu.jp/andmore/article/7124"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tsukiji/"
+    ]
+   }
+  },
+  "t-g-hamarikyu": {
+   "area": "ginza",
+   "name": "濱離宮恩賜庭園",
+   "ja": "浜離宮恩賜庭園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "GoTokyo 2025-12 (notes water bus not departing); ~1.1 km from 東銀座",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/zh-tw/ginza"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/7124"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tsukiji/"
+    ]
+   }
+  },
+  "t-g-shiseidogallery": {
+   "area": "ginza",
+   "name": "資生堂畫廊",
+   "ja": "資生堂ギャラリー",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-09, rakuten 2025-08, GoTokyo 2026-03",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://aumo.jp/articles/71122",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html"
+    ]
+   }
+  },
+  "t-omoide": {
+   "area": "shinjuku",
+   "name": "回憶橫丁",
+   "ja": "思い出横丁",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "Walkerplus spot info current Jan 2026; gltjp 2026-12 list",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005297/",
+     "https://www.bring-you.info/?p=2575"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/20604/",
+     "https://www.walkerplus.com/spot/ar0313s550651/",
+     "https://www.gltjp.com/ja/article/item/20067/"
+    ],
+    "en": [
+     "https://www.recipetineats.com/tokyo-travel-guide-shinjuku/",
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinjuku/",
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/"
+    ]
+   }
+  },
+  "t-fuunji": {
+   "area": "shinjuku",
+   "name": "風雲兒",
+   "ja": "風雲児 新宿本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog open, info updated 2026-04, reviews 2026-12; 百名店2025",
+   "sources": {
+    "tw": [
+     "https://www.bella.tw/articles/travel%26foodies/49584"
+    ],
+    "jp": [
+     "https://tabelog.com/tokyo/A1304/A130401/13044091/dtlrvwlst/",
+     "https://aumo.jp/articles/57825"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/?p=216281",
+     "https://theculturetrip.com/asia/japan/tokyo/articles/the-best-restaurants-in-shinjuku-tokyo"
+    ]
+   }
+  },
+  "t-konjiki": {
+   "area": "shinjuku",
+   "name": "金色不如歸",
+   "ja": "SOBAHOUSE 金色不如帰 新宿御苑本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Retty: open, latest review 2026-11; closed Sat/Sun/holidays",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%E6%96%B0%E5%AE%BF%E7%BE%8E%E9%A3%9F/"
+    ],
+    "jp": [
+     "https://retty.me/restaurant/100001419243/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/restaurants/best-restaurants-in-shinjuku",
+     "https://jw-webmagazine.com/?p=216281",
+     "https://guide.michelin.com/jp/ja/tokyo-region/tokyo/restaurant/sobahouse-konjikihototogisu"
+    ]
+   }
+  },
+  "t-nagi": {
+   "area": "shinjuku",
+   "name": "凪 煮干拉麵 黃金街本館",
+   "ja": "すごい煮干ラーメン凪 新宿ゴールデン街店本館",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "Retty: listed open 24h, latest review 2026-11-28",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%E6%96%B0%E5%AE%BF%E7%BE%8E%E9%A3%9F/",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005297/"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/57825",
+     "https://ssl.tabelog.com/en/tokyo/A1304/A130401/13054766/dtlrvwlst/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/restaurants/best-restaurants-in-shinjuku",
+     "https://www.recipetineats.com/tokyo-travel-guide-shinjuku/"
+    ]
+   }
+  },
+  "t-udonshin": {
+   "area": "shinjuku",
+   "name": "うどん慎",
+   "ja": "うどん 慎",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog open, reviews 2026-12; 百名店2024",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%E6%96%B0%E5%AE%BF%E7%BE%8E%E9%A3%9F/"
+    ],
+    "jp": [
+     "https://tabelog.com/en/tokyo/A1304/A130401/13125862",
+     "https://tabelog.com/matome/12797/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/restaurants/best-restaurants-in-shinjuku",
+     "https://jw-webmagazine.com/?p=216281"
+    ]
+   }
+  },
+  "t-rokkasen": {
+   "area": "shinjuku",
+   "name": "六歌仙 燒肉",
+   "ja": "やきにく亭 六歌仙 西口本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Hot Pepper booking calendar open through Jan 2027",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%E6%96%B0%E5%AE%BF%E7%BE%8E%E9%A3%9F/",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005297/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/20604/",
+     "https://www.hotpepper.jp/strJ000002066/report/list_51/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/?p=216281"
+    ]
+   }
+  },
+  "t-tsunahachi": {
+   "area": "shinjuku",
+   "name": "天婦羅 綱八 總本店",
+   "ja": "天ぷら新宿つな八 総本店",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "Hitosara info as of 2026-01-01; aumo list 2026-03",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://aumo.jp/articles/23487",
+     "https://hitosara.com/0020000768/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/restaurants/best-restaurants-in-shinjuku",
+     "https://jw-webmagazine.com/?p=216281",
+     "https://www.recipetineats.com/tokyo-travel-guide-shinjuku/",
+     "https://www.tokyolocalized.com/post/shinjuku-food-guide-where-and-what-to-eat-in-shinjuku-tokyo"
+    ]
+   }
+  },
+  "t-nakajima": {
+   "area": "shinjuku",
+   "name": "新宿割烹 中嶋",
+   "ja": "新宿割烹 中嶋",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "Listed in aumo roundup updated 2026-10; Ikyu bookable; closed Sun/Mon/holidays",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://aumo.jp/articles/17848",
+     "https://restaurant.ikyu.com/119230/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/restaurants/best-restaurants-in-shinjuku",
+     "https://jw-webmagazine.com/?p=216281",
+     "https://theculturetrip.com/asia/japan/tokyo/articles/the-best-restaurants-in-shinjuku-tokyo"
+    ]
+   }
+  },
+  "t-isetan": {
+   "area": "shinjuku",
+   "name": "伊勢丹新宿店",
+   "ja": "伊勢丹新宿店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "gotokyo shopping guide updated 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2583",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "jp": [
+     "https://www.mapple.net/original/454585/",
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "en": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/",
+     "https://jw-webmagazine.com/tips/shinjuku-shopping-guide/"
+    ]
+   }
+  },
+  "t-takashimaya": {
+   "area": "shinjuku",
+   "name": "新宿高島屋",
+   "ja": "新宿髙島屋（タカシマヤ タイムズスクエア）",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "gotokyo shopping guide updated 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2583",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "jp": [
+     "https://www.mapple.net/original/454585/",
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "en": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/",
+     "https://jw-webmagazine.com/tips/shinjuku-shopping-guide/"
+    ]
+   }
+  },
+  "t-lumine-est": {
+   "area": "shinjuku",
+   "name": "LUMINE EST 新宿",
+   "ja": "ルミネエスト新宿",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "gotokyo shopping guide updated 2026-11; enjoytokyo 2026 listings",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2583",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "jp": [
+     "https://www.mapple.net/original/454585/",
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "en": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/",
+     "https://jw-webmagazine.com/tips/shinjuku-shopping-guide/"
+    ]
+   }
+  },
+  "t-newoman": {
+   "area": "shinjuku",
+   "name": "NEWoMan 新宿",
+   "ja": "ニュウマン新宿",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "gotokyo shopping guide updated 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2583",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "jp": [
+     "https://www.mapple.net/original/454585/",
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "en": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/",
+     "https://jw-webmagazine.com/tips/shinjuku-shopping-guide/"
+    ]
+   }
+  },
+  "t-marui": {
+   "area": "shinjuku",
+   "name": "新宿丸井本館",
+   "ja": "新宿マルイ 本館",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "gotokyo shopping guide updated 2026-11; enjoytokyo 2026 (ちいかわストア)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2583",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "jp": [
+     "https://www.mapple.net/original/454585/",
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "en": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/",
+     "https://jw-webmagazine.com/tips/shinjuku-shopping-guide/"
+    ]
+   }
+  },
+  "t-donki-kabukicho": {
+   "area": "shinjuku",
+   "name": "唐吉訶德 新宿歌舞伎町店",
+   "ja": "ドン・キホーテ 新宿歌舞伎町店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "gotokyo shopping guide updated 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2583",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "jp": [
+     "https://www.mapple.net/original/454585/",
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "en": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/",
+     "https://jw-webmagazine.com/tips/shinjuku-shopping-guide/"
+    ]
+   }
+  },
+  "t-yodo-shinjuku": {
+   "area": "shinjuku",
+   "name": "Yodobashi 新宿西口本店",
+   "ja": "ヨドバシカメラ新宿西口本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "gotokyo shopping guide updated 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2583",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "jp": [
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "en": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/"
+    ]
+   }
+  },
+  "t-kinokuniya": {
+   "area": "shinjuku",
+   "name": "紀伊國屋書店 新宿本店",
+   "ja": "紀伊國屋書店 新宿本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "gotokyo shopping guide updated 2026-11",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "jp": [
+     "https://www.mapple.net/original/454585/",
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "en": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/",
+     "https://www.timeout.com/tokyo/shopping/the-best-shops-in-shinjuku"
+    ]
+   }
+  },
+  "t-gyoen": {
+   "area": "shinjuku",
+   "name": "新宿御苑",
+   "ja": "新宿御苑",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "gltjp list updated 2026-12; nap-camp 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2575",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0003768/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/18582",
+     "https://www.gltjp.com/ja/article/item/20067/"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinjuku/",
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/"
+    ]
+   }
+  },
+  "t-tocho": {
+   "area": "shinjuku",
+   "name": "東京都廳展望室",
+   "ja": "東京都庁展望室",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "Metro govt press 2026-11: S/N observatories open incl. 2027-01-01",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2575",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0003768/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/18582",
+     "https://www.gltjp.com/ja/article/item/20067/",
+     "https://www.metro.tokyo.lg.jp/information/press/2026/11/2026112015"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinjuku/",
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/"
+    ]
+   }
+  },
+  "t-kabukicho": {
+   "area": "shinjuku",
+   "name": "歌舞伎町・哥吉拉頭",
+   "ja": "歌舞伎町（新宿東宝ビル ゴジラヘッド）",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "gltjp 2026-12; Cheapo 2025-01 mentions Godzilla head",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2575",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0003768/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/18582",
+     "https://www.gltjp.com/ja/article/item/20067/"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinjuku/",
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/"
+    ]
+   }
+  },
+  "t-hanazono": {
+   "area": "shinjuku",
+   "name": "花園神社",
+   "ja": "花園神社",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "gltjp 2026-12; nap-camp 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2575",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0003768/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/18582",
+     "https://www.gltjp.com/ja/article/item/20067/"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinjuku/",
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/"
+    ]
+   }
+  },
+  "t-kabukicho-tower": {
+   "area": "shinjuku",
+   "name": "東急歌舞伎町TOWER",
+   "ja": "東急歌舞伎町タワー",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "gltjp 2026-12; bring-you 2026-05",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2575",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0003768/"
+    ],
+    "jp": [
+     "https://www.gltjp.com/ja/article/item/20067/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/"
+    ]
+   }
+  },
+  "t-goldengai": {
+   "area": "shinjuku",
+   "name": "新宿黃金街",
+   "ja": "新宿ゴールデン街",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "gltjp 2026-12; Cheapo 2025-01",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2575",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005297/"
+    ],
+    "jp": [
+     "https://www.gltjp.com/ja/article/item/20067/"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinjuku/",
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/",
+     "https://theculturetrip.com/asia/japan/tokyo/articles/the-best-restaurants-in-shinjuku-tokyo"
+    ]
+   }
+  },
+  "t-3dcat": {
+   "area": "shinjuku",
+   "name": "新宿東口3D貓",
+   "ja": "新宿東口の猫（クロス新宿ビジョン）",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "osm-mapcarta",
+   "status": "unsure",
+   "status_note": "Walkerplus info as of Jan 2026 lists schedule; airtime is not guaranteed long-term",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2575"
+    ],
+    "jp": [
+     "https://www.gltjp.com/ja/article/item/20067/",
+     "https://www.walkerplus.com/spot/ar0313s551010/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/"
+    ]
+   }
+  },
+  "t-mutekiya": {
+   "area": "ikebukuro",
+   "name": "無敵家",
+   "ja": "麺創房 無敵家",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Listed in LIVE JAPAN (upd. 2026-06) and BringYou (2026-03)",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005432/",
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/8969/"
+    ],
+    "en": [
+     "https://trip101.com/article/best-restaurants-around-ikebukuro-station",
+     "https://tsunagujapan.com/15-ikebukuro-ramen-restaurants",
+     "https://jw-webmagazine.com/tips/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-hululu": {
+   "area": "ikebukuro",
+   "name": "麵屋 Hulu-lu",
+   "ja": "麺屋 Hulu-lu",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog: no closure notice, reviews 2026-05/06",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=156684"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/20452",
+     "https://tabelog.com/matome/8969/",
+     "https://tabelog.com/tokyo/A1305/A130501/13136428/"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/restaurants/best-ramen-in-ikebukuro"
+    ]
+   }
+  },
+  "t-kabuto": {
+   "area": "ikebukuro",
+   "name": "鰻魚 かぶと",
+   "ja": "かぶと",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog: Award Silver 2026, reviews 2026-12; online reservation only; closed Thu/Sun/holidays",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=156684"
+    ],
+    "jp": [
+     "https://tabelog.com/en/tokyo/A1305/A130501/13016660"
+    ],
+    "en": [
+     "https://trip101.com/article/best-restaurants-around-ikebukuro-station"
+    ]
+   }
+  },
+  "t-hanada": {
+   "area": "ikebukuro",
+   "name": "麵處 花田",
+   "ja": "麺処 花田 池袋店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog: no closure notice, reviews 2026-09",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=156684",
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/8969/",
+     "https://tabelog.com/tokyo/A1305/A130501/13109890/dtlrvwlst/"
+    ],
+    "en": [
+     "https://tsunagujapan.com/15-ikebukuro-ramen-restaurants",
+     "https://www.timeout.com/tokyo/restaurants/best-ramen-in-ikebukuro"
+    ]
+   }
+  },
+  "t-torinoana": {
+   "area": "ikebukuro",
+   "name": "雞之穴",
+   "ja": "鶏の穴",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Retty: listed open, latest review 2026-12-20",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/8969/",
+     "https://retty.me/restaurant/100000014352/"
+    ],
+    "en": [
+     "https://tsunagujapan.com/15-ikebukuro-ramen-restaurants",
+     "https://www.timeout.com/tokyo/restaurants/best-ramen-in-ikebukuro"
+    ]
+   }
+  },
+  "t-uchouten": {
+   "area": "ikebukuro",
+   "name": "ウチョウテン",
+   "ja": "ウチョウテン",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Retty: latest review 2026-12-10, no closure notice",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=156684"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/14579/",
+     "https://retty.me/restaurant/100000030277/"
+    ],
+    "en": []
+   }
+  },
+  "t-milkyway": {
+   "area": "ikebukuro",
+   "name": "Parfait Terrace Milky Way",
+   "ja": "パフェテラス ミルキーウェイ",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "Rurubu spot listing (no date) and Time Out 2023; no 2025–26 dated confirmation found",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://tabelog.com/matome/14579/",
+     "https://rurubu.jp/andmore/spot/80056810"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/things-to-do/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-sunshine": {
+   "area": "ikebukuro",
+   "name": "陽光城 Sunshine City",
+   "ja": "サンシャインシティ",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "nap-camp / aumo lists updated 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/91954",
+     "https://aumo.jp/articles/48495",
+     "https://www.nap-camp.com/mag/17237",
+     "https://aumo.jp/articles/27120"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/ikebukuro-shopping-guide",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/",
+     "https://www.japan-guide.com/e/e3038.html"
+    ]
+   }
+  },
+  "t-seibu": {
+   "area": "ikebukuro",
+   "name": "西武池袋本店",
+   "ja": "西武池袋本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "nap-camp 2026-10, aumo 2026-10; building under phased renewal with Yodobashi (japan-guide 2026-01)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/91954",
+     "https://aumo.jp/articles/48495"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/ikebukuro-shopping-guide",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/",
+     "https://www.japan-guide.com/e/e3038.html"
+    ]
+   }
+  },
+  "t-tobu": {
+   "area": "ikebukuro",
+   "name": "東武百貨店池袋",
+   "ja": "東武百貨店 池袋本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "nap-camp 2026-10, aumo 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/91954",
+     "https://aumo.jp/articles/48495"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/ikebukuro-shopping-guide",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/",
+     "https://www.japan-guide.com/e/e3038.html"
+    ]
+   }
+  },
+  "t-ikebukuro-parco": {
+   "area": "ikebukuro",
+   "name": "池袋PARCO",
+   "ja": "池袋PARCO",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "nap-camp 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/91954"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/ikebukuro-shopping-guide",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/"
+    ]
+   }
+  },
+  "t-lumine-ikebukuro": {
+   "area": "ikebukuro",
+   "name": "LUMINE 池袋",
+   "ja": "ルミネ池袋",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-10, nap-camp 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/91954",
+     "https://aumo.jp/articles/48495"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/ikebukuro-shopping-guide",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/"
+    ]
+   }
+  },
+  "t-bic-ikebukuro": {
+   "area": "ikebukuro",
+   "name": "BIC CAMERA 池袋本店",
+   "ja": "ビックカメラ 池袋本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-10; japan-guide 2026-01",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/48495"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/ikebukuro-shopping-guide",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/",
+     "https://www.japan-guide.com/e/e3038.html",
+     "https://jw-webmagazine.com/tips/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-animate": {
+   "area": "ikebukuro",
+   "name": "animate 池袋本店",
+   "ja": "アニメイト池袋本店",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "BringYou 2026-03 lists 本館; Time Out 2023",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "jp": [],
+    "en": [
+     "https://jw-webmagazine.com/tips/ikebukuro-shopping-guide",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/",
+     "https://timeout.com/tokyo/things-to-do/things-to-do-in-ikebukuro",
+     "https://jw-webmagazine.com/tips/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-sunshine-aquarium": {
+   "area": "ikebukuro",
+   "name": "陽光水族館",
+   "ja": "サンシャイン水族館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "nap-camp / aumo 2026",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/17237",
+     "https://aumo.jp/articles/27120"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3038.html",
+     "https://timeout.com/tokyo/things-to-do/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-tenbou-park": {
+   "area": "ikebukuro",
+   "name": "陽光60展望台",
+   "ja": "サンシャイン60展望台 てんぼうパーク",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "nap-camp / aumo 2026",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/17237",
+     "https://aumo.jp/articles/27120"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3038.html",
+     "https://jw-webmagazine.com/tips/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-namja": {
+   "area": "ikebukuro",
+   "name": "NAMJA TOWN",
+   "ja": "ナンジャタウン",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "osm-mapcarta",
+   "status": "open",
+   "status_note": "nap-camp 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/17237"
+    ],
+    "en": [
+     "https://www.japan-guide.com/e/e3038.html"
+    ]
+   }
+  },
+  "t-nishiguchi-park": {
+   "area": "ikebukuro",
+   "name": "池袋西口公園 GLOBAL RING",
+   "ja": "池袋西口公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-07; BringYou 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/27120"
+    ],
+    "en": [
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/"
+    ]
+   }
+  },
+  "t-minami-park": {
+   "area": "ikebukuro",
+   "name": "南池袋公園",
+   "ja": "南池袋公園",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "nap-camp 2026-10, aumo 2026-07",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.nap-camp.com/mag/17237",
+     "https://aumo.jp/articles/27120"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/things-to-do/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-hareza": {
+   "area": "ikebukuro",
+   "name": "Hareza池袋・中池袋公園",
+   "ja": "Hareza池袋",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "BringYou 2026-03; Time Out 2023",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [],
+    "en": [
+     "https://timeout.com/tokyo/things-to-do/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-kishimojin": {
+   "area": "ikebukuro",
+   "name": "雜司谷鬼子母神堂",
+   "ja": "雑司ヶ谷 鬼子母神堂",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Historic temple (national important cultural property); BringYou 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "jp": [],
+    "en": [
+     "https://timeout.com/tokyo/things-to-do/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "t-otome-road": {
+   "area": "ikebukuro",
+   "name": "乙女之路",
+   "ja": "乙女ロード",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "japan-guide page updated 2026-01",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.japan-guide.com/e/e3038.html",
+     "https://timeout.com/tokyo/things-to-do/things-to-do-in-ikebukuro",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/"
+    ]
+   }
+  },
+  "t-hatou": {
+   "area": "shibuya",
+   "name": "茶亭羽當",
+   "ja": "茶亭 羽當",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog 喫茶百名店2026選出，2026/12 有到訪紀錄",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/shibuya_cafe/"
+    ],
+    "jp": [
+     "https://retty.me/theme/200250483/",
+     "https://tabelog.com/en/tokyo/A1303/A130301/13001169"
+    ],
+    "en": [
+     "https://www.theinfatuation.com/tokyo/guides/best-restaurants-shibuya"
+    ]
+   }
+  },
+  "t-midori": {
+   "area": "shibuya",
+   "name": "梅丘壽司之美登利 澀谷店",
+   "ja": "梅丘寿司の美登利総本店 渋谷店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09、蕃薯藤 2026/03 仍推薦，jw 2026/08 更新",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/shibuya-food/",
+     "https://travel.yam.com/article/139747"
+    ],
+    "jp": [],
+    "en": [
+     "https://jw-webmagazine.com/tips/restaurants-in-shibuya"
+    ]
+   }
+  },
+  "t-uobei": {
+   "area": "shibuya",
+   "name": "魚べい 澀谷道玄坂店",
+   "ja": "魚べい 渋谷道玄坂店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "funliday 2026/09、Lonely Planet 2026/01 仍推薦",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/shibuya-food/",
+     "https://travel.yam.com/article/139747"
+    ],
+    "jp": [],
+    "en": [
+     "https://jw-webmagazine.com/tips/restaurants-in-shibuya",
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo"
+    ]
+   }
+  },
+  "t-gyozaro": {
+   "area": "shibuya",
+   "name": "原宿餃子樓",
+   "ja": "原宿餃子楼",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "Retty 2026/09 仍有評論、無閉店標示；餃子百名店2022",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/135573"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/18657/",
+     "https://ssl.tabelog.com/en/tokyo/A1306/A130601/13001284/",
+     "https://retty.me/restaurant/100000003670/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/restaurants-in-harajuku"
+    ]
+   }
+  },
+  "t-maisen": {
+   "area": "shibuya",
+   "name": "まい泉 青山本店",
+   "ja": "とんかつ まい泉 青山本店",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2025/06 更新仍列入；jw 2026/08 更新",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://aumo.jp/articles/37369"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/restaurants-in-harajuku",
+     "https://jw-webmagazine.com/tips/restaurants-in-shibuya",
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/harajuku/restaurants"
+    ]
+   }
+  },
+  "t-afuri": {
+   "area": "shibuya",
+   "name": "AFURI 原宿",
+   "ja": "AFURI 原宿",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09 原宿美食仍列入",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-harajuku/article-a0005437/",
+     "https://www.funliday.com/posts/?p=156493"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.timeout.com/tokyo/restaurants/afuri-harajuku"
+    ]
+   }
+  },
+  "t-sakuratei": {
+   "area": "shibuya",
+   "name": "原宿櫻亭",
+   "ja": "お好み焼き・もんじゃ さくら亭",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 店家頁 2026/11 更新、無休業告示",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-harajuku/article-a0005437/"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/38226",
+     "https://aumo.jp/spots/6f9f14cefb"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/restaurants-in-harajuku",
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/harajuku/restaurants",
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html"
+    ]
+   }
+  },
+  "t-scramble": {
+   "area": "shibuya",
+   "name": "澀谷 Scramble Square",
+   "ja": "渋谷スクランブルスクエア",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "蕃薯藤 2026/03、tabiiro 2026/11 仍介紹",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/139747",
+     "https://www.bella.tw/articles/travel&foodies/48049"
+    ],
+    "jp": [
+     "https://www.enjoytokyo.jp/theme/area1302/cat0201/",
+     "https://www.mapple.net/article/67593/",
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/shibuya-shopping-guide"
+    ]
+   }
+  },
+  "t-hikarie": {
+   "area": "shibuya",
+   "name": "澀谷 Hikarie",
+   "ja": "渋谷ヒカリエ",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "蕃薯藤 2026/03、tabiiro 2026/11 仍介紹",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/139747",
+     "https://www.bella.tw/articles/travel&foodies/48049"
+    ],
+    "jp": [
+     "https://www.enjoytokyo.jp/theme/area1302/cat0201/",
+     "https://www.mapple.net/article/67593/",
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/shibuya-shopping-guide",
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html",
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo"
+    ]
+   }
+  },
+  "t-parco": {
+   "area": "shibuya",
+   "name": "澀谷 PARCO",
+   "ja": "渋谷PARCO",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "蕃薯藤 2026/03、mapple 2025/03 仍介紹",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/139747",
+     "https://www.bella.tw/articles/travel&foodies/48049"
+    ],
+    "jp": [
+     "https://www.enjoytokyo.jp/theme/area1302/cat0201/",
+     "https://www.mapple.net/article/67593/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/shibuya-shopping-guide"
+    ]
+   }
+  },
+  "t-109": {
+   "area": "shibuya",
+   "name": "SHIBUYA109",
+   "ja": "SHIBUYA109渋谷店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "蕃薯藤 2026/03、Lonely Planet 2026/01 仍介紹",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/139747",
+     "https://www.bella.tw/articles/travel&foodies/48049"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/67593/"
+    ],
+    "en": [
+     "https://jw-webmagazine.com/tips/shibuya-shopping-guide",
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html",
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo"
+    ]
+   }
+  },
+  "t-miyashita": {
+   "area": "shibuya",
+   "name": "MIYASHITA PARK",
+   "ja": "MIYASHITA PARK",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09、tabiiro 2026/11 仍介紹；英文來源僅見付費頁未計",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/139747",
+     "https://www.funliday.com/posts/japan-travel-tokyo-shibuya-spots/"
+    ],
+    "jp": [
+     "https://www.enjoytokyo.jp/theme/area1302/cat0201/",
+     "https://www.mapple.net/article/67593/",
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/"
+    ],
+    "en": []
+   }
+  },
+  "t-takeshita": {
+   "area": "shibuya",
+   "name": "竹下通",
+   "ja": "竹下通り",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "LIVE JAPAN 2025/07、mapple 2026/11 仍介紹",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/66452/"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html",
+     "https://jw-webmagazine.com/tips/harajuku-shopping-guide",
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo",
+     "https://jw-webmagazine.com/tips/things-to-do-in-harajuku/"
+    ]
+   }
+  },
+  "t-laforet": {
+   "area": "shibuya",
+   "name": "Laforet 原宿",
+   "ja": "ラフォーレ原宿",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "2025/12 新年活動報導，無閉館改建消息",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/66452/",
+     "https://travel.watch.impress.co.jp/docs/news/2073680.html"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html",
+     "https://jw-webmagazine.com/tips/harajuku-shopping-guide"
+    ]
+   }
+  },
+  "t-omohills": {
+   "area": "shibuya",
+   "name": "表參道 Hills",
+   "ja": "表参道ヒルズ",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "LIVE JAPAN 2025/07、mapple 2026/11 仍介紹",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/66452/",
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html"
+    ]
+   }
+  },
+  "t-kiddyland": {
+   "area": "shibuya",
+   "name": "KIDDY LAND 原宿店",
+   "ja": "キデイランド原宿店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "LIVE JAPAN 2025/07 仍介紹",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/"
+    ],
+    "jp": [
+     "https://www.enjoytokyo.jp/theme/sta101007/cat02/"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html",
+     "https://jw-webmagazine.com/tips/harajuku-shopping-guide",
+     "https://jw-webmagazine.com/tips/things-to-do-in-harajuku/"
+    ]
+   }
+  },
+  "t-catstreet": {
+   "area": "shibuya",
+   "name": "貓街 Cat Street",
+   "ja": "キャットストリート",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "街道；2025–26 多篇介紹",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/",
+     "https://travel.yam.com/article/139747"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/66452/",
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/",
+     "https://www.enjoytokyo.jp/theme/sta101007/cat02/"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html",
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo",
+     "https://jw-webmagazine.com/tips/things-to-do-in-harajuku/"
+    ]
+   }
+  },
+  "t-crossing": {
+   "area": "shibuya",
+   "name": "澀谷十字路口・忠犬八公",
+   "ja": "渋谷スクランブル交差点",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "公共空間",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/japan-travel-tokyo-shibuya-spots/",
+     "https://travel.yam.com/article/139747"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/67593/"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo"
+    ]
+   }
+  },
+  "t-shibuyasky": {
+   "area": "shibuya",
+   "name": "SHIBUYA SKY 展望台",
+   "ja": "SHIBUYA SKY",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Lonely Planet 2026/01、tabiiro 2026/11 介紹；需購票",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/japan-travel-tokyo-shibuya-spots/",
+     "https://travel.yam.com/article/139747"
+    ],
+    "jp": [
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo"
+    ]
+   }
+  },
+  "t-meiji": {
+   "area": "shibuya",
+   "name": "明治神宮",
+   "ja": "明治神宮",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "2025–26 多篇介紹",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/"
+    ],
+    "jp": [
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/",
+     "https://www.mapple.net/article/66452/"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo",
+     "https://jw-webmagazine.com/tips/things-to-do-in-harajuku/"
+    ]
+   }
+  },
+  "t-yoyogi": {
+   "area": "shibuya",
+   "name": "代代木公園",
+   "ja": "代々木公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "都立公園",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/"
+    ],
+    "jp": [
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/",
+     "https://www.mapple.net/article/67593/"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo",
+     "https://jw-webmagazine.com/tips/things-to-do-in-harajuku/"
+    ]
+   }
+  },
+  "t-nezu": {
+   "area": "shibuya",
+   "name": "根津美術館",
+   "ja": "根津美術館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "Lonely Planet 2026/01、mapple 2026/11 介紹；週一休館",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/66452/"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo",
+     "https://jw-webmagazine.com/tips/things-to-do-in-harajuku/"
+    ]
+   }
+  },
+  "t-nonbei": {
+   "area": "shibuya",
+   "name": "澀谷 Nonbei 橫丁",
+   "ja": "渋谷のんべい横丁",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09、蕃薯藤 2026/03 仍介紹；晚上才熱鬧",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/japan-travel-tokyo-shibuya-spots/",
+     "https://travel.yam.com/article/139747"
+    ],
+    "jp": [],
+    "en": [
+     "https://jw-webmagazine.com/tips/restaurants-in-shibuya",
+     "https://tokyocheapo.com/restaurant/nonbei-yokocho/"
+    ]
+   }
+  },
+  "t-centergai": {
+   "area": "shibuya",
+   "name": "澀谷中心街",
+   "ja": "渋谷センター街",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "街道",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/japan-travel-tokyo-shibuya-spots/"
+    ],
+    "jp": [
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/",
+     "https://www.mapple.net/article/67593/"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo",
+     "https://jw-webmagazine.com/tips/restaurants-in-shibuya"
+    ]
+   }
+  },
+  "t-konno": {
+   "area": "shibuya",
+   "name": "金王八幡宮",
+   "ja": "金王八幡宮",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026/09、tabiiro 2026/11 介紹",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/japan-travel-tokyo-shibuya-spots/"
+    ],
+    "jp": [
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/"
+    ],
+    "en": []
+   }
+  },
+  "t-ecute-s": {
+   "area": "shinagawa",
+   "name": "ecute 品川",
+   "ja": "エキュート品川",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "uptogo 2026/07、Tokyo Cheapo 2026 站內指南介紹",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/品川站美食/",
+     "https://www.bring-you.info/?p=208525"
+    ],
+    "jp": [
+     "https://retty.me/theme/101953200/",
+     "https://tabelog.com/matome/15489/",
+     "https://www.nap-camp.com/mag/91970"
+    ],
+    "en": [
+     "https://tokyocheapo.com/travel/transport/shinagawa-station-guide/"
+    ]
+   }
+  },
+  "t-tgcity": {
+   "area": "shinagawa",
+   "name": "高輪 Gateway City（NEWoMan 高輪）",
+   "ja": "TAKANAWA GATEWAY CITY",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "2025 開幕；rurubu 2026/01、和旅誌 2026/11 介紹",
+   "sources": {
+    "tw": [
+     "https://watabi.org/articles/takanawa-gateway-city-guide"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/23186",
+     "https://www.nap-camp.com/mag/91970"
+    ],
+    "en": [
+     "https://tokyocheapo.com/travel/transport/shinagawa-station-guide/"
+    ]
+   }
+  },
+  "t-atre": {
+   "area": "shinagawa",
+   "name": "atré 品川",
+   "ja": "アトレ品川",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "なっぷ 2026/10、BringYou 2026/07 介紹",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=208525"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/91970"
+    ],
+    "en": []
+   }
+  },
+  "t-mon": {
+   "area": "shinagawa",
+   "name": "MoN Takanawa",
+   "ja": "MoN Takanawa: The Museum of Narratives",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "2026 春開館；Tokyo Cheapo、和旅誌 2026 介紹",
+   "sources": {
+    "tw": [
+     "https://watabi.org/articles/takanawa-gateway-city-guide"
+    ],
+    "jp": [],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinagawa",
+     "https://tokyocheapo.com/travel/transport/shinagawa-station-guide/"
+    ]
+   }
+  },
+  "t-maxell": {
+   "area": "shinagawa",
+   "name": "Maxell Aqua Park 品川",
+   "ja": "マクセル アクアパーク品川",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026/03 更新仍列入",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=208525"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/22256"
+    ],
+    "en": []
+   }
+  },
+  "t-shinagawajinja": {
+   "area": "shinagawa",
+   "name": "品川神社",
+   "ja": "品川神社",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "新馬場站旁，距品川站約1.2km；未找到2025–26營運異動，座標待查",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://aumo.jp/articles/22256"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinagawa"
+    ]
+   }
+  },
+  "t-nikuooyama": {
+   "area": "ueno",
+   "name": "肉の大山",
+   "ja": "肉の大山 上野店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tabelog page not closed, visit reviews Oct 2026; aumo 2026-07",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=63558"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/21552",
+     "https://tabelog.com/en/tokyo/A1311/A131101/13016728"
+    ],
+    "en": [
+     "https://tokyocheapo.com/locations/east-tokyo/ueno/",
+     "https://www.magical-trip.com/media/10-best-shopping-spots-in-ueno-lists-of-places-to-go"
+    ]
+   }
+  },
+  "t-daitoryo": {
+   "area": "ueno",
+   "name": "大統領",
+   "ja": "もつ焼き 大統領",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "in bring-you (upd 2026-05) and aumo (2026-07) lists",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=63558"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/21552"
+    ],
+    "en": []
+   }
+  },
+  "t-uenoyabu": {
+   "area": "ueno",
+   "name": "上野藪蕎麥",
+   "ja": "上野藪そば",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "in bring-you (2026-05) and aumo (2026-07) lists",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=63558"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/21552"
+    ],
+    "en": []
+   }
+  },
+  "t-imahan": {
+   "area": "ueno",
+   "name": "淺草今半 國際通本店",
+   "ja": "浅草今半 国際通り本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, mapple 2025-03, byFood 2026-06",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/tokyo-asakusa-food-recommendation/",
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/66006/",
+     "https://tabelog.com/matome/27086/",
+     "https://tabelog.com/matome/8677/"
+    ],
+    "en": [
+     "https://www.byfood.com/blog/places-to-eat-asakusa-p-520"
+    ]
+   }
+  },
+  "t-namikiyabu": {
+   "area": "ueno",
+   "name": "並木藪蕎麥",
+   "ja": "並木藪蕎麦",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, mapple 2025-03",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/tokyo-asakusa-food-recommendation/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/66006/",
+     "https://tabelog.com/matome/27086/"
+    ],
+    "en": []
+   }
+  },
+  "t-sansada": {
+   "area": "ueno",
+   "name": "雷門三定",
+   "ja": "三定",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, byFood 2026-06",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/tokyo-asakusa-food-recommendation/"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.byfood.com/blog/places-to-eat-asakusa-p-520"
+    ]
+   }
+  },
+  "t-yadoroku": {
+   "area": "ueno",
+   "name": "淺草宿六",
+   "ja": "おにぎり浅草宿六",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09 list; English support only from older Time Out pages",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/tokyo-asakusa-food-recommendation/"
+    ],
+    "jp": [],
+    "en": [
+     "https://timeout.com/tokyo/restaurants/the-best-restaurants-cafes-and-izakaya-near-sensoji-temple-in-asakusa",
+     "https://www.timeout.com/tokyo/things-to-do/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-yoshikami": {
+   "area": "ueno",
+   "name": "洋食 Yoshikami",
+   "ja": "ヨシカミ",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "mapple 2025-03, aumo 2026-03, byFood 2026-06",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.mapple.net/article/66006/",
+     "https://tabelog.com/matome/27086/",
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://www.byfood.com/blog/places-to-eat-asakusa-p-520"
+    ]
+   }
+  },
+  "t-sometaro": {
+   "area": "ueno",
+   "name": "染太郎",
+   "ja": "風流お好み焼 染太郎",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, byFood 2026-06",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/tokyo-asakusa-food-recommendation/"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.byfood.com/blog/places-to-eat-asakusa-p-520",
+     "https://www.timeout.com/tokyo/things-to-do/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-ameyoko": {
+   "area": "ueno",
+   "name": "阿美橫町",
+   "ja": "アメ横商店街",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "covered by 2025-26 guides (bring-you 2026-03, gotokyo 2026-01)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2617",
+     "https://www.bring-you.info/?p=63558",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ueno/article-a0001014/",
+     "https://www.funliday.com/posts/?p=64382"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303011001_g02000000/spot/",
+     "https://rurubu.jp/andmore/article/15977"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/ueno-okachimachi-shopping",
+     "https://www.magical-trip.com/media/10-best-shopping-spots-in-ueno-lists-of-places-to-go",
+     "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno",
+     "https://tokyocheapo.com/locations/east-tokyo/ueno/"
+    ]
+   }
+  },
+  "t-nikinokashi": {
+   "area": "ueno",
+   "name": "二木の菓子",
+   "ja": "二木の菓子 第一営業所",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-03; Magical Trip updated 2025-12",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2617",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ueno/article-a0001014/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303011001_g02000000/spot/"
+    ],
+    "en": [
+     "https://www.magical-trip.com/media/10-best-shopping-spots-in-ueno-lists-of-places-to-go"
+    ]
+   }
+  },
+  "t-atreueno": {
+   "area": "ueno",
+   "name": "atré 上野",
+   "ja": "アトレ上野",
+   "type": "shop",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Magical Trip updated 2025-12",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.mapple.net/region/a0303011001_g02000000/spot/"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/ueno-okachimachi-shopping",
+     "https://www.magical-trip.com/media/10-best-shopping-spots-in-ueno-lists-of-places-to-go"
+    ]
+   }
+  },
+  "t-nakamise": {
+   "area": "ueno",
+   "name": "仲見世通",
+   "ja": "仲見世通り",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2025-03, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-asakusa/article-a0005299/",
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/973",
+     "https://www.mapple.net/region/a0303011003_g02000000/spot/",
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-asakusa",
+     "https://timeout.com/tokyo/shopping/the-best-shops-in-asakusa"
+    ]
+   }
+  },
+  "t-denboin": {
+   "area": "ueno",
+   "name": "傳法院通",
+   "ja": "伝法院通り",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2025-03, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303011003_g02000000/spot/",
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-ekimise": {
+   "area": "ueno",
+   "name": "淺草EKIMISE・松屋淺草",
+   "ja": "浅草エキミセ・松屋浅草",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "MATCHA rewrite 2025; Tokyo Cheapo 2025-03 (Hare Terrace)",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-asakusa/article-a0005299/"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/973"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-kappabashi": {
+   "area": "ueno",
+   "name": "合羽橋道具街",
+   "ja": "かっぱ橋道具街",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2025-03, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-asakusa/article-a0005299/",
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/973",
+     "https://www.mapple.net/region/a0303011003_g02000000/spot/",
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-asakusa",
+     "https://timeout.com/tokyo/shopping/the-best-shops-in-asakusa",
+     "https://www.timeout.com/tokyo/things-to-do/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-solamachi": {
+   "area": "ueno",
+   "name": "東京晴空街道",
+   "ja": "東京ソラマチ",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-05, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": []
+   }
+  },
+  "t-uenopark": {
+   "area": "ueno",
+   "name": "上野恩賜公園",
+   "ja": "上野恩賜公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "public park; gotokyo 2026-01; Wikipedia point is near the south (Shinobazu/Keisei Ueno) side, old pin was ~400 m north",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=64382",
+     "https://www.bring-you.info/?p=2625",
+     "https://www.bring-you.info/?p=2617"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/15977"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno",
+     "https://tokyocheapo.com/locations/east-tokyo/ueno/",
+     "https://www.recipetineats.com/tokyo-travel-guide-ueno/"
+    ]
+   }
+  },
+  "t-tnm": {
+   "area": "ueno",
+   "name": "東京國立博物館",
+   "ja": "東京国立博物館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-06, gotokyo 2026-01",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=64382",
+     "https://matcha-jp.com/tw/1026"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/15977"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno",
+     "https://tokyocheapo.com/locations/east-tokyo/ueno/"
+    ]
+   }
+  },
+  "t-uenozoo": {
+   "area": "ueno",
+   "name": "上野動物園",
+   "ja": "恩賜上野動物園",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "funliday 2026-09, gotokyo 2026-01",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=64382"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno",
+     "https://www.recipetineats.com/tokyo-travel-guide-ueno/"
+    ]
+   }
+  },
+  "t-kahaku": {
+   "area": "ueno",
+   "name": "國立科學博物館",
+   "ja": "国立科学博物館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "exhibition listed to Feb 2027 on Tokyo Cheapo",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/?p=64382",
+     "https://matcha-jp.com/tw/1026"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/15977"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno",
+     "https://tokyocheapo.com/locations/east-tokyo/ueno/"
+    ]
+   }
+  },
+  "t-nmwa": {
+   "area": "ueno",
+   "name": "國立西洋美術館",
+   "ja": "国立西洋美術館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "exhibition listed to Feb 2027 on Tokyo Cheapo",
+   "sources": {
+    "tw": [
+     "https://matcha-jp.com/tw/1026"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/15977"
+    ],
+    "en": [
+     "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno",
+     "https://tokyocheapo.com/locations/east-tokyo/ueno/"
+    ]
+   }
+  },
+  "t-sensoji": {
+   "area": "ueno",
+   "name": "淺草寺・雷門",
+   "ja": "浅草寺",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2025-03, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2625",
+     "https://www.bring-you.info/?p=2617"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-asakusatic": {
+   "area": "ueno",
+   "name": "淺草文化觀光中心",
+   "ja": "浅草文化観光センター",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2025-03, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-hanayashiki": {
+   "area": "ueno",
+   "name": "淺草花屋敷",
+   "ja": "浅草花やしき",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "bring-you 2026-05, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/things-to-do/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-hoppy": {
+   "area": "ueno",
+   "name": "Hoppy通",
+   "ja": "ホッピー通り",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2025-03, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-skytree": {
+   "area": "ueno",
+   "name": "東京晴空塔",
+   "ja": "東京スカイツリー",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "bring-you 2026-05, aumo 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2625",
+     "https://www.bring-you.info/?p=2617"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/19623"
+    ],
+    "en": [
+     "https://www.timeout.com/tokyo/things-to-do/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "t-marugo": {
+   "area": "akiba",
+   "name": "丸五",
+   "ja": "とんかつ 丸五",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "UpToGo 2026-07, Magical Trip 2025-12",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/秋葉原推薦吃什麼？/",
+     "https://travel.yam.com/article/135811"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/18858/",
+     "https://tabelog.com/matome/13798/"
+    ],
+    "en": [
+     "https://www.magical-trip.com/media/discover-akihabaras-best-culinary-scene-in-2025-iconic-restaurants-hidden-gems/"
+    ]
+   }
+  },
+  "t-toritsune": {
+   "area": "akiba",
+   "name": "鳥つね自然洞",
+   "ja": "鳥つね自然洞",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-03, UpToGo 2026-07",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/秋葉原推薦吃什麼？/",
+     "https://travel.yam.com/article/135811"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/22676"
+    ],
+    "en": [
+     "https://www.magical-trip.com/media/discover-akihabaras-best-culinary-scene-in-2025-iconic-restaurants-hidden-gems/",
+     "https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-akihabara/article-a0005429"
+    ]
+   }
+  },
+  "t-kandamatsuya": {
+   "area": "akiba",
+   "name": "神田松屋",
+   "ja": "神田まつや",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "rurubu 2026-03",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://rurubu.jp/andmore/article/22676",
+     "https://tabelog.com/matome/18858/",
+     "https://tabelog.com/matome/13798/"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/akihabara/restaurants"
+    ]
+   }
+  },
+  "t-kandayabu": {
+   "area": "akiba",
+   "name": "神田藪蕎麥",
+   "ja": "かんだやぶそば",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "unsure",
+   "status_note": "only an undated Fodor's page and a 2020 Tabelog list read; believed open",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://tabelog.com/matome/13798/"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/akihabara/restaurants"
+    ]
+   }
+  },
+  "t-maach": {
+   "area": "akiba",
+   "name": "mAAch ecute 神田萬世橋",
+   "ja": "マーチエキュート神田万世橋",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-11, rurubu 2026-03 (Hitachino Brewing Lab inside)",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2592"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/30727",
+     "https://aumo.jp/articles/28477",
+     "https://rurubu.jp/andmore/article/22676"
+    ],
+    "en": []
+   }
+  },
+  "t-yodo-akiba": {
+   "area": "akiba",
+   "name": "Yodobashi Akiba",
+   "ja": "ヨドバシAkiba",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, Tokyo Cheapo 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/",
+     "https://www.bring-you.info/?p=2592"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303010501_g02000000/spot/"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping",
+     "https://gogonihon.com/en/blog/explore-electric-town-best-shops-in-akihabara/",
+     "https://timeout.com/tokyo/things-to-do/best-things-to-do-in-akihabara-shops-restaurants-arcades-and-more",
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/"
+    ]
+   }
+  },
+  "t-radiokaikan": {
+   "area": "akiba",
+   "name": "秋葉原Radio會館",
+   "ja": "秋葉原ラジオ会館",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2026-10, aumo 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/",
+     "https://www.bring-you.info/?p=2592",
+     "https://roo.cash/blog/akihabara-article"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/24295",
+     "https://aumo.jp/articles/30727"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping",
+     "https://gogonihon.com/en/blog/explore-electric-town-best-shops-in-akihabara/",
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/"
+    ]
+   }
+  },
+  "t-mandarake": {
+   "area": "akiba",
+   "name": "Mandarake Complex",
+   "ja": "まんだらけコンプレックス",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, Tokyo Cheapo 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303010501_g02000000/spot/",
+     "https://matcha-jp.com/jp/24295"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping",
+     "https://gogonihon.com/en/blog/explore-electric-town-best-shops-in-akihabara/",
+     "https://timeout.com/tokyo/things-to-do/best-things-to-do-in-akihabara-shops-restaurants-arcades-and-more",
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/"
+    ]
+   }
+  },
+  "t-animate-akiba": {
+   "area": "akiba",
+   "name": "Animate 秋葉原",
+   "ja": "アニメイト秋葉原",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, Tokyo Cheapo 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/",
+     "https://www.bring-you.info/?p=2592"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/24295",
+     "https://aumo.jp/articles/30727"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping",
+     "https://timeout.com/tokyo/things-to-do/best-things-to-do-in-akihabara-shops-restaurants-arcades-and-more",
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/"
+    ]
+   }
+  },
+  "t-gamers": {
+   "area": "akiba",
+   "name": "Gamers 本店",
+   "ja": "AKIHABARAゲーマーズ本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, bring-you 2026-03",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/",
+     "https://www.bring-you.info/?p=2592"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303010501_g02000000/spot/"
+    ],
+    "en": [
+     "https://gogonihon.com/en/blog/explore-electric-town-best-shops-in-akihabara/"
+    ]
+   }
+  },
+  "t-gachapon": {
+   "area": "akiba",
+   "name": "秋葉原扭蛋會館",
+   "ja": "秋葉原ガチャポン会館",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09, Time Out 2024-05",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303010501_g02000000/spot/",
+     "https://matcha-jp.com/jp/24295"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping",
+     "https://timeout.com/tokyo/things-to-do/best-things-to-do-in-akihabara-shops-restaurants-arcades-and-more"
+    ]
+   }
+  },
+  "t-laox-akiba": {
+   "area": "akiba",
+   "name": "LAOX 秋葉原本店",
+   "ja": "ラオックス秋葉原本店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "funliday 2026-09",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303010501_g02000000/spot/"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping",
+     "https://gogonihon.com/en/blog/explore-electric-town-best-shops-in-akihabara/"
+    ]
+   }
+  },
+  "t-superpotato": {
+   "area": "akiba",
+   "name": "Super Potato",
+   "ja": "スーパーポテト 秋葉原店",
+   "type": "shop",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2026-10",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://matcha-jp.com/jp/24295"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping",
+     "https://gogonihon.com/en/blog/explore-electric-town-best-shops-in-akihabara/",
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/"
+    ]
+   }
+  },
+  "t-2k540": {
+   "area": "akiba",
+   "name": "2k540 AKI-OKA ARTISAN",
+   "ja": "2k540 AKI-OKA ARTISAN",
+   "type": "shop",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "official-address",
+   "status": "open",
+   "status_note": "aumo 2026-11, Tokyo Cheapo 2026-10; coords from GO TOKYO address 上野5-9, 4 min S of Okachimachi (old value ~300 m too far north)",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://aumo.jp/articles/30727"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/things-to-do/best-things-to-do-in-akihabara-shops-restaurants-arcades-and-more",
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/",
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/ueno-okachimachi-shopping"
+    ]
+   }
+  },
+  "t-kanda": {
+   "area": "akiba",
+   "name": "神田明神",
+   "ja": "神田明神",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "aumo 2026-11, Tokyo Cheapo 2026-10",
+   "sources": {
+    "tw": [
+     "https://roo.cash/blog/akihabara-article"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/30727",
+     "https://www.mapple.net/region/a0303010500_g04030000/spot/",
+     "https://aumo.jp/articles/28477"
+    ],
+    "en": [
+     "https://timeout.com/tokyo/things-to-do/best-things-to-do-in-akihabara-shops-restaurants-arcades-and-more",
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/"
+    ]
+   }
+  },
+  "t-denki": {
+   "area": "akiba",
+   "name": "秋葉原電器街（中央通）",
+   "ja": "秋葉原電気街",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "district; aumo 2026-11",
+   "sources": {
+    "tw": [
+     "https://www.bring-you.info/?p=2592",
+     "https://roo.cash/blog/akihabara-article"
+    ],
+    "jp": [
+     "https://aumo.jp/articles/30727",
+     "https://aumo.jp/articles/28477",
+     "https://www.mapple.net/region/a0303010501_g02000000/spot/"
+    ],
+    "en": []
+   }
+  },
+  "t-gigo-akiba": {
+   "area": "akiba",
+   "name": "GiGO 秋葉原",
+   "ja": "GiGO秋葉原",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "coord_src": "unverified",
+   "status": "open",
+   "status_note": "Tokyo Cheapo 2026-10 (GiGO 2/3/5号館)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/",
+     "https://www.bring-you.info/?p=2592"
+    ],
+    "jp": [
+     "https://matcha-jp.com/jp/24295",
+     "https://aumo.jp/articles/28477"
+    ],
+    "en": [
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/",
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping"
+    ]
+   }
+  },
+  "t-yushimaseido": {
+   "area": "akiba",
+   "name": "湯島聖堂",
+   "ja": "湯島聖堂",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "coord_src": "wikipedia",
+   "status": "open",
+   "status_note": "roo.cash updated 2026-03",
+   "sources": {
+    "tw": [
+     "https://roo.cash/blog/akihabara-article"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0303010500_g04030000/spot/"
+    ],
+    "en": []
+   }
+  }
+ },
+ "panels": {
+  "marunouchi": {
+   "food": {
+    "t": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/",
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/21411",
+     "https://tabelog.com/matome/15015/"
+    ],
+    "e": [
+     "https://timeout.com/tokyo/restaurants/10-best-restaurants-inside-tokyo-station",
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/",
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "j": [
+     "https://aumo.jp/leisure/areas/175/categories/a16",
+     "https://www.mapple.net/article/67107/"
+    ],
+    "e": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/nihombashi/things-to-do/shopping"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.gltjp.com/zh-hant/article/item/20327/",
+     "https://matcha-jp.com/tw/5965"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/24282",
+     "https://aumo.jp/leisure/areas/175/categories/a17"
+    ],
+    "e": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
+     "https://www.tokyoweekender.com/japan-life/discover-the-soul-of-marunouchi-an-area-guide/"
+    ]
+   }
+  },
+  "ginza": {
+   "food": {
+    "t": [
+     "https://www.bring-you.info/?p=401619",
+     "https://www.funliday.com/posts/ginza-restaurant/"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/22963",
+     "https://tabelog.com/matome/20915/"
+    ],
+    "e": [
+     "https://timeout.com/tokyo/restaurants/best-restaurants-in-ginza",
+     "https://jw-webmagazine.com/tips/restaurants-in-ginza/"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.fun-japan.jp/tw/articles/8372"
+    ],
+    "j": [
+     "https://aumo.jp/articles/22179",
+     "https://www.enjoytokyo.jp/theme/ranking/area1304/cat02/"
+    ],
+    "e": [
+     "https://www.japan-guide.com/e/e3005.html",
+     "https://www.japan.travel/en/story/shopping-in-ginza/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.bring-you.info/zh-tw/ginza",
+     "https://www.funliday.com/posts/2025-tokyo-ginza-asakusa-tsukiji-onedaytrip/"
+    ],
+    "j": [
+     "https://aumo.jp/articles/71122",
+     "https://travel.rakuten.co.jp/mytrip/ranking/spot-ginza"
+    ],
+    "e": [
+     "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html",
+     "https://www.japan-guide.com/e/e3005.html"
+    ]
+   }
+  },
+  "shinjuku": {
+   "food": {
+    "t": [
+     "https://gofunit.com/%E6%96%B0%E5%AE%BF%E7%BE%8E%E9%A3%9F/",
+     "https://www.bella.tw/articles/travel%26foodies/49584"
+    ],
+    "j": [
+     "https://tabelog.com/matome/20604/",
+     "https://aumo.jp/articles/17848"
+    ],
+    "e": [
+     "https://www.timeout.com/tokyo/restaurants/best-restaurants-in-shinjuku",
+     "https://jw-webmagazine.com/?p=216281"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/?p=2583",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0005612/"
+    ],
+    "j": [
+     "https://www.mapple.net/original/454585/",
+     "https://www.gotokyo.org/jp/story/guide/shinjuku-shop/index.html"
+    ],
+    "e": [
+     "https://tokyocheapo.com/shopping-2/shinjuku-shopping/",
+     "https://jw-webmagazine.com/tips/shinjuku-shopping-guide/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.bring-you.info/?p=2575",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shinjuku/article-a0003768/"
+    ],
+    "j": [
+     "https://www.nap-camp.com/mag/18582",
+     "https://www.gltjp.com/ja/article/item/20067/"
+    ],
+    "e": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinjuku/",
+     "https://jw-webmagazine.com/tips/things-to-do-in-shinjuku/"
+    ]
+   }
+  },
+  "ikebukuro": {
+   "food": {
+    "t": [
+     "https://www.funliday.com/posts/?p=156684",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005432/"
+    ],
+    "j": [
+     "https://tabelog.com/matome/14579/",
+     "https://aumo.jp/articles/20452"
+    ],
+    "e": [
+     "https://trip101.com/article/best-restaurants-around-ikebukuro-station",
+     "https://tsunagujapan.com/15-ikebukuro-ramen-restaurants"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/?p=88099",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0005298/"
+    ],
+    "j": [
+     "https://www.nap-camp.com/mag/91954",
+     "https://aumo.jp/articles/48495"
+    ],
+    "e": [
+     "https://jw-webmagazine.com/tips/ikebukuro-shopping-guide",
+     "https://tokyocheapo.com/lifestyle/ikebukuro-guide/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.bring-you.info/?p=88099"
+    ],
+    "j": [
+     "https://www.nap-camp.com/mag/17237",
+     "https://aumo.jp/articles/27120"
+    ],
+    "e": [
+     "https://www.japan-guide.com/e/e3038.html",
+     "https://timeout.com/tokyo/things-to-do/things-to-do-in-ikebukuro"
+    ]
+   }
+  },
+  "shibuya": {
+   "food": {
+    "t": [
+     "https://www.funliday.com/posts/shibuya-food/",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-harajuku/article-a0005437/"
+    ],
+    "j": [
+     "https://retty.me/theme/200250483/",
+     "https://tabelog.com/matome/26329/"
+    ],
+    "e": [
+     "https://www.theinfatuation.com/tokyo/guides/best-restaurants-shibuya",
+     "https://jw-webmagazine.com/tips/restaurants-in-harajuku"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://travel.yam.com/article/139747",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-shibuya/article-a0005613/"
+    ],
+    "j": [
+     "https://www.mapple.net/article/66452/",
+     "https://www.enjoytokyo.jp/theme/area1302/cat0201/"
+    ],
+    "e": [
+     "https://jw-webmagazine.com/tips/shibuya-shopping-guide",
+     "https://www.gotokyo.org/en/story/guide/shibuya-shop/index.html"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.funliday.com/posts/japan-travel-tokyo-shibuya-spots/",
+     "https://travel.yam.com/article/139747"
+    ],
+    "j": [
+     "https://tabiiro.jp/kankou/article/shibuya-hayari-teiban/",
+     "https://www.mapple.net/article/66452/"
+    ],
+    "e": [
+     "https://www.lonelyplanet.com/articles/guide-to-shibuya-tokyo",
+     "https://jw-webmagazine.com/tips/things-to-do-in-harajuku/"
+    ]
+   }
+  },
+  "shinagawa": {
+   "food": {
+    "t": [
+     "https://uptogo.com.tw/美食/品川站美食/",
+     "https://www.bring-you.info/?p=208525"
+    ],
+    "j": [
+     "https://tabelog.com/matome/15489/",
+     "https://www.enjoytokyo.jp/theme/sta200103/cat01/"
+    ],
+    "e": [
+     "https://www.byfood.com/blog/tokyo/where-to-eat-in-shinagawa",
+     "https://tokyocheapo.com/travel/transport/shinagawa-station-guide/"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/?p=208525",
+     "https://watabi.org/articles/takanawa-gateway-city-guide"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/23186",
+     "https://www.nap-camp.com/mag/91970"
+    ],
+    "e": [
+     "https://tokyocheapo.com/travel/transport/shinagawa-station-guide/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.bring-you.info/?p=208525",
+     "https://watabi.org/articles/takanawa-gateway-city-guide"
+    ],
+    "j": [
+     "https://aumo.jp/articles/22256"
+    ],
+    "e": [
+     "https://tokyocheapo.com/entertainment/things-to-do-in-shinagawa"
+    ]
+   }
+  },
+  "ueno": {
+   "food": {
+    "t": [
+     "https://www.bring-you.info/?p=63558",
+     "https://www.funliday.com/posts/tokyo-asakusa-food-recommendation/"
+    ],
+    "j": [
+     "https://aumo.jp/articles/21552",
+     "https://www.mapple.net/article/66006/"
+    ],
+    "e": [
+     "https://tokyocheapo.com/locations/east-tokyo/ueno/",
+     "https://www.byfood.com/blog/places-to-eat-asakusa-p-520"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/?p=2617",
+     "https://livejapan.com/zh-tw/in-tokyo/in-pref-tokyo/in-asakusa/article-a0005299/"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0303011001_g02000000/spot/",
+     "https://matcha-jp.com/jp/973"
+    ],
+    "e": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/ueno-okachimachi-shopping",
+     "https://www.magical-trip.com/media/10-best-shopping-spots-in-ueno-lists-of-places-to-go"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.funliday.com/posts/?p=64382",
+     "https://www.bring-you.info/?p=2625"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/15977",
+     "https://aumo.jp/articles/19623"
+    ],
+    "e": [
+     "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno",
+     "https://tokyocheapo.com/entertainment/things-to-do-in-asakusa"
+    ]
+   }
+  },
+  "akiba": {
+   "food": {
+    "t": [
+     "https://uptogo.com.tw/美食/秋葉原推薦吃什麼？/",
+     "https://travel.yam.com/article/135811"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/22676",
+     "https://tabelog.com/matome/18858/"
+    ],
+    "e": [
+     "https://www.magical-trip.com/media/discover-akihabaras-best-culinary-scene-in-2025-iconic-restaurants-hidden-gems/",
+     "https://www.fodors.com/world/asia/japan/tokyo/neighborhoods/akihabara/restaurants"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.funliday.com/posts/akihabara-10shops-recommendation/",
+     "https://www.bring-you.info/?p=2592"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0303010501_g02000000/spot/",
+     "https://matcha-jp.com/jp/24295"
+    ],
+    "e": [
+     "https://www.japan-experience.com/all-about-japan/tokyo/shopping-souvenirs/akihabara-shopping",
+     "https://gogonihon.com/en/blog/explore-electric-town-best-shops-in-akihabara/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.bring-you.info/?p=2592",
+     "https://roo.cash/blog/akihabara-article"
+    ],
+    "j": [
+     "https://aumo.jp/articles/30727",
+     "https://www.mapple.net/region/a0303010500_g04030000/spot/"
+    ],
+    "e": [
+     "https://timeout.com/tokyo/things-to-do/best-things-to-do-in-akihabara-shops-restaurants-arcades-and-more",
+     "https://tokyocheapo.com/entertainment/top-cheap-and-free-things-to-do-in-akihabara/"
+    ]
+   }
+  }
+ },
+ "dropped": [
+  {
+   "area": "ginza",
+   "id": "t-uniqlo",
+   "reason": "Uniqlo Ginza (6-9-5) only backed by old Time Out lists; Taiwanese & japan-guide point to UNIQLO TOKYO flagship → folded into t-g-marronnier"
+  },
+  {
+   "area": "shinjuku",
+   "id": "らぁ麺 はやし田 / 麺屋武蔵 / 五ノ神製作所",
+   "reason": "meet 2-group rule but cut to keep food list ≤8; weaker panel hits than kept picks"
+  },
+  {
+   "area": "shinjuku",
+   "id": "京王百貨店 新宿店",
+   "reason": "well supported (t2 j2 e2) but west-exit redevelopment schedule unclear; left out to avoid a store that may close before mid-2027 — main session may add back"
+  },
+  {
+   "area": "shinjuku",
+   "id": "小田急百貨店 新宿店",
+   "reason": "main building closed 2022; only HALC annex remains"
+  },
+  {
+   "area": "shinjuku",
+   "id": "新宿ALTA",
+   "reason": "closed Feb 2025"
+  },
+  {
+   "area": "shinjuku",
+   "id": "Park Hyatt Tokyo bars",
+   "reason": "hotel bars, high price; not kept"
+  },
+  {
+   "area": "ikebukuro",
+   "id": "燒肉うしごろ 池袋店",
+   "reason": "only Taiwanese pages (funliday, LIVE JAPAN) recommend it; chain"
+  },
+  {
+   "area": "ikebukuro",
+   "id": "ルコックロティ",
+   "reason": "only Japanese pages (tabelog matome, aumo)"
+  },
+  {
+   "area": "ikebukuro",
+   "id": "Tokyu Hands 池袋",
+   "reason": "closed 2022 (replaced by NITORI per LIVE JAPAN)"
+  },
+  {
+   "area": "ikebukuro",
+   "id": "東京芸術劇場",
+   "reason": "je support (nap-camp, japan-guide) but a concert venue; cut to keep sights at 8"
+  },
+  {
+   "area": "ikebukuro",
+   "id": "Don Quijote 池袋",
+   "reason": "t + e only via generic mentions; Shinjuku list already has a Donki"
+  },
+  {
+   "area": "shibuya",
+   "id": "t-megadonki",
+   "reason": "MEGA唐吉訶德澀谷本店：t/e 有提但屬連鎖、日文非PR頁未列，為精簡清單不收"
+  },
+  {
+   "area": "shibuya",
+   "id": "usagi",
+   "reason": "神泉 うさぎ：只有台灣來源（funliday、LIVE JAPAN）"
+  },
+  {
+   "area": "shibuya",
+   "id": "d47-shokudo",
+   "reason": "d47食堂：只有英文來源"
+  },
+  {
+   "area": "shibuya",
+   "id": "harakado",
+   "reason": "東急PLAZA原宿 HARAKADO：只有台灣來源推薦（2024開幕），日英面板未列"
+  },
+  {
+   "area": "shinagawa",
+   "id": "shinatatsu",
+   "reason": "品達拉麵街：僅 byFood(英) 推薦；食べログ上原店家多標閉店，2025–26 營運無法確認"
+  },
+  {
+   "area": "shinagawa",
+   "id": "sengakuji",
+   "reason": "泉岳寺：只找到英文（Tokyo Cheapo）推薦"
+  },
+  {
+   "area": "shinagawa",
+   "id": "wing-takanawa",
+   "reason": "Wing 高輪：t/j 有列但以餐飲為主、購物有限，不算強推"
+  },
+  {
+   "area": "shinagawa",
+   "id": "hara-museum",
+   "reason": "原美術館：已於2021年閉館（aumo 舊文仍列）"
+  },
+  {
+   "area": "shinagawa",
+   "id": "tennozu",
+   "reason": "天王洲 Isle：離品川站約1.5km以上，屬另一區"
+  }
+ ]
+}

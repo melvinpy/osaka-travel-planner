@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-25",
- "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ百名店/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄",
+ "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ百名店/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄。必去＝三種來源都推，且三邊各2篇熱門推薦清單(共6篇)中至少4篇點名。",
  "groups": {
   "t": "台灣",
   "j": "日本在地",
@@ -24,7 +24,13 @@
     "jp": [
      "https://tabelog.com/matome/18772/"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false
   },
   "p-tenjin": {
    "area": "kita",
@@ -43,7 +49,13 @@
     "en": [
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-shinume": {
    "area": "kita",
@@ -65,7 +77,13 @@
      "https://insideosaka.com/kita-and-umeda-area/",
      "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-kiji": {
    "area": "kita",
@@ -89,7 +107,13 @@
      "https://insideosaka.com/kiji/",
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-takimi": {
    "area": "kita",
@@ -111,7 +135,13 @@
      "https://insideosaka.com/kita-and-umeda-area/",
      "https://www.japan-guide.com/e/e4002.html?cpno=iybbwjnvw"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-mazura": {
    "area": "kita",
@@ -132,7 +162,13 @@
     "en": [
      "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-yukari": {
    "area": "kita",
@@ -153,7 +189,13 @@
     "en": [
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-harukoma": {
    "area": "kita",
@@ -171,7 +213,13 @@
     "en": [
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-lucua": {
    "area": "kita",
@@ -192,7 +240,13 @@
     "en": [
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-daimaru-u": {
    "area": "kita",
@@ -214,7 +268,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4009.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-hankyu": {
    "area": "kita",
@@ -237,7 +297,13 @@
      "https://www.japan-guide.com/e/e4009.html",
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-hanshin": {
    "area": "kita",
@@ -259,7 +325,13 @@
      "https://www.timeout.com/osaka/shopping/hanshin-department-store-umeda-main-store",
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-gfo": {
    "area": "kita",
@@ -282,7 +354,13 @@
      "https://www.japan-guide.com/e/e4009.html",
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-ggo": {
    "area": "kita",
@@ -301,7 +379,13 @@
      "https://www.japan-guide.com/e/e4009.html",
      "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": false
   },
   "p-yodo": {
    "area": "kita",
@@ -320,7 +404,13 @@
      "https://www.japan-guide.com/e/e4009.html",
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": false
   },
   "p-hep": {
    "area": "kita",
@@ -343,7 +433,13 @@
      "https://www.japan-guide.com/e/e4009.html",
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-kitte": {
    "area": "kita",
@@ -364,7 +460,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4009.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false
   },
   "p-sky": {
    "area": "kita",
@@ -388,7 +490,13 @@
      "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda",
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-tenmangu": {
    "area": "kita",
@@ -411,7 +519,13 @@
      "https://insideosaka.com/kita-and-umeda-area/",
      "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false
   },
   "p-ohatsu": {
    "area": "kita",
@@ -433,7 +547,13 @@
     "en": [
      "https://www.timeout.com/osaka/attractions/ohatsu-tenjin-shrine"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "must": true
   },
   "p-imakokan": {
    "area": "kita",
@@ -452,7 +572,13 @@
     "en": [
      "https://insideosaka.com/kita-and-umeda-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false
   },
   "p-dotonbori": {
    "area": "minami",
@@ -476,7 +602,13 @@
      "https://timeout.com/osaka/things-to-do/best-things-to-do-in-dotonbori",
      "https://japan-guide.com/e/e4001.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": true
   },
   "p-kuromon": {
    "area": "minami",
@@ -500,7 +632,13 @@
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi",
      "https://japan-guide.com/e/e4001.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "must": false
   },
   "p-mizuno": {
    "area": "minami",
@@ -520,7 +658,13 @@
      "https://tabelog.com/matome/28268/",
      "https://rurubu.jp/andmore/article/23519"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-jiyuken": {
    "area": "minami",
@@ -540,7 +684,13 @@
      "https://rurubu.jp/andmore/article/23519",
      "https://matcha-jp.com/jp/6260"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-551": {
    "area": "minami",
@@ -560,7 +710,13 @@
      "https://www.jal.co.jp/ja-jp/ontrip/kansai-nanki/17602029.html",
      "https://matcha-jp.com/jp/6260"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false
   },
   "p-kanidoraku": {
    "area": "minami",
@@ -582,7 +738,13 @@
     "en": [
      "https://japan-guide.com/e/e4001.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false
   },
   "p-akaoni": {
    "area": "minami",
@@ -604,7 +766,13 @@
     "en": [
      "https://www.timeout.com/osaka/restaurants/best-takoyaki-in-osaka"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-kogaryu": {
    "area": "minami",
@@ -626,7 +794,13 @@
      "https://www.timeout.com/osaka/restaurants/best-takoyaki-in-osaka",
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-suji": {
    "area": "minami",
@@ -650,7 +824,13 @@
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi",
      "https://www.japan-guide.com/e/e4013.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true
   },
   "p-ame": {
    "area": "minami",
@@ -673,7 +853,13 @@
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi",
      "https://japan-guide.com/e/e4001.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-donki": {
    "area": "minami",
@@ -694,7 +880,13 @@
     "en": [
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-denden": {
    "area": "minami",
@@ -716,7 +908,13 @@
     "en": [
      "https://japan-guide.com/e/e4001.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false
   },
   "p-parks": {
    "area": "minami",
@@ -739,7 +937,13 @@
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi",
      "https://japan-guide.com/e/e4001.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-taka": {
    "area": "minami",
@@ -762,7 +966,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4013.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-daimaru-s": {
    "area": "minami",
@@ -781,7 +991,13 @@
     "jp": [
      "https://matcha-jp.com/jp/6260"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-parco": {
    "area": "minami",
@@ -802,7 +1018,13 @@
     "en": [
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-dogu": {
    "area": "minami",
@@ -825,7 +1047,13 @@
      "https://www.japan-guide.com/e/e4013.html",
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-hozenji": {
    "area": "minami",
@@ -848,7 +1076,13 @@
      "https://japan-guide.com/e/e4001.html",
      "https://timeout.com/osaka/things-to-do/best-things-to-do-in-dotonbori"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-yasaka": {
    "area": "minami",
@@ -870,7 +1104,13 @@
     "en": [
      "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-cruise": {
    "area": "minami",
@@ -889,7 +1129,13 @@
      "https://matcha-jp.com/jp/6260",
      "https://www.mapple.net/region/a0503010202/spot/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false
   },
   "p-kuidaore": {
    "area": "minami",
@@ -910,7 +1156,13 @@
     "en": [
      "https://timeout.com/osaka/things-to-do/best-things-to-do-in-dotonbori"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false
   },
   "p-ukiyo": {
    "area": "minami",
@@ -928,7 +1180,13 @@
     "jp": [
      "https://www.jalan.net/kankou/sta_021178/g1_13/"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-yaekatsu": {
    "area": "tennoji",
@@ -952,7 +1210,13 @@
      "https://insideosaka.com/best-kushikatsu-in-osaka",
      "https://www.jocjapantravel.com/kansai-osaka-tsutenkaku-tower/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-daruma": {
    "area": "tennoji",
@@ -976,7 +1240,13 @@
      "https://www.lonelyplanet.com/pois/1551818",
      "https://insideosaka.com/best-kushikatsu-in-osaka"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-tengu": {
    "area": "tennoji",
@@ -998,7 +1268,13 @@
     "en": [
      "https://insideosaka.com/best-kushikatsu-in-osaka"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 1
+   },
+   "must": false
   },
   "p-janjan": {
    "area": "tennoji",
@@ -1020,7 +1296,13 @@
      "https://www.jocjapantravel.com/kansai-osaka-tsutenkaku-tower/",
      "https://osaka-info.jp/en/spot/janjan-yokocho-alley"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-yamachan": {
    "area": "tennoji",
@@ -1039,7 +1321,13 @@
     "en": [
      "https://insideosaka.com/abeno-takoyaki-yamachan/"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-sennariya": {
    "area": "tennoji",
@@ -1057,7 +1345,13 @@
     "jp": [
      "https://www.mapple.net/region/a0503012000/spot/"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": false
   },
   "p-harukas": {
    "area": "tennoji",
@@ -1079,7 +1373,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4025.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-mio": {
    "area": "tennoji",
@@ -1100,7 +1400,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4025.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-qs": {
    "area": "tennoji",
@@ -1122,7 +1428,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4025.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-tsutenkaku": {
    "area": "tennoji",
@@ -1146,7 +1458,13 @@
      "https://www.japan-guide.com/e/e4012.html",
      "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-harukas300": {
    "area": "tennoji",
@@ -1168,7 +1486,13 @@
      "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji",
      "https://www.japan-guide.com/e/e4025.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-shitennoji": {
    "area": "tennoji",
@@ -1191,7 +1515,13 @@
      "https://www.japan-guide.com/e/e4025.html",
      "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-zoo": {
    "area": "tennoji",
@@ -1213,7 +1543,13 @@
     "en": [
      "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-teshiba": {
    "area": "tennoji",
@@ -1235,7 +1571,13 @@
     "en": [
      "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-art": {
    "area": "tennoji",
@@ -1256,7 +1598,13 @@
     "en": [
      "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-spaworld": {
    "area": "tennoji",
@@ -1275,7 +1623,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4012.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 0
+   },
+   "must": false
   },
   "p-ekimaru": {
    "area": "shinosaka",
@@ -1296,7 +1650,13 @@
     "en": [
      "https://insideosaka.com/shin-osaka-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true
   },
   "p-arde": {
    "area": "shinosaka",
@@ -1317,7 +1677,13 @@
     "en": [
      "https://insideosaka.com/shin-osaka-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": true
   },
   "p-jinrui": {
    "area": "shinosaka",
@@ -1335,7 +1701,13 @@
     "en": [
      "https://www.nippon.com/en/articles/-/13817"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-uroko": {
    "area": "shinosaka",
@@ -1353,7 +1725,13 @@
     "en": [
      "https://insideosaka.com/shin-osaka-area/"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-toyo": {
    "area": "castle",
@@ -1374,7 +1752,13 @@
     "en": [
      "https://www.timeout.com/osaka/bars-and-pubs/izakaya-toyo"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-jo": {
    "area": "castle",
@@ -1393,7 +1777,13 @@
      "https://tabelog.com/matome/28724/",
      "https://rurubu.jp/andmore/article/17991"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 0
+   },
+   "must": false
   },
   "p-miraiza": {
    "area": "castle",
@@ -1413,7 +1803,13 @@
      "https://osaka-info.jp/spot/miraiza-osaka-jo",
      "https://tabelog.com/matome/28724/"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false
   },
   "p-karahori": {
    "area": "castle",
@@ -1431,7 +1827,13 @@
     "en": [
      "https://www.nonprod.lonelyplanet.com/points-of-interest/karahori-shotengai/1552189"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-castle": {
    "area": "castle",
@@ -1452,7 +1854,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4000.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-nishinomaru": {
    "area": "castle",
@@ -1475,7 +1883,13 @@
      "https://www.japan-guide.com/e/e4000.html",
      "https://www.klook.com/en-US/blog/osaka-castle"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true
   },
   "p-ishigaki": {
    "area": "castle",
@@ -1496,7 +1910,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4000.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false
   },
   "p-hokoku": {
    "area": "castle",
@@ -1518,7 +1938,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4000.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "must": true
   },
   "p-gozabune": {
    "area": "castle",
@@ -1537,7 +1963,13 @@
     "en": [
      "https://www.klook.com/en-US/blog/osaka-castle"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-museum": {
    "area": "castle",
@@ -1556,7 +1988,13 @@
      "https://en.wikivoyage.org/wiki/Osaka/Osaka_castle",
      "https://www.klook.com/en-US/blog/osaka-castle"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false
   },
   "p-mint": {
    "area": "castle",
@@ -1577,7 +2015,13 @@
     "en": [
      "https://www.timeout.com/osaka/things-to-do/japan-mint-cherry-blossom-viewing"
     ]
-   }
+   },
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-takopa": {
    "area": "bay",
@@ -1599,7 +2043,13 @@
      "https://insideosaka.com/takopa-takoyaki-park/",
      "https://thatmumtravellife.com/2026/10/30/universal-citywalk-osaka/"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "must": false
   },
   "p-ucw": {
    "area": "bay",
@@ -1620,7 +2070,13 @@
     "en": [
      "https://thatmumtravellife.com/2026/10/30/universal-citywalk-osaka/"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false
   },
   "p-tempo": {
    "area": "bay",
@@ -1641,7 +2097,13 @@
     "en": [
      "https://japan-guide.com/e/e4010.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 2
+   },
+   "must": true
   },
   "p-atc": {
    "area": "bay",
@@ -1659,7 +2121,13 @@
     "en": [
      "https://japan-guide.com/e/e4010.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-usj": {
    "area": "bay",
@@ -1680,7 +2148,13 @@
     "en": [
      "https://japan-guide.com/e/e4010.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "must": false
   },
   "p-kaiyukan": {
    "area": "bay",
@@ -1701,7 +2175,13 @@
     "en": [
      "https://japan-guide.com/e/e4010.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true
   },
   "p-wheel": {
    "area": "bay",
@@ -1722,7 +2202,13 @@
     "en": [
      "https://japan-guide.com/e/e4010.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true
   },
   "p-santamaria": {
    "area": "bay",
@@ -1743,7 +2229,13 @@
     "en": [
      "https://en.japantravel.com/osaka/santa-maria-cruise/27513"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "must": false
   },
   "p-cosmo": {
    "area": "bay",
@@ -1764,7 +2256,13 @@
     "en": [
      "https://japan-guide.com/e/e4010.html"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false
   },
   "p-lego": {
    "area": "bay",
@@ -1782,7 +2280,13 @@
     "jp": [
      "https://www.mapple.net/region/a0503010500/spot/"
     ]
-   }
+   },
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "must": false
   }
  },
  "dropped": [
@@ -1927,5 +2431,236 @@
    "id": "551蓬莱 ユニバーサルシティ店",
    "reason": "Chain takeaway branch; listed by mapple and a tw article, but is a minor snack stop, left out to keep list focused (optional add)"
   }
- ]
+ ],
+ "panels": {
+  "kita": {
+   "food": {
+    "t": [
+     "https://www.funliday.com/posts/2023-osaka-umeda-food-recommendation/",
+     "https://travel.yam.com/article/97466"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/22176",
+     "https://tabelog.com/matome/29593/"
+    ],
+    "e": [
+     "https://www.timeout.com/osaka/things-to-do/best-restaurants-cafes-shops-things-to-do-in-umeda",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.funliday.com/posts/osaka-umeda-shopping-top15/",
+     "https://www.bring-you.info/zh-tw/osaka-umeda-shopping"
+    ],
+    "j": [
+     "https://matcha-jp.com/jp/18147",
+     "https://livejapan.com/ja/in-kansai/in-pref-osaka/in-umeda_osaka-station_kitashinchi/article-a2000454/"
+    ],
+    "e": [
+     "https://www.japan-guide.com/e/e4009.html",
+     "https://japancheapo.com/locations/osaka/umeda"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://matcha-jp.com/tw/6196",
+     "https://www.funliday.com/posts/?p=32788"
+    ],
+    "j": [
+     "https://rlx.jp/journal/kinki/osaka/42619",
+     "https://www.knt.co.jp/meito/sp/umeda/"
+    ],
+    "e": [
+     "https://www.japan-guide.com/e/e4009.html",
+     "https://insideosaka.com/kita-and-umeda-area/"
+    ]
+   }
+  },
+  "minami": {
+   "food": {
+    "t": [
+     "https://www.bring-you.info/?p=25587",
+     "https://www.funliday.com/posts/osaka-namba-food/"
+    ],
+    "j": [
+     "https://www.jal.co.jp/ja-jp/ontrip/kansai-nanki/17602029.html",
+     "https://aumo.jp/articles/37860"
+    ],
+    "e": [
+     "https://www.jocjapantravel.com/kansai-osaka-where-to-eat-dotonbori/",
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://matcha-jp.com/tw/1901",
+     "https://www.funliday.com/posts/?p=122384"
+    ],
+    "j": [
+     "https://www.mapple.net/original/459684/",
+     "https://matcha-jp.com/jp/2580"
+    ],
+    "e": [
+     "https://japan-guide.com/e/e4013.html",
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.funliday.com/posts/?p=122384",
+     "https://www.bring-you.info/?p=16629"
+    ],
+    "j": [
+     "https://matcha-jp.com/jp/6260",
+     "https://aumo.jp/articles/31553"
+    ],
+    "e": [
+     "https://www.japan-guide.com/e/e4001.html",
+     "https://www.timeout.com/osaka/travel/best-things-to-do-in-osakas-minami-district-including-namba-dotonburi-and-shinsaibashi"
+    ]
+   }
+  },
+  "shinosaka": {
+   "food": {
+    "t": [
+     "https://livejapan.com/zh-tw/in-kansai/in-pref-osaka/in-shin-osaka/article-a2000129/",
+     "https://www.funliday.com/posts/2025-shinosakaeki-top10-omiyage/"
+    ],
+    "j": [
+     "https://tabelog.com/matome/32896/",
+     "https://aumo.jp/articles/724398"
+    ],
+    "e": [
+     "https://insideosaka.com/shin-osaka-area/"
+    ]
+   },
+   "shop": {},
+   "sight": {}
+  },
+  "tennoji": {
+   "food": {
+    "t": [
+     "https://www.bring-you.info/?p=50142",
+     "https://uptogo.com.tw/美食/大阪新世界吃什麼？/"
+    ],
+    "j": [
+     "https://tabelog.com/matome/28465/",
+     "https://www.mapple.net/region/a0503012000_g03000000/spot/"
+    ],
+    "e": [
+     "https://insideosaka.com/tennoji-and-abeno-area/",
+     "https://www.nippon.com/en/guide-to-japan/gu900022"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/?p=50142",
+     "https://www.funliday.com/posts/2023-osaka-tennoji-1day-trip/"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0503012000_g02000000/spot/",
+     "https://www.nap-camp.com/mag/92385"
+    ],
+    "e": [
+     "https://www.japan-guide.com/e/e4025.html",
+     "https://insideosaka.com/tennoji-and-abeno-area/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.bring-you.info/?p=50142",
+     "https://www.funliday.com/posts/2023-osaka-tennoji-1day-trip/"
+    ],
+    "j": [
+     "https://www.nap-camp.com/mag/19067",
+     "https://newt.net/jpn/osaka/mag-402343932"
+    ],
+    "e": [
+     "https://www.timeout.com/osaka/things-to-do/best-things-to-do-in-tennoji",
+     "https://insideosaka.com/tennoji-and-abeno-area/"
+    ]
+   }
+  },
+  "castle": {
+   "food": {
+    "t": [
+     "https://www.funliday.com/posts/osaka-castle/",
+     "https://www.bring-you.info/?p=16633"
+    ],
+    "j": [
+     "https://tabelog.com/matome/28724/",
+     "https://aumo.jp/articles/64896"
+    ],
+    "e": [
+     "https://byfood.com/blog/food-near-osaka-castle-p-770",
+     "https://blog.japanwondertravel.com/?p=61573"
+    ]
+   },
+   "shop": {
+    "t": [],
+    "j": [
+     "https://www.mapple.net/region/a0503010400_g02000000/spot/"
+    ],
+    "e": [
+     "https://theculturetrip.com/asia/japan/articles/the-top-10-things-to-do-and-see-in-kyobashi-osaka"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.funliday.com/posts/osaka-castle/",
+     "https://www.bring-you.info/?p=16633"
+    ],
+    "j": [
+     "https://rurubu.jp/andmore/article/17991",
+     "https://www.travel.co.jp/guide/matome/2641/"
+    ],
+    "e": [
+     "https://www.japan-guide.com/e/e4000.html",
+     "https://theculturetrip.com/asia/japan/articles/the-top-10-things-to-do-and-see-in-kyobashi-osaka"
+    ]
+   }
+  },
+  "bay": {
+   "food": {
+    "t": [],
+    "j": [
+     "https://castel.jp/p/3765",
+     "https://tabelog.com/matome/18046/"
+    ],
+    "e": [
+     "https://www.thetokyochapter.com/where-to-eat-after-universal-studios-japan/",
+     "https://insideosaka.com/osaka-bay-area/"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.bring-you.info/?p=61559",
+     "https://travel.yam.com/article/133370"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0503010500_g02000000/spot/",
+     "https://aumo.jp/articles/66994"
+    ],
+    "e": [
+     "https://japan-guide.com/e/e4010.html",
+     "https://insideosaka.com/osaka-bay-area/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.bring-you.info/?p=61559",
+     "https://travel.yam.com/article/133370"
+    ],
+    "j": [
+     "https://aumo.jp/articles/66994",
+     "https://castel.jp/p/3765"
+    ],
+    "e": [
+     "https://japan-guide.com/e/e4010.html",
+     "https://insideosaka.com/osaka-bay-area/"
+    ]
+   }
+  }
+ }
 }
