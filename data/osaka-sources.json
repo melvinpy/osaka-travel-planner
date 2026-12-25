@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-25",
- "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ百名店/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄。必去＝三種來源都推，且三邊各2篇熱門推薦清單(共6篇)中至少4篇點名。",
+ "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ百名店/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄。必去＝每區每類取全市熱門推薦清單(台日英各3篇)分數最高的1–2個，需至少兩邊點名。",
  "groups": {
   "t": "台灣",
   "j": "日本在地",
@@ -30,7 +30,12 @@
     "j": 1,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-tenjin": {
    "area": "kita",
@@ -55,7 +60,12 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 3
+   }
   },
   "p-shinume": {
    "area": "kita",
@@ -83,7 +93,12 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-kiji": {
    "area": "kita",
@@ -91,7 +106,7 @@
    "ja": "お好み焼 きじ 本店",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "Tabelog 百名店 2025; Inside Osaka page updated 2026/08 lists hours",
    "sources": {
@@ -113,7 +128,13 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/4574423289"
   },
   "p-takimi": {
    "area": "kita",
@@ -141,7 +162,12 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-mazura": {
    "area": "kita",
@@ -168,7 +194,12 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   }
   },
   "p-yukari": {
    "area": "kita",
@@ -176,7 +207,7 @@
    "ja": "お好み焼 ゆかり 曽根崎本店",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "yam article updated 2026/04; Inside Osaka 2026/11 (lists Yukari, chain)",
    "sources": {
@@ -195,7 +226,13 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/2330456226"
   },
   "p-harukoma": {
    "area": "kita",
@@ -203,9 +240,9 @@
    "ja": "春駒 本店",
    "type": "food",
    "groups": "te",
-   "coord_src": "unverified",
-   "status": "unsure",
-   "status_note": "MATCHA 2026 Tenjinbashi guide; Inside Osaka 2026/11",
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "https://retty.me/restaurant/100000007501/ Retty review posted 2026-10-09 (visit 2026/10), no closure notice; hours 11-22, closed Tue",
    "sources": {
     "tw": [
      "https://matcha-jp.com/tw/18633"
@@ -219,7 +256,13 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/2300377427"
   },
   "p-lucua": {
    "area": "kita",
@@ -246,7 +289,12 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 0
+   }
   },
   "p-daimaru-u": {
    "area": "kita",
@@ -274,7 +322,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   }
   },
   "p-hankyu": {
    "area": "kita",
@@ -303,7 +356,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 3,
+    "j": 1,
+    "e": 2
+   }
   },
   "p-hanshin": {
    "area": "kita",
@@ -331,7 +389,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   }
   },
   "p-gfo": {
    "area": "kita",
@@ -360,7 +423,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-ggo": {
    "area": "kita",
@@ -385,7 +453,12 @@
     "j": 1,
     "e": 2
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   }
   },
   "p-yodo": {
    "area": "kita",
@@ -410,7 +483,12 @@
     "j": 1,
     "e": 2
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-hep": {
    "area": "kita",
@@ -439,7 +517,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 1
+   }
   },
   "p-kitte": {
    "area": "kita",
@@ -447,7 +530,7 @@
    "ja": "KITTE大阪",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "Opened 2024/07/31; listed in funliday 2026/09",
    "sources": {
@@ -466,7 +549,13 @@
     "j": 1,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "coord_osm": "node/12095159227"
   },
   "p-sky": {
    "area": "kita",
@@ -496,7 +585,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-tenmangu": {
    "area": "kita",
@@ -525,7 +619,12 @@
     "j": 1,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   }
   },
   "p-ohatsu": {
    "area": "kita",
@@ -553,7 +652,12 @@
     "j": 2,
     "e": 0
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-imakokan": {
    "area": "kita",
@@ -561,7 +665,7 @@
    "ja": "大阪くらしの今昔館",
    "type": "sight",
    "groups": "te",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "MATCHA 2026; Inside Osaka 2026/11. Near Tenjinbashisuji 6-chome stn, ~1.3 km N of Tenma",
    "sources": {
@@ -578,7 +682,13 @@
     "j": 1,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "node/4419665990"
   },
   "p-dotonbori": {
    "area": "minami",
@@ -608,7 +718,12 @@
     "j": 1,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 3
+   }
   },
   "p-kuromon": {
    "area": "minami",
@@ -638,7 +753,12 @@
     "j": 0,
     "e": 2
    },
-   "must": false
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-mizuno": {
    "area": "minami",
@@ -646,7 +766,7 @@
    "ja": "美津の",
    "type": "food",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "Tabelog お好み焼き百名店2025; rurubu article updated 2026-05",
    "sources": {
@@ -664,7 +784,13 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "coord_osm": "node/3050282773"
   },
   "p-jiyuken": {
    "area": "minami",
@@ -690,7 +816,12 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   }
   },
   "p-551": {
    "area": "minami",
@@ -716,7 +847,12 @@
     "j": 2,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   }
   },
   "p-kanidoraku": {
    "area": "minami",
@@ -724,7 +860,7 @@
    "ja": "かに道楽 道頓堀本店",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "bring-you updated 2026-10, yam 2026-01; en counts only via japan-guide naming its sign as a landmark (weak)",
    "sources": {
@@ -744,7 +880,13 @@
     "j": 1,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 3,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/1671341600"
   },
   "p-akaoni": {
    "area": "minami",
@@ -772,7 +914,12 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-kogaryu": {
    "area": "minami",
@@ -780,7 +927,7 @@
    "ja": "甲賀流 本店",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "Time Out 2026-01 list; tw source is LIVE JAPAN zh-tw via LINE TODAY (2021, older)",
    "sources": {
@@ -800,7 +947,13 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "node/4618080892"
   },
   "p-suji": {
    "area": "minami",
@@ -830,7 +983,12 @@
     "j": 1,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 3
+   }
   },
   "p-ame": {
    "area": "minami",
@@ -859,7 +1017,12 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-donki": {
    "area": "minami",
@@ -868,8 +1031,8 @@
    "type": "shop",
    "groups": "tje",
    "coord_src": "osm",
-   "status": "unsure",
-   "status_note": "store open; Ebisu Tower ferris wheel hours were cut to 16-22 in 2023 and could not confirm 2026 hours",
+   "status": "open",
+   "status_note": "https://www.walkerplus.com/spot/ar0727s565576/data.html Walkerplus data as of 2026-01: Ebisu Tower wheel 11:00-22:00 (last 21:30), no suspension; store 24h per rurubu spot page (rurubu lists older 14-20 / Jul-Oct 16-22, closed Tue/Fri, undated) - wheel hours conflict, tell users to check",
    "sources": {
     "tw": [
      "https://www.funliday.com/posts/osaka-namba/"
@@ -886,7 +1049,12 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   }
   },
   "p-denden": {
    "area": "minami",
@@ -914,7 +1082,12 @@
     "j": 1,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 3
+   }
   },
   "p-parks": {
    "area": "minami",
@@ -943,7 +1116,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 3,
+    "e": 2
+   }
   },
   "p-taka": {
    "area": "minami",
@@ -972,7 +1150,12 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   }
   },
   "p-daimaru-s": {
    "area": "minami",
@@ -997,7 +1180,12 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 3,
+    "j": 1,
+    "e": 0
+   }
   },
   "p-parco": {
    "area": "minami",
@@ -1024,7 +1212,12 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 0
+   }
   },
   "p-dogu": {
    "area": "minami",
@@ -1032,7 +1225,7 @@
    "ja": "千日前道具屋筋商店街",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "Walkerplus 2026-10; tw source is LIVE JAPAN zh-tw via LINE TODAY (2021)",
    "sources": {
@@ -1053,7 +1246,13 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 3,
+    "j": 1,
+    "e": 3
+   },
+   "coord_osm": "node/4190281189"
   },
   "p-hozenji": {
    "area": "minami",
@@ -1082,7 +1281,12 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   }
   },
   "p-yasaka": {
    "area": "minami",
@@ -1090,7 +1294,7 @@
    "ja": "難波八阪神社",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "aumo 2026-07, LINE TODAY 2025-12",
    "sources": {
@@ -1110,7 +1314,13 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "coord_osm": "way/637023828"
   },
   "p-cruise": {
    "area": "minami",
@@ -1135,7 +1345,12 @@
     "j": 1,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   }
   },
   "p-kuidaore": {
    "area": "minami",
@@ -1162,7 +1377,12 @@
     "j": 1,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-ukiyo": {
    "area": "minami",
@@ -1186,7 +1406,12 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-yaekatsu": {
    "area": "tennoji",
@@ -1216,7 +1441,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   }
   },
   "p-daruma": {
    "area": "tennoji",
@@ -1224,7 +1454,7 @@
    "ja": "元祖串かつ だるま 新世界総本店",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "In funliday 2026 list, uptogo 2026-07, mapple updated 2026-08; coords from Gurunavi map marker (not OSM)",
    "sources": {
@@ -1246,7 +1476,13 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "coord_osm": "node/4920625526"
   },
   "p-tengu": {
    "area": "tennoji",
@@ -1274,7 +1510,12 @@
     "j": 2,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-janjan": {
    "area": "tennoji",
@@ -1302,7 +1543,12 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   }
   },
   "p-yamachan": {
    "area": "tennoji",
@@ -1310,7 +1556,7 @@
    "ja": "あべのたこ焼き やまちゃん 本店",
    "type": "food",
    "groups": "je",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "Tabelog page shows 2026 reviews and current hours (indoor seating suspended, takeaway); insideosaka modified 2026-11; coords approximated from 阿倍野筋1-2-34",
    "sources": {
@@ -1327,7 +1573,13 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/4584783798"
   },
   "p-sennariya": {
    "area": "tennoji",
@@ -1351,7 +1603,12 @@
     "j": 2,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-harukas": {
    "area": "tennoji",
@@ -1379,7 +1636,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-mio": {
    "area": "tennoji",
@@ -1406,7 +1668,12 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   }
   },
   "p-qs": {
    "area": "tennoji",
@@ -1434,7 +1701,12 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   }
   },
   "p-tsutenkaku": {
    "area": "tennoji",
@@ -1464,7 +1736,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-harukas300": {
    "area": "tennoji",
@@ -1492,7 +1769,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-shitennoji": {
    "area": "tennoji",
@@ -1521,7 +1803,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 3
+   }
   },
   "p-zoo": {
    "area": "tennoji",
@@ -1549,7 +1836,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 3,
+    "e": 0
+   }
   },
   "p-teshiba": {
    "area": "tennoji",
@@ -1577,7 +1869,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-art": {
    "area": "tennoji",
@@ -1604,7 +1901,12 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-spaworld": {
    "area": "tennoji",
@@ -1629,7 +1931,12 @@
     "j": 2,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 2,
+    "e": 0
+   }
   },
   "p-ekimaru": {
    "area": "shinosaka",
@@ -1656,7 +1963,12 @@
     "j": 1,
     "e": 1
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-arde": {
    "area": "shinosaka",
@@ -1683,7 +1995,12 @@
     "j": 2,
     "e": 1
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-jinrui": {
    "area": "shinosaka",
@@ -1691,7 +2008,7 @@
    "ja": "人類みな麺類",
    "type": "food",
    "groups": "je",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "Tabelog ラーメンOSAKA百名店 2026; nippon.com 2025/09",
    "sources": {
@@ -1707,7 +2024,13 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/10946009910"
   },
   "p-uroko": {
    "area": "shinosaka",
@@ -1715,7 +2038,7 @@
    "ja": "らーめん鱗 西中島店",
    "type": "food",
    "groups": "je",
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Tabelog matome updated 2026/10 lists it; Inside Osaka 2026/08",
    "sources": {
@@ -1731,7 +2054,13 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/13970339577"
   },
   "p-toyo": {
    "area": "castle",
@@ -1739,9 +2068,9 @@
    "ja": "屋台居酒屋 とよ",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
-   "status": "unsure",
-   "status_note": "Time Out says founder recently retired but successors keep it running (Tue/Wed/Fri 13-19, Sat 12-19); TVBS 2026-08 still features it; confirm hours before going",
+   "coord_src": "osm-nominatim",
+   "status": "open",
+   "status_note": "https://www.timeout.com/osaka/bars-and-pubs/izakaya-toyo Time Out 2026-07-02: founder retired, successors run it unchanged; Tue/Wed/Fri 13-19, Sat 12-19 (LO 18:30); magical-trip 2025-12 lists same hours",
    "sources": {
     "tw": [
      "https://supertaste.tvbs.com.tw/food/360986"
@@ -1758,7 +2087,13 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": "node/4634254289"
   },
   "p-jo": {
    "area": "castle",
@@ -1783,7 +2118,12 @@
     "j": 2,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-miraiza": {
    "area": "castle",
@@ -1809,7 +2149,12 @@
     "j": 1,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-karahori": {
    "area": "castle",
@@ -1817,7 +2162,7 @@
    "ja": "空堀商店街",
    "type": "shop",
    "groups": "je",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "active shopping street (osaka-info.jp listing); no single operator to check, so confirmation is from the listing only",
    "sources": {
@@ -1833,7 +2178,13 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "way/173039149"
   },
   "p-castle": {
    "area": "castle",
@@ -1860,7 +2211,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-nishinomaru": {
    "area": "castle",
@@ -1889,7 +2245,12 @@
     "j": 1,
     "e": 1
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   }
   },
   "p-ishigaki": {
    "area": "castle",
@@ -1897,7 +2258,7 @@
    "ja": "大阪城 豊臣石垣館",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "opened April 2025 (rurubu 2025-10); japan-guide 2026 says included in keep ticket",
    "sources": {
@@ -1916,7 +2277,13 @@
     "j": 1,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": "way/512474174"
   },
   "p-hokoku": {
    "area": "castle",
@@ -1944,7 +2311,12 @@
     "j": 2,
     "e": 0
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-gozabune": {
    "area": "castle",
@@ -1952,7 +2324,7 @@
    "ja": "大阪城 御座船",
    "type": "sight",
    "groups": "te",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "bring-you (updated 2026-06) gives current seasonal schedule; may stop in strong wind",
    "sources": {
@@ -1969,7 +2341,13 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/4920827527"
   },
   "p-museum": {
    "area": "castle",
@@ -1994,7 +2372,12 @@
     "j": 1,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   }
   },
   "p-mint": {
    "area": "castle",
@@ -2002,7 +2385,7 @@
    "ja": "造幣局 桜の通り抜け",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "seasonal: 2026 edition ran Apr 9-15 with advance online booking (tabi-mag); only open that week",
    "sources": {
@@ -2021,7 +2404,13 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "coord_osm": "way/1270635689"
   },
   "p-takopa": {
    "area": "bay",
@@ -2029,7 +2418,7 @@
    "ja": "たこやきパーク TAKOPA",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "tw article 2026-07 lists 6 shops; en blog 2026-10 recommends it",
    "sources": {
@@ -2049,7 +2438,13 @@
     "j": 1,
     "e": 2
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/3800314597"
   },
   "p-ucw": {
    "area": "bay",
@@ -2076,7 +2471,12 @@
     "j": 1,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   }
   },
   "p-tempo": {
    "area": "bay",
@@ -2103,7 +2503,12 @@
     "j": 0,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 2
+   }
   },
   "p-atc": {
    "area": "bay",
@@ -2127,7 +2532,12 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-usj": {
    "area": "bay",
@@ -2154,7 +2564,12 @@
     "j": 1,
     "e": 2
    },
-   "must": false
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 3,
+    "e": 3
+   }
   },
   "p-kaiyukan": {
    "area": "bay",
@@ -2181,7 +2596,12 @@
     "j": 2,
     "e": 2
    },
-   "must": true
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 3,
+    "e": 2
+   }
   },
   "p-wheel": {
    "area": "bay",
@@ -2208,7 +2628,12 @@
     "j": 1,
     "e": 2
    },
-   "must": true
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 3,
+    "e": 1
+   }
   },
   "p-santamaria": {
    "area": "bay",
@@ -2216,7 +2641,7 @@
    "ja": "大阪港帆船型観光船 サンタマリア",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "bring-you 2026-06: day cruises run, evening cruises weekends only; suspended on charter days",
    "sources": {
@@ -2235,7 +2660,13 @@
     "j": 0,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "way/586887114"
   },
   "p-cosmo": {
    "area": "bay",
@@ -2262,7 +2693,12 @@
     "j": 0,
     "e": 1
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   }
   },
   "p-lego": {
    "area": "bay",
@@ -2270,7 +2706,7 @@
    "ja": "レゴランド・ディスカバリー・センター大阪",
    "type": "sight",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "bring-you 2026-06 gives current hours; kids must come with an adult",
    "sources": {
@@ -2286,7 +2722,13 @@
     "j": 2,
     "e": 0
    },
-   "must": false
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": "node/5824777961"
   }
  },
  "dropped": [
@@ -2661,6 +3103,59 @@
      "https://insideosaka.com/osaka-bay-area/"
     ]
    }
+  }
+ },
+ "city_panels": {
+  "sight": {
+   "t": [
+    "https://www.funliday.com/posts/osaka-spots-2026/",
+    "https://www.bring-you.info/?p=26039",
+    "https://www.marieclaire.com.tw/lifestyle/travel/68843"
+   ],
+   "j": [
+    "https://rurubu.jp/andmore/article/22171",
+    "https://aumo.jp/articles/17901",
+    "https://www.nta.co.jp/media/tripa/articles/5Z95F"
+   ],
+   "e": [
+    "https://www.lonelyplanet.com/articles/top-things-to-do-in-osaka",
+    "https://theplanetd.com/things-to-do-in-osaka-japan",
+    "https://www.japan-guide.com/e/e2157.html"
+   ]
+  },
+  "food": {
+   "t": [
+    "https://www.bring-you.info/zh-tw/osaka-cuisine",
+    "https://www.gltjp.com/zh-hant/article/item/20657/",
+    "https://www.bella.tw/articles/travel&foodies/52214/osaka-food-guide-2025"
+   ],
+   "j": [
+    "https://tabelog.com/matome/28033/",
+    "https://aumo.jp/articles/29607",
+    "https://www.kansai-airport.or.jp/node/21896"
+   ],
+   "e": [
+    "https://www.timeout.com/osaka/restaurants/must-go-restaurants-osaka-city",
+    "https://www.inyourpocket.com/japan/what-to-eat-in-osaka_81931f",
+    "https://www.theurbanlist.com/a-list/best-restaurants-osaka"
+   ]
+  },
+  "shop": {
+   "t": [
+    "https://livejapan.com/zh-tw/in-kansai/in-pref-osaka/in-umeda_osaka-station_kitashinchi/article-a2000738/",
+    "https://www.tsunagujapan.com/zh-hant/15-recommended-trendy-shopping-spots-in-osaka/",
+    "https://www.gltjp.com/zh-hant/article/item/20294/"
+   ],
+   "j": [
+    "https://newt.net/jpn/osaka/mag-8745329296",
+    "https://aumo.jp/articles/29989",
+    "https://www.mapple.net/original/459684/"
+   ],
+   "e": [
+    "https://www.japan-guide.com/e/e4013.html",
+    "https://www.magical-trip.com/media/osakas-vibrant-shopping-streets-a-locals-guide/",
+    "https://www.hotels.com/go/japan/best-osaka-shopping"
+   ]
   }
  }
 }

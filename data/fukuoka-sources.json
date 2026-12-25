@@ -1,6 +1,6 @@
 {
  "checked": "2026-12-25",
- "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄。必去＝三種來源都推，且三邊各2篇熱門推薦清單(共6篇)中至少4篇點名。",
+ "method": "台灣(PTT/Dcard/部落格)、日本在地(食べログ/日本旅遊網站)、英文圈(Reddit/TripAdvisor/旅遊指南)三種來源，至少兩種都推才收錄。必去＝每區每類取全市熱門推薦清單(台日英各3篇)分數最高的1–2個，需至少兩邊點名。",
  "groups": [
   "t",
   "j",
@@ -36,6 +36,11 @@
     "en": [
      "https://soranews24.com/2023/06/02/best-breakfast-ramen-in-southern-japan-taste-testing-fukuokas-super-convenient-morning-ramen/"
     ]
+   },
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 0
    }
   },
   "f-issou": {
@@ -49,8 +54,8 @@
     "j": 1,
     "e": 1
    },
-   "must": false,
-   "coord_src": "unverified",
+   "must": true,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Tabelog ramen matome dated 2025-10 and aumo 2026 area ranking list it; willflyforfood updated 2026",
    "sources": {
@@ -64,7 +69,13 @@
     "en": [
      "https://www.willflyforfood.net/fukuoka-food-guide/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "coord_osm": "node/4274752291"
   },
   "f-tetsunabe-gion": {
    "area": "hakata",
@@ -78,7 +89,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "aumo 2026-08 and Funliday 2025-02 list it; address 祇園町2-20",
    "sources": {
@@ -96,7 +107,13 @@
     "en": [
      "https://www.fukuoka-now.com/en/food/tetsunabe"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "node/5066955021"
   },
   "f-hanamidori": {
    "area": "hakata",
@@ -109,7 +126,7 @@
     "j": 2,
     "e": 1
    },
-   "must": true,
+   "must": false,
    "coord_src": "unverified",
    "status": "open",
    "status_note": "aumo 2026-08 lists 博多駅前店; uptogo 2026",
@@ -126,6 +143,11 @@
     "en": [
      "https://www.willflyforfood.net/fukuoka-food-guide/"
     ]
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 1
    }
   },
   "f-ikkousha": {
@@ -140,9 +162,9 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
-   "status": "unsure",
-   "status_note": "gofunit 2026 recommends 總本店; Japanese-side support not found; branch-level 2025-26 check not done",
+   "coord_src": "osm-website",
+   "status": "open",
+   "status_note": "https://tabelog.com/fukuoka/A4001/A400101/40006062/dtlrvwlst/B532273385/ Tabelog 総本店 (博多駅前3-23-12 光和ビル1F), no 閉店 notice, shop info updated ~3 weeks ago, review visit 2024/12; gofunit 2026-08 also recommends 總本店",
    "sources": {
     "tw": [
      "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/",
@@ -154,7 +176,13 @@
      "https://savorjapan.com/contents/discover-oishii-japan/12-popular-gourmet-spots-around-hakata-station",
      "https://soranews24.com/2023/06/02/best-breakfast-ramen-in-southern-japan-taste-testing-fukuokas-super-convenient-morning-ramen/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": "node/5073073021"
   },
   "f-daichi": {
    "area": "hakata",
@@ -168,7 +196,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "uptogo 2026-07 and gofunit 2026-08 list it (朝日ビルB2)",
    "sources": {
@@ -180,7 +208,13 @@
      "https://tabelog.com/matome/3251/"
     ],
     "en": []
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "node/6126262385"
   },
   "f-shinshin-deitos": {
    "area": "hakata",
@@ -205,6 +239,11 @@
      "https://tabelog.com/matome/14751/"
     ],
     "en": []
+   },
+   "city_score": {
+    "t": 0,
+    "j": 2,
+    "e": 0
    }
   },
   "f-amu": {
@@ -219,7 +258,7 @@
     "e": 2
    },
    "must": true,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "bring-you guide updated 2026-07; Mapple updated 2025-01",
    "sources": {
@@ -237,7 +276,13 @@
      "https://hotels.com/go/japan/jp-best-places-shopping-fukuoka",
      "https://www.cathaypacific.com/cx/en_MY/inspiration/shopping/shopping-in-fukuoka.html"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 3
+   },
+   "coord_osm": "node/6837241587"
   },
   "f-hankyu": {
    "area": "hakata",
@@ -250,8 +295,8 @@
     "j": 2,
     "e": 0
    },
-   "must": false,
-   "coord_src": "unverified",
+   "must": true,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "bring-you 2026-07; JAL ontrip 2025-03 names items sold at 博多阪急",
    "sources": {
@@ -265,7 +310,13 @@
      "https://www.jal.co.jp/ja-jp/ontrip/kyushu/17632981.html"
     ],
     "en": []
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 1,
+    "e": 2
+   },
+   "coord_osm": "node/5809137353"
   },
   "f-kitte": {
    "area": "hakata",
@@ -278,8 +329,8 @@
     "j": 2,
     "e": 1
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "bring-you 2026-07; Mapple 2025-01",
    "sources": {
@@ -295,7 +346,13 @@
     "en": [
      "https://theculturetrip.com/asia/japan/fukuoka/articles/a-guide-to-shopping-in-fukuoka"
     ]
-   }
+   },
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "coord_osm": "way/683271777"
   },
   "f-ming": {
    "area": "hakata",
@@ -321,6 +378,11 @@
      "https://www.jal.co.jp/ja-jp/ontrip/kyushu/17632981.html"
     ],
     "en": []
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
    }
   },
   "f-deitos": {
@@ -348,6 +410,11 @@
      "https://www.jal.co.jp/ja-jp/ontrip/kyushu/17632981.html"
     ],
     "en": []
+   },
+   "city_score": {
+    "t": 0,
+    "j": 2,
+    "e": 1
    }
   },
   "f-tochoji": {
@@ -361,7 +428,7 @@
     "j": 2,
     "e": 2
    },
-   "must": true,
+   "must": false,
    "coord_src": "osm-mapcarta",
    "status": "open",
    "status_note": "NEWT 2026-02 and GLT updated 2026-12 recommend it",
@@ -378,6 +445,11 @@
      "https://www.fukuoka-now.com/en/temple-trek/",
      "https://www.frommers.com/destinations/fukuoka/attractions/overview"
     ]
+   },
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 0
    }
   },
   "f-sumiyoshi": {
@@ -391,7 +463,7 @@
     "j": 2,
     "e": 1
    },
-   "must": true,
+   "must": false,
    "coord_src": "osm-mapcarta",
    "status": "open",
    "status_note": "NEWT 2026-02, GLT 2026-12",
@@ -407,6 +479,11 @@
     "en": [
      "https://www.fukuoka-now.com/en/temple-trek/"
     ]
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
    }
   },
   "f-rakusuien": {
@@ -420,7 +497,7 @@
     "j": 2,
     "e": 1
    },
-   "must": true,
+   "must": false,
    "coord_src": "osm-nominatim",
    "status": "open",
    "status_note": "NEWT 2026-02, GLT 2026-12",
@@ -435,6 +512,11 @@
     "en": [
      "https://www.fukuoka-now.com/en/temple-trek/"
     ]
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
    }
   },
   "f-tsubame": {
@@ -461,6 +543,11 @@
      "https://rurubu.jp/andmore/article/18903"
     ],
     "en": []
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 1
    }
   },
   "f-jotenji": {
@@ -476,8 +563,8 @@
    },
    "must": false,
    "coord_src": "osm-nominatim",
-   "status": "unsure",
-   "status_note": "historic temple (certainly extant) but no 2025-26 page read; existing coord 33.5946,130.4143 looked ~200 m off (too close to 東長寺), new value is an estimate",
+   "status": "open",
+   "status_note": "https://www.city.fukuoka.lg.jp/soki/kikaku/shisei/chougi/reiwa7nendo/documents/251010_hakatakyuusigai-light2025.pdf Fukuoka City press release: 承天寺 is a venue of 博多旧市街ライトアップウォーク 2025 (Oct 31-Nov 3 2025); jeepe.jp article 2026-11 also covers the 2026 light-up",
    "sources": {
     "tw": [],
     "jp": [
@@ -486,6 +573,11 @@
     "en": [
      "https://www.fukuoka-now.com/en/temple-trek/"
     ]
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
    }
   },
   "f-shofukuji": {
@@ -501,8 +593,8 @@
    },
    "must": false,
    "coord_src": "osm-mapcarta",
-   "status": "unsure",
-   "status_note": "historic temple; no 2025-26 page read this round",
+   "status": "open",
+   "status_note": "https://www.city.fukuoka.lg.jp/shisei/kouhou-hodo/hodo-happyo/2026/documents/260930syoufukujityakai.pdf Hakata Ward press release 2026-09-30: 聖福寺茶会 held at the temple on 2026-10-17",
    "sources": {
     "tw": [],
     "jp": [
@@ -511,6 +603,11 @@
     "en": [
      "https://www.fukuoka-now.com/en/temple-trek/"
     ]
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
    }
   },
   "f-yatai-nakasu": {
@@ -543,6 +640,11 @@
      "https://www.mstravelsolo.com/best-fukuoka-food/",
      "https://www.nationalgeographic.com/travel/article/how-to-spend-two-days-in-fukuoka-japan"
     ]
+   },
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
    }
   },
   "f-ichiran": {
@@ -571,6 +673,11 @@
      "https://www.willflyforfood.net/fukuoka-food-guide/",
      "https://www.mstravelsolo.com/best-fukuoka-food/"
     ]
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 3
    }
   },
   "f-nagano": {
@@ -586,8 +693,8 @@
    },
    "must": false,
    "coord_src": "osm-nominatim",
-   "status": "unsure",
-   "status_note": "listed in Mapple directory; no dated 2025-26 article confirmed",
+   "status": "open",
+   "status_note": "https://tabelog.com/fukuoka/A4001/A400102/40000010/ Tabelog: 対馬小路1-6, 12:00-22:00 Mon-Sat, reviews of visits Oct and Dec 2026 (queue ~20)",
    "sources": {
     "tw": [
      "https://today.line.me/tw/v2/article/6W9pYN"
@@ -598,6 +705,11 @@
     "en": [
      "https://www.mstravelsolo.com/best-fukuoka-food/"
     ]
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
    }
   },
   "f-torida": {
@@ -626,6 +738,11 @@
     "en": [
      "https://www.mstravelsolo.com/best-fukuoka-food/"
     ]
+   },
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 1
    }
   },
   "f-yoshizuka": {
@@ -652,6 +769,11 @@
      "https://retty.me/theme/200245809/"
     ],
     "en": []
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
    }
   },
   "f-mentaiju": {
@@ -665,8 +787,8 @@
     "j": 1,
     "e": 1
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "gofunit 2026-08 and Funliday 2025-02 list it; 西中洲6-15",
    "sources": {
@@ -680,7 +802,13 @@
     "en": [
      "https://www.mstravelsolo.com/best-fukuoka-food/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 1,
+    "e": 1
+   },
+   "coord_osm": "node/10269601809"
   },
   "f-shuhide": {
    "area": "nakasu",
@@ -694,7 +822,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Mapple Kawabata article updated 2025-01 lists it",
    "sources": {
@@ -706,7 +834,13 @@
      "https://www.mapple.net/article/7374/"
     ],
     "en": []
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/5008585124"
   },
   "f-karonouron": {
    "area": "nakasu",
@@ -720,9 +854,9 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
-   "status": "unsure",
-   "status_note": "Mapple directory lists it; no dated 2025-26 confirmation",
+   "coord_src": "osm-website",
+   "status": "open",
+   "status_note": "https://tabelog.com/en/fukuoka/A4001/A400102/40000027 Tabelog: 上川端町2-1, 百名店2024, reviews of visits Oct-Nov 2026",
    "sources": {
     "tw": [],
     "jp": [
@@ -732,7 +866,13 @@
     "en": [
      "https://www.cathaypacific.com/cx/en_AU/inspiration/dining/where-to-eat-fukuoka.html"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "coord_osm": "node/4293172289"
   },
   "f-akachokobe": {
    "area": "nakasu",
@@ -747,8 +887,8 @@
    },
    "must": false,
    "coord_src": "unverified",
-   "status": "unsure",
-   "status_note": "address not re-checked; coordinates are an estimate near Nakasu-Kawabata",
+   "status": "open",
+   "status_note": "https://tabelog.com/en/fukuoka/A4001/A400101/40019190/dtlrvwlst Tabelog: 冷泉町7-10 (for the coord fix), reviews of visits Sep-Dec 2026",
    "sources": {
     "tw": [
      "https://today.line.me/tw/v3/article/JPg8e6X"
@@ -759,6 +899,11 @@
     "en": [
      "https://www.mstravelsolo.com/best-fukuoka-food/"
     ]
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
    }
   },
   "f-canal": {
@@ -773,7 +918,7 @@
     "e": 2
    },
    "must": true,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "NEWT 2026-02, Jalan 2024-06",
    "sources": {
@@ -792,7 +937,13 @@
      "https://www.cathaypacific.com/cx/en_MY/inspiration/shopping/shopping-in-fukuoka.html",
      "https://www.frommers.com/destinations/fukuoka/attractions/overview"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   },
+   "coord_osm": "way/751001483"
   },
   "f-kawabata": {
    "area": "nakasu",
@@ -806,7 +957,7 @@
     "e": 2
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "NEWT 2026-02; NatGeo 2025-01",
    "sources": {
@@ -823,7 +974,13 @@
      "https://www.cathaypacific.com/cx/en_MY/inspiration/shopping/shopping-in-fukuoka.html",
      "https://www.frommers.com/destinations/fukuoka/attractions/overview"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 3
+   },
+   "coord_osm": "node/5001667124"
   },
   "f-suzukake": {
    "area": "nakasu",
@@ -837,7 +994,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Mapple article updated 2025-01; Funliday 2025-02",
    "sources": {
@@ -850,7 +1007,13 @@
      "https://www.mapple.net/region/a0701010106/spot/"
     ],
     "en": []
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/6411369785"
   },
   "f-kushidajinja": {
    "area": "nakasu",
@@ -864,7 +1027,7 @@
     "e": 2
    },
    "must": true,
-   "coord_src": "unverified",
+   "coord_src": "wikipedia",
    "status": "open",
    "status_note": "NEWT 2026-02, GLT 2026-12",
    "sources": {
@@ -885,7 +1048,13 @@
      "https://www.nationalgeographic.com/travel/article/how-to-spend-two-days-in-fukuoka-japan",
      "https://www.fukuoka-now.com/en/temple-trek/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 2
+   },
+   "coord_osm": ""
   },
   "f-machiya": {
    "area": "nakasu",
@@ -898,8 +1067,8 @@
     "j": 2,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "NEWT 2026-02, GLT 2026-12",
    "sources": {
@@ -915,7 +1084,13 @@
      "https://www.frommers.com/destinations/fukuoka/attractions/overview",
      "https://www.nationalgeographic.com/travel/article/how-to-spend-two-days-in-fukuoka-japan"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "node/4293172389"
   },
   "f-asianart": {
    "area": "nakasu",
@@ -929,7 +1104,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "wikipedia",
    "status": "open",
    "status_note": "NEWT 2026-02 and Jalan 2024-06 list it",
    "sources": {
@@ -943,7 +1118,13 @@
     "en": [
      "https://www.frommers.com/destinations/fukuoka/attractions/overview"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": ""
   },
   "f-shinshin-tenjin": {
    "area": "tenjin",
@@ -956,8 +1137,8 @@
     "j": 1,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "2026 UpToGo/TableJourney/WillFlyForFood list it as current",
    "sources": {
@@ -974,7 +1155,13 @@
      "https://tablejourney.com/neighborhood/fukuoka/tenjin/",
      "https://www.willflyforfood.net/fukuoka-food-guide/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "coord_osm": "node/5404681621"
   },
   "f-kanetora": {
    "area": "tenjin",
@@ -988,7 +1175,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "UpToGo 2026-07 and Mapple 2026 listings",
    "sources": {
@@ -1001,7 +1188,13 @@
      "https://www.mapple.net/region/a0701010101_g03000000/spot/"
     ],
     "en": []
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/13703225487"
   },
   "f-setchan": {
    "area": "tenjin",
@@ -1015,7 +1208,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "UpToGo 2026-07; Tabelog matome updated 2025-01",
    "sources": {
@@ -1026,7 +1219,13 @@
      "https://tabelog.com/matome/25690/"
     ],
     "en": []
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "node/5504585421"
   },
   "f-rakutenchi-tenjin": {
    "area": "tenjin",
@@ -1053,6 +1252,11 @@
     "en": [
      "https://www.willflyforfood.net/fukuoka-food-guide/"
     ]
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
    }
   },
   "f-hyotan-sushi": {
@@ -1067,7 +1271,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Listed by UpToGo 2026 and Mapple 2026 (Solaria Stage B2)",
    "sources": {
@@ -1081,7 +1285,13 @@
      "https://www.mapple.net/region/a0701010101_g03000000/spot/"
     ],
     "en": []
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/5742276921"
   },
   "f-yoshida-taicha": {
    "area": "tenjin",
@@ -1108,6 +1318,11 @@
      "https://www.walkerplus.com/article/1269025/"
     ],
     "en": []
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
    }
   },
   "f-yatai-tenjin": {
@@ -1121,7 +1336,7 @@
     "j": 1,
     "e": 1
    },
-   "must": false,
+   "must": true,
    "coord_src": "unverified",
    "status": "open",
    "status_note": "Yatai listed in 2026 Funliday, Mapple, TableJourney",
@@ -1139,6 +1354,11 @@
      "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
      "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
     ]
+   },
+   "city_score": {
+    "t": 3,
+    "j": 1,
+    "e": 1
    }
   },
   "f-chikagai": {
@@ -1153,7 +1373,7 @@
     "e": 2
    },
    "must": true,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "All 2025–26 panels list it",
    "sources": {
@@ -1173,7 +1393,13 @@
      "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
      "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 0,
+    "e": 3
+   },
+   "coord_osm": "way/843356420"
   },
   "f-iwataya": {
    "area": "tenjin",
@@ -1186,8 +1412,8 @@
     "j": 2,
     "e": 1
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Listed in 2025–26 NEWT/UpToGo/BringYou",
    "sources": {
@@ -1204,7 +1430,13 @@
      "https://yokanavi.com/en/feature/45175",
      "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
     ]
-   }
+   },
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "way/207839945"
   },
   "f-daimaru": {
    "area": "tenjin",
@@ -1217,8 +1449,8 @@
     "j": 2,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Listed in 2025–26 NEWT/UpToGo/BringYou",
    "sources": {
@@ -1234,7 +1466,13 @@
      "https://www.japan.travel/en/spot/2172",
      "https://yokanavi.com/en/feature/45175"
     ]
-   }
+   },
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "node/1107258930"
   },
   "f-mitsukoshi": {
    "area": "tenjin",
@@ -1247,8 +1485,8 @@
     "j": 2,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Open during phased remodel (spring 2026–autumn 2027, Fashionsnap)",
    "sources": {
@@ -1264,7 +1502,13 @@
      "https://www.japan.travel/en/spot/2172",
      "https://yokanavi.com/en/feature/45175"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": "node/1107261280"
   },
   "f-solaria": {
    "area": "tenjin",
@@ -1277,8 +1521,8 @@
     "j": 1,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "NEWT 2025-07, GLT 2026-06 list it",
    "sources": {
@@ -1295,7 +1539,13 @@
      "https://yokanavi.com/en/feature/45175",
      "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "coord_osm": "way/207839944"
   },
   "f-mina": {
    "area": "tenjin",
@@ -1308,8 +1558,8 @@
     "j": 2,
     "e": 1
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "NEWT 2025-07, UpToGo 2026-07",
    "sources": {
@@ -1325,7 +1575,13 @@
     "en": [
      "https://yokanavi.com/en/feature/45175"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "way/261667489"
   },
   "f-onebldg": {
    "area": "tenjin",
@@ -1339,7 +1595,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Opened 2025-04; NEWT/GLT 2025–26",
    "sources": {
@@ -1352,7 +1608,13 @@
      "https://www.gltjp.com/ja/article/item/20187/"
     ],
     "en": []
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "way/178497725"
   },
   "f-daimyo": {
    "area": "tenjin",
@@ -1366,7 +1628,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "District; NEWT 2025-07, JNTO page",
    "sources": {
@@ -1379,7 +1641,13 @@
     "en": [
      "https://www.japan.travel/en/spot/2172"
     ]
-   }
+   },
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/6857530786"
   },
   "f-kego": {
    "area": "tenjin",
@@ -1392,8 +1660,8 @@
     "j": 2,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Jalan 2026-01, UpToGo 2026-12",
    "sources": {
@@ -1410,7 +1678,13 @@
      "https://yokanavi.com/en/route/29208",
      "https://www.japan.travel/en/spot/2172"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": "way/370418282"
   },
   "f-suikyo": {
    "area": "tenjin",
@@ -1423,7 +1697,7 @@
     "j": 2,
     "e": 1
    },
-   "must": true,
+   "must": false,
    "coord_src": "wikipedia",
    "status": "open",
    "status_note": "Jalan 2026-01, UpToGo 2026-12",
@@ -1439,6 +1713,11 @@
     "en": [
      "https://yokanavi.com/en/route/29208"
     ]
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
    }
   },
   "f-acros": {
@@ -1452,8 +1731,8 @@
     "j": 2,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Jalan 2026-01, aumo 2026-11",
    "sources": {
@@ -1471,7 +1750,13 @@
      "https://www.japan.travel/en/spot/2172",
      "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 2
+   },
+   "coord_osm": "node/4941749196"
   },
   "f-tenjin-chuopark": {
    "area": "tenjin",
@@ -1484,8 +1769,8 @@
     "j": 2,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Jalan 2026-01, GLT 2026-06",
    "sources": {
@@ -1502,7 +1787,13 @@
      "https://yokanavi.com/en/route/29208",
      "https://www.japan.travel/en/spot/2172"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "way/219831912"
   },
   "f-akarenga": {
    "area": "tenjin",
@@ -1515,8 +1806,8 @@
     "j": 2,
     "e": 1
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Jalan 2026-01, UpToGo 2026-12",
    "sources": {
@@ -1531,7 +1822,13 @@
     "en": [
      "https://yokanavi.com/en/route/29208"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "way/314743807"
   },
   "f-nagahamaya": {
    "area": "ohori",
@@ -1545,7 +1842,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "official-address",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Tabelog: 長浜2-5-25, 6:00–翌1:45；All About 2026-06 review",
    "sources": {
@@ -1557,7 +1854,13 @@
     "en": [
      "https://www.willflyforfood.net/fukuoka-food-guide/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": "node/5424645313"
   },
   "f-yatai-nagahama": {
    "area": "ohori",
@@ -1570,8 +1873,8 @@
     "j": 0,
     "e": 1
    },
-   "must": false,
-   "coord_src": "unverified",
+   "must": true,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Funliday 2026, WillFlyForFood 2026-12 list it",
    "sources": {
@@ -1584,7 +1887,13 @@
      "https://www.willflyforfood.net/fukuoka-food-guide/",
      "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
     ]
-   }
+   },
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "coord_osm": "node/4619782091"
   },
   "f-yamanaka-akasaka": {
    "area": "ohori",
@@ -1598,7 +1907,7 @@
     "e": 2
    },
    "must": false,
-   "coord_src": "official-address",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "赤坂1-9-1 サニー赤坂2F；WillFlyForFood 2026-12, TableJourney 2026",
    "sources": {
@@ -1610,7 +1919,13 @@
      "https://www.willflyforfood.net/fukuoka-food-guide/",
      "https://tablejourney.com/neighborhood/fukuoka/akasaka/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": "node/6077836085"
   },
   "f-starbucks-ohori": {
    "area": "ohori",
@@ -1624,7 +1939,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Klook/NewsLens 2024; WillFlyForFood things-to-do",
    "sources": {
@@ -1636,7 +1951,13 @@
     "en": [
      "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "node/7792790501"
   },
   "f-bimi": {
    "area": "ohori",
@@ -1651,8 +1972,8 @@
    },
    "must": false,
    "coord_src": "official-address",
-   "status": "unsure",
-   "status_note": "赤坂2-6-27（護國神社對面）；sources 2019–2020, no 2025–26 article read",
+   "status": "open",
+   "status_note": "https://tabelog.com/fukuoka/A4001/A400105/40000004/ Tabelog: 赤坂2-6-27, Wed-Sun 12:00-18:00, reviews of visits Jun and Oct 2026",
    "sources": {
     "tw": [],
     "jp": [
@@ -1661,6 +1982,11 @@
     "en": [
      "https://www.fukuoka-now.com/en/coffee-bimi/"
     ]
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
    }
   },
   "f-markis": {
@@ -1675,7 +2001,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Funliday 2026 itinerary lists it",
    "sources": {
@@ -1686,7 +2012,13 @@
     "en": [
      "https://el.hotels.com/see/go/japan/jp-best-places-shopping-fukuoka"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "coord_osm": "node/7211180690"
   },
   "f-ohoripark": {
    "area": "ohori",
@@ -1700,7 +2032,7 @@
     "e": 2
    },
    "must": true,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "All 2025–26 panels list it",
    "sources": {
@@ -1719,7 +2051,13 @@
      "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
      "https://japan-guide.com/e/e4805.html"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   },
+   "coord_osm": "node/8484186712"
   },
   "f-castle": {
    "area": "ohori",
@@ -1733,7 +2071,7 @@
     "e": 1
    },
    "must": true,
-   "coord_src": "unverified",
+   "coord_src": "wikipedia",
    "status": "open",
    "status_note": "Jalan 2026-01, GLT 2026-12",
    "sources": {
@@ -1750,7 +2088,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4801.html"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 2
+   },
+   "coord_osm": ""
   },
   "f-art": {
    "area": "ohori",
@@ -1764,7 +2108,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Jalan 2026-01; japan-guide 2025-01",
    "sources": {
@@ -1780,7 +2124,13 @@
      "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
      "https://japan-guide.com/e/e4805.html"
     ]
-   }
+   },
+   "city_score": {
+    "t": 2,
+    "j": 3,
+    "e": 1
+   },
+   "coord_osm": "relation/14988554"
   },
   "f-ohori-garden": {
    "area": "ohori",
@@ -1794,7 +2144,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "japan-guide 2025-01 (250日圓), Mapple 2026",
    "sources": {
@@ -1808,7 +2158,13 @@
      "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
      "https://japan-guide.com/e/e4805.html"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_osm": "way/493428782"
   },
   "f-nishikoen": {
    "area": "ohori",
@@ -1822,7 +2178,7 @@
     "e": 0
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Mapple 2026 listing",
    "sources": {
@@ -1833,7 +2189,13 @@
     "en": [
      "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_osm": "way/549372082"
   },
   "f-tower": {
    "area": "ohori",
@@ -1846,8 +2208,8 @@
     "j": 1,
     "e": 2
    },
-   "must": true,
-   "coord_src": "unverified",
+   "must": false,
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Jalan 2026-01, aumo 2026-11",
    "sources": {
@@ -1866,7 +2228,13 @@
      "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/",
      "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 2
+   },
+   "coord_osm": "way/772670439"
   },
   "f-momochi-beach": {
    "area": "ohori",
@@ -1880,7 +2248,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "Funliday 2026; aumo 2026-11",
    "sources": {
@@ -1893,7 +2261,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4801.html"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 3,
+    "e": 1
+   },
+   "coord_osm": "way/224085938"
   },
   "f-dome": {
    "area": "ohori",
@@ -1907,7 +2281,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "wikipedia",
    "status": "open",
    "status_note": "Funliday 2026; japan-guide",
    "sources": {
@@ -1919,7 +2293,13 @@
     "en": [
      "https://www.japan-guide.com/e/e4801.html"
     ]
-   }
+   },
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_osm": ""
   },
   "f-bossezo": {
    "area": "ohori",
@@ -1933,7 +2313,7 @@
     "e": 1
    },
    "must": false,
-   "coord_src": "unverified",
+   "coord_src": "osm-website",
    "status": "open",
    "status_note": "2026 events listed (Walkerplus/gofukuoka); aumo item is PR",
    "sources": {
@@ -1946,7 +2326,13 @@
     "en": [
      "https://www.willflyforfood.net/best-things-to-do-in-fukuoka/"
     ]
-   }
+   },
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 1
+   },
+   "coord_osm": "way/1066686486"
   }
  },
  "panels": {
@@ -2266,5 +2652,58 @@
    "id": "元祖ラーメン長浜家",
    "reason": "只有日本來源；與元祖長浜屋不同店"
   }
- ]
+ ],
+ "city_panels": {
+  "food": {
+   "t": [
+    "https://www.bring-you.info/?p=348232",
+    "https://www.gltjp.com/zh-hant/article/item/20912",
+    "https://gofunit.com/%E7%A6%8F%E5%B2%A1%E7%BE%8E%E9%A3%9F/"
+   ],
+   "j": [
+    "https://tabelog.com/matome/25690/",
+    "https://aumo.jp/articles/18076",
+    "https://matcha-jp.com/jp/23223"
+   ],
+   "e": [
+    "https://www.willflyforfood.net/fukuoka-food-guide/",
+    "https://www.mstravelsolo.com/best-fukuoka-food/",
+    "https://www.cathaypacific.com/cx/en_GB/inspiration/dining/where-to-eat-fukuoka.html"
+   ]
+  },
+  "shop": {
+   "t": [
+    "https://www.bring-you.info/?p=350396",
+    "https://uptogo.com.tw/旅遊/博多購物/",
+    "https://gogojp.tw/fukuoka-shopping5/"
+   ],
+   "j": [
+    "https://www.jalan.net/kankou/400000/g2_W4/",
+    "https://www.nap-camp.com/mag/91972",
+    "https://www.mapple.net/region/a0701010100_g04010100/spot/"
+   ],
+   "e": [
+    "https://theculturetrip.com/asia/japan/fukuoka/articles/a-guide-to-shopping-in-fukuoka",
+    "https://www.gltjp.com/en/article/item/20614/",
+    "https://hotels.com/go/japan/fukuoka-shopping"
+   ]
+  },
+  "sight": {
+   "t": [
+    "https://www.bring-you.info/?p=43795",
+    "https://gofunit.com/%e7%a6%8f%e5%b2%a1%e6%99%af%e9%bb%9e/",
+    "https://vivianguide.tw/fukuoka-attractions/"
+   ],
+   "j": [
+    "https://aumo.jp/articles/52208",
+    "https://skywardplus.jal.co.jp/plus_one/other/sightseeing_fukuoka/",
+    "https://allabout.co.jp/gm/gc/514296/"
+   ],
+   "e": [
+    "https://www.lonelyplanet.com/japan/kyushu/fukuoka/attractions",
+    "https://www.japan-guide.com/e/e2161.html",
+    "https://www.tokyoweekender.com/travel/travel-guides/best-things-to-do-in-fukuoka/"
+   ]
+  }
+ }
 }

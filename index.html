@@ -154,9 +154,9 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
-const VERSION='v2026.12.25-17';
+const VERSION='v2026.12.25-18';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
-const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tje'?['三方都推','var(--purple)']:g==='tj'?['台日都推','#0b7a45']:g.includes('t')?['台灣人最愛','var(--red)']:g.includes('j')?['在地人推','var(--blue)']:'';
+const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
 // ---- index (all cities) ----
 const P={};
@@ -242,7 +242,7 @@ function stationOpts(sel){
 function renderPick(){
  const a=areaOf(S.area);
  $('areaTitle').textContent=CITY.n+' · '+a.n;
- $('recNote').hidden=!CITY.checked;if(CITY.checked)$('recNote').innerHTML='名單依台灣、日本在地、英文圈的網路推薦挑選，至少兩邊都推才收。標籤：<span class="tag" style="background:#b35c00">必去</span>三邊都推，且各邊熱門清單幾乎都有點名 <span class="tag" style="background:var(--purple)">三方都推</span>三邊都推 <span class="tag" style="background:#0b7a45">台日都推</span>台灣和日本推 <span class="tag" style="background:var(--red)">台灣人最愛</span>台灣和英文圈推 <span class="tag" style="background:var(--blue)">在地人推</span>日本和英文圈推。查證日期 '+CITY.checked+'，營業時間以 Google 地圖為準。';
+ $('recNote').hidden=!CITY.checked;if(CITY.checked)$('recNote').innerHTML='名單依台灣、日本在地、英文圈的網路推薦挑選，至少兩邊都推才收。<span class="tag" style="background:#b35c00">必去</span>每區每類在全市熱門清單最常被點名的 1–2 個 <span class="tag" style="background:var(--red)">台灣人最愛</span>台灣和日本推、英文圈少提 <span class="tag" style="background:#0b7a45">國際旅客推</span>台灣和英文圈推、日本人少提 <span class="tag" style="background:var(--blue)">在地人推</span>日本和英文圈推、台灣人少提。沒標籤的是三邊都推的一般推薦。查證日期 '+CITY.checked+'，營業時間以 Google 地圖為準。';
  if(!a.st.find(s=>s[0]==S.st))S.st=a.st[0][0];
  $('stSel').innerHTML=a.st.map(s=>'<option value="'+s[0]+'"'+(s[0]==S.st?' selected':'')+'>'+s[1]+'</option>').join('');
  $('sortSel').value=S.sort;
@@ -253,7 +253,7 @@ function renderPick(){
  let ps=a.pl.map(x=>P[x[0]]).filter(p=>S.cat=='all'||p.t==S.cat);
  ps.forEach(p=>p.m=dist(o,p.ll));
  ps.sort(S.sort=='near'?(x,y)=>x.m-y.m:(x,y)=>x.t.localeCompare(y.t)||x.m-y.m);
- $('list').innerHTML=ps.map(p=>{const on=S.items.includes(p.id);return '<li class="place"><span class="dot" style="background:'+C[p.t].c+'"></span><div class="t"><b>'+esc(p.n)+'</b><small>'+(p.g?'<span class="tag" style="background:'+REC(p.g,p.mu)[1]+'">'+REC(p.g,p.mu)[0]+'</span><span class="rsrc">'+RECSRC(p.g)+'</span> · ':'')+esc(p.j)+' · '+esc(p.d)+'</small><small>離'+esc(P[S.st].n.replace(/（.*）/,''))+' '+fmt(p.m)+'，'+how(p.m)+' · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">營業時間與位置</a></small></div><button data-add="'+p.id+'" class="'+(on?'on':'')+'" aria-label="'+(on?'移除 ':'加入 ')+esc(p.n)+'">'+(on?'✓':'＋')+'</button></li>'}).join('');
+ $('list').innerHTML=ps.map(p=>{const on=S.items.includes(p.id);return '<li class="place"><span class="dot" style="background:'+C[p.t].c+'"></span><div class="t"><b>'+esc(p.n)+'</b><small>'+(p.g?(REC(p.g,p.mu)?'<span class="tag" style="background:'+REC(p.g,p.mu)[1]+'">'+REC(p.g,p.mu)[0]+'</span>':'')+'<span class="rsrc">'+RECSRC(p.g)+'</span> · ':'')+esc(p.j)+' · '+esc(p.d)+'</small><small>離'+esc(P[S.st].n.replace(/（.*）/,''))+' '+fmt(p.m)+'，'+how(p.m)+' · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">營業時間與位置</a></small></div><button data-add="'+p.id+'" class="'+(on?'on':'')+'" aria-label="'+(on?'移除 ':'加入 ')+esc(p.n)+'">'+(on?'✓':'＋')+'</button></li>'}).join('');
  hook();
 }
 function renderPlan(){
