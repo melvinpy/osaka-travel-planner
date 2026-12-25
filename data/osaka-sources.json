@@ -13,7 +13,7 @@
    "ja": "阪急三番街",
    "type": "food",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "Listed in funliday 2026/09 and MATCHA 2026; tabelog shop tags 2026",
    "sources": {
@@ -32,7 +32,7 @@
    "ja": "天神橋筋商店街",
    "type": "food",
    "groups": "te",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "MATCHA 2026 guide; Inside Osaka 2026/11",
    "sources": {
@@ -119,7 +119,7 @@
    "ja": "喫茶マヅラ",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "Time Out Umeda guide 2025/04 recommends it; funliday updated 2025/02",
    "sources": {
@@ -179,7 +179,7 @@
    "ja": "ルクア大阪",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09 shopping guide lists it",
    "sources": {
@@ -200,7 +200,7 @@
    "ja": "大丸梅田店",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09 notes Pokémon Center 13F",
    "sources": {
@@ -222,7 +222,7 @@
    "ja": "阪急うめだ本店",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09; Inside Osaka updated 2026/11",
    "sources": {
@@ -245,7 +245,7 @@
    "ja": "阪神梅田本店",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09 (Loft reopened 2025/05); Time Out 2025/01",
    "sources": {
@@ -267,7 +267,7 @@
    "ja": "グランフロント大阪",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09; japan-guide",
    "sources": {
@@ -290,7 +290,7 @@
    "ja": "グラングリーン大阪",
    "type": "shop",
    "groups": "te",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "Opened 2024/09 (park) and 2025/03 (south bldg) per funliday 2026/09; full completion 2027 per japan-guide",
    "sources": {
@@ -309,7 +309,7 @@
    "ja": "ヨドバシ梅田",
    "type": "shop",
    "groups": "te",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09 (LINKS UMEDA); Inside Osaka 2026/11",
    "sources": {
@@ -328,7 +328,7 @@
    "ja": "HEP FIVE",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09 (TAMLO food area opened 2023)",
    "sources": {
@@ -419,7 +419,7 @@
    "ja": "露天神社（お初天神）",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "Time Out 2025/03 gives daily hours",
    "sources": {
@@ -484,7 +484,7 @@
    "ja": "黒門市場",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026-09 update lists current shops and hours; some shops close Sun/Mon",
    "sources": {
@@ -528,7 +528,7 @@
    "ja": "自由軒 難波本店",
    "type": "food",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "rurubu 2026-05 and LINE TODAY 2025-12 list it as current",
    "sources": {
@@ -590,7 +590,7 @@
    "ja": "たこ焼 道頓堀赤鬼",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "Time Out takoyaki list dated 2026-01; bring-you 2026-10",
    "sources": {
@@ -634,7 +634,7 @@
    "ja": "心斎橋筋商店街",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026-09, aumo 2026-07",
    "sources": {
@@ -681,7 +681,7 @@
    "ja": "ドン・キホーテ道頓堀店",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "unsure",
    "status_note": "store open; Ebisu Tower ferris wheel hours were cut to 16-22 in 2023 and could not confirm 2026 hours",
    "sources": {
@@ -702,7 +702,7 @@
    "ja": "でんでんタウン",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "district; funliday 2026-09",
    "sources": {
@@ -747,7 +747,7 @@
    "ja": "髙島屋大阪店",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "aumo 2026-07, Walkerplus 2026-10",
    "sources": {
@@ -770,7 +770,7 @@
    "ja": "大丸心斎橋店",
    "type": "shop",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "bring-you updated 2025-06; MATCHA rewrite 2025-06",
    "sources": {
@@ -789,7 +789,7 @@
    "ja": "心斎橋PARCO",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "Time Out 2025-04 recommends its Neon Restaurant Street; jp via Mapple listing 心斎橋ネオン食堂街 (in PARCO)",
    "sources": {
@@ -833,7 +833,7 @@
    "ja": "法善寺横丁",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "Time Out 2026-04, aumo 2026-07",
    "sources": {
@@ -878,7 +878,7 @@
    "ja": "とんぼりリバークルーズ",
    "type": "sight",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "osaka-info.jp booking page lists current hours and fares (no suspension notice)",
    "sources": {
@@ -918,7 +918,7 @@
    "ja": "浮世小路",
    "type": "sight",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "listed on funliday 2026-09 and jalan ranking; no closure found",
    "sources": {
@@ -936,7 +936,7 @@
    "ja": "八重勝",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "Listed in funliday (updated 2026-09), mapple (updated 2026-08), insideosaka (modified 2026-08); coords approximated from address 恵美須東3-4-13",
    "sources": {
@@ -984,7 +984,7 @@
    "ja": "串かつ てんぐ",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "In funliday (updated 2026-09) and mapple (updated 2026-08) lists; coords approximated (next to Yaekatsu in Jan-jan Yokocho)",
    "sources": {
@@ -1006,7 +1006,7 @@
    "ja": "ジャンジャン横丁",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "Shopping street; in bring-you (updated 2026-11), JOC (2025) and OCTB 2026 area map",
    "sources": {
@@ -1087,7 +1087,7 @@
    "ja": "天王寺ミオ",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "japan-guide 2026-10 gives current hours 10:30-20:30; kept existing coords",
    "sources": {
@@ -1108,7 +1108,7 @@
    "ja": "あべのキューズモール",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "japan-guide 2026-10 lists hours 10:00-21:00; kept existing coords",
    "sources": {
@@ -1221,7 +1221,7 @@
    "ja": "てんしば",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "bring-you 2026-11 and nap-camp 2026-10 (PANZA てんしば i:na); kept existing coords",
    "sources": {
@@ -1243,7 +1243,7 @@
    "ja": "大阪市立美術館",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "Renovation closure ended; reopened March 2025 (search results: fashion-press, bijutsutecho; fetch of fashion-press refused). Time Out Aug 2025 recommends it with Keitakuen garden",
    "sources": {
@@ -1283,7 +1283,7 @@
    "ja": "エキマルシェ新大阪",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09 update; Inside Osaka 2026/08",
    "sources": {
@@ -1304,7 +1304,7 @@
    "ja": "アルデ新大阪",
    "type": "food",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "funliday 2026/09 gives hours 11:00-22:00; Inside Osaka 2026/08",
    "sources": {
@@ -1382,7 +1382,7 @@
    "ja": "ジョー・テラス・オオサカ",
    "type": "food",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "Tabelog matome 2025-05 lists current tenants; rurubu 2025-10",
    "sources": {
@@ -1401,7 +1401,7 @@
    "ja": "ミライザ大阪城",
    "type": "food",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "osaka-info.jp lists hours 9:00-22:00 (rooftop terrace closes Dec-Feb); Tabelog matome 2025-05",
    "sources": {
@@ -1439,7 +1439,7 @@
    "ja": "大阪城天守閣",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "japan-guide updated 2026-02 lists hours 9:00-18:00, closed Dec 28-Jan 1",
    "sources": {
@@ -1460,7 +1460,7 @@
    "ja": "大阪城西の丸庭園",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "japan-guide (2026-02) gives 2026 hours incl. sakura-season night opening; closed Mondays",
    "sources": {
@@ -1607,7 +1607,7 @@
    "ja": "ユニバーサル・シティウォーク大阪",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "2026 articles (tw 2026-07, en 2026-10)",
    "sources": {
@@ -1628,7 +1628,7 @@
    "ja": "天保山マーケットプレース",
    "type": "shop",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "open; note its food hall なにわ食いしんぼ横丁 is closed for renovation 2026-09-29 to late Mar 2027 (japan-guide)",
    "sources": {
@@ -1649,7 +1649,7 @@
    "ja": "ATC アジア太平洋トレードセンター",
    "type": "shop",
    "groups": "te",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "funliday 2025-02 and japan-guide 2026-09 list it as operating",
    "sources": {
@@ -1688,7 +1688,7 @@
    "ja": "海遊館",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "japan-guide 2026-09: open, closes on a few irregular days",
    "sources": {
@@ -1709,7 +1709,7 @@
    "ja": "天保山大観覧車",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "site-previous",
    "status": "open",
    "status_note": "bring-you 2026-06 gives current hours; japan-guide 2026-09 lists it",
    "sources": {

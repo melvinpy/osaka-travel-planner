@@ -149,12 +149,12 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <footer style="max-width:1240px;margin:0 auto;padding:0 16px 32px" class="note">版本 <span id="ver"></span> · 地圖 © OpenStreetMap contributors</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="cities.js?v=14"></script>
+<script src="cities.js?v=15"></script>
 <script src="config.js?v=10"></script>
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
-const VERSION='v2026.12.25-14';
+const VERSION='v2026.12.25-15';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=g=>!g?'':g.includes('t')&&g.includes('j')?['兩邊都推','var(--purple)']:g.includes('t')?['台灣人最愛','var(--red)']:g.includes('j')?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -207,6 +207,7 @@ function drawMap(fit){
  Object.values(P).forEach(p=>{
   if(p.city!=G.city)return;
   const inA=p.a==S.area,on=S.items.includes(p.id),isSt=p.t=='station';
+  if(p.old&&!on)return;
   if(!inA&&!isSt&&!on)return;
   if(!inA&&isSt&&p.a!='air'&&z<14&&!on)return;
   const mk=L.circleMarker(p.ll,{radius:isSt?(p.id==S.st?9:6):7,color:'#fff',weight:2,fillColor:C[p.t].h,fillOpacity:inA||p.a=='air'?1:.5}).addTo(layer);
