@@ -275,7 +275,7 @@ try{if(typeof L=='undefined')throw 0;
 
 function fitArea(){if(!map)return;const a=AREAS.find(x=>x.id==S.area);const pts=a.st.map(s=>[s[3],s[4]]).concat(a.pl.map(s=>[s[4],s[5]]));try{map.stop();map.invalidateSize(false);map.fitBounds(pts,{padding:[30,30],maxZoom:16,animate:false})}catch(e){}}
 function drawMap(fit){
- if(!map)return;if(fit)fitArea();try{layer.eachLayer(l=>l.unbindTooltip());layer.clearLayers();
+ if(!map)return;if(fit)fitArea();try{layer.eachLayer(l=>l.unbindTooltip());layer.clearLayers();map.getPane('tooltipPane').innerHTML='';
  const a=AREAS.find(x=>x.id==S.area),z=map.getZoom();
  Object.values(P).forEach(p=>{
   const inA=p.a==S.area,on=S.items.includes(p.id),isSt=p.t=='station';
