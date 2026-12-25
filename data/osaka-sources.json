@@ -548,7 +548,7 @@
    "ja": "551蓬莱 本店",
    "type": "food",
    "groups": "tj",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "JAL ontrip updated 2025-01; yam updated 2026-01 (en Time Out names 551 only chain-wide, not counted)",
    "sources": {
@@ -897,7 +897,7 @@
    "ja": "くいだおれ太郎（中座くいだおれビル）",
    "type": "sight",
    "groups": "tje",
-   "coord_src": "unverified",
+   "coord_src": "osm",
    "status": "open",
    "status_note": "Time Out 2026-04 recommends Ichibirian at Nakaza Kuidaore Building",
    "sources": {
