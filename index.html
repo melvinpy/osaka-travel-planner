@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>大阪旅遊規劃</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="大阪行程">
+<meta name="theme-color" content="#e6261f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#eef1f5);--mute:light-dark(#5b6470,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--orange:#f08300;--map:light-dark(#f7f8fa,#121820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:clamp(30px,7vw,46px);font-weight:800}
+h2{font-size:22px;font-weight:800;margin-bottom:10px}
+button,select,a.btn{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select{font-size:16px;width:100%}
+a{color:var(--blue)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+header{padding:calc(18px + env(safe-area-inset-top)) 16px 10px;max-width:1240px;margin:0 auto;display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+header p{margin:4px 0 0;color:var(--mute)}
+.rail{height:8px;background:linear-gradient(90deg,var(--red) 0 25%,var(--orange) 25% 50%,var(--green) 50% 75%,var(--blue) 75%)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+.chips button{flex:none;border-radius:999px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#mapwrap{position:sticky;top:12px;align-self:start}#map{height:calc(100vh - 140px)!important}}
+#map{height:46vh;min-height:300px;border-radius:14px;background:var(--map);border:1px solid var(--line)}
+.leaflet-container{background:var(--map);font:inherit}
+@media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:brightness(.7) invert(1) hue-rotate(180deg) contrast(.9)}}
+.lbl{background:none;border:0;box-shadow:none;color:var(--ink);font-size:12px;font-weight:600;padding:0;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
+.lbl:before{display:none}
+.num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 1px 4px #0005}
+.me{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 6px #0a5cff40}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.leaflet-popup-content{margin:10px 12px;font-size:14px}
+.maptools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.msg{font-size:14px;color:var(--mute);margin:6px 0 0}
+section{border-top:4px solid var(--ink);padding-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{border-radius:999px;min-height:38px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+ul{list-style:none;margin:0;padding:0}
+.place{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{flex:none;width:12px;height:12px;border-radius:50%}
+.place .t{flex:1}
+.place b{display:block;font-weight:600}
+.place small{color:var(--mute);font-size:13px;display:block}
+.place button{flex:none;min-width:44px;padding:0 12px}
+.place button.on{background:var(--green);border-color:var(--green);color:#fff}
+.leg{margin:2px 0 2px 13px;padding:6px 0 6px 18px;border-left:3px dashed var(--line);font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.leg a{font-weight:600}
+.stop{display:flex;gap:10px;align-items:center;padding:8px 0}
+.stop .num{flex:none}
+.stop .t{flex:1}
+.stop .t b{font-weight:600}
+.stop .ctl{display:flex;gap:4px}
+.stop .ctl button{min-width:44px;padding:0;font-size:18px}
+.empty{background:var(--panel);border-radius:12px;padding:14px;color:var(--mute);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.air{background:var(--panel);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.air h3{font-size:17px;margin-bottom:6px}
+.air li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.air li:first-child{border-top:0}
+.air li b{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;color:#fff;margin-right:6px;vertical-align:1px}
+.note{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="rail"></div>
+<header>
+  <div><h1>大阪行程規劃</h1><p>選區域和車站，把想去的地方排成一天的路線。</p></div>
+  <p class="note" id="saveNote">行程會自動存在這支手機</p>
+</header>
+<nav class="chips" id="areas" aria-label="區域"></nav>
+<main>
+  <div id="mapwrap">
+    <div id="map" role="region" aria-label="大阪地圖"></div>
+    <div class="maptools">
+      <button id="locBtn">顯示我的位置</button>
+      <button id="fitBtn">看整條行程</button>
+      <a class="btn" id="gmMe" href="https://www.google.com/maps/@?api=1&map_action=map" target="_blank" rel="noopener">在 Google 地圖看我在哪</a>
+    </div>
+    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
+  </div>
+  <div>
+    <section id="pick">
+      <h2 id="areaTitle">梅田・大阪站</h2>
+      <div class="row">
+        <div><label for="stSel">你在哪個車站附近</label><select id="stSel"></select></div>
+        <div><label for="sortSel">排序</label><select id="sortSel"><option value="near">離車站近到遠</option><option value="type">依類型</option></select></div>
+      </div>
+      <div class="seg" id="cats"></div>
+      <ul id="list"></ul>
+    </section>
+    <section id="plan" style="margin-top:22px">
+      <h2>我的行程</h2>
+      <div class="row">
+        <div><label for="startSel">起點</label><select id="startSel"></select></div>
+        <div style="display:flex;align-items:end"><button id="optBtn" style="width:100%">依距離自動排順序</button></div>
+      </div>
+      <div id="itin"></div>
+      <div class="acts">
+        <button id="clearBtn">清空行程</button>
+        <button id="undoBtn" hidden>復原</button>
+      </div>
+      <p class="note">距離是兩點直線距離，實際路程通常多 20–40%。每一段按「Google 地圖」會開啟電車路線、時刻和轉乘。</p>
+    </section>
+    <section id="airport" style="margin-top:22px">
+      <h2>從機場進市區</h2>
+      <div id="airList"></div>
+      <p class="note">班次、車資和營運時間會變動，出發前請到各交通公司網站確認。資料整理自關西機場與伊丹機場官方交通頁面。</p>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
+// [id, 中文名, 日文/英文名, type, lat, lng, 一句說明]
+const AREAS=[
+ {id:'kita',n:'梅田・大阪站',c:[34.7035,135.4975],st:[
+  ['s-osaka','JR 大阪站','大阪駅',34.7025,135.4959,'JR 各線、關空特急 HARUKA'],
+  ['s-umeda','梅田站（御堂筋線）','梅田駅',34.7052,135.4983,'地下鐵御堂筋線'],
+  ['s-hk-umeda','大阪梅田站（阪急）','大阪梅田駅 阪急',34.7055,135.4987,'往京都、神戶'],
+  ['s-higashi','東梅田站','東梅田駅',34.7006,135.4999,'地下鐵谷町線'],
+  ['s-nishi','西梅田站','西梅田駅',34.6997,135.4953,'地下鐵四橋線'],
+  ['s-tenma','天滿站','天満駅',34.7046,135.5121,'JR 環狀線']],
+  pl:[
+  ['p-lucua','LUCUA osaka','ルクア大阪','shop',34.7037,135.4955,'JR 大阪站北側直通，流行服飾'],
+  ['p-daimaru-u','大丸梅田店','大丸梅田店','shop',34.7018,135.4970,'JR 大阪站南側直通百貨'],
+  ['p-hankyu','阪急百貨店梅田本店','阪急うめだ本店','shop',34.7034,135.4994,'精品、化妝品、地下美食街'],
+  ['p-hanshin','阪神百貨店梅田本店','阪神梅田本店','shop',34.7006,135.4984,'地下美食街很有名'],
+  ['p-gfo','GRAND FRONT OSAKA','グランフロント大阪','shop',34.7055,135.4945,'大型複合商場，餐廳多'],
+  ['p-ggo','GRAND GREEN OSAKA','グラングリーン大阪','shop',34.7070,135.4925,'梅北公園旁的新商場（2024–25 開幕）'],
+  ['p-yodo','Yodobashi 梅田','ヨドバシ梅田','shop',34.7046,135.4963,'電器、相機、LINKS UMEDA 商場'],
+  ['p-hep','HEP FIVE','HEP FIVE','shop',34.7041,135.5004,'年輕服飾，頂樓紅色摩天輪'],
+  ['p-sanban','阪急三番街','阪急三番街','food',34.7060,135.4985,'阪急車站下的餐廳街'],
+  ['p-sky','梅田藍天大廈','梅田スカイビル','sight',34.7053,135.4904,'空中庭園展望台看夜景'],
+  ['p-tenjin','天神橋筋商店街','天神橋筋商店街','food',34.7040,135.5112,'日本最長的商店街之一']]},
+ {id:'minami',n:'難波・心齋橋',c:[34.6690,135.5020],st:[
+  ['s-namba','難波站（御堂筋線）','なんば駅',34.6661,135.5011,'地下鐵御堂筋、千日前、四橋線'],
+  ['s-nankai','南海難波站','南海なんば駅',34.6626,135.5016,'南海 Rapi:t 往關西機場'],
+  ['s-kintetsu','大阪難波站（近鐵・阪神）','大阪難波駅',34.6680,135.4990,'往奈良、神戶三宮'],
+  ['s-shinsai','心齋橋站','心斎橋駅',34.6750,135.5007,'御堂筋線、長堀鶴見綠地線'],
+  ['s-nippon','日本橋站','日本橋駅',34.6669,135.5065,'近黑門市場'],
+  ['s-jrnamba','JR 難波站','JR難波駅',34.6680,135.4949,'JR 大和路線']],
+  pl:[
+  ['p-parks','難波 Parks','なんばパークス','shop',34.6617,135.5018,'南海難波站直通，屋頂花園'],
+  ['p-city','難波 City','なんばCITY','shop',34.6640,135.5016,'南海難波站下方商場'],
+  ['p-taka','高島屋大阪店','髙島屋大阪店','shop',34.6649,135.5012,'難波站上方百貨'],
+  ['p-daimaru-s','大丸心齋橋店','大丸心斎橋店','shop',34.6735,135.5010,'御堂筋旁的老牌百貨'],
+  ['p-parco','心齋橋 PARCO','心斎橋PARCO','shop',34.6741,135.5015,'潮流品牌、動漫周邊'],
+  ['p-suji','心齋橋筋商店街','心斎橋筋商店街','shop',34.6718,135.5016,'有頂棚的購物街，藥妝多'],
+  ['p-ame','美國村','アメリカ村','shop',34.6727,135.4985,'古著、街頭風小店'],
+  ['p-donki','唐吉訶德 道頓堀店','ドン・キホーテ道頓堀店','shop',34.6688,135.5028,'24 小時雜貨，有摩天輪'],
+  ['p-bic','Bic Camera 難波','ビックカメラなんば','shop',34.6672,135.5048,'電器、相機'],
+  ['p-dotonbori','道頓堀（固力果看板）','道頓堀','food',34.6687,135.5013,'大阪最熱鬧的美食街'],
+  ['p-hozenji','法善寺橫丁','法善寺横丁','sight',34.6676,135.5034,'石板小巷和長滿青苔的不動明王'],
+  ['p-kuromon','黑門市場','黒門市場','food',34.6652,135.5068,'海鮮、水果、小吃'],
+  ['p-denden','日本橋電器街','でんでんタウン','shop',34.6600,135.5060,'動漫、模型、電子零件']]},
+ {id:'tennoji',n:'天王寺・阿倍野',c:[34.6490,135.5110],st:[
+  ['s-tennoji','JR 天王寺站','天王寺駅',34.6466,135.5133,'JR、地下鐵，HARUKA 停靠'],
+  ['s-abeno','大阪阿部野橋站','大阪阿部野橋駅',34.6456,135.5139,'近鐵往吉野、奈良南部'],
+  ['s-dobutsu','動物園前站','動物園前駅',34.6505,135.5050,'近通天閣、新世界'],
+  ['s-imamiya','新今宮站','新今宮駅',34.6501,135.5013,'JR、南海換乘']],
+  pl:[
+  ['p-harukas','阿倍野 HARUKAS（近鐵百貨本店）','あべのハルカス','shop',34.6459,135.5135,'日本最高大樓之一，有展望台'],
+  ['p-mio','天王寺 MIO','天王寺ミオ','shop',34.6471,135.5136,'JR 天王寺站上方商場'],
+  ['p-qs','阿倍野 Q\'s Mall','あべのキューズモール','shop',34.6445,135.5112,'大型購物中心'],
+  ['p-tsutenkaku','通天閣・新世界','通天閣','sight',34.6525,135.5063,'串炸老街和地標鐵塔'],
+  ['p-shitennoji','四天王寺','四天王寺','sight',34.6540,135.5165,'日本最古老的官寺之一'],
+  ['p-zoo','天王寺動物園','天王寺動物園','sight',34.6510,135.5085,'市中心的動物園'],
+  ['p-teshiba','天王寺公園 天芝','てんしば','sight',34.6490,135.5118,'草地廣場和咖啡店'],
+  ['p-art','大阪市立美術館','大阪市立美術館','sight',34.6503,135.5108,'天王寺公園內']]},
+ {id:'shinosaka',n:'新大阪',c:[34.7320,135.5000],st:[
+  ['s-shinosaka','新大阪站','新大阪駅',34.7334,135.5002,'新幹線、HARUKA、御堂筋線'],
+  ['s-nishinaka','西中島南方站','西中島南方駅',34.7268,135.4993,'御堂筋線，旅館多']],
+  pl:[
+  ['p-ekimaru','EKI MARCHÉ 新大阪','エキマルシェ新大阪','food',34.7335,135.5006,'站內伴手禮、便當'],
+  ['p-arde','arde 新大阪','アルデ新大阪','food',34.7337,135.4998,'站內商店和餐廳']]},
+ {id:'castle',n:'大阪城・京橋',c:[34.6900,135.5260],st:[
+  ['s-jokoen','大阪城公園站','大阪城公園駅',34.6876,135.5345,'JR 環狀線'],
+  ['s-morinomiya','森之宮站','森ノ宮駅',34.6807,135.5338,'JR、中央線、長堀線'],
+  ['s-kyobashi','京橋站','京橋駅',34.6966,135.5340,'JR、京阪、長堀線'],
+  ['s-temma','天滿橋站','天満橋駅',34.6901,135.5155,'京阪、谷町線'],
+  ['s-tani4','谷町四丁目站','谷町四丁目駅',34.6823,135.5178,'谷町線、中央線']],
+  pl:[
+  ['p-castle','大阪城天守閣','大阪城天守閣','sight',34.6873,135.5262,'豐臣秀吉建的城，可登天守閣'],
+  ['p-jo','JO-TERRACE OSAKA','ジョー・テラス・オオサカ','food',34.6879,135.5333,'大阪城公園站旁的餐廳街'],
+  ['p-miraiza','MIRAIZA OSAKA-JO','ミライザ大阪城','food',34.6858,135.5258,'天守閣旁的復古建築餐廳'],
+  ['p-museum','大阪歷史博物館','大阪歴史博物館','sight',34.6826,135.5203,'可俯瞰大阪城'],
+  ['p-kmall','京阪 Mall','京阪モール','shop',34.6965,135.5333,'京橋站直通，有 MUJI、DAISO'],
+  ['p-kcity','京阪 City Mall','京阪シティモール','shop',34.6907,135.5150,'天滿橋站直通，有 UNIQLO、GU'],
+  ['p-aqua','水上巴士 Aqualiner（八軒家濱）','八軒家浜','sight',34.6903,135.5135,'繞大阪城一帶的遊船']]},
+ {id:'bay',n:'環球影城・灣區',c:[34.6550,135.4300],st:[
+  ['s-uc','環球城站','ユニバーサルシティ駅',34.6676,135.4357,'JR 夢咲線'],
+  ['s-osakako','大阪港站','大阪港駅',34.6638,135.4418,'地下鐵中央線'],
+  ['s-nishikujo','西九條站','西九条駅',34.6828,135.4664,'環狀線轉夢咲線']],
+  pl:[
+  ['p-usj','日本環球影城','ユニバーサル・スタジオ・ジャパン','sight',34.6654,135.4323,'主題樂園'],
+  ['p-ucw','Universal CityWalk','ユニバーサル・シティウォーク大阪','shop',34.6676,135.4344,'環球影城入口前的商店餐廳'],
+  ['p-tempo','天保山 Marketplace','天保山マーケットプレース','shop',34.6555,135.4302,'海遊館旁商場'],
+  ['p-kaiyukan','海遊館','海遊館','sight',34.6545,135.4289,'大型水族館，有鯨鯊'],
+  ['p-wheel','天保山大摩天輪','天保山大観覧車','sight',34.6566,135.4310,'看大阪灣'],
+  ['p-atc','ATC','ATC アジア太平洋トレードセンター','shop',34.6377,135.4166,'南港的商場和 outlet']]}
+];
+const AIR=[
+ {id:'kix',n:'關西國際機場 KIX',p:[34.4347,135.2440],gm:'関西国際空港',opt:[
+  ['rail','南海 Rapi:t 特急','到南海難波站，約 38 分鐘，全車指定席','s-nankai'],
+  ['rail','南海空港急行','到南海難波站，約 45 分鐘，不用另買特急券','s-nankai'],
+  ['rail','JR HARUKA 特急','直達天王寺約 35 分、大阪站和新大阪約 50 分','s-tennoji'],
+  ['bus','利木津巴士','到難波、大阪站（梅田）、上本町、天保山，約 50–60 分','s-osaka'],
+  ['car','計程車','到市區約 50–60 分，深夜有加成','']]},
+ {id:'itm',n:'大阪國際機場（伊丹）ITM',p:[34.7855,135.4382],gm:'大阪国際空港',opt:[
+  ['bus','利木津巴士 → 大阪站（梅田）','約 30 分','s-osaka'],
+  ['bus','利木津巴士 → 新大阪站','約 25 分','s-shinosaka'],
+  ['bus','利木津巴士 → 難波','約 30 分','s-namba'],
+  ['bus','利木津巴士 → 阿部野橋（天王寺）','約 30 分','s-abeno'],
+  ['bus','利木津巴士 → 環球影城','約 40 分','p-usj'],
+  ['rail','大阪單軌電車','坐到蛍池站轉阪急寶塚線往大阪梅田','s-hk-umeda']]}
+];
+const LINES=[
+ {n:'JR 環狀線',c:'#f08300',w:5,loop:1,p:[[34.7025,135.4959],[34.7046,135.5121],[34.7053,135.5216],[34.6966,135.5340],[34.6876,135.5345],[34.6807,135.5338],[34.6718,135.5338],[34.6655,135.5300],[34.6578,135.5245],[34.6483,135.5230],[34.6466,135.5133],[34.6501,135.5013],[34.6532,135.4925],[34.6597,135.4855],[34.6688,135.4794],[34.6690,135.4617],[34.6828,135.4664],[34.6927,135.4752],[34.6970,135.4867]]},
+ {n:'御堂筋線',c:'#e6261f',w:5,p:[[34.7334,135.5002],[34.7268,135.4993],[34.7095,135.4972],[34.7052,135.4983],[34.6927,135.5014],[34.6825,135.4987],[34.6750,135.5007],[34.6661,135.5011],[34.6593,135.4978],[34.6505,135.5050],[34.6466,135.5133]]},
+ {n:'中央線',c:'#00a05a',w:4,p:[[34.6638,135.4418],[34.6690,135.4617],[34.6820,135.4880],[34.6825,135.4987],[34.6823,135.5178],[34.6807,135.5338]]},
+ {n:'JR 夢咲線',c:'#0a5cff',w:4,p:[[34.6828,135.4664],[34.6700,135.4450],[34.6676,135.4357]]},
+ {n:'往關西機場',c:'#ffb400',w:4,dash:1,p:[[34.6466,135.5133],[34.6000,135.4900],[34.4347,135.2440]]},
+ {n:'往伊丹機場',c:'#ffb400',w:4,dash:1,p:[[34.7025,135.4959],[34.7855,135.4382]]}
+];
+
+// ---- index ----
+const P={};
+AREAS.forEach(a=>{a.st.forEach(s=>P[s[0]]={id:s[0],n:s[1],j:s[2],t:'station',ll:[s[3],s[4]],d:s[5],a:a.id});a.pl.forEach(s=>P[s[0]]={id:s[0],n:s[1],j:s[2],t:s[3],ll:[s[4],s[5]],d:s[6],a:a.id})});
+AIR.forEach(x=>P['air-'+x.id]={id:'air-'+x.id,n:x.n,j:x.gm,t:'station',ll:x.p,d:'機場',a:'air'});
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
+const how=m=>m<1100?'步行約 '+Math.max(1,Math.round(m*1.3/80))+' 分':'建議搭車';
+const gmDir=(o,d,mode)=>'https://www.google.com/maps/dir/?api=1'+(o?'&origin='+o.join(','):'')+'&destination='+d.join(',')+'&travelmode='+(mode||'transit');
+const gmPlace=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.j+' 大阪');
+
+// ---- state ----
+let S={area:'kita',st:'s-osaka',cat:'all',sort:'near',start:'s-osaka',items:[],at:0};
+let undo=null,me=null,booted=false,localAt=0;
+try{const l=JSON.parse(localStorage.getItem('osaka-plan')||'null');if(l&&Array.isArray(l.items)){S=Object.assign(S,l);localAt=l.at||0}}catch(e){}
+S.items=S.items.filter(i=>P[i]);if(!P[S.start])S.start='s-osaka';if(!AREAS.find(a=>a.id==S.area))S.area='kita';
+
+// ---- map ----
+let map=null,layer=null,route=null,meMk=null;
+try{if(typeof L=='undefined')throw 0;
+ map=L.map('map',{zoomControl:true,minZoom:9,maxZoom:19}).setView([34.69,135.50],13);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ LINES.forEach(l=>{const pts=l.loop?l.p.concat([l.p[0]]):l.p;L.polyline(pts,{color:l.c,weight:l.w,opacity:.55,dashArray:l.dash?'8 8':null,interactive:false}).addTo(map)});
+ layer=L.layerGroup().addTo(map);route=L.layerGroup().addTo(map);
+}catch(e){map=null;$('map').innerHTML='<p class="empty" style="margin:16px">地圖載入失敗，其他功能仍可使用。</p>'}
+
+function drawMap(fit){
+ if(!map)return;try{layer.clearLayers();
+ const a=AREAS.find(x=>x.id==S.area),z=map.getZoom();
+ Object.values(P).forEach(p=>{
+  const inA=p.a==S.area,on=S.items.includes(p.id),isSt=p.t=='station';
+  if(!inA&&!isSt&&!on)return;
+  if(!inA&&isSt&&p.a!='air'&&z<14&&!on)return;
+  const mk=L.circleMarker(p.ll,{radius:isSt?(p.id==S.st?9:6):7,color:'#fff',weight:2,fillColor:C[p.t].h,fillOpacity:inA||p.a=='air'?1:.5}).addTo(layer);
+  mk.bindPopup(()=>'<b>'+esc(p.n)+'</b><br><span style="opacity:.7">'+esc(p.j)+'</span><br>'+esc(p.d)+'<br><a href="#" data-add="'+p.id+'">'+(S.items.includes(p.id)?'從行程移除':'加入行程')+'</a> · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">Google 地圖</a>');
+  if(inA||p.a=='air')mk.bindTooltip(p.n.replace(/（.*）/,''),{permanent:inA&&(isSt||z>=15),direction:'right',offset:[6,0],className:'lbl'});
+ });
+ if(fit){const pts=a.st.map(s=>[s[3],s[4]]).concat(a.pl.map(s=>[s[4],s[5]]));map.fitBounds(pts,{padding:[30,30],maxZoom:16})}
+ }catch(e){}
+}
+function drawRoute(){
+ if(!map)return;route.clearLayers();
+ const pts=[P[S.start].ll].concat(S.items.map(i=>P[i].ll));
+ if(S.items.length)L.polyline(pts,{color:'#14171c',weight:3,dashArray:'2 7',opacity:.75,interactive:false}).addTo(route);
+ S.items.forEach((id,i)=>L.marker(P[id].ll,{icon:L.divIcon({className:'',html:'<div class="num">'+(i+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).on('click',()=>{S.area=P[id].a!='air'?P[id].a:S.area;render(1)}).addTo(route));
+}
+if(map){map.on('zoomend',()=>drawMap(0));map.on('popupopen',e=>{const a=e.popup.getElement().querySelector('[data-add]');a&&a.addEventListener('click',ev=>{ev.preventDefault();toggle(a.dataset.add);map.closePopup()})})}
+
+// ---- UI ----
+function renderAreas(){
+ $('areas').innerHTML=AREAS.map(a=>'<button data-a="'+a.id+'" aria-pressed="'+(a.id==S.area)+'">'+a.n+'</button>').join('')+'<button data-a="air" aria-pressed="false">機場交通</button>';
+}
+function stationOpts(sel){
+ return AREAS.map(a=>'<optgroup label="'+a.n+'">'+a.st.map(s=>'<option value="'+s[0]+'"'+(s[0]==sel?' selected':'')+'>'+s[1]+'</option>').join('')+'</optgroup>').join('')+'<optgroup label="機場">'+AIR.map(x=>'<option value="air-'+x.id+'"'+('air-'+x.id==sel?' selected':'')+'>'+x.n+'</option>').join('')+'</optgroup>';
+}
+function renderPick(){
+ const a=AREAS.find(x=>x.id==S.area);
+ $('areaTitle').textContent=a.n;
+ if(!a.st.find(s=>s[0]==S.st))S.st=a.st[0][0];
+ $('stSel').innerHTML=a.st.map(s=>'<option value="'+s[0]+'"'+(s[0]==S.st?' selected':'')+'>'+s[1]+'</option>').join('');
+ $('sortSel').value=S.sort;
+ const cats=['all'].concat(['shop','food','sight'].filter(c=>a.pl.some(p=>p[3]==c)));
+ if(!cats.includes(S.cat))S.cat='all';
+ $('cats').innerHTML=cats.map(c=>'<button data-c="'+c+'" aria-pressed="'+(c==S.cat)+'">'+(c=='all'?'全部':C[c].n)+'</button>').join('');
+ const o=P[S.st].ll;
+ let ps=a.pl.map(x=>P[x[0]]).filter(p=>S.cat=='all'||p.t==S.cat);
+ ps.forEach(p=>p.m=dist(o,p.ll));
+ ps.sort(S.sort=='near'?(x,y)=>x.m-y.m:(x,y)=>x.t.localeCompare(y.t)||x.m-y.m);
+ $('list').innerHTML=ps.map(p=>{const on=S.items.includes(p.id);return '<li class="place"><span class="dot" style="background:'+C[p.t].c+'"></span><div class="t"><b>'+esc(p.n)+'</b><small>'+esc(p.j)+' · '+esc(p.d)+'</small><small>離'+esc(P[S.st].n.replace(/（.*）/,''))+' '+fmt(p.m)+'，'+how(p.m)+' · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">營業時間與位置</a></small></div><button data-add="'+p.id+'" class="'+(on?'on':'')+'" aria-label="'+(on?'移除 ':'加入 ')+esc(p.n)+'">'+(on?'✓':'＋')+'</button></li>'}).join('');
+}
+function renderPlan(){
+ $('startSel').innerHTML=(me?'<option value="me"'+(S.start=='me'?' selected':'')+'>我目前的位置</option>':'')+stationOpts(S.start);
+ if(!S.items.length){$('itin').innerHTML='<p class="empty">還沒有行程。在上面的清單按「＋」把地方加進來，順序可以再調整。</p>';$('optBtn').disabled=true;return}
+ $('optBtn').disabled=S.items.length<2;
+ const st=S.start=='me'?{n:'我目前的位置',ll:me}:P[S.start];
+ let h='<div class="stop"><div class="num" style="background:var(--blue)">起</div><div class="t"><b>'+esc(st.n)+'</b></div></div>';
+ let prev=st,tot=0;
+ S.items.forEach((id,i)=>{
+  const p=P[id],m=dist(prev.ll,p.ll);tot+=m;
+  const fromMe=i==0&&S.start=='me';
+  h+='<div class="leg">'+fmt(m)+' · '+how(m)+' <a href="'+gmDir(fromMe?null:prev.ll,p.ll,m<900?'walking':'transit')+'" target="_blank" rel="noopener">Google 地圖'+(m<900?'步行':'電車')+'路線</a></div>';
+  h+='<div class="stop"><div class="num">'+(i+1)+'</div><div class="t"><b>'+esc(p.n)+'</b><br><small class="note">'+esc(AREAS.find(a=>a.id==p.a)?.n||'')+' · '+C[p.t].n+'</small></div><div class="ctl"><button data-up="'+i+'" aria-label="往前移"'+(i==0?' disabled':'')+'>↑</button><button data-dn="'+i+'" aria-label="往後移"'+(i==S.items.length-1?' disabled':'')+'>↓</button><button data-rm="'+i+'" aria-label="移除">×</button></div></div>';
+  prev=p;
+ });
+ h+='<p class="note" style="margin-top:8px">共 '+S.items.length+' 站，直線總距離約 '+fmt(tot)+'。</p>';
+ $('itin').innerHTML=h;
+}
+function renderAir(){
+ const T={rail:['電車','var(--red)'],bus:['巴士','var(--green)'],car:['計程車','var(--mute)']};
+ $('airList').innerHTML=AIR.map(x=>'<div class="air"><h3>'+x.n+'</h3><ul>'+x.opt.map(o=>'<li><span class="tag" style="background:'+T[o[0]][1]+'">'+T[o[0]][0]+'</span><b>'+o[1]+'</b><br><span class="note">'+o[2]+'</span>'+(o[3]?' · <a href="'+gmDir(x.p,P[o[3]].ll,'transit')+'" target="_blank" rel="noopener">查路線</a>':'')+'</li>').join('')+'</ul><div class="acts"><button data-start="air-'+x.id+'">把這個機場設為行程起點</button></div></div>').join('');
+}
+function render(fit){renderAreas();renderPick();renderPlan();drawMap(fit);drawRoute();save()}
+
+function toggle(id){const i=S.items.indexOf(id);undo=S.items.slice();if(i<0)S.items.push(id);else S.items.splice(i,1);$('undoBtn').hidden=false;render(0)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a){if(b.dataset.a=='air'){$('airport').scrollIntoView({behavior:'smooth'});if(map)map.fitBounds([[34.43,135.24],[34.79,135.52]],{padding:[20,20]});return}S.area=b.dataset.a;S.st=AREAS.find(x=>x.id==S.area).st[0][0];render(1);return}
+ if(b.dataset.c){S.cat=b.dataset.c;renderPick();save();return}
+ if(b.dataset.add){toggle(b.dataset.add);return}
+ const mv=(i,j)=>{undo=S.items.slice();[S.items[i],S.items[j]]=[S.items[j],S.items[i]];$('undoBtn').hidden=false;render(0)};
+ if(b.dataset.up){mv(+b.dataset.up,+b.dataset.up-1);return}
+ if(b.dataset.dn){mv(+b.dataset.dn,+b.dataset.dn+1);return}
+ if(b.dataset.rm){undo=S.items.slice();S.items.splice(+b.dataset.rm,1);$('undoBtn').hidden=false;render(0);return}
+ if(b.dataset.start){S.start=b.dataset.start;render(0);$('plan').scrollIntoView({behavior:'smooth'});return}
+});
+$('stSel').onchange=e=>{S.st=e.target.value;renderPick();drawMap(0);if(map)map.panTo(P[S.st].ll);save()};
+$('sortSel').onchange=e=>{S.sort=e.target.value;renderPick();save()};
+$('startSel').onchange=e=>{S.start=e.target.value;render(0)};
+$('clearBtn').onclick=()=>{if(!S.items.length)return;undo=S.items.slice();S.items=[];$('undoBtn').hidden=false;render(0)};
+$('undoBtn').onclick=()=>{if(undo){S.items=undo;undo=null;$('undoBtn').hidden=true;render(0)}};
+$('optBtn').onclick=()=>{
+ undo=S.items.slice();let cur=S.start=='me'?me:P[S.start].ll,left=S.items.slice(),out=[];
+ while(left.length){left.sort((x,y)=>dist(cur,P[x].ll)-dist(cur,P[y].ll));const n=left.shift();out.push(n);cur=P[n].ll}
+ S.items=out;$('undoBtn').hidden=false;render(0);
+};
+$('fitBtn').onclick=()=>{if(!map)return;const pts=[S.start=='me'?me:P[S.start].ll].concat(S.items.map(i=>P[i].ll));if(pts.length>1)map.fitBounds(pts,{padding:[30,30]});else map.setView(pts[0],15)};
+$('locBtn').onclick=()=>{
+ const m=$('locMsg'),fail=e=>{m.textContent=e&&e.code==1?'定位被拒絕了。到 iPhone「設定 > 隱私權與安全性 > 定位服務 > Safari 網站」改成「使用 App 期間」，再按一次。':'暫時拿不到定位，請稍後再按一次，或在「起點」選附近的車站。'};
+ if(!navigator.geolocation){fail();return}
+ m.textContent='正在取得位置…';
+ try{navigator.geolocation.getCurrentPosition(pos=>{
+  me=[pos.coords.latitude,pos.coords.longitude];
+  const near=Object.values(P).filter(p=>p.t=='station'&&p.a!='air').sort((x,y)=>dist(me,x.ll)-dist(me,y.ll))[0];
+  const far=dist(me,near.ll);
+  m.textContent=far>30000?'已取得位置，但你目前不在大阪市區附近。':'你離'+near.n+'約 '+fmt(far)+'（'+how(far)+'）。起點已改成目前位置。';
+  if(far<=30000)S.start='me';
+  if(map){meMk&&meMk.remove();meMk=L.marker(me,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map);if(far<=30000)map.setView(me,15)}
+  render(0);
+ },fail,{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(e){fail()}
+};
+
+// ---- save (this phone only) ----
+function snapshot(){const o=Object.assign({},S);if(o.start=='me')o.start='s-osaka';return o}
+function save(){if(!booted)return;S.at=Date.now();try{localStorage.setItem('osaka-plan',JSON.stringify(snapshot()))}catch(e){}}
+renderAir();render(1);booted=true;
+}
+</script>
+</body>
+</html>
