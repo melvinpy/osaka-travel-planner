@@ -289,7 +289,7 @@ function drawMap(fit){
 }
 function drawRoute(){
  if(!map)return;route.clearLayers();
- const pts=[P[S.start].ll].concat(S.items.map(i=>P[i].ll));
+ const st=S.start=='me'&&me?me:(P[S.start]||P['s-osaka']).ll;const pts=[st].concat(S.items.map(i=>P[i].ll));
  if(S.items.length)L.polyline(pts,{color:'#14171c',weight:3,dashArray:'2 7',opacity:.75,interactive:false}).addTo(route);
  S.items.forEach((id,i)=>L.marker(P[id].ll,{icon:L.divIcon({className:'',html:'<div class="num">'+(i+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).on('click',()=>{S.area=P[id].a!='air'?P[id].a:S.area;render(1)}).addTo(route));
 }
