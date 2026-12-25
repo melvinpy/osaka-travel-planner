@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>2027 新年快樂</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#050611;overflow:hidden}
+body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.txt{position:fixed;left:0;right:0;text-align:center;transform:translateY(-50%);opacity:0;transition:opacity 1.4s ease;pointer-events:none;font-family:"PingFang TC","Noto Sans TC","Heiti TC",system-ui,sans-serif}
+#bye{color:#ffb27a;font-size:clamp(15px,4.2vw,22px);letter-spacing:.3em;text-indent:.3em;text-shadow:0 0 12px rgba(255,120,50,.7)}
+#cap{color:#ffe2a0;font-size:clamp(19px,5.4vw,30px);letter-spacing:.32em;text-indent:.32em;font-weight:500;text-shadow:0 0 12px rgba(255,200,90,.8),0 0 30px rgba(255,160,60,.35)}
+#hint{top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:none;color:rgba(205,215,240,.5);font-size:13px;letter-spacing:.12em}
+.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.txt{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="字元拼成的馬消失、羊出現的 2027 新年動畫"></canvas>
+<div id="bye" class="txt">再見，馬年</div>
+<div id="cap" class="txt">新年快樂・羊年吉祥</div>
+<div id="hint" class="txt">輕點畫面，再看一次</div>
+<script>
+{
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d', {alpha: false});
+const byeEl = document.getElementById('bye'), capEl = document.getElementById('cap'), hintEl = document.getElementById('hint');
+const FONT = 'Menlo,"SF Mono",Consolas,"DejaVu Sans Mono","Courier New",monospace';
+const DIGFONT = '900 100px "Helvetica Neue","Arial Black",Arial,sans-serif';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R = Math.random, TAU = Math.PI * 2;
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const pick = s => s[(R() * s.length) | 0];
+
+// timeline (seconds)
+const T = {bye: 2.6, d0: 4.6, byeOff: 5.2, a0: 6.6, done: 10.1, hny: 10.4, cap: 12.2, hint: 13.8};
+const DUST = '.:*+·\'';
+const SCR = 'ABCDEFGHKMNPRSTWXYZ#%&@*+';
+
+let W, H, dpr, SW, cx, cw, fs, lh, hfs, hnyY, bg, stars, ground, sprites, digBox, aniBox, aniC;
+let horse = [], goat = [], digits = [], hny = [], sparks = [], rockets = [], blooms = [], nextFw, t0, shown;
+
+// ---------- shapes (original silhouettes, drawn in a 100 x 80 box, facing left) ----------
+const TAG = {body: '#f00', mane: '#0f0', hoof: '#00f', horn: '#ff0', beard: '#0ff', eye: '#f0f'};
+const paint = (g, k) => { g.fillStyle = g.strokeStyle = TAG[k]; };
+const ell = (g, x, y, rx, ry, rot = 0) => { g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, TAU); g.fill(); };
+const poly = (g, p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fill(); };
+const line = (g, p, w) => { g.lineWidth = w; g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); };
+
+function drawHorse(g) {
+  g.lineCap = g.lineJoin = 'round';
+  paint(g, 'mane');
+  g.lineWidth = 6; g.beginPath(); g.moveTo(83, 30); g.bezierCurveTo(95, 31, 98, 48, 92, 67); g.stroke();
+  g.lineWidth = 3.5; g.beginPath(); g.moveTo(84, 31); g.bezierCurveTo(99, 37, 101, 53, 98, 63); g.stroke();
+  paint(g, 'body');
+  ell(g, 56, 40, 23, 11.5); ell(g, 36, 40, 9, 11); ell(g, 75, 38, 10, 11.5);
+  poly(g, [27, 43, 20, 20, 30, 9, 46, 30]);
+  poly(g, [31, 8, 26, 7, 14, 16, 6, 25, 4, 29, 8, 32, 14, 31, 22, 22, 28, 18]);
+  ell(g, 24, 15, 6, 5);
+  poly(g, [27, 8, 28.5, 0, 31.5, 7]); poly(g, [23.5, 8, 23.5, 1, 27.5, 7]);
+  line(g, [38, 46, 31, 57], 5.5); line(g, [31, 57, 35, 65], 4);
+  line(g, [44, 47, 42, 62], 5.5); line(g, [42, 62, 42, 74], 4);
+  line(g, [71, 44, 76, 58], 7); line(g, [76, 58, 72, 74], 4);
+  line(g, [79, 42, 84, 57], 7); line(g, [84, 57, 80, 73], 4);
+  paint(g, 'mane');
+  poly(g, [29, 5, 35, 4, 40, 13, 45, 20, 51, 28, 44, 31, 38, 22, 33, 14]);
+  poly(g, [25, 5, 29.5, 5, 21, 12]);
+  paint(g, 'hoof');
+  for (const [x, y] of [[35, 64], [42, 74], [72, 74], [80, 73]]) g.fillRect(x - 3, y, 6, 3.5);
+  paint(g, 'eye'); ell(g, 20.5, 13, 1.7, 1.7);
+}
+
+function drawGoat(g) {
+  g.lineCap = g.lineJoin = 'round';
+  paint(g, 'body');
+  ell(g, 55, 44, 24, 12.5); ell(g, 35, 45, 9, 11); ell(g, 75, 42, 9, 11);
+  poly(g, [29, 49, 23, 30, 31, 23, 45, 36]);
+  poly(g, [32, 24, 27, 21, 17, 26, 10, 32, 9, 35, 13, 37, 19, 36, 26, 32]);
+  ell(g, 27, 28, 5.5, 5);
+  ell(g, 35, 29, 6, 1.9, 0.4);
+  poly(g, [78, 34, 86, 24, 89, 27, 82, 39]);
+  line(g, [37, 52, 36, 64, 37, 75], 4.2);
+  line(g, [44, 54, 45, 65, 45, 75], 4.2);
+  line(g, [70, 50, 72, 63, 70, 75], 5);
+  line(g, [77, 48, 80, 62, 78, 75], 5);
+  paint(g, 'horn');
+  g.lineWidth = 5; g.beginPath(); g.moveTo(26, 24); g.bezierCurveTo(26, 8, 45, 3, 49, 15); g.stroke();
+  g.lineWidth = 3.4; g.beginPath(); g.moveTo(49, 15); g.quadraticCurveTo(51, 25, 43, 26); g.stroke();
+  paint(g, 'beard'); poly(g, [11, 36, 18, 36, 15.5, 49, 12, 48]);
+  paint(g, 'hoof');
+  for (const [x, y] of [[37, 75], [45, 75], [70, 75], [78, 75]]) g.fillRect(x - 2.7, y - 0.5, 5.4, 3);
+  paint(g, 'eye'); ell(g, 21, 27.5, 1.6, 1.6);
+}
+
+let DD = 60, DGAP = 12;
+function drawYear(str) {
+  return g => {
+    g.font = DIGFONT; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; paint(g, 'body');
+    for (let i = 0; i < 4; i++) g.fillText(str[i], i * (DD + DGAP) + DD / 2, 73);
+  };
+}
+
+const TAGS = [['body', 255, 0, 0], ['mane', 0, 255, 0], ['hoof', 0, 0, 255], ['horn', 255, 255, 0], ['beard', 0, 255, 255], ['eye', 255, 0, 255]];
+function decode(r, g, b) {
+  let best = 'body', bd = 1e9;
+  for (const t of TAGS) { const d = (r - t[1]) ** 2 + (g - t[2]) ** 2 + (b - t[3]) ** 2; if (d < bd) { bd = d; best = t[0]; } }
+  return best;
+}
+
+// rasterise a shape onto the character grid
+function sample(draw, dw, dh, box) {
+  const [bx, by, bw, bh] = box, s = Math.min(bw / dw, bh / dh);
+  const ox = bx + (bw - dw * s) / 2, oy = by + (bh - dh * s) / 2;
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(bw); c.height = Math.ceil(bh);
+  const g = c.getContext('2d');
+  g.translate(ox - bx, oy - by); g.scale(s, s); draw(g);
+  const d = g.getImageData(0, 0, c.width, c.height).data;
+  const cells = [], map = new Map();
+  const c0 = Math.floor((bx - cx) / cw), c1 = Math.ceil((bx + bw - cx) / cw);
+  const r0 = Math.floor(by / lh), r1 = Math.ceil((by + bh) / lh);
+  for (let r = r0; r <= r1; r++) for (let q = c0; q <= c1; q++) {
+    const px = Math.round(cx + q * cw - bx), py = Math.round((r + 0.5) * lh - by);
+    if (px < 0 || py < 0 || px >= c.width || py >= c.height) continue;
+    const i = (py * c.width + px) * 4;
+    if (d[i + 3] < 110) continue;
+    const cell = {q, r, tag: decode(d[i], d[i + 1], d[i + 2]), xn: (cx + q * cw - ox) / (dw * s), yn: ((r + 0.5) * lh - oy) / (dh * s)};
+    cells.push(cell); map.set(r * 4096 + q, cell);
+  }
+  for (const cell of cells) {
+    const k = cell.r * 4096 + cell.q;
+    cell.edge = !(map.has(k - 1) && map.has(k + 1) && map.has(k - 4096) && map.has(k + 4096));
+  }
+  return {cells, map, s, ox, oy};
+}
+
+function look(kind, cell) {
+  const {tag, edge, yn} = cell, light = (0.5 - yn) * 14;
+  let c, h, s, l;
+  if (kind === 'horse') {
+    if (tag === 'mane') { c = pick('~^/\\|)(*~'); h = 30 + R() * 16; s = 95; l = 52 + R() * 14; }
+    else if (tag === 'hoof') { c = pick('#=#'); h = 20; s = 25; l = 30; }
+    else if (tag === 'eye') { c = 'o'; h = 48; s = 100; l = 78; }
+    else if (edge) { c = pick('.:-~*+x'); h = 10 + R() * 18; s = 70; l = 30 + R() * 10; }
+    else { c = pick('MWN#%&@X$8BW'); h = 6 + R() * 20; s = 72 + R() * 20; l = 36 + R() * 16; }
+  } else if (kind === 'goat') {
+    if (tag === 'horn') { c = pick('@)(&%@'); h = 40 + R() * 6; s = 85; l = 54 + R() * 16; }
+    else if (tag === 'beard') { c = pick('|\\/;:|'); h = 40; s = 12; l = 84; }
+    else if (tag === 'hoof') { c = '#'; h = 30; s = 10; l = 42; }
+    else if (tag === 'eye') { c = 'o'; h = 225; s = 35; l = 16; }
+    else if (edge) { c = pick('.:o~-*'); h = 40 + R() * 10; s = 25; l = 60 + R() * 10; }
+    else { c = pick('o0O@&%8Q0o'); h = 36 + R() * 14; s = 22 + R() * 28; l = 72 + R() * 14; }
+  } else {
+    if (edge) { c = pick('+*.:'); h = 42; s = 80; l = 42 + R() * 10; }
+    else { c = pick('#@%&8$2027'); h = 40 + R() * 10; s = 92; l = 55 + R() * 15; }
+  }
+  return {c, h, s, l: l + light};
+}
+
+function mk(kind, cell, o) {
+  return Object.assign({
+    kind, gx: cx + cell.q * cw, gy: (cell.r + 0.5) * lh, xn: cell.xn,
+    ph: R() * TAU, sp: 1 + R() * 2.5, fl: 0, dc: pick(DUST), td: Infinity,
+    k: 0.6 + R() * 0.9, u: 0.4 + R() * 1.2, g: R() < 0.16, sw: 0
+  }, look(kind, cell), o);
+}
+
+function build() {
+  const hs = sample(drawHorse, 100, 80, aniBox), gs = sample(drawGoat, 100, 80, aniBox);
+  aniC = [aniBox[0] + aniBox[2] / 2, aniBox[1] + aniBox[3] / 2];
+  horse = hs.cells.map(c => mk('horse', c, {
+    sx: R() * W, sy: R() * H, sw: (R() - 0.5) * 80, ta: 0.2 + R() * 0.9, dur: 1.1 + R() * 0.4,
+    td: T.d0 + (1 - c.xn) * 1.6 + R() * 0.35
+  }));
+  goat = gs.cells.map(c => mk('goat', c, {
+    sx: W + 20 + R() * W * 0.45, sy: (c.r + 0.5) * lh + (R() - 0.5) * H * 0.55, sw: (R() - 0.5) * H * 0.22,
+    ta: T.a0 + clamp(c.xn) * 1.5 + R() * 0.5, dur: 1.3 + R() * 0.5
+  }));
+  // ground line under the animals
+  ground = [];
+  const gr = Math.round((hs.oy + 79.5 * hs.s) / lh - 0.5);
+  for (let q = Math.floor(-SW * 0.46 / cw); q <= SW * 0.46 / cw; q++) {
+    const f = 1 - Math.abs(q * cw) / (SW * 0.46);
+    if (R() < 0.75) ground.push({x: cx + q * cw, y: (gr + 0.5) * lh, c: pick('_.-_.'), a: 0.08 + 0.25 * f * R()});
+    if (R() < 0.3 * f) ground.push({x: cx + q * cw, y: (gr + 1.5) * lh, c: '.', a: 0.06 + 0.12 * f});
+  }
+  // year: 2026 -> 2027
+  const mc = document.createElement('canvas').getContext('2d');
+  mc.font = DIGFONT;
+  DD = Math.max(...'2067'.split('').map(d => mc.measureText(d).width)); DGAP = DD * 0.2;
+  const dw = DD * 4 + DGAP * 3;
+  const a = sample(drawYear('2026'), dw, 76, digBox), b = sample(drawYear('2027'), dw, 76, digBox);
+  digits = [];
+  for (const c of a.cells) {
+    const both = b.map.has(c.r * 4096 + c.q);
+    digits.push(mk('digit', c, {sx: R() * W, sy: R() * H * 0.6, sw: (R() - 0.5) * 60, ta: 0.3 + R() * 0.9, dur: 1.1 + R() * 0.4,
+      td: both ? Infinity : 4.9 + R() * 0.9}));
+  }
+  for (const c of b.cells) if (!a.map.has(c.r * 4096 + c.q)) {
+    digits.push(mk('digit', c, {sx: cx + (R() - 0.5) * W, sy: -20 - R() * H * 0.25, sw: (R() - 0.5) * 50, ta: 8.0 + R() * 0.8, dur: 1.2 + R() * 0.3}));
+  }
+  // HAPPY NEW YEAR
+  const str = 'HAPPY NEW YEAR', step = hfs * 0.7;
+  hny = [];
+  for (let i = 0; i < str.length; i++) if (str[i] !== ' ') hny.push({ch: str[i], x: cx + (i - (str.length - 1) / 2) * step, tr: T.hny + i * 0.07 + R() * 0.25, ph: R() * TAU});
+  sparks = []; rockets = []; blooms = []; nextFw = T.done;
+}
+
+function makeSprite(color) {
+  const s = document.createElement('canvas'), n = 64;
+  s.width = s.height = n;
+  const g = s.getContext('2d'), gr = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+  gr.addColorStop(0, color); gr.addColorStop(0.25, color.replace(/[\d.]+\)$/, '0.45)')); gr.addColorStop(1, color.replace(/[\d.]+\)$/, '0)'));
+  g.fillStyle = gr; g.fillRect(0, 0, n, n);
+  return s;
+}
+
+const HUES = [44, 6, 335, 195, 130, 280, 28];
+function layout() {
+  W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2.5);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  SW = Math.min(W, H * 0.58); cx = W / 2;
+  fs = SW / 64 / 0.6;
+  ctx.font = fs + 'px ' + FONT;
+  cw = ctx.measureText('W').width || fs * 0.6;
+  lh = fs * 1.12;
+  digBox = [cx - SW * 0.43, H * 0.065, SW * 0.86, H * 0.15];
+  aniBox = [cx - SW * 0.48, H * 0.245, SW * 0.96, H * 0.45];
+  hfs = Math.min(SW * 0.072, 34); hnyY = H * 0.755;
+  byeEl.style.top = hnyY + 'px'; capEl.style.top = (H * 0.825) + 'px';
+  bg = document.createElement('canvas');
+  bg.width = cv.width; bg.height = cv.height;
+  const b = bg.getContext('2d');
+  const gr = b.createLinearGradient(0, 0, 0, cv.height);
+  gr.addColorStop(0, '#03040c'); gr.addColorStop(0.55, '#0b1030'); gr.addColorStop(1, '#130b24');
+  b.fillStyle = gr; b.fillRect(0, 0, cv.width, cv.height);
+  const rg = b.createRadialGradient(cv.width / 2, cv.height * 0.47, 0, cv.width / 2, cv.height * 0.47, Math.max(cv.width, cv.height) * 0.55);
+  rg.addColorStop(0, 'rgba(40,46,100,.55)'); rg.addColorStop(1, 'rgba(40,46,100,0)');
+  b.fillStyle = rg; b.fillRect(0, 0, cv.width, cv.height);
+  const n = Math.min(220, Math.round(W * H / 2600));
+  stars = [];
+  for (let k = 0; k < n; k++) stars.push({x: R() * W, y: R() * H * 0.95, c: pick('..··+*.'), a: 0.2 + R() * 0.55, tw: 0.6 + R() * 2.4, ph: R() * TAU});
+  sprites = {
+    ember: makeSprite('rgba(255,120,40,1)'), gold: makeSprite('rgba(255,200,100,1)'), warm: makeSprite('rgba(255,238,205,1)'),
+    fire: makeSprite('rgba(255,90,40,1)')
+  };
+  for (const h of HUES) sprites['h' + h] = makeSprite('hsla(' + h + ',100%,62%,1)'.replace('hsla', 'hsla'));
+}
+
+const cache = new Map();
+function col(h, s, l, a) {
+  h = Math.round(((h % 360) + 360) % 360); s = Math.round(clamp(s, 0, 100) / 4) * 4; l = Math.round(clamp(l, 0, 100) / 2) * 2; a = Math.round(clamp(a) * 20) / 20;
+  const k = h * 1e9 + s * 1e6 + l * 1e3 + a * 20;
+  let v = cache.get(k);
+  if (!v) { v = 'hsla(' + h + ',' + s + '%,' + l + '%,' + a + ')'; cache.set(k, v); }
+  return v;
+}
+
+function shimmer(list, t, n) {
+  if (!list.length) return;
+  for (let i = 0; i < n; i++) {
+    const p = list[(R() * list.length) | 0];
+    if (t > p.ta + p.dur && t < p.td && p.c.length) {
+      if (R() < 0.5) p.fl = t + 0.4;
+      else if (p.kind === 'horse' && p.l < 60) p.c = pick('MWN#%&@X$8B');
+      else if (p.kind === 'goat' && p.l > 66 && p.s < 60) p.c = pick('o0O@&%8Q');
+    }
+  }
+}
+
+function burst(t, x, y, h, n) {
+  const sc = SW / 400;
+  for (let k = 0; k < n; k++) {
+    const an = TAU * k / n + R() * 0.25, sp = (45 + R() * 85) * sc;
+    sparks.push({x, y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, b: t, life: 1.2 + R() * 0.8, c: pick('*+*·.o'), h: h + (R() - 0.5) * 24});
+  }
+  blooms.push({x, y, b: t, h});
+}
+
+function frame(now) {
+  if (t0 === undefined) t0 = now;
+  let t = (now - t0) / 1000;
+  if (reduce) t = Math.max(t, T.hint + 0.5);
+  const items = [], glows = [];
+  const add = (x, y, c, k) => items.push(x, y, c, k);
+
+  shimmer(horse, t, 3); shimmer(goat, t, t > T.done ? 7 : 2); shimmer(digits, t, 2);
+
+  const doneF = t > T.done ? Math.exp(-(t - T.done) * 2.2) : 0;
+  const drawP = p => {
+    if (t < p.ta) return;
+    let x, y, a = 1, c = p.c, h = p.h, s = p.s, l = p.l;
+    const q = clamp((t - p.ta) / p.dur);
+    if (q < 1) {
+      const e = 1 - (1 - q) ** 3;
+      x = p.sx + (p.gx - p.sx) * e; y = p.sy + (p.gy - p.sy) * e + Math.sin(q * Math.PI) * p.sw; a = clamp(q * 2.5);
+      const f = 1 - clamp((q - 0.6) / 0.4);
+      h += (45 - h) * f; s += (60 - s) * f; l += (86 - l) * f;
+      if (q < 0.75) c = pick(DUST);
+      if (p.g && q > 0.8) glows.push('gold', x, y, 0.5 * (1 - q) / 0.2, 2.6);
+    } else {
+      x = p.gx; y = p.gy;
+      l += 5 * Math.sin(t * p.sp + p.ph);
+      if (t < p.fl) { const f = (p.fl - t) / 0.4; l += 28 * f; s -= 18 * f; }
+      if (p.kind !== 'horse') l += 24 * doneF;
+    }
+    if (t > p.td - 0.3) {
+      if (t < p.td) l += 24 * (1 - (p.td - t) / 0.3);
+      else {
+        const d = t - p.td;
+        x -= (d * 30 + d * d * 110) * p.k;
+        y -= d * d * 45 * p.u - Math.sin(d * 3 + p.ph) * 7 * d;
+        a *= 1 - d / 1.8;
+        if (a <= 0) return;
+        const f = clamp(d * 2);
+        h += (40 - h) * f; s += (100 - s) * f; l += (68 - l) * f;
+        if (d > 0.35) c = p.dc;
+        if (p.g && d < 1.4) glows.push('ember', x, y, 0.4 * a, 2.4);
+      }
+    }
+    add(x, y, c, col(h, s, l, a));
+  };
+  for (const p of digits) drawP(p);
+  for (const p of horse) drawP(p);
+  for (const p of goat) drawP(p);
+
+  // fireworks
+  if (!reduce && t > nextFw && t < 3600) {
+    if (nextFw === T.done) {
+      burst(t, aniC[0], aniC[1] - H * 0.04, 44, 46);
+      burst(t, W * 0.2, H * 0.12, pick(HUES), 34);
+      burst(t, W * 0.8, H * 0.16, pick(HUES), 34);
+    } else if (sparks.length < 650) {
+      rockets.push({x: W * (0.1 + R() * 0.8), y1: H * (0.04 + R() * 0.42), b: t, dur: 0.75 + R() * 0.35, h: pick(HUES)});
+    }
+    nextFw = t + 0.55 + R() * 0.8;
+  }
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i], q = clamp((t - r.b) / r.dur), e = 1 - (1 - q) ** 2, y = H + 10 + (r.y1 - H - 10) * e;
+    if (q >= 1) { burst(t, r.x, r.y1, r.h, 30 + ((R() * 14) | 0)); rockets.splice(i, 1); continue; }
+    add(r.x, y, '*', col(r.h, 70, 82, 1));
+    for (let j = 1; j < 4; j++) add(r.x, y + j * lh * 0.9, j < 2 ? '|' : '.', col(r.h, 60, 60, 0.6 / j));
+    glows.push('h' + r.h, r.x, y, 0.35, 2);
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i], d = t - p.b;
+    if (d > p.life) { sparks.splice(i, 1); continue; }
+    const dr = d * (1 - 0.32 * d), f = 1 - d / p.life, tw = f < 0.35 ? (Math.sin(t * 30 + p.vx) > 0 ? 1 : 0.35) : 1;
+    add(p.x + p.vx * dr, p.y + p.vy * dr + 26 * d * d * SW / 400, d > p.life * 0.6 ? '.' : p.c, col(p.h, 90, 58 + 30 * f, f ** 1.3 * tw));
+  }
+  for (let i = blooms.length - 1; i >= 0; i--) {
+    const b = blooms[i], d = t - b.b;
+    if (d > 0.7) { blooms.splice(i, 1); continue; }
+    glows.push(sprites['h' + b.h] ? 'h' + b.h : 'gold', b.x, b.y, 0.6 * (1 - d / 0.7), 12 + d * 10);
+  }
+
+  // HAPPY NEW YEAR
+  const hl = [];
+  for (const L of hny) {
+    if (t < L.tr - 0.6) continue;
+    if (t < L.tr) hl.push(L.x, pick(SCR), col(42, 60, 52, 0.55));
+    else {
+      const f = Math.exp(-(t - L.tr) * 3);
+      hl.push(L.x, L.ch, col(44, 92 - 30 * f, 64 + 28 * f + 4 * Math.sin(t * 2 + L.ph), 1));
+      glows.push('gold', L.x, hnyY, 0.2 + 0.5 * f, hfs / cw * 0.9);
+    }
+  }
+
+  // ---- paint ----
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(bg, 0, 0);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.font = fs + 'px ' + FONT;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  ctx.fillStyle = '#e6ecff';
+  for (const p of stars) {
+    ctx.globalAlpha = p.a * (0.55 + 0.45 * Math.sin(t * p.tw + p.ph));
+    ctx.fillText(p.c, p.x, p.y);
+  }
+  ctx.fillStyle = 'rgb(160,170,210)';
+  for (const p of ground) { ctx.globalAlpha = p.a; ctx.fillText(p.c, p.x, p.y); }
+  ctx.globalAlpha = 1;
+
+  ctx.globalCompositeOperation = 'lighter';
+  const hA = 0.14 * clamp((t - 1.2) / 1.2) * clamp(1 - (t - T.d0) / 2.6);
+  const gA = 0.13 * clamp((t - 8.6) / 1.6) * (0.9 + 0.1 * Math.sin(t * 1.6)) + 0.25 * doneF;
+  const halo = (name, a) => {
+    if (a <= 0.005) return;
+    for (const [dx, dy, sz] of [[-0.26, -0.12, 0.55], [0.05, 0.02, 0.8], [0.3, 0, 0.6]]) {
+      const z = sz * aniBox[2];
+      ctx.globalAlpha = a;
+      ctx.drawImage(sprites[name], aniC[0] + dx * aniBox[2] - z / 2, aniC[1] + dy * aniBox[3] - z / 2, z, z);
+    }
+  };
+  halo('fire', hA); halo('warm', gA);
+  for (let q = 0; q < glows.length; q += 5) {
+    const sp = sprites[glows[q]], sz = glows[q + 4] * cw * 2;
+    ctx.globalAlpha = clamp(glows[q + 3]);
+    ctx.drawImage(sp, glows[q + 1] - sz / 2, glows[q + 2] - sz / 2, sz, sz);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+
+  const order = [];
+  for (let q = 0; q < items.length; q += 4) order.push(q);
+  order.sort((a, b) => items[a + 3] < items[b + 3] ? -1 : items[a + 3] > items[b + 3] ? 1 : 0);
+  let last = '';
+  for (const q of order) {
+    const k = items[q + 3];
+    if (k !== last) { ctx.fillStyle = k; last = k; }
+    ctx.fillText(items[q + 2], items[q], items[q + 1]);
+  }
+
+  if (hl.length) {
+    ctx.font = 'bold ' + hfs + 'px ' + FONT;
+    for (let i = 0; i < hl.length; i += 3) { ctx.fillStyle = hl[i + 2]; ctx.fillText(hl[i + 1], hl[i], hnyY); }
+  }
+
+  if (!shown.bye && t > T.bye && t < T.byeOff) { byeEl.classList.add('show'); shown.bye = 1; }
+  if (!shown.byeOff && t > T.byeOff) { byeEl.classList.remove('show'); shown.byeOff = 1; }
+  if (!shown.cap && t > T.cap) { capEl.classList.add('show'); shown.cap = 1; }
+  if (!shown.hint && t > T.hint) { hintEl.classList.add('show'); shown.hint = 1; }
+  requestAnimationFrame(frame);
+}
+
+function restart() {
+  build();
+  t0 = undefined;
+  shown = {};
+  for (const el of [byeEl, capEl, hintEl]) el.classList.remove('show');
+}
+
+addEventListener('resize', () => { layout(); build(); });
+addEventListener('pointerdown', restart);
+addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') restart(); });
+layout();
+restart();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
