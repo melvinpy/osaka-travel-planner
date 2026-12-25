@@ -272,7 +272,7 @@ try{if(typeof L=='undefined')throw 0;
 }catch(e){map=null;$('map').innerHTML='<p class="empty" style="margin:16px">地圖載入失敗，其他功能仍可使用。</p>'}
 
 function drawMap(fit){
- if(!map)return;try{layer.clearLayers();
+ if(!map)return;try{layer.eachLayer(l=>l.unbindTooltip());layer.clearLayers();
  const a=AREAS.find(x=>x.id==S.area),z=map.getZoom();
  Object.values(P).forEach(p=>{
   const inA=p.a==S.area,on=S.items.includes(p.id),isSt=p.t=='station';
