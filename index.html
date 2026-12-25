@@ -93,9 +93,11 @@ ul{list-style:none;margin:0;padding:0}
     <div class="maptools">
       <button id="locBtn">顯示我的位置</button>
       <button id="fitBtn">看整條行程</button>
-      <a class="btn" id="gmMe" href="https://www.google.com/maps/@?api=1&map_action=map" target="_blank" rel="noopener">在 Google 地圖看我在哪</a>
+      <button id="seeMeBtn" hidden>看我現在在哪</button>
+      <button id="fakeBtn" hidden>假裝我在大阪（測試）</button>
+      <a class="btn" id="gmMe" href="https://www.google.com/maps/search/?api=1&query=%E9%A7%85" target="_blank" rel="noopener">用 Google 地圖找附近車站</a>
     </div>
-    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
+    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在大阪時可用「假裝我在大阪」試）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
   </div>
   <div>
     <section id="pick">
@@ -258,7 +260,7 @@ const gmPlace=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURICom
 
 // ---- state ----
 let S={area:'kita',st:'s-osaka',cat:'all',sort:'near',start:'s-osaka',items:[],at:0};
-let undo=null,me=null,booted=false,localAt=0;
+let undo=null,me=null,realMe=null,booted=false,localAt=0;
 try{const l=JSON.parse(localStorage.getItem('osaka-plan')||'null');if(l&&Array.isArray(l.items)){S=Object.assign(S,l);localAt=l.at||0}}catch(e){}
 S.items=S.items.filter(i=>P[i]);if(!P[S.start])S.start='s-osaka';if(!AREAS.find(a=>a.id==S.area))S.area='kita';
 
@@ -271,8 +273,9 @@ try{if(typeof L=='undefined')throw 0;
  layer=L.layerGroup().addTo(map);route=L.layerGroup().addTo(map);
 }catch(e){map=null;$('map').innerHTML='<p class="empty" style="margin:16px">地圖載入失敗，其他功能仍可使用。</p>'}
 
+function fitArea(){if(!map)return;const a=AREAS.find(x=>x.id==S.area);const pts=a.st.map(s=>[s[3],s[4]]).concat(a.pl.map(s=>[s[4],s[5]]));try{map.stop();map.invalidateSize(false);map.fitBounds(pts,{padding:[30,30],maxZoom:16,animate:false})}catch(e){}}
 function drawMap(fit){
- if(!map)return;try{layer.eachLayer(l=>l.unbindTooltip());layer.clearLayers();
+ if(!map)return;if(fit)fitArea();try{layer.eachLayer(l=>l.unbindTooltip());layer.clearLayers();
  const a=AREAS.find(x=>x.id==S.area),z=map.getZoom();
  Object.values(P).forEach(p=>{
   const inA=p.a==S.area,on=S.items.includes(p.id),isSt=p.t=='station';
@@ -282,7 +285,6 @@ function drawMap(fit){
   mk.bindPopup(()=>'<b>'+esc(p.n)+'</b><br><span style="opacity:.7">'+esc(p.j)+'</span><br>'+esc(p.d)+'<br><a href="#" data-add="'+p.id+'">'+(S.items.includes(p.id)?'從行程移除':'加入行程')+'</a> · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">Google 地圖</a>');
   if(inA||p.a=='air')mk.bindTooltip(p.n.replace(/（.*）/,''),{permanent:inA&&(isSt||z>=15),direction:'right',offset:[6,0],className:'lbl'});
  });
- if(fit){const pts=a.st.map(s=>[s[3],s[4]]).concat(a.pl.map(s=>[s[4],s[5]]));map.fitBounds(pts,{padding:[30,30],maxZoom:16})}
  }catch(e){}
 }
 function drawRoute(){
@@ -342,7 +344,7 @@ function toggle(id){const i=S.items.indexOf(id);undo=S.items.slice();if(i<0)S.it
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.a){if(b.dataset.a=='air'){$('airport').scrollIntoView({behavior:'smooth'});if(map)map.fitBounds([[34.43,135.24],[34.79,135.52]],{padding:[20,20]});return}S.area=b.dataset.a;S.st=AREAS.find(x=>x.id==S.area).st[0][0];render(1);return}
+ if(b.dataset.a){if(b.dataset.a=='air'){$('airport').scrollIntoView({behavior:'smooth'});if(map){map.stop();map.invalidateSize(false);map.fitBounds([[34.43,135.24],[34.79,135.52]],{padding:[20,20],animate:false})}return}S.area=b.dataset.a;S.st=AREAS.find(x=>x.id==S.area).st[0][0];render(1);return}
  if(b.dataset.c){S.cat=b.dataset.c;renderPick();save();return}
  if(b.dataset.add){toggle(b.dataset.add);return}
  const mv=(i,j)=>{undo=S.items.slice();[S.items[i],S.items[j]]=[S.items[j],S.items[i]];$('undoBtn').hidden=false;render(0)};
@@ -351,7 +353,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.rm){undo=S.items.slice();S.items.splice(+b.dataset.rm,1);$('undoBtn').hidden=false;render(0);return}
  if(b.dataset.start){S.start=b.dataset.start;render(0);$('plan').scrollIntoView({behavior:'smooth'});return}
 });
-$('stSel').onchange=e=>{S.st=e.target.value;renderPick();drawMap(0);if(map)map.panTo(P[S.st].ll);save()};
+$('stSel').onchange=e=>{S.st=e.target.value;renderPick();drawMap(0);flyTo(P[S.st].ll,Math.max(map?map.getZoom():15,15));save()};
 $('sortSel').onchange=e=>{S.sort=e.target.value;renderPick();save()};
 $('startSel').onchange=e=>{S.start=e.target.value;render(0)};
 $('clearBtn').onclick=()=>{if(!S.items.length)return;undo=S.items.slice();S.items=[];$('undoBtn').hidden=false;render(0)};
@@ -361,26 +363,55 @@ $('optBtn').onclick=()=>{
  while(left.length){left.sort((x,y)=>dist(cur,P[x].ll)-dist(cur,P[y].ll));const n=left.shift();out.push(n);cur=P[n].ll}
  S.items=out;$('undoBtn').hidden=false;render(0);
 };
-$('fitBtn').onclick=()=>{if(!map)return;const pts=[S.start=='me'?me:P[S.start].ll].concat(S.items.map(i=>P[i].ll));if(pts.length>1)map.fitBounds(pts,{padding:[30,30]});else map.setView(pts[0],15)};
+$('fitBtn').onclick=()=>{if(!map)return;const pts=[S.start=='me'?me:P[S.start].ll].concat(S.items.map(i=>P[i].ll));map.stop();map.invalidateSize(false);if(pts.length>1)map.fitBounds(pts,{padding:[30,30],animate:false});else map.setView(pts[0],15,{animate:false})};
+const OSAKA=[34.6937,135.5023];
+function setMe(ll,label){
+ me=ll;
+ const near=Object.values(P).filter(p=>p.t=='station'&&p.a!='air').sort((x,y)=>dist(me,x.ll)-dist(me,y.ll))[0];
+ const far=dist(me,near.ll);
+ S.start='me';S.area=near.a;S.st=near.id;
+ $('locMsg').textContent=label+'最近的車站是'+near.n+'，約 '+fmt(far)+'（'+how(far)+'）。起點已改成目前位置，清單也換成這一區。';
+ if(map){meMk&&meMk.remove();meMk=L.marker(me,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:2000}).addTo(map)}
+ render(0);flyTo(me,16);
+}
+function flyTo(ll,z){if(!map)return;try{map.stop();map.invalidateSize(false);map.setView(ll,z,{animate:false})}catch(e){}}
 $('locBtn').onclick=()=>{
- const m=$('locMsg'),fail=e=>{m.textContent=e&&e.code==1?'定位被拒絕了。到 iPhone「設定 > 隱私權與安全性 > 定位服務 > Safari 網站」改成「使用 App 期間」，再按一次。':'暫時拿不到定位，請稍後再按一次，或在「起點」選附近的車站。'};
+ const m=$('locMsg'),fake=$('fakeBtn');
+ const fail=e=>{
+  const c=e&&e.code;
+  if(c==1)m.innerHTML='位置權限被擋住了（錯誤：拒絕）。iPhone 有兩個地方要開：<br>1. 設定 > 隱私權與安全性 > 定位服務 > Safari 網站：使用 App 期間。<br>2. 在 Safari 打開這個網址，按網址列左邊的「aA」或選單 > 網站設定 > 位置，改成「允許」或「詢問」（也可以在 設定 > App > Safari > 位置 改）。<br>從主畫面圖示打開的話，改完要把它完全關掉（從多工畫面滑掉）再開；還是不行就刪掉主畫面圖示，在 Safari 重新「加入主畫面」。';
+  else if(c==3)m.textContent='定位逾時（GPS 太久沒回應）。到窗邊或室外再按一次。';
+  else if(c==2)m.textContent='手機暫時算不出位置（錯誤：無法取得）。確認定位服務有開，稍後再試。';
+  else m.textContent='這個瀏覽器不支援定位。';
+  fake.hidden=false;
+ };
  if(!navigator.geolocation){fail();return}
- m.textContent='正在取得位置…';
+ m.textContent='正在取得位置…（第一次會跳出詢問，請按「允許」）';
  try{navigator.geolocation.getCurrentPosition(pos=>{
-  me=[pos.coords.latitude,pos.coords.longitude];
-  const near=Object.values(P).filter(p=>p.t=='station'&&p.a!='air').sort((x,y)=>dist(me,x.ll)-dist(me,y.ll))[0];
-  const far=dist(me,near.ll);
-  m.textContent=far>30000?'已取得位置，但你目前不在大阪市區附近。':'你離'+near.n+'約 '+fmt(far)+'（'+how(far)+'）。起點已改成目前位置。';
-  if(far<=30000)S.start='me';
-  if(map){meMk&&meMk.remove();meMk=L.marker(me,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map);if(far<=30000)map.setView(me,15)}
-  render(0);
- },fail,{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(e){fail()}
+  const ll=[pos.coords.latitude,pos.coords.longitude],acc=Math.round(pos.coords.accuracy||0);
+  const d=dist(ll,OSAKA);
+  if(d>50000){
+   realMe=ll;me=null;if(S.start=='me')S.start='s-osaka';
+   if(map){meMk&&meMk.remove();meMk=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:2000}).addTo(map)}
+   m.innerHTML='定位成功，但你現在離大阪約 <b>'+Math.round(d/1000).toLocaleString()+' km</b>，不在大阪，所以不幫你找最近車站，行程照常用車站當起點。到了大阪再按一次就會自動找。';
+   $('seeMeBtn').hidden=false;fake.hidden=false;render(0);return;
+  }
+  realMe=ll;setMe(ll,'定位成功（誤差約 '+acc+' m）。');
+ },fail,{enableHighAccuracy:true,timeout:15000,maximumAge:0})}catch(e){fail()}
+};
+$('seeMeBtn').onclick=()=>{if(realMe&&map){flyTo(realMe,12);$('mapwrap').scrollIntoView({behavior:'smooth'})}};
+$('fakeBtn').onclick=()=>{
+ const pts=[[34.6655,135.5008],[34.7018,135.4963],[34.6475,135.5125],[34.6878,135.5300],[34.6690,135.4380]];
+ const ll=pts[Math.floor(Math.random()*pts.length)].map(v=>v+(Math.random()-.5)*0.003);
+ setMe(ll,'測試模式：假裝你在大阪某處。');
 };
 
 // ---- save (this phone only) ----
 function snapshot(){const o=Object.assign({},S);if(o.start=='me')o.start='s-osaka';return o}
 function save(){if(!booted)return;S.at=Date.now();try{localStorage.setItem('osaka-plan',JSON.stringify(snapshot()))}catch(e){}}
 renderAir();render(1);booted=true;
+addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow',()=>setTimeout(fitArea,300));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>map&&map.invalidateSize(),200)});
 }
 </script>
 </body>
