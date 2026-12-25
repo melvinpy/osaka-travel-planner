@@ -83,11 +83,18 @@ input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .place button.gbtn{font-size:13px;padding:0 10px;color:var(--purple);border-color:var(--purple)}
 .place button.gbtn.on{background:var(--purple);color:#fff;opacity:1}
 #group details summary{min-height:28px}
+.inapp{background:#fff4d6;color:#14171c;border-bottom:1px solid #e8d49a;padding:12px 16px;font-size:15px;line-height:1.5}.inapp a{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:10px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="rail"></div>
+<div class="inapp" id="inapp" hidden role="alert"><b>你現在是在 LINE 裡面打開這個網站。</b><br>LINE 內建的瀏覽器常常按「允許」也沒反應（定位、加入群組都可能卡住），行程和群組也不會跟 Safari／Chrome 共用。請按下面按鈕改用手機的瀏覽器打開：<br><a id="inappGo" href="#">用 Safari／Chrome 打開</a></div>
+<script>
+// LINE 內建瀏覽器偵測：網址加 openExternalBrowser=1，LINE 就會改用手機預設瀏覽器打開
+window.JFW_INAPP=/\bLine\//i.test(navigator.userAgent);
+if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');document.getElementById('inappGo').href=u.toString();document.getElementById('inapp').hidden=false}
+</script>
 <header>
   <div><h1>JAPAN FREE Walking</h1><p>先選都市，再選車站和想去的地方，排成一天的路線。</p></div>
   <p class="note" id="saveNote">行程會自動存在這支手機</p>
@@ -144,7 +151,7 @@ input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
-const VERSION='v2026.12.25-11';
+const VERSION='v2026.12.25-12';
 // ---- index (all cities) ----
 const P={};
 for(const [ck,c] of Object.entries(CITIES)){
@@ -323,6 +330,7 @@ $('locBtn').onclick=()=>{
   else if(c==2)m.textContent='手機暫時算不出位置（錯誤：無法取得）。確認定位服務有開，稍後再試。';
   else m.textContent='這個瀏覽器不支援定位。';
  };
+ if(window.JFW_INAPP){m.textContent='LINE 內建的瀏覽器沒辦法定位。請按最上面黃色框的「用 Safari／Chrome 打開」，在手機瀏覽器裡再按一次「顯示我的位置」。';$('inapp').scrollIntoView({behavior:'smooth'});return}
  if(!navigator.geolocation){fail();return}
  m.textContent='正在取得位置…（第一次會跳出詢問，請按「允許」）';
  try{navigator.geolocation.getCurrentPosition(pos=>{
@@ -353,6 +361,6 @@ addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow'
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>map&&map.invalidateSize(),200)});
 }
 </script>
-<script src="groups.js?v=10"></script>
+<script src="groups.js?v=12"></script>
 </body>
 </html>

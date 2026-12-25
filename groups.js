@@ -45,7 +45,8 @@ async function rpc(fn,args){
 
 const cur=()=>ST.cur&&ST.list[ST.cur]?ST.list[ST.cur]:null;
 const fmtCode=c=>c?String(c).replace(/(.{4})(?=.)/g,'$1-'):'';
-const inviteUrl=c=>location.origin+location.pathname+'#join='+String(c).replace(/[^A-Z0-9]/gi,'');
+// 加入碼放在 ?join=；openExternalBrowser=1 讓 LINE 用手機預設瀏覽器打開（LINE 內建瀏覽器常常按了沒反應）
+const inviteUrl=c=>location.origin+location.pathname+'?join='+String(c).replace(/[^A-Z0-9]/gi,'')+'&openExternalBrowser=1';
 const cityName=k=>CITIES[k]?CITIES[k].n:k;
 const when=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 
@@ -226,9 +227,11 @@ document.addEventListener('click',e=>{
 });
 
 // ---------- start ----------
-const jm=/(?:^#|&)join=([A-Za-z0-9-]{6,20})/.exec(location.hash);
+// 邀請連結：新的是 ?join=CODE，舊的是 #join=CODE，兩種都收
+const QS=new URLSearchParams(location.search),qj=QS.get('join')||'';
+const jm=/(?:^#|&)join=([A-Za-z0-9-]{6,20})/.exec(location.hash)||(/^[A-Za-z0-9-]{6,20}$/.test(qj)?[0,qj]:null);
 if(!cur()&&ST.cur)ST.cur=null;
-if(jm){const code=jm[1].replace(/-/g,'').toUpperCase();history.replaceState(null,'',location.pathname+location.search);
+if(jm){const code=jm[1].replace(/-/g,'').toUpperCase();QS.delete('join');QS.delete('openExternalBrowser');const q=QS.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:''));
  const have=Object.keys(ST.list).find(i=>ST.list[i].join==code);
  if(have){select(have)}else{ST.cur=null;shell();$('gCode').value=fmtCode(code);msg('朋友邀請你加入群組。打一個暱稱，按「加入」。');setTimeout(()=>sec.scrollIntoView({behavior:'smooth'}),400)}
 }else{shell();paint();if(ST.cur)load()}
