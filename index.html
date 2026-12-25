@@ -151,7 +151,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
-const VERSION='v2026.12.25-12';
+const VERSION='v2026.12.25-13';
 // ---- index (all cities) ----
 const P={};
 for(const [ck,c] of Object.entries(CITIES)){
@@ -361,6 +361,6 @@ addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow'
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>map&&map.invalidateSize(),200)});
 }
 </script>
-<script src="groups.js?v=12"></script>
+<script src="groups.js?v=13"></script>
 </body>
 </html>

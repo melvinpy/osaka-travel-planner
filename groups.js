@@ -47,6 +47,11 @@ const cur=()=>ST.cur&&ST.list[ST.cur]?ST.list[ST.cur]:null;
 const fmtCode=c=>c?String(c).replace(/(.{4})(?=.)/g,'$1-'):'';
 // 加入碼放在 ?join=；openExternalBrowser=1 讓 LINE 用手機預設瀏覽器打開（LINE 內建瀏覽器常常按了沒反應）
 const inviteUrl=c=>location.origin+location.pathname+'?join='+String(c).replace(/[^A-Z0-9]/gi,'')+'&openExternalBrowser=1';
+// 手機：用 LINE 官方網址 line.me/R/share?text=（文字要 UTF-8 百分比編碼），會直接打開手機 LINE。
+// 電腦：LINE 只會顯示 QR 碼，掃完中文會變「????」、# 後面也會掉，所以電腦只分享網址（純英數，不會亂碼）。
+const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const lineShareUrl=(text,url,mobile)=>mobile?'https://line.me/R/share?text='+encodeURIComponent(text+'\n'+url):'https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(url);
+window.JFW_lineShareUrl=lineShareUrl;
 const cityName=k=>CITIES[k]?CITIES[k].n:k;
 const when=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 
@@ -88,7 +93,7 @@ function groupView(){
  return '<div id="gBody"><p class="empty">讀取中…</p></div>'+
  '<div class="air"><h3>邀請朋友</h3>'+
  (g.join?'<p class="note" style="margin:0 0 6px">加入碼 <b>'+esc(fmtCode(g.join))+'</b>。如果管理者換過加入碼，這組就不能用了。</p>':'<p class="note" style="margin:0 0 6px">這支手機沒有記到加入碼，請管理者分享。</p>')+
- (g.join?'<div class="acts"><button class="pri" id="gLine" style="background:#06c755;border-color:#06c755">分享到 LINE</button>'+(navigator.share?'<button id="gShare">用其他 App 分享</button>':'')+'<button id="gCopy">複製邀請連結</button></div>':'')+
+ (g.join?'<div class="acts"><button class="pri" id="gLine" style="background:#06c755;border-color:#06c755">分享到 LINE</button>'+(navigator.share?'<button id="gShare">用其他 App 分享</button>':'')+'<button id="gCopy">複製邀請連結</button></div>'+(MOBILE?'':'<p class="note" style="margin:6px 0 0">在電腦上按「分享到 LINE」，LINE 會顯示 QR 碼，用手機 LINE 掃描再選朋友。用 LINE 電腦版的話，按「複製邀請連結」貼上最簡單。</p>'):'')+
  '</div>'+
  '<div class="air"><h3>加一個自訂地點</h3><p class="note" style="margin:0 0 6px">網站清單裡沒有的店也可以加。先把地圖移到那個地方，地點會放在地圖正中間。網站清單裡的地方，直接在上面清單按「群組」就好。</p>'+
  '<label for="gPin">名稱</label><input id="gPin" maxlength="60" placeholder="例如 朋友推的拉麵店">'+
@@ -202,9 +207,9 @@ document.addEventListener('click',e=>{
   case 'gNewOk':newInfo=null;$('gNew')?.remove();return;
   case 'gRefresh':load();return;
   case 'gLine':case 'gShare':case 'gCopy':{
-   const url=inviteUrl(g.join),text='一起來排「'+g.name+'」想去的地方！打開連結就能加入：'+url+'\n（加入碼 '+fmtCode(g.join)+'）';
-   if(b.id=='gLine'){window.open('https://line.me/R/share?text='+encodeURIComponent(text),'_blank','noopener');return}
-   if(b.id=='gShare'){navigator.share({title:'JAPAN FREE Walking 群組',text:'一起來排「'+g.name+'」想去的地方！',url}).catch(()=>{});return}
+   const url=inviteUrl(g.join),text='一起來排「'+g.name+'」想去的地方！打開連結就能加入（加入碼 '+fmtCode(g.join)+'）：';
+   if(b.id=='gLine'){const u=lineShareUrl(text,url,MOBILE);if(MOBILE)location.href=u;else window.open(u,'_blank','noopener');return}
+   if(b.id=='gShare'){navigator.share({title:'JAPAN FREE Walking 群組',text:text,url}).catch(()=>{});return}
    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>msg('邀請連結已複製。'),()=>{prompt('複製這個連結：',url)});return}
   case 'gPinBtn':{const name=$('gPin').value.trim(),note=$('gPinNote').value.trim();
    if(!need(name,'請打地點名稱。'))return;
