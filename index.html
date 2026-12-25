@@ -327,7 +327,7 @@ function renderPlan(){
  S.items.forEach((id,i)=>{
   const p=P[id],m=dist(prev.ll,p.ll);tot+=m;
   const fromMe=i==0&&S.start=='me';
-  h+='<div class="leg">'+fmt(m)+' · '+how(m)+' <a href="'+gmDir(fromMe?null:prev.ll,p.ll,m<900?'walking':'transit')+'" target="_blank" rel="noopener">Google 地圖'+(m<900?'步行':'電車')+'路線</a></div>';
+  h+='<div class="leg">'+fmt(m)+' · '+how(m)+' <a href="'+gmDir(prev.ll,p.ll,m<900?'walking':'transit')+'" target="_blank" rel="noopener">Google 地圖'+(m<900?'步行':'電車')+'路線</a></div>';
   h+='<div class="stop"><div class="num">'+(i+1)+'</div><div class="t"><b>'+esc(p.n)+'</b><br><small class="note">'+esc(AREAS.find(a=>a.id==p.a)?.n||'')+' · '+C[p.t].n+'</small></div><div class="ctl"><button data-up="'+i+'" aria-label="往前移"'+(i==0?' disabled':'')+'>↑</button><button data-dn="'+i+'" aria-label="往後移"'+(i==S.items.length-1?' disabled':'')+'>↓</button><button data-rm="'+i+'" aria-label="移除">×</button></div></div>';
   prev=p;
  });
