@@ -36,12 +36,13 @@ const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const pick = s => s[(R() * s.length) | 0];
 
 // timeline (seconds)
-const T = {bye: 2.6, d0: 4.6, byeOff: 5.2, a0: 6.6, done: 10.1, hny: 10.4, cap: 12.2, hint: 13.8};
+const T = {run0: 2.7, bye: 2.9, d0: 6.2, byeOff: 6.8, a0: 8.0, done: 11.8, hny: 12.1, cap: 13.9, hint: 15.5};
+const NF = 8, HC = 0.55, GC = 1.25; // animation frames per stride, stride length (s) for horse and goat
 const DUST = '.:*+·\'';
 const SCR = 'ABCDEFGHKMNPRSTWXYZ#%&@*+';
 
 let W, H, dpr, SW, cx, cw, fs, lh, hfs, hnyY, bg, stars, ground, sprites, digBox, aniBox, aniC;
-let horse = [], goat = [], digits = [], hny = [], sparks = [], rockets = [], blooms = [], nextFw, t0, shown;
+let hFr = [], gFr = [], horseDis = null, gOff = 0, horse = [], goat = [], digits = [], hny = [], sparks = [], rockets = [], blooms = [], nextFw, t0, shown;
 
 // ---------- shapes (original silhouettes, drawn in a 100 x 80 box, facing left) ----------
 const TAG = {body: '#f00', mane: '#0f0', hoof: '#00f', horn: '#ff0', beard: '#0ff', eye: '#f0f'};
@@ -50,49 +51,71 @@ const ell = (g, x, y, rx, ry, rot = 0) => { g.beginPath(); g.ellipse(x, y, rx, r
 const poly = (g, p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fill(); };
 const line = (g, p, w) => { g.lineWidth = w; g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); };
 
-function drawHorse(g) {
+const leg = (g, hip, L1, L2, t1, t2, w1, w2, hr) => {
+  const kx = hip[0] - L1 * Math.sin(t1), ky = hip[1] + L1 * Math.cos(t1);
+  const fx = kx - L2 * Math.sin(t2), fy = ky + L2 * Math.cos(t2);
+  paint(g, 'body'); line(g, [hip[0], hip[1], kx, ky], w1); line(g, [kx, ky, fx, fy], w2);
+  paint(g, 'hoof'); ell(g, fx - 1.2 * Math.sin(t2), fy + 1.2 * Math.cos(t2), hr, hr * 0.62, t2);
+};
+
+// horse galloping, f = phase of the stride (0..1)
+function drawHorse(g, f = 0) {
+  const a = f * TAU, bob = -1.8 * Math.sin(a), nr = 0.08 * Math.sin(a + 0.9);
   g.lineCap = g.lineJoin = 'round';
+  const L = (hip, o, front) => {
+    const s = Math.sin(a + o * TAU), c = Math.cos(a + o * TAU), fold = clamp(c) * (front ? 1.4 : 1.1);
+    if (front) { const t1 = 0.1 + 0.62 * s; leg(g, hip, 13, 14, t1, t1 - fold, 5.5, 4, 3); }
+    else { const t1 = -0.22 + 0.55 * s; leg(g, hip, 15, 14, t1, t1 + 0.4 - fold, 7, 4.2, 3); }
+  };
+  L([44, 46 + bob], 0.12, 1); L([78, 42 + bob], 0.62, 0);
   paint(g, 'mane');
-  g.lineWidth = 6; g.beginPath(); g.moveTo(83, 30); g.bezierCurveTo(95, 31, 98, 48, 92, 67); g.stroke();
-  g.lineWidth = 3.5; g.beginPath(); g.moveTo(84, 31); g.bezierCurveTo(99, 37, 101, 53, 98, 63); g.stroke();
+  const w = Math.sin(a * 2), w2 = Math.sin(a * 2 + 1.3);
+  g.lineWidth = 6; g.beginPath(); g.moveTo(83, 30 + bob); g.bezierCurveTo(95, 29 + bob, 99 + w, 42 + bob, 97 + 2 * w, 58 + 3 * w2 + bob); g.stroke();
+  g.lineWidth = 3.5; g.beginPath(); g.moveTo(84, 31 + bob); g.bezierCurveTo(99, 34 + bob, 102, 47 + 2 * w2 + bob, 100, 55 + 3 * w + bob); g.stroke();
   paint(g, 'body');
-  ell(g, 56, 40, 23, 11.5); ell(g, 36, 40, 9, 11); ell(g, 75, 38, 10, 11.5);
+  ell(g, 56, 40 + bob, 23, 11.5); ell(g, 36, 40 + bob, 9, 11); ell(g, 75, 38 + bob, 10, 11.5);
+  g.save(); g.translate(42, 36 + bob); g.rotate(nr); g.translate(-42, -36);
+  paint(g, 'body');
   poly(g, [27, 43, 20, 20, 30, 9, 46, 30]);
   poly(g, [31, 8, 26, 7, 14, 16, 6, 25, 4, 29, 8, 32, 14, 31, 22, 22, 28, 18]);
   ell(g, 24, 15, 6, 5);
   poly(g, [27, 8, 28.5, 0, 31.5, 7]); poly(g, [23.5, 8, 23.5, 1, 27.5, 7]);
-  line(g, [38, 46, 31, 57], 5.5); line(g, [31, 57, 35, 65], 4);
-  line(g, [44, 47, 42, 62], 5.5); line(g, [42, 62, 42, 74], 4);
-  line(g, [71, 44, 76, 58], 7); line(g, [76, 58, 72, 74], 4);
-  line(g, [79, 42, 84, 57], 7); line(g, [84, 57, 80, 73], 4);
   paint(g, 'mane');
-  poly(g, [29, 5, 35, 4, 40, 13, 45, 20, 51, 28, 44, 31, 38, 22, 33, 14]);
+  poly(g, [29, 5, 35, 4, 41 + w, 13, 46 + w2, 20, 52 + w, 28, 44, 31, 38, 22, 33, 14]);
   poly(g, [25, 5, 29.5, 5, 21, 12]);
-  paint(g, 'hoof');
-  for (const [x, y] of [[35, 64], [42, 74], [72, 74], [80, 73]]) g.fillRect(x - 3, y, 6, 3.5);
   paint(g, 'eye'); ell(g, 20.5, 13, 1.7, 1.7);
+  g.restore();
+  L([38, 45 + bob], 0, 1); L([72, 43 + bob], 0.5, 0);
 }
 
-function drawGoat(g) {
+// goat walking, with a nodding head and a flicking tail
+function drawGoat(g, f = 0) {
+  const a = f * TAU, bob = -0.9 * Math.abs(Math.sin(a)), hr = 0.11 * Math.sin(a * 2), tr = 0.38 * Math.sin(a * 3);
   g.lineCap = g.lineJoin = 'round';
+  const L = (hip, o, front) => {
+    const s = Math.sin(a + o * TAU), c = Math.cos(a + o * TAU), fold = clamp(c) * 0.7;
+    if (front) { const t1 = 0.28 * s; leg(g, hip, 11, 12, t1, t1 - fold, 4.2, 4, 2.7); }
+    else { const t1 = 0.25 * s - 0.1; leg(g, hip, 13, 12, t1, t1 + 0.15 - fold * 0.8, 5, 4, 2.7); }
+  };
+  L([44, 53 + bob], 0.5, 1); L([77, 48 + bob], 0, 0);
   paint(g, 'body');
-  ell(g, 55, 44, 24, 12.5); ell(g, 35, 45, 9, 11); ell(g, 75, 42, 9, 11);
+  ell(g, 55, 44 + bob, 24, 12.5); ell(g, 35, 45 + bob, 9, 11); ell(g, 75, 42 + bob, 9, 11);
+  g.save(); g.translate(81, 37 + bob); g.rotate(tr); g.translate(-81, -37);
+  poly(g, [78, 34, 86, 24, 89, 27, 82, 39]);
+  g.restore();
+  g.save(); g.translate(38, 40 + bob); g.rotate(hr); g.translate(-38, -40);
+  paint(g, 'body');
   poly(g, [29, 49, 23, 30, 31, 23, 45, 36]);
   poly(g, [32, 24, 27, 21, 17, 26, 10, 32, 9, 35, 13, 37, 19, 36, 26, 32]);
   ell(g, 27, 28, 5.5, 5);
-  ell(g, 35, 29, 6, 1.9, 0.4);
-  poly(g, [78, 34, 86, 24, 89, 27, 82, 39]);
-  line(g, [37, 52, 36, 64, 37, 75], 4.2);
-  line(g, [44, 54, 45, 65, 45, 75], 4.2);
-  line(g, [70, 50, 72, 63, 70, 75], 5);
-  line(g, [77, 48, 80, 62, 78, 75], 5);
+  ell(g, 35, 29, 6, 1.9, 0.4 + hr * 3);
   paint(g, 'horn');
   g.lineWidth = 5; g.beginPath(); g.moveTo(26, 24); g.bezierCurveTo(26, 8, 45, 3, 49, 15); g.stroke();
   g.lineWidth = 3.4; g.beginPath(); g.moveTo(49, 15); g.quadraticCurveTo(51, 25, 43, 26); g.stroke();
-  paint(g, 'beard'); poly(g, [11, 36, 18, 36, 15.5, 49, 12, 48]);
-  paint(g, 'hoof');
-  for (const [x, y] of [[37, 75], [45, 75], [70, 75], [78, 75]]) g.fillRect(x - 2.7, y - 0.5, 5.4, 3);
+  paint(g, 'beard'); poly(g, [11, 36, 18, 36, 15.5 - hr * 20, 49, 12 - hr * 20, 48]);
   paint(g, 'eye'); ell(g, 21, 27.5, 1.6, 1.6);
+  g.restore();
+  L([37, 51 + bob], 0, 1); L([70, 49 + bob], 0.5, 0);
 }
 
 let DD = 60, DGAP = 12;
@@ -137,55 +160,65 @@ function sample(draw, dw, dh, box) {
   return {cells, map, s, ox, oy};
 }
 
+const srand = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const TAGI = {body: 1, mane: 2, hoof: 3, horn: 4, beard: 5, eye: 6}, KINDI = {horse: 1, goat: 2, digit: 3};
+
+// the same grid cell always gets the same character, so moving frames stay calm
 function look(kind, cell) {
   const {tag, edge, yn} = cell, light = (0.5 - yn) * 14;
+  const rnd = srand(((cell.q + 1000) * 4001 + cell.r + 1000) * 31 + KINDI[kind] * 7 + TAGI[tag]);
+  const r = () => rnd(), pk = str => str[(rnd() * str.length) | 0];
   let c, h, s, l;
   if (kind === 'horse') {
-    if (tag === 'mane') { c = pick('~^/\\|)(*~'); h = 30 + R() * 16; s = 95; l = 52 + R() * 14; }
-    else if (tag === 'hoof') { c = pick('#=#'); h = 20; s = 25; l = 30; }
+    if (tag === 'mane') { c = pk('~^/\\|)(*~'); h = 30 + r() * 16; s = 95; l = 52 + r() * 14; }
+    else if (tag === 'hoof') { c = pk('#=#'); h = 20; s = 25; l = 30; }
     else if (tag === 'eye') { c = 'o'; h = 48; s = 100; l = 78; }
-    else if (edge) { c = pick('.:-~*+x'); h = 10 + R() * 18; s = 70; l = 30 + R() * 10; }
-    else { c = pick('MWN#%&@X$8BW'); h = 6 + R() * 20; s = 72 + R() * 20; l = 36 + R() * 16; }
+    else if (edge) { c = pk('.:-~*+x'); h = 10 + r() * 18; s = 70; l = 30 + r() * 10; }
+    else { c = pk('MWN#%&@X$8BW'); h = 6 + r() * 20; s = 72 + r() * 20; l = 36 + r() * 16; }
   } else if (kind === 'goat') {
-    if (tag === 'horn') { c = pick('@)(&%@'); h = 40 + R() * 6; s = 85; l = 54 + R() * 16; }
-    else if (tag === 'beard') { c = pick('|\\/;:|'); h = 40; s = 12; l = 84; }
+    if (tag === 'horn') { c = pk('@)(&%@'); h = 40 + r() * 6; s = 85; l = 54 + r() * 16; }
+    else if (tag === 'beard') { c = pk('|\\/;:|'); h = 40; s = 12; l = 84; }
     else if (tag === 'hoof') { c = '#'; h = 30; s = 10; l = 42; }
     else if (tag === 'eye') { c = 'o'; h = 225; s = 35; l = 16; }
-    else if (edge) { c = pick('.:o~-*'); h = 40 + R() * 10; s = 25; l = 60 + R() * 10; }
-    else { c = pick('o0O@&%8Q0o'); h = 36 + R() * 14; s = 22 + R() * 28; l = 72 + R() * 14; }
+    else if (edge) { c = pk('.:o~-*'); h = 40 + r() * 10; s = 25; l = 60 + r() * 10; }
+    else { c = pk('o0O@&%8Q0o'); h = 36 + r() * 14; s = 22 + r() * 28; l = 72 + r() * 14; }
   } else {
-    if (edge) { c = pick('+*.:'); h = 42; s = 80; l = 42 + R() * 10; }
-    else { c = pick('#@%&8$2027'); h = 40 + R() * 10; s = 92; l = 55 + R() * 15; }
+    if (edge) { c = pk('+*.:'); h = 42; s = 80; l = 42 + r() * 10; }
+    else { c = pk('#@%&8$2027'); h = 40 + r() * 10; s = 92; l = 55 + r() * 15; }
   }
-  return {c, h, s, l: l + light};
+  return {c, h, s, l: l + light, ph: r() * TAU, sp: 1 + r() * 2.5};
 }
 
-function mk(kind, cell, o) {
-  return Object.assign({
-    kind, gx: cx + cell.q * cw, gy: (cell.r + 0.5) * lh, xn: cell.xn,
-    ph: R() * TAU, sp: 1 + R() * 2.5, fl: 0, dc: pick(DUST), td: Infinity,
-    k: 0.6 + R() * 0.9, u: 0.4 + R() * 1.2, g: R() < 0.16, sw: 0
-  }, look(kind, cell), o);
+function vis(kind, cell) {
+  return Object.assign({kind, gx: cx + cell.q * cw, gy: (cell.r + 0.5) * lh, xn: cell.xn}, look(kind, cell));
+}
+
+function mk(v, o) {
+  return Object.assign({fl: 0, dc: pick(DUST), td: Infinity, k: 0.6 + R() * 0.9, u: 0.4 + R() * 1.2, g: R() < 0.16, sw: 0}, v, o);
 }
 
 function build() {
-  const hs = sample(drawHorse, 100, 80, aniBox), gs = sample(drawGoat, 100, 80, aniBox);
   aniC = [aniBox[0] + aniBox[2] / 2, aniBox[1] + aniBox[3] / 2];
-  horse = hs.cells.map(c => mk('horse', c, {
-    sx: R() * W, sy: R() * H, sw: (R() - 0.5) * 80, ta: 0.2 + R() * 0.9, dur: 1.1 + R() * 0.4,
-    td: T.d0 + (1 - c.xn) * 1.6 + R() * 0.35
-  }));
-  goat = gs.cells.map(c => mk('goat', c, {
-    sx: W + 20 + R() * W * 0.45, sy: (c.r + 0.5) * lh + (R() - 0.5) * H * 0.55, sw: (R() - 0.5) * H * 0.22,
-    ta: T.a0 + clamp(c.xn) * 1.5 + R() * 0.5, dur: 1.3 + R() * 0.5
+  hFr = []; gFr = [];
+  let hs;
+  for (let i = 0; i < NF; i++) {
+    const h = sample(g => drawHorse(g, i / NF), 100, 80, aniBox);
+    if (!i) hs = h;
+    hFr.push(h.cells.map(c => vis('horse', c)));
+    gFr.push(sample(g => drawGoat(g, i / NF), 100, 80, aniBox).cells.map(c => vis('goat', c)));
+  }
+  horseDis = null;
+  horse = hFr[0].map(v => mk(v, {sx: R() * W, sy: R() * H, sw: (R() - 0.5) * 80, ta: 0.2 + R() * 0.9, dur: 1.1 + R() * 0.4}));
+  goat = gFr[0].map(v => mk(v, {
+    sx: W + 20 + R() * W * 0.45, sy: v.gy + (R() - 0.5) * H * 0.55, sw: (R() - 0.5) * H * 0.22,
+    ta: T.a0 + clamp(v.xn) * 1.5 + R() * 0.5, dur: 1.3 + R() * 0.5
   }));
   // ground line under the animals
   ground = [];
   const gr = Math.round((hs.oy + 79.5 * hs.s) / lh - 0.5);
   for (let q = Math.floor(-SW * 0.46 / cw); q <= SW * 0.46 / cw; q++) {
-    const f = 1 - Math.abs(q * cw) / (SW * 0.46);
-    if (R() < 0.75) ground.push({x: cx + q * cw, y: (gr + 0.5) * lh, c: pick('_.-_.'), a: 0.08 + 0.25 * f * R()});
-    if (R() < 0.3 * f) ground.push({x: cx + q * cw, y: (gr + 1.5) * lh, c: '.', a: 0.06 + 0.12 * f});
+    if (R() < 0.75) ground.push({x: q * cw, y: (gr + 0.5) * lh, c: pick('_.-_.'), a: 0.1 + 0.3 * R()});
+    if (R() < 0.3) ground.push({x: q * cw, y: (gr + 1.5) * lh, c: '.', a: 0.08 + 0.14 * R()});
   }
   // year: 2026 -> 2027
   const mc = document.createElement('canvas').getContext('2d');
@@ -196,11 +229,11 @@ function build() {
   digits = [];
   for (const c of a.cells) {
     const both = b.map.has(c.r * 4096 + c.q);
-    digits.push(mk('digit', c, {sx: R() * W, sy: R() * H * 0.6, sw: (R() - 0.5) * 60, ta: 0.3 + R() * 0.9, dur: 1.1 + R() * 0.4,
-      td: both ? Infinity : 4.9 + R() * 0.9}));
+    digits.push(mk(vis('digit', c), {sx: R() * W, sy: R() * H * 0.6, sw: (R() - 0.5) * 60, ta: 0.3 + R() * 0.9, dur: 1.1 + R() * 0.4,
+      td: both ? Infinity : 6.4 + R() * 0.9}));
   }
   for (const c of b.cells) if (!a.map.has(c.r * 4096 + c.q)) {
-    digits.push(mk('digit', c, {sx: cx + (R() - 0.5) * W, sy: -20 - R() * H * 0.25, sw: (R() - 0.5) * 50, ta: 8.0 + R() * 0.8, dur: 1.2 + R() * 0.3}));
+    digits.push(mk(vis('digit', c), {sx: cx + (R() - 0.5) * W, sy: -20 - R() * H * 0.25, sw: (R() - 0.5) * 50, ta: 9.4 + R() * 0.8, dur: 1.2 + R() * 0.3}));
   }
   // HAPPY NEW YEAR
   const str = 'HAPPY NEW YEAR', step = hfs * 0.7;
@@ -323,9 +356,31 @@ function frame(now) {
     }
     add(x, y, c, col(h, s, l, a));
   };
+  const fi = (start, cyc, at = t) => reduce ? 0 : ((((at - start) / cyc * NF) | 0) % NF + NF) % NF;
+  const drawF = (cells, extra) => {
+    for (const v of cells) {
+      let l = v.l + 5 * Math.sin(t * v.sp + v.ph) + extra;
+      if (Math.sin(t * 1.3 * v.sp + v.ph * 5) > 0.985) l += 22;
+      add(v.gx, v.gy, v.c, col(v.h, v.s, l, 1));
+    }
+  };
   for (const p of digits) drawP(p);
-  for (const p of horse) drawP(p);
-  for (const p of goat) drawP(p);
+  // horse: gathers, gallops, then blows away as embers
+  if (t < T.run0) for (const p of horse) drawP(p);
+  else if (t < T.d0) drawF(hFr[fi(T.run0, HC)], 0);
+  else {
+    if (!horseDis) horseDis = hFr[fi(T.run0, HC, T.d0)].map(v => mk(v, {ta: -9, dur: 1, td: T.d0 + (1 - v.xn) * 1.6 + R() * 0.35}));
+    for (const p of horseDis) drawP(p);
+  }
+  // goat: flies in, then walks with a nodding head and a flicking tail
+  if (t < T.done) for (const p of goat) drawP(p);
+  else drawF(gFr[fi(T.done, GC)], 24 * doneF);
+
+  // ground slides by while they move
+  const dt = Math.min(0.05, (now - (frame.prev || now)) / 1000);
+  frame.prev = now;
+  const run = t >= T.run0 && t < T.d0 ? 1 : t >= T.d0 && t < T.d0 + 1.4 ? 1 - (t - T.d0) / 1.4 : t >= T.done ? 0.22 : 0;
+  if (!reduce) gOff += dt * run * 130 * SW / 400;
 
   // fireworks
   if (!reduce && t > nextFw && t < 3600) {
@@ -383,7 +438,12 @@ function frame(now) {
     ctx.fillText(p.c, p.x, p.y);
   }
   ctx.fillStyle = 'rgb(160,170,210)';
-  for (const p of ground) { ctx.globalAlpha = p.a; ctx.fillText(p.c, p.x, p.y); }
+  const S = SW * 0.46;
+  for (const p of ground) {
+    const x = ((p.x + gOff + S) % (2 * S) + 2 * S) % (2 * S) - S;
+    ctx.globalAlpha = p.a * (1 - Math.abs(x) / S);
+    ctx.fillText(p.c, cx + x, p.y);
+  }
   ctx.globalAlpha = 1;
 
   ctx.globalCompositeOperation = 'lighter';
