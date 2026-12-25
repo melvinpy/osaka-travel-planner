@@ -1,8 +1,9 @@
 // JAPAN FREE Walking 設定
-// groups：群組功能開關。Supabase 建好、資料庫函式跑過之後才改成 true。
+// groups：群組功能開關。
 // supabaseKey 只能放「publishable」或「anon」金鑰，絕對不要放 secret / service_role 金鑰。
+// publishable 金鑰本來就設計成可以公開；資料只能透過 supabase/001_groups.sql 裡的函式存取。
 window.JFW_CONFIG={
- groups:false,
- supabaseUrl:'',
- supabaseKey:''
+ groups:true,
+ supabaseUrl:'https://jbpfgsdnjowylfdorzux.supabase.co',
+ supabaseKey:'sb_publishable_S0bDf-T3RoboC9L6zGq8rw_aYyqYWXY'
 };
