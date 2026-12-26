@@ -38,6 +38,10 @@
 
 更細的設定和每一步的說明在 [supabase/README.md](supabase/README.md)。
 
+## 更新提醒（給維護的人）
+
+每次推新版，`index.html` 的 `VERSION` 和 `changelog.json` 最上面一筆要一起改（版本號一樣，寫 1 到 3 行這版改了什麼）。使用者打開網站時，`update.js` 發現有新版就會在上方提醒，點了就重新載入新版。
+
 ## 授權
 
 本專案採用 [PolyForm Noncommercial License 1.0.0](LICENSE)。
