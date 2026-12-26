@@ -17,7 +17,7 @@ const SKEY='jfw-groups';
 let ST={cur:null,list:{}};
 try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&s.list)ST=s}catch(e){}
 const saveST=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}try{window.dispatchEvent(new Event('jfw-group'))}catch(e){}};
-let DATA=null,busy=false,lastAt=0,mapLayer=null,newInfo=null;
+let VOTES={},DATA=null,busy=false,lastAt=0,mapLayer=null,newInfo=null;
 
 const ERR={
  bad_code:'加入碼不對，或這個群組已經刪除。請跟朋友再確認一次。',
@@ -28,7 +28,7 @@ const ERR={
  group_deleted:'這個群組已刪除，不能再加地點。',too_many_spots:'這個群組已經有 300 個點，先刪掉一些。',
  already_added:'這個地方已經在群組裡了。',no_spot:'這個點已經被移除了。',
  bad_admin:'管理碼不對。',admin_locked:'管理碼錯太多次，請 15 分鐘後再試。',no_group:'找不到這個群組。',
- network:'連不上群組資料庫。可能是網路不穩，或資料庫閒置太久被暫停了（建立群組的人到 Supabase 後台按 Resume 就會恢復）。'
+ bad_choice:'投票選項不對。',network:'連不上群組資料庫。可能是網路不穩，或資料庫閒置太久被暫停了（建立群組的人到 Supabase 後台按 Resume 就會恢復）。'
 };
 const errMsg=e=>ERR[e&&e.message]||ERR.network;
 
@@ -105,6 +105,16 @@ function groupView(){
 }
 
 // ---------- dynamic body ----------
+// ---------- 投票：同意／沒想法／想休息，投完才看得到結果 ----------
+const VOPT=[['yes','👍','同意'],['meh','🤔','沒想法'],['rest','😴','想休息']];
+function voteRow(s){
+ const v=VOTES[s.id]||{},mine=v.mine,r=v.result;
+ let h='<div class="vote" role="group" aria-label="投票：'+esc(s.name)+'">'+VOPT.map(o=>'<button data-vote="'+esc(s.id)+'" data-v="'+o[0]+'" class="'+(mine==o[0]?'on':'')+'" aria-pressed="'+(mine==o[0])+'">'+o[1]+' '+o[2]+'</button>').join('')+'</div>';
+ if(r)h+='<small class="vres">'+VOPT.map(o=>{const n=r[o[0]]||[];return o[1]+' '+o[2]+' <b>'+n.length+'</b>'+(n.length?'（'+n.map(esc).join('、')+'）':'')}).join(' · ')+'</small>';
+ else h+='<small class="vres">投票後就看得到大家的結果。</small>';
+ return h;
+}
+async function loadVotes(){const g=cur();if(!g)return;try{VOTES=await rpc('jfw_votes',{p_group_id:ST.cur,p_member_token:g.token})||{}}catch(e){VOTES={}}}
 function body(){
  const b=$('gBody'),g=cur();if(!b||!g)return;
  if(!DATA){b.innerHTML='<p class="empty">讀取中…</p>';return}
@@ -123,7 +133,7 @@ function body(){
   const gm=p?J.gmPlace(p):'https://www.google.com/maps/search/?api=1&query='+s.lat+','+s.lng;
   return '<li class="place"><span class="dot" style="background:var(--purple)"></span><div class="t"><b>'+esc(s.name)+'</b>'+
   (s.note?'<small>'+esc(s.note)+'</small>':'')+
-  '<small>'+esc(s.nickname)+' 加的 · '+when(s.created_at)+' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a></small></div>'+
+  '<small>'+esc(s.nickname)+' 加的 · '+when(s.created_at)+' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a></small>'+voteRow(s)+'</div>'+
   (p?'<button data-gtrip="'+esc(p.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':
    (s.lat!=null&&J.addMine?'<button data-gmine="'+esc(s.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':''))+
   '<button data-grm="'+esc(s.id)+'" aria-label="從群組移除 '+esc(s.name)+'">×</button></li>'}).join('')+'</ul>';
@@ -225,14 +235,14 @@ async function load(quiet){
  busy=true;if(!quiet)msg('');
  try{const d=await rpc('jfw_get_group',{p_group_id:ST.cur,p_member_token:g.token});
   if(ST.cur!==d.id)return;
-  DATA=d;lastAt=Date.now();if(d.name&&d.name!==g.name){g.name=d.name;saveST();const h=$('gH');h&&(h.textContent='群組：'+d.name)}
+  DATA=d;lastAt=Date.now();await loadVotes();if(d.name&&d.name!==g.name){g.name=d.name;saveST();const h=$('gH');h&&(h.textContent='群組：'+d.name)}
  }catch(e){
   if(e.message=='not_member'){const n=g.name;delete ST.list[ST.cur];ST.cur=null;saveST();DATA=null;shell();msg('「'+n+'」'+ERR.not_member,1);return}
   if(!quiet)msg(errMsg(e),1);
  }finally{busy=false}
  paint();
 }
-function select(id){removePin();ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
+function select(id){removePin();VOTES={};ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
 window.JFW_groupSelect=select; // chat.js 從通知打開別的群組時用
 const adminCode=()=>($('gAdmin')?.value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
 const need=(v,t)=>{if(!v){msg(t,1);return false}return true};
@@ -246,6 +256,8 @@ document.addEventListener('click',e=>{
   act(b,async()=>{await rpc('jfw_add_spot',{p_group_id:ST.cur,p_member_token:g.token,p_city:p.city,p_place_id:p.id,p_name:p.n,p_lat:null,p_lng:null,p_note:null});msg('已把「'+p.n+'」丟到群組。');await load(1)});return}
  if(!sec.contains(b))return;
  const g=cur();
+ if(b.dataset.vote){const g=cur();if(!g)return;const sid=b.dataset.vote,v=b.dataset.v,mine=(VOTES[sid]||{}).mine;
+  act(b,async()=>{await rpc('jfw_vote',{p_group_id:ST.cur,p_member_token:g.token,p_spot_id:sid,p_choice:mine==v?null:v});await loadVotes();body()});return}
  if(b.dataset.gtrip){J.toggle(b.dataset.gtrip);return}
  if(b.dataset.gmine){const s=DATA&&DATA.spots.find(x=>x.id==b.dataset.gmine);if(!s)return;
   const id=J.S.items.includes('u-'+s.id)?'u-'+s.id:J.addMine({id:s.id,name:s.name,note:s.note,lat:s.lat,lng:s.lng,city:s.city});
