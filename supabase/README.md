@@ -61,3 +61,11 @@
 - `jfw.visit_notes`：某天某個點底下的留言，群組成員都能留，只能刪自己的。
 - 函式：`jfw_checkin`、`jfw_uncheckin`、`jfw_visits`、`jfw_visit_note`、`jfw_visit_note_delete`，都要帶成員憑證。
 - 網頁：「我的行程」每一站和群組清單裡打勾的點有「📍 打卡」；聊天裡「去過的點」依日期列出，每個點可以留言。
+
+## 007_timers.sql：集合倒數（v2026.12.26-12）
+
+- 在群組清單或「我的行程」的點按「⏱ 集合」，選時間（30 分到 3 小時，或自己填 5–600 分鐘）。
+- `jfw.timers` 存倒數；`jfw_timer_start`、`jfw_timer_cancel`、`jfw_timers` 都要帶成員憑證，群組成員都能取消。
+- 開了 `pg_cron`：排程 `jfw-timer-tick` 每 30 秒跑 `jfw.timer_tick()`，剩 10 分鐘和時間到各在群組聊天貼一則「集合提醒」並透過 jfw-push 推播（網站沒開也收得到，前提是那支手機開了通知）。
+- 網頁開著時，頂端有倒數列，剩 10 分鐘和到點會跳提醒、震動、嗶一聲。
+- 停用排程：`select cron.unschedule('jfw-timer-tick');`

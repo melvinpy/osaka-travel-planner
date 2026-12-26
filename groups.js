@@ -17,7 +17,7 @@ const SKEY='jfw-groups';
 let ST={cur:null,list:{}};
 try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&s.list)ST=s}catch(e){}
 const saveST=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}try{window.dispatchEvent(new Event('jfw-group'))}catch(e){}};
-let VOTES={},VIS=null,DATA=null,busy=false,lastAt=0,mapLayer=null,newInfo=null;
+let VOTES={},VIS=null,TIMERS=[],SKEW=0,DATA=null,busy=false,lastAt=0,mapLayer=null,newInfo=null;
 
 const ERR={
  bad_code:'加入碼不對，或這個群組已經刪除。請跟朋友再確認一次。',
@@ -28,7 +28,7 @@ const ERR={
  group_deleted:'這個群組已刪除，不能再加地點。',too_many_spots:'這個群組已經有 300 個點，先刪掉一些。',
  already_added:'這個地方已經在群組裡了。',no_spot:'這個點已經被移除了。',
  bad_admin:'管理碼不對。',admin_locked:'管理碼錯太多次，請 15 分鐘後再試。',no_group:'找不到這個群組。',
- bad_choice:'投票選項不對。',bad_date:'手機日期不對，請檢查手機時間。',bad_place:'這個點沒有位置，不能打卡。',no_checkin:'這個打卡已經取消了。',too_fast:'按太快了，等一下再試。',network:'連不上群組資料庫。可能是網路不穩，或資料庫閒置太久被暫停了（建立群組的人到 Supabase 後台按 Resume 就會恢復）。'
+ bad_choice:'投票選項不對。',bad_date:'手機日期不對，請檢查手機時間。',bad_place:'這個點沒有位置，不能打卡。',no_checkin:'這個打卡已經取消了。',bad_minutes:'倒數要 5 分鐘到 10 小時。',too_many_timers:'這個群組已經有 5 個倒數在跑，先取消一些。',no_timer:'這個倒數已經結束或取消了。',too_fast:'按太快了，等一下再試。',network:'連不上群組資料庫。可能是網路不穩，或資料庫閒置太久被暫停了（建立群組的人到 Supabase 後台按 Resume 就會恢復）。'
 };
 const errMsg=e=>ERR[e&&e.message]||ERR.network;
 
@@ -124,11 +124,11 @@ function ckBtn(id){const p=J.P[id];if(!p)return '';const c=myCheck(p);
 function decoratePlan(){
  const ok=cur()&&DATA&&!DATA.deleted_at&&VIS;
  document.querySelectorAll('#itin .stop').forEach(st=>{
-  const rm=st.querySelector('button[data-rm]'),old=st.querySelector('button[data-gck]');
+  const rm=st.querySelector('button[data-rm]'),old=st.querySelector('.gx');
   if(!rm||!ok){old&&old.remove();return}
-  const id=J.S.items[+rm.dataset.rm];if(!id){old&&old.remove();return}
-  const t=st.querySelector('.t'),w=document.createElement('div');w.innerHTML=ckBtn(id);const nb=w.firstChild;if(!nb)return;
-  if(old)old.replaceWith(nb);else t.appendChild(nb);
+  const id=J.S.items[+rm.dataset.rm],p=id&&J.P[id];if(!p){old&&old.remove();return}
+  const w=document.createElement('span');w.className='gx';w.innerHTML=ckBtn(id)+tmBtn(p.n);
+  if(old)old.replaceWith(w);else st.querySelector('.t').appendChild(w);
  });
 }
 async function checkIn(b,id){
@@ -139,6 +139,71 @@ async function checkIn(b,id){
  act(b,async()=>{const ll=p.ll||[];
   await rpc('jfw_checkin',{p_group_id:ST.cur,p_member_token:g.token,p_city:p.city,p_place_id:p.mine?null:p.id,p_name:p.n,p_lat:p.mine?ll[0]:null,p_lng:p.mine?ll[1]:null,p_date:today()});
   await loadVis();body();decoratePlan();msg('已在「'+p.n+'」打卡，群組聊天看得到。');try{window.dispatchEvent(new Event('jfw-visits'))}catch(e){}});
+}
+// ---------- 集合倒數：在某個點設 N 分鐘，群組每個人都看到；剩 10 分鐘和到點提醒 ----------
+const tmBtn=label=>'<button class="ckb tmb" data-gtm="'+esc(label)+'" aria-label="在 '+esc(label)+' 設集合倒數">⏱ 集合</button>';
+const nowS=()=>Date.now()+SKEW;
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const left=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+async function loadTimers(){const g=cur();if(!g)return;try{const d=await rpc('jfw_timers',{p_group_id:ST.cur,p_member_token:g.token});SKEW=new Date(d.now).getTime()-Date.now();TIMERS=d.timers||[]}catch(e){}paintTimers()}
+const FKEY='jfw-tm-fired';
+const fired=()=>{try{return JSON.parse(localStorage.getItem(FKEY)||'{}')}catch(e){return {}}};
+const setFired=f=>{try{const k=Object.keys(f);if(k.length>50)k.slice(0,k.length-50).forEach(i=>delete f[i]);localStorage.setItem(FKEY,JSON.stringify(f))}catch(e){}};
+const bar=document.createElement('div');bar.id='tmBar';bar.hidden=true;document.body.appendChild(bar);
+function paintTimers(){
+ const g=cur(),ts=g?TIMERS:[];
+ if(!ts.length){bar.hidden=true;bar.innerHTML='';document.body.style.paddingTop='';return}
+ bar.hidden=false;
+ bar.innerHTML=ts.map(t=>{const ms=new Date(t.ends_at).getTime()-nowS(),done=ms<=0;
+  return '<div class="tm'+(done?' done':ms<=600000?' soon':'')+'"><span class="t"><b>'+(done?'⏰ ':'⏱ ')+esc(t.label)+'</b><small>'+(done?'集合時間到了（'+hhmm(t.ends_at)+'）':hhmm(t.ends_at)+' 集合 · '+esc(t.nickname)+' 設的')+'</small></span><span class="n" data-tmn="'+esc(t.id)+'">'+(done?'到了':left(ms))+'</span>'+
+  (done?'':'<button type="button" data-tmx="'+esc(t.id)+'" aria-label="取消 '+esc(t.label)+' 的集合倒數">×</button>')+'</div>'}).join('');
+ document.body.style.paddingTop=bar.offsetHeight+'px';
+}
+function tmAlert(text){
+ $('tmAlert')?.remove();
+ const d=document.createElement('div');d.id='tmAlert';d.setAttribute('role','alertdialog');
+ d.innerHTML='<div class="box"><b>'+esc(text)+'</b><button type="button" class="pri" data-tmok>知道了</button></div>';
+ document.body.appendChild(d);
+ try{navigator.vibrate&&navigator.vibrate([300,150,300,150,600])}catch(e){}
+ try{const A=window.AudioContext||window.webkitAudioContext;if(A){const a=new A(),o=a.createOscillator(),v=a.createGain();o.frequency.value=880;o.connect(v);v.connect(a.destination);v.gain.value=.15;o.start();o.stop(a.currentTime+.6)}}catch(e){}
+}
+setInterval(()=>{
+ if(!cur()||!TIMERS.length)return;
+ const f=fired();let ch=false,redo=false;
+ TIMERS.forEach(t=>{
+  const ms=new Date(t.ends_at).getTime()-nowS(),r=f[t.id]=f[t.id]||{};
+  const el=bar.querySelector('[data-tmn="'+t.id+'"]');if(el)el.textContent=ms<=0?'到了':left(ms);
+  if(ms<=600000&&!r.w){r.w=1;ch=true;redo=true;if(ms>540000&&t.minutes>10)tmAlert('再 10 分鐘集合：'+t.label)}
+  if(ms<=0&&!r.e){r.e=1;ch=true;redo=true;if(ms>-120000)tmAlert('集合時間到了：'+t.label)}
+ });
+ if(ch)setFired(f);if(redo)paintTimers();
+},1000);
+let sheetLabel='';
+function openTimerSheet(label){
+ if(!cur()){msg('先加入或建立群組，才能設集合倒數。',1);return}
+ closeTimerSheet();sheetLabel=label;
+ const d=document.createElement('div');d.id='tmSheet';d.setAttribute('role','dialog');d.setAttribute('aria-label','集合倒數');
+ d.innerHTML='<div class="box"><b>在「'+esc(label)+'」集合</b><p class="note" style="margin:4px 0 10px">大家各走各的，時間到在這裡碰面。群組每個人都看得到倒數，剩 10 分鐘和時間到會提醒。</p>'+
+  '<div class="tmp">'+[[30,'30 分'],[60,'1 小時'],[90,'1.5 小時'],[120,'2 小時'],[180,'3 小時']].map(x=>'<button type="button" data-tmgo="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
+  '<label for="tmMin" style="margin-top:10px">或自己填分鐘</label><div class="tmc"><input id="tmMin" type="number" inputmode="numeric" min="5" max="600" placeholder="例如 45"><button type="button" class="pri" data-tmgo="custom">開始</button></div>'+
+  '<p class="note" style="margin:10px 0 0">網站沒開著也想收到提醒：先到聊天按「開啟通知」（iPhone 要先把網站加到主畫面）。</p>'+
+  '<div class="acts"><button type="button" data-tmclose>取消</button></div></div>';
+ document.body.appendChild(d);
+}
+function closeTimerSheet(){$('tmSheet')?.remove()}
+async function startTimer(b){
+ const g=cur();if(!g)return;let m=b.dataset.tmgo=='custom'?parseInt($('tmMin').value,10):+b.dataset.tmgo;
+ if(!(m>=5&&m<=600)){alert(ERR.bad_minutes);return}
+ b.disabled=true;
+ try{await rpc('jfw_timer_start',{p_group_id:ST.cur,p_member_token:g.token,p_label:sheetLabel,p_minutes:m});closeTimerSheet();await loadTimers();msg('已開始「'+sheetLabel+'」集合倒數，群組聊天看得到。')}
+ catch(e){alert(errMsg(e));b.disabled=false}
+}
+async function cancelTimer(b){
+ const g=cur(),t=TIMERS.find(x=>x.id==b.dataset.tmx);if(!g||!t)return;
+ if(!confirm('取消「'+t.label+'」的集合倒數？群組每個人的倒數都會一起取消。'))return;
+ b.disabled=true;
+ try{await rpc('jfw_timer_cancel',{p_group_id:ST.cur,p_member_token:g.token,p_timer_id:t.id});await loadTimers()}
+ catch(e){alert(errMsg(e));b.disabled=false}
 }
 async function loadVotes(){const g=cur();if(!g)return;try{VOTES=await rpc('jfw_votes',{p_group_id:ST.cur,p_member_token:g.token})||{}}catch(e){VOTES={}}}
 function body(){
@@ -160,7 +225,7 @@ function body(){
   const tid=p?p.id:uid;
   return '<li class="place gsp"><span class="dot" style="background:var(--purple)"></span><div class="t"><b>'+esc(s.name)+'</b>'+
   (s.note?'<small>'+esc(s.note)+'</small>':'')+
-  '<small>'+esc(s.nickname)+' 加的 · '+when(s.created_at)+' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a></small>'+(on&&VIS?ckBtn(tid):'')+'</div>'+
+  '<small>'+esc(s.nickname)+' 加的 · '+when(s.created_at)+' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a></small><span class="gx">'+(on&&VIS?ckBtn(tid):'')+tmBtn(s.name)+'</span></div>'+
   (p?'<button data-gtrip="'+esc(p.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':
    (s.lat!=null&&J.addMine?'<button data-gmine="'+esc(s.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':''))+
   '<button data-grm="'+esc(s.id)+'" aria-label="從群組移除 '+esc(s.name)+'">×</button><div class="vwrap">'+voteRow(s)+'</div></li>'}).join('')+'</ul>';
@@ -262,14 +327,14 @@ async function load(quiet){
  busy=true;if(!quiet)msg('');
  try{const d=await rpc('jfw_get_group',{p_group_id:ST.cur,p_member_token:g.token});
   if(ST.cur!==d.id)return;
-  DATA=d;lastAt=Date.now();await loadVotes();await loadVis();if(d.name&&d.name!==g.name){g.name=d.name;saveST();const h=$('gH');h&&(h.textContent='群組：'+d.name)}
+  DATA=d;lastAt=Date.now();await loadVotes();await loadVis();await loadTimers();if(d.name&&d.name!==g.name){g.name=d.name;saveST();const h=$('gH');h&&(h.textContent='群組：'+d.name)}
  }catch(e){
   if(e.message=='not_member'){const n=g.name;delete ST.list[ST.cur];ST.cur=null;saveST();DATA=null;shell();msg('「'+n+'」'+ERR.not_member,1);return}
   if(!quiet)msg(errMsg(e),1);
  }finally{busy=false}
  paint();
 }
-function select(id){removePin();VOTES={};VIS=null;ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
+function select(id){removePin();VOTES={};VIS=null;TIMERS=[];paintTimers();ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
 window.JFW_groupSelect=select; // chat.js 從通知打開別的群組時用
 const adminCode=()=>($('gAdmin')?.value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
 const need=(v,t)=>{if(!v){msg(t,1);return false}return true};
@@ -282,6 +347,11 @@ document.addEventListener('click',e=>{
  if(b.dataset.gadd){const p=J.P[b.dataset.gadd],g=cur();if(!p||!g)return;
   act(b,async()=>{await rpc('jfw_add_spot',{p_group_id:ST.cur,p_member_token:g.token,p_city:p.city,p_place_id:p.id,p_name:p.n,p_lat:null,p_lng:null,p_note:null});msg('已把「'+p.n+'」丟到群組。');await load(1)});return}
  if(b.dataset.gck){checkIn(b,b.dataset.gck);return}
+ if(b.dataset.gtm!=null){openTimerSheet(b.dataset.gtm);return}
+ if(b.dataset.tmgo){startTimer(b);return}
+ if(b.dataset.tmx){cancelTimer(b);return}
+ if(b.dataset.tmclose!=null){closeTimerSheet();return}
+ if(b.dataset.tmok!=null){$('tmAlert')?.remove();return}
  if(!sec.contains(b))return;
  const g=cur();
  if(b.dataset.vote){const g=cur();if(!g)return;const sid=b.dataset.vote,v=b.dataset.v,mine=(VOTES[sid]||{}).mine;

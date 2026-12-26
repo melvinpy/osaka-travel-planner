@@ -102,7 +102,7 @@ input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .place button.gbtn.on{background:var(--purple);color:#fff;opacity:1}
 #group details summary{min-height:28px}
 .inapp{background:#fff4d6;color:#14171c;border-bottom:1px solid #e8d49a;padding:12px 16px;font-size:15px;line-height:1.5}.inapp a{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:10px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
-.place.gsp{flex-wrap:wrap}.place .vwrap{flex-basis:100%;padding-left:20px;min-width:0}.place .vote{display:flex;gap:6px;margin-top:2px}.place .vote button{flex:1 1 0;min-width:0;min-height:34px;padding:0 4px;font-size:13px;border-radius:999px;white-space:nowrap}.ckb{display:inline-block;margin-top:6px;min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;color:var(--green);border-color:var(--green);background:var(--bg)}.ckb.on{background:var(--green);color:#fff}.place .t .ckb{min-width:0}.place .vote button.on{background:var(--purple);border-color:var(--purple);color:#fff}.place .vres{margin-top:4px}.place .vres b{display:inline;color:var(--ink)}
+.place.gsp{flex-wrap:wrap}.place .vwrap{flex-basis:100%;padding-left:20px;min-width:0}.place .vote{display:flex;gap:6px;margin-top:2px}.place .vote button{flex:1 1 0;min-width:0;min-height:34px;padding:0 4px;font-size:13px;border-radius:999px;white-space:nowrap}.ckb{display:inline-block;margin-top:6px;min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;color:var(--green);border-color:var(--green);background:var(--bg)}.ckb.on{background:var(--green);color:#fff}.place .t .ckb{min-width:0}.gx{display:flex;flex-wrap:wrap;gap:6px}.gx .ckb{margin-top:6px}.ckb.tmb{color:var(--blue);border-color:var(--blue)}#tmBar{position:fixed;top:0;left:0;right:0;z-index:1200;display:flex;flex-direction:column;gap:4px;padding:6px 8px calc(6px);padding-top:calc(6px + env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.12)}#tmBar[hidden]{display:none}#tmBar .tm{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto;width:100%}#tmBar .t{flex:1;min-width:0}#tmBar .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tmBar .t small{display:block;color:var(--mute);font-size:12px}#tmBar .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--blue)}#tmBar .soon .n{color:var(--orange,#f08300)}#tmBar .done .n{color:var(--red)}#tmBar button{min-width:40px;min-height:40px;padding:0}#tmSheet,#tmAlert{position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}#tmAlert{align-items:center}#tmSheet .box,#tmAlert .box{background:var(--bg);width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}#tmAlert .box{border-radius:16px;margin:16px;text-align:center;display:flex;flex-direction:column;gap:14px;font-size:20px}#tmSheet .tmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tmSheet .tmp button{border-radius:999px}#tmSheet .tmc{display:flex;gap:8px}#tmSheet .tmc input{flex:1;min-width:0;font-size:16px}.place .vote button.on{background:var(--purple);border-color:var(--purple);color:#fff}.place .vres{margin-top:4px}.place .vres b{display:inline;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -171,7 +171,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.26-11';
+const VERSION='v2026.12.26-12';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -395,7 +395,7 @@ addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow'
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>map&&map.invalidateSize(),200)});
 }
 </script>
-<script src="groups.js?v=18"></script>
+<script src="groups.js?v=19"></script>
 <script src="chat.js?v=7"></script>
 <script src="budget.js?v=5"></script>
 </body>
