@@ -413,7 +413,12 @@ function paint(){
  if(D.budget>0){
   const left=D.budget-tot,p=Math.min(100,tot/D.budget*100);
   const lt=(l)=>l>=0?'還剩 <b style="color:var(--green)">'+ntd(l)+'</b>':'<b style="color:var(--red)">超過 '+ntd(-l)+'</b>';
-  h+='<div class="bar"><i class="'+(left<0?'over':'')+'" style="width:'+p.toFixed(1)+'%"></i></div><div class="note">總預算 '+ntd(D.budget)+'，'+lt(left)+'</div>';
+  if(splitOn()&&left>=0){
+   // 總條也分兩色：綠＝現金用掉、藍＝信用卡用掉
+   const uc=it.filter(x=>x.pay=='cash').reduce((s,x)=>s+x.twd,0),uk=it.filter(x=>x.pay=='card').reduce((s,x)=>s+x.twd,0);
+   h+='<div class="bar" style="display:flex"><i style="width:'+(uc/D.budget*100).toFixed(1)+'%;background:#00a05a"></i><i style="width:'+(uk/D.budget*100).toFixed(1)+'%;background:#0a5cff"></i></div>';
+  }else h+='<div class="bar"><i class="'+(left<0?'over':'')+'" style="width:'+p.toFixed(1)+'%"></i></div>';
+  h+='<div class="note">總預算 '+ntd(D.budget)+'，'+lt(left)+(splitOn()&&left>=0?'（綠是現金、藍是信用卡）':'')+'</div>';
   if(splitOn()){
    // 現金、信用卡各一條：用了多少／預算／還剩
    [['cash','現金',D.bc],['card','信用卡',D.bk]].forEach(([k,n,b])=>{
