@@ -1,0 +1,301 @@
+// JAPAN FREE Walking：群組聊天、一對一私訊、新訊息提醒、推播通知
+// 跟著 groups.js 目前選的群組走。資料都透過 supabase/003_chat.sql 的函式存取（要帶成員憑證）。
+(function(){
+'use strict';
+const CFG=window.JFW_CONFIG||{},J=window.JFW;
+if(!J||!CFG.groups||!CFG.supabaseUrl||!CFG.supabaseKey)return;
+// 測試用：config.js 還沒開 chat 時，網址加 ?chatbeta=1 可以先試（記在這支手機）
+try{if(/[?&]chatbeta=1/.test(location.search))localStorage.setItem('jfw-chatbeta','1');if(/[?&]chatbeta=0/.test(location.search))localStorage.removeItem('jfw-chatbeta')}catch(e){}
+if(CFG.chat!==true&&(()=>{try{return localStorage.getItem('jfw-chatbeta')!=='1'}catch(e){return true}})())return;
+const URL_=String(CFG.supabaseUrl).replace(/\/+$/,''),KEY=String(CFG.supabaseKey);
+if(/^sb_secret_/.test(KEY))return;
+const esc=J.esc,$=i=>document.getElementById(i);
+const PUSH_FN=URL_+'/functions/v1/jfw-push';
+
+const ERR={too_fast:'傳太快了，等一下再傳。',bad_body:'訊息要 1 到 1000 個字。',no_peer:'對方已經離開群組。',
+ group_deleted:'這個群組已經刪除，不能再傳訊息。',not_member:'你已經不在這個群組裡。',no_message:'這則訊息已經收回了。',
+ bad_push:'這個瀏覽器的通知服務沒辦法用。',network:'連不上，可能是網路不穩。訊息沒送出，請再試一次。'};
+const errMsg=e=>ERR[e&&e.message]||ERR.network;
+async function rpc(fn,args){
+ const h={'Content-Type':'application/json',apikey:KEY};if(/^eyJ/.test(KEY))h.Authorization='Bearer '+KEY;
+ let r;try{r=await fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)})}catch(e){throw new Error('network')}
+ const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok)throw new Error(d&&ERR[d.message]?d.message:'network');
+ return d;
+}
+const groups=()=>{try{const s=JSON.parse(localStorage.getItem('jfw-groups')||'null');return s&&s.list?s:{cur:null,list:{}}}catch(e){return {cur:null,list:{}}}};
+const curG=()=>{const s=groups();return s.cur&&s.list[s.cur]?{id:s.cur,...s.list[s.cur]}:null};
+
+// ---------- 樣式 ----------
+const css=document.createElement('style');
+css.textContent=`
+#chatFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1200;height:52px;padding:0 18px;border-radius:999px;border:0;background:var(--purple);color:#fff;font-weight:700;font-size:16px;box-shadow:0 4px 14px #0004;display:flex;align-items:center;gap:8px}
+#chatFab[hidden],#chatPanel[hidden],#chatToast[hidden]{display:none}
+.cbadge{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
+#chatFab .cbadge{background:#fff;color:var(--red)}
+#chatPanel{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:1300;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+@media(min-width:700px){#chatPanel{left:auto;width:420px;border-left:1px solid var(--line);box-shadow:-6px 0 24px #0003}}
+.ch-head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);flex:none}
+.ch-head b{flex:1;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-head button{min-width:44px;min-height:44px;padding:0 10px}
+.ch-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px}
+.ch-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:56px;padding:8px 12px;margin-bottom:6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.ch-row .t{flex:1;min-width:0}.ch-row .t b{display:block}.ch-row .t small{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-sub{font-size:14px;color:var(--mute);margin:14px 2px 6px}
+.ch-msgs{display:flex;flex-direction:column;gap:6px}
+.ch-m{max-width:80%;align-self:flex-start}.ch-m.me{align-self:flex-end;text-align:right}
+.ch-m .who{font-size:12px;color:var(--mute);margin:0 4px 2px}
+.ch-m .bub{display:inline-block;text-align:left;padding:8px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.4}
+.ch-m.me .bub{background:var(--purple);border-color:var(--purple);color:#fff;cursor:pointer}
+.ch-m.gone .bub{background:none;color:var(--mute);font-style:italic;cursor:default}
+.ch-m .tm{font-size:11px;color:var(--mute);margin:2px 6px 0}
+.ch-m.pending .bub{opacity:.55}
+.ch-foot{flex:none;display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.ch-foot textarea{flex:1;resize:none;min-height:44px;max-height:120px;font:inherit;font-size:16px;padding:10px 12px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.ch-foot button{min-height:44px;border-radius:22px;padding:0 16px}
+.ch-msg{font-size:14px;color:var(--red);margin:6px 2px}
+.ch-note{font-size:14px;color:var(--mute);margin:6px 2px;line-height:1.5}
+#chatToast{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:1400;width:min(92vw,420px);text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 6px 24px #0005;display:flex;gap:10px;align-items:flex-start}
+#chatToast .t{flex:1;min-width:0}#chatToast small{display:block;color:var(--mute);font-size:12px}#chatToast span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+`;
+document.head.appendChild(css);
+
+const fab=document.createElement('button');fab.id='chatFab';fab.hidden=true;fab.type='button';
+fab.innerHTML='聊天<span class="cbadge" id="chatFabN" hidden></span>';
+const panel=document.createElement('div');panel.id='chatPanel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','群組聊天');
+const toast=document.createElement('button');toast.id='chatToast';toast.type='button';toast.hidden=true;
+document.body.append(fab,panel,toast);
+
+// ---------- 狀態 ----------
+let G=null,ME=null,MEMBERS=[],UNREAD={},DELETED=false,since=null,view=null; // view: null=清單, {peer:null|id}
+let TH={};           // thread key → {msgs:[], ids:Set, more:bool, loaded:bool, last}
+let seen=new Set(),started=Date.now(),timer=null,polling=false,toastT=null,readT=null,flash='';
+const tkey=p=>p||'g';
+const thr=k=>TH[k]||(TH[k]={msgs:[],ids:new Set(),more:false,loaded:false,last:null});
+const nick=id=>{const m=MEMBERS.find(x=>x.id==id);return m?m.nickname:''};
+const total=()=>Object.values(UNREAD).reduce((a,b)=>a+b,0);
+const unreadOf=p=>UNREAD[p||(G&&G.id)]||0;
+const fmt=t=>{const d=new Date(t),n=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ return d.toDateString()==n.toDateString()?hm:(d.getMonth()+1)+'/'+d.getDate()+' '+hm};
+const threadOf=m=>m.to?(m.from==ME?m.to:m.from):null;
+
+function reset(){G=curG();ME=null;MEMBERS=[];UNREAD={};DELETED=false;since=null;TH={};seen=new Set();started=Date.now();
+ if(!panel.hidden)closePanel();paintFab();if(G)poll()}
+
+function add(k,m){const t=thr(k);if(t.ids.has(m.id)){const i=t.msgs.findIndex(x=>x.id==m.id);if(i>=0)t.msgs[i]=m}else{t.ids.add(m.id);t.msgs.push(m)}
+ t.msgs.sort((a,b)=>a.created_at<b.created_at?-1:1);const l=t.msgs[t.msgs.length-1];t.last=l}
+
+// ---------- 畫面 ----------
+function paintFab(){
+ const show=!!G&&!!ME&&!view;fab.hidden=!show;
+ const n=total(),b=$('chatFabN');b.hidden=!n;b.textContent=n>99?'99+':n;
+ fab.setAttribute('aria-label','打開群組聊天'+(n?'，'+n+' 則未讀':''));
+ try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}
+}
+const badge=n=>n?'<span class="cbadge">'+(n>99?'99+':n)+'</span>':'';
+const preview=k=>{const l=TH[k]&&TH[k].last;if(!l)return '';return esc((l.from==ME?'你：':(k=='g'?l.nickname+'：':''))+(l.deleted?'訊息已收回':l.body))};
+
+function paintList(){
+ let h='<div class="ch-head"><b>'+esc(G.name)+' 聊天</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div><div class="ch-body">';
+ if(DELETED)h+='<p class="ch-msg">這個群組已經刪除，不能再傳訊息。</p>';
+ h+='<button type="button" class="ch-row" data-c="open" data-p=""><span class="t"><b>群組聊天（'+MEMBERS.length+' 人）</b><small>'+(preview('g')||'大家都看得到')+'</small></span>'+badge(unreadOf(null))+'</button>';
+ const others=MEMBERS.filter(m=>m.id!=ME);
+ h+='<p class="ch-sub">一對一私訊（只有你和對方看得到）</p>';
+ if(!others.length)h+='<p class="ch-note">群組裡還沒有其他人。邀請朋友加入後就可以私訊。</p>';
+ h+=others.map(m=>'<button type="button" class="ch-row" data-c="open" data-p="'+esc(m.id)+'"><span class="t"><b>'+esc(m.nickname)+'</b><small>'+(preview(m.id)||'私訊')+'</small></span>'+badge(unreadOf(m.id))+'</button>').join('');
+ h+='<p class="ch-sub">新訊息通知</p><div id="chPush">'+pushHtml()+'</div>';
+ h+='<p class="ch-note">訊息保留 90 天。點自己的訊息可以收回。</p></div>';
+ panel.innerHTML=h;
+}
+function paintThread(keepScroll){
+ const p=view.peer,k=tkey(p),t=thr(k),body=panel.querySelector('.ch-msgs');
+ if(!body){
+  const title=p?esc(nick(p)||'已離開的成員')+'（私訊）':esc(G.name)+'（群組）';
+  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回聊天清單">‹ 返回</button><b>'+title+'</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
+  '<div class="ch-body" id="chBody"><div id="chMore"></div><div class="ch-msgs"></div></div><p class="ch-msg" id="chErr" role="status"></p>'+
+  '<div class="ch-foot"><textarea id="chIn" rows="1" maxlength="1000" placeholder="'+(DELETED?'群組已刪除':'輸入訊息')+'" aria-label="輸入訊息"'+(DELETED||(p&&!nick(p))?' disabled':'')+'></textarea><button type="button" class="pri" data-c="send"'+(DELETED?' disabled':'')+'>傳送</button></div>';
+  setTimeout(()=>{const i=$('chIn');if(i&&!MOBILE)i.focus()},50);
+ }
+ const sc=$('chBody'),atBottom=sc.scrollHeight-sc.scrollTop-sc.clientHeight<80,oldH=sc.scrollHeight;
+ $('chMore').innerHTML=t.more?'<div style="text-align:center;margin-bottom:8px"><button type="button" data-c="more">載入更早的訊息</button></div>':'';
+ const list=panel.querySelector('.ch-msgs');
+ if(!t.loaded)list.innerHTML='<p class="ch-note">讀取中…</p>';
+ else if(!t.msgs.length)list.innerHTML='<p class="ch-note">'+(p?'還沒有私訊。只有你和 '+esc(nick(p))+' 看得到。':'還沒有訊息。群組裡每個人都看得到。')+'</p>';
+ else list.innerHTML=t.msgs.map(m=>{const me=m.from==ME;
+  return '<div class="ch-m'+(me?' me':'')+(m.deleted?' gone':'')+(m.pending?' pending':'')+'">'+(!me&&!p?'<div class="who">'+esc(m.nickname)+'</div>':'')+
+  '<div class="bub"'+(me&&!m.deleted&&!m.pending?' data-c="del" data-id="'+esc(m.id)+'" role="button" tabindex="0" aria-label="收回這則訊息"':'')+'>'+(m.deleted?'訊息已收回':esc(m.body))+'</div>'+
+  '<div class="tm">'+(m.pending?'傳送中…':fmt(m.created_at))+'</div></div>'}).join('');
+ if(keepScroll==='top')sc.scrollTop=sc.scrollHeight-oldH;
+ else if(keepScroll!=='stay'||atBottom)sc.scrollTop=sc.scrollHeight;
+}
+function paint(keep){if(panel.hidden)return;if(view)paintThread(keep);else paintList()}
+
+const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function fitViewport(){if(panel.hidden||!window.visualViewport||window.innerWidth>=700)return;const v=visualViewport;panel.style.height=v.height+'px';panel.style.top=v.offsetTop+'px'}
+window.visualViewport&&visualViewport.addEventListener('resize',fitViewport);
+window.visualViewport&&visualViewport.addEventListener('scroll',fitViewport);
+
+function openPanel(peer){
+ if(!G||!ME)return;
+ panel.hidden=false;fab.hidden=true;toast.hidden=true;document.documentElement.style.overflow='hidden';fitViewport();
+ if(peer===undefined){view=null;paintList();return}
+ openThread(peer);
+}
+function closePanel(){view=null;panel.hidden=true;panel.innerHTML='';document.documentElement.style.overflow='';paintFab();schedule()}
+async function openThread(peer){
+ view={peer:peer||null};panel.innerHTML='';paintThread();
+ const k=tkey(peer),t=thr(k);
+ if(!t.loaded){try{const d=await rpc('jfw_chat_history',{p_group_id:G.id,p_member_token:G.token,p_peer:peer||null,p_before:null});
+  d.messages.forEach(m=>add(k,m));t.more=d.more;t.loaded=true}catch(e){err(errMsg(e))}
+  if(view&&view.peer==(peer||null))paintThread()}
+ markRead();schedule();
+}
+function err(t){const e=$('chErr');if(e)e.textContent=t||''}
+function markRead(){clearTimeout(readT);readT=setTimeout(async()=>{
+ if(!view||document.visibilityState!='visible'||!G)return;
+ const p=view.peer,th=p||G.id;if(!UNREAD[th])return;
+ try{UNREAD=await rpc('jfw_chat_read',{p_group_id:G.id,p_member_token:G.token,p_peer:p})||{};paintFab()}catch(e){}
+},400)}
+
+function showToast(m){
+ const p=threadOf(m),title=p?m.nickname+'（私訊）':G.name;
+ toast.innerHTML='<span class="t"><small>'+esc(title)+'</small><span><b>'+esc(m.nickname)+'</b>：'+esc(m.body)+'</span></span><span class="cbadge" aria-hidden="true">新</span>';
+ toast.dataset.p=p||'';toast.hidden=false;toast.setAttribute('aria-label','新訊息：'+m.nickname+'：'+m.body+'。點一下打開');
+ clearTimeout(toastT);toastT=setTimeout(()=>{toast.hidden=true},6000);
+ try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
+}
+toast.addEventListener('click',()=>{toast.hidden=true;openPanel(toast.dataset.p||null)});
+
+// ---------- 輪詢 ----------
+function schedule(ms){clearTimeout(timer);if(!G||document.visibilityState!='visible')return;timer=setTimeout(poll,ms!=null?ms:(view?3000:8000))}
+async function poll(){
+ if(!G||polling)return;polling=true;const g=G;
+ try{
+  const s=since?new Date(new Date(since).getTime()-5000).toISOString():null;
+  const d=await rpc('jfw_chat_poll',{p_group_id:g.id,p_member_token:g.token,p_since:s});
+  if(G!==g)return;
+  const first=!ME;ME=d.me;MEMBERS=d.members||[];UNREAD=d.unread||{};DELETED=!!d.deleted;since=d.now;
+  let fresh=null;
+  (d.messages||[]).forEach(m=>{const k=tkey(threadOf(m)),t=thr(k);
+   if(t.loaded||!t.ids.has(m.id))add(k,m);
+   if(!seen.has(m.id)){seen.add(m.id);
+    if(m.from!=ME&&!m.deleted&&new Date(m.created_at).getTime()>started-60000){
+     const open=view&&tkey(view.peer)==k&&!panel.hidden;
+     if(!open)fresh=m}}});
+  if(first&&!view)paintFab();
+  if(fresh&&document.visibilityState=='visible')showToast(fresh);
+  if(view&&(d.messages||[]).length)markRead();
+  paintFab();paint('stay');
+  if(first)pushSync();
+ }catch(e){if(e.message=='not_member'){G=null;fab.hidden=true;if(!panel.hidden)closePanel()}}
+ finally{polling=false;if(G===g)schedule()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'){schedule(0);if(view)markRead()}else clearTimeout(timer)});
+window.addEventListener('jfw-group',()=>{const g=curG();if((g&&g.id)!==(G&&G.id)||(g&&G&&g.token!==G.token))reset()});
+
+// ---------- 動作 ----------
+async function sendMsg(){
+ const i=$('chIn');if(!i||!view)return;const text=i.value.trim();if(!text)return;
+ if(text.length>1000){err(ERR.bad_body);return}
+ const p=view.peer,k=tkey(p),tmp={id:'tmp'+Date.now(),from:ME,nickname:G.nick||'',to:p,body:text,created_at:new Date().toISOString(),pending:1};
+ add(k,tmp);i.value='';autoGrow(i);err('');paintThread();
+ try{const m=await rpc('jfw_chat_send',{p_group_id:G.id,p_member_token:G.token,p_to:p,p_body:text});
+  const t=thr(k);t.msgs=t.msgs.filter(x=>x.id!=tmp.id);t.ids.delete(tmp.id);seen.add(m.id);add(k,m)}
+ catch(e){const t=thr(k);t.msgs=t.msgs.filter(x=>x.id!=tmp.id);t.ids.delete(tmp.id);if(!i.value)i.value=text;err(errMsg(e))}
+ if(view&&tkey(view.peer)==k)paintThread();schedule(1500);
+}
+function autoGrow(i){i.style.height='auto';i.style.height=Math.min(i.scrollHeight,120)+'px'}
+panel.addEventListener('input',e=>{if(e.target.id=='chIn')autoGrow(e.target)});
+panel.addEventListener('keydown',e=>{if(e.target.id=='chIn'&&e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&!MOBILE){e.preventDefault();sendMsg()}});
+panel.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;
+ if(c=='close')closePanel();
+ else if(c=='back'){view=null;paintList();schedule()}
+ else if(c=='open')openThread(b.dataset.p||null);
+ else if(c=='send')sendMsg();
+ else if(c=='more'){const k=tkey(view.peer),t=thr(k),old=t.msgs.find(m=>!m.pending);if(!old)return;b.disabled=true;
+  try{const d=await rpc('jfw_chat_history',{p_group_id:G.id,p_member_token:G.token,p_peer:view.peer,p_before:old.created_at});d.messages.forEach(m=>add(k,m));t.more=d.more}catch(x){err(errMsg(x))}
+  paintThread('top')}
+ else if(c=='del'){if(!confirm('收回這則訊息？大家都會看到「訊息已收回」。'))return;
+  try{await rpc('jfw_chat_delete',{p_group_id:G.id,p_member_token:G.token,p_message_id:b.dataset.id});const k=tkey(view.peer),m=thr(k).msgs.find(x=>x.id==b.dataset.id);if(m){m.deleted=true;m.body=''}paintThread('stay')}catch(x){err(errMsg(x))}}
+ else if(c=='push')pushOn(b);
+ else if(c=='pushoff')pushOff(b);
+});
+fab.addEventListener('click',()=>openPanel());
+
+// ---------- 推播通知 ----------
+const IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const CAN_PUSH='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext;
+const PKEY='jfw-push';
+const pst=()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'null')||{}}catch(e){return {}}};
+const savePst=s=>{try{localStorage.setItem(PKEY,JSON.stringify(s))}catch(e){}};
+let swReg=null;
+if(CAN_PUSH)navigator.serviceWorker.register('sw.js',{scope:'./'}).then(r=>{swReg=r}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};
+ if(d.type=='jfw-push')schedule(0);
+ if(d.type=='jfw-open')openFromLink(d.group,d.peer)});
+
+function pushHtml(){
+ const s=pst();
+ if(window.JFW_INAPP)return '<p class="ch-note">LINE 內建的瀏覽器收不到通知。請按最上面黃色框，改用 Safari／Chrome 打開。</p>';
+ if(IOS&&!STANDALONE)return '<p class="ch-note">網站開著時，有新訊息會在畫面上方跳出提醒。<br>想在<b>網站沒開時</b>也收到通知（像 LINE 那樣）：iPhone 要先把網站加到主畫面。Safari 按下方「分享」→「加入主畫面」，再從主畫面的 JP Walking 圖示打開，回到這裡按「開啟通知」。需要 iOS 16.4 以上。</p>';
+ if(!CAN_PUSH)return '<p class="ch-note">這個瀏覽器不支援通知。網站開著時，有新訊息還是會在畫面上方跳出提醒。</p>';
+ if(Notification.permission=='denied')return '<p class="ch-note">通知被關掉了。'+(IOS?'到 iPhone「設定」→「通知」→「JAPAN FREE Walking」打開「允許通知」。':'點網址列左邊的圖示 →「通知」改成允許，再重新整理。')+'</p>';
+ if(Notification.permission=='granted'&&s.endpoint&&s.groups&&G&&s.groups.includes(G.id))return '<p class="ch-note">這支'+(MOBILE?'手機':'電腦')+'已經開通知，網站沒開也收得到新訊息。</p><div class="acts"><button type="button" data-c="pushoff">關閉通知</button></div>';
+ return '<p class="ch-note">開啟後，網站沒開也會收到新訊息通知。</p><div class="acts"><button type="button" class="pri" data-c="push">開啟通知</button></div>';
+}
+function repaintPush(){const p=$('chPush');if(p)p.innerHTML=pushHtml()}
+const toU8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s),o=new Uint8Array(r.length);for(let i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o};
+let vapidP=null;
+const vapid=()=>CFG.pushKey?Promise.resolve(CFG.pushKey):vapidP||(vapidP=fetch(PUSH_FN+'?vapid=1',{headers:{apikey:KEY}}).then(r=>r.ok?r.json():Promise.reject()).then(d=>d.publicKey).catch(e=>{vapidP=null;throw e}));
+if(CAN_PUSH&&Notification.permission!='denied'&&!(IOS&&!STANDALONE))setTimeout(()=>{if(curG())vapid().catch(()=>{})},3000);
+const subJson=s=>{const j=s.toJSON();return {endpoint:j.endpoint,p256dh:j.keys&&j.keys.p256dh,auth:j.keys&&j.keys.auth}};
+
+async function subscribeAll(sub){
+ const j=subJson(sub),all=groups().list,ok=[];
+ for(const id of Object.keys(all)){try{await rpc('jfw_push_sub',{p_group_id:id,p_member_token:all[id].token,p_endpoint:j.endpoint,p_p256dh:j.p256dh,p_auth:j.auth});ok.push(id)}catch(e){if(e.message=='bad_push')throw e}}
+ savePst({endpoint:j.endpoint,groups:ok});return ok;
+}
+async function pushOn(b){
+ b.disabled=true;const box=$('chPush');
+ let perm;try{perm=await Notification.requestPermission()}catch(e){perm=Notification.permission}
+ if(perm!='granted'){repaintPush();return}
+ try{
+  const reg=swReg||await navigator.serviceWorker.register('sw.js',{scope:'./'});await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  const key=await vapid();
+  if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey),k=toU8(key);if(a.length!=k.length||a.some((x,i)=>x!=k[i])){await sub.unsubscribe();sub=null}}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:toU8(key)});
+  const ok=await subscribeAll(sub);if(!ok.length)throw new Error('network');
+  repaintPush();
+ }catch(e){repaintPush();const p=$('chPush');if(p)p.insertAdjacentHTML('afterbegin','<p class="ch-msg">通知沒開成功：'+esc(errMsg(e))+'</p>')}
+}
+async function pushOff(b){
+ b.disabled=true;const s=pst(),all=groups().list;
+ for(const id of Object.keys(all)){try{await rpc('jfw_push_unsub',{p_group_id:id,p_member_token:all[id].token,p_endpoint:s.endpoint})}catch(e){}}
+ try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();sub&&await sub.unsubscribe()}catch(e){}
+ savePst({});repaintPush();
+}
+// 已開通知的手機：新加入的群組也自動訂閱；推播網址換了也自動更新
+async function pushSync(){
+ if(!CAN_PUSH||Notification.permission!='granted')return;
+ try{const reg=await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();
+  const s=pst();if(!sub){if(s.endpoint)savePst({});return}
+  const ids=Object.keys(groups().list);
+  if(s.endpoint!==sub.endpoint||ids.some(i=>!(s.groups||[]).includes(i)))await subscribeAll(sub);
+ }catch(e){}
+}
+
+// ---------- 從通知打開 ----------
+function openFromLink(gid,peer){
+ const s=groups();if(!gid||!s.list[gid])return;
+ const go=()=>{if(!ME){setTimeout(go,300);return}openPanel(peer||null)};
+ if(!G||G.id!==gid){if(window.JFW_groupSelect)window.JFW_groupSelect(gid);setTimeout(go,300)}else go();
+}
+const QS=new URLSearchParams(location.search),qc=QS.get('chat');
+if(qc&&/^[0-9a-f-]{36}$/.test(qc)){const qp=QS.get('peer');QS.delete('chat');QS.delete('peer');const q=QS.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
+ setTimeout(()=>openFromLink(qc,qp&&/^[0-9a-f-]{36}$/.test(qp)?qp:null),200)}
+
+reset();
+})();

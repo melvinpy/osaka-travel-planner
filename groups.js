@@ -16,7 +16,7 @@ const $=i=>document.getElementById(i),esc=J.esc;
 const SKEY='jfw-groups';
 let ST={cur:null,list:{}};
 try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&s.list)ST=s}catch(e){}
-const saveST=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}};
+const saveST=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}try{window.dispatchEvent(new Event('jfw-group'))}catch(e){}};
 let DATA=null,busy=false,lastAt=0,mapLayer=null,newInfo=null;
 
 const ERR={
@@ -176,6 +176,7 @@ async function load(quiet){
  paint();
 }
 function select(id){ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
+window.JFW_groupSelect=select; // chat.js 從通知打開別的群組時用
 const adminCode=()=>($('gAdmin')?.value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
 const need=(v,t)=>{if(!v){msg(t,1);return false}return true};
 async function act(btn,fn){if(btn)btn.disabled=true;try{await fn()}catch(e){msg(errMsg(e),1)}finally{if(btn&&document.body.contains(btn))btn.disabled=false}}
