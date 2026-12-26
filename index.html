@@ -102,7 +102,7 @@ input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .place button.gbtn.on{background:var(--purple);color:#fff;opacity:1}
 #group details summary{min-height:28px}
 .inapp{background:#fff4d6;color:#14171c;border-bottom:1px solid #e8d49a;padding:12px 16px;font-size:15px;line-height:1.5}.inapp a{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:10px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
-.place .vote{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.place .vote button{min-width:0;min-height:34px;padding:0 10px;font-size:13px;border-radius:999px}.place .vote button.on{background:var(--purple);border-color:var(--purple);color:#fff}.place .vres{margin-top:4px}.place .vres b{display:inline;color:var(--ink)}
+.place.gsp{flex-wrap:wrap}.place .vwrap{flex-basis:100%;padding-left:20px;min-width:0}.place .vote{display:flex;gap:6px;margin-top:2px}.place .vote button{flex:1 1 0;min-width:0;min-height:34px;padding:0 4px;font-size:13px;border-radius:999px;white-space:nowrap}.ckb{display:inline-block;margin-top:6px;min-height:32px;padding:0 12px;font-size:13px;border-radius:999px;color:var(--green);border-color:var(--green);background:var(--bg)}.ckb.on{background:var(--green);color:#fff}.place .t .ckb{min-width:0}.place .vote button.on{background:var(--purple);border-color:var(--purple);color:#fff}.place .vres{margin-top:4px}.place .vres b{display:inline;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -171,7 +171,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.26-10';
+const VERSION='v2026.12.26-11';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -395,8 +395,8 @@ addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow'
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>map&&map.invalidateSize(),200)});
 }
 </script>
-<script src="groups.js?v=17"></script>
-<script src="chat.js?v=6"></script>
+<script src="groups.js?v=18"></script>
+<script src="chat.js?v=7"></script>
 <script src="budget.js?v=5"></script>
 </body>
 </html>

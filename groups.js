@@ -17,7 +17,7 @@ const SKEY='jfw-groups';
 let ST={cur:null,list:{}};
 try{const s=JSON.parse(localStorage.getItem(SKEY)||'null');if(s&&s.list)ST=s}catch(e){}
 const saveST=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}try{window.dispatchEvent(new Event('jfw-group'))}catch(e){}};
-let VOTES={},DATA=null,busy=false,lastAt=0,mapLayer=null,newInfo=null;
+let VOTES={},VIS=null,DATA=null,busy=false,lastAt=0,mapLayer=null,newInfo=null;
 
 const ERR={
  bad_code:'加入碼不對，或這個群組已經刪除。請跟朋友再確認一次。',
@@ -28,7 +28,7 @@ const ERR={
  group_deleted:'這個群組已刪除，不能再加地點。',too_many_spots:'這個群組已經有 300 個點，先刪掉一些。',
  already_added:'這個地方已經在群組裡了。',no_spot:'這個點已經被移除了。',
  bad_admin:'管理碼不對。',admin_locked:'管理碼錯太多次，請 15 分鐘後再試。',no_group:'找不到這個群組。',
- bad_choice:'投票選項不對。',network:'連不上群組資料庫。可能是網路不穩，或資料庫閒置太久被暫停了（建立群組的人到 Supabase 後台按 Resume 就會恢復）。'
+ bad_choice:'投票選項不對。',bad_date:'手機日期不對，請檢查手機時間。',bad_place:'這個點沒有位置，不能打卡。',no_checkin:'這個打卡已經取消了。',too_fast:'按太快了，等一下再試。',network:'連不上群組資料庫。可能是網路不穩，或資料庫閒置太久被暫停了（建立群組的人到 Supabase 後台按 Resume 就會恢復）。'
 };
 const errMsg=e=>ERR[e&&e.message]||ERR.network;
 
@@ -114,6 +114,32 @@ function voteRow(s){
  else h+='<small class="vres">投票後就看得到大家的結果。</small>';
  return h;
 }
+// ---------- 打卡：行程裡打勾的點，按「打卡」表示今天去過，會傳到群組 ----------
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pkey=p=>p.mine?'c:'+String(p.n).trim().toLowerCase():p.id;
+async function loadVis(){const g=cur();if(!g)return;try{VIS=await rpc('jfw_visits',{p_group_id:ST.cur,p_member_token:g.token})}catch(e){}}
+function myCheck(p){if(!VIS||!p)return null;const k=pkey(p),t=today();return (VIS.checkins||[]).find(c=>c.member==VIS.me&&c.key==k&&c.date==t)||null}
+function ckBtn(id){const p=J.P[id];if(!p)return '';const c=myCheck(p);
+ return '<button class="ckb'+(c?' on':'')+'" data-gck="'+esc(id)+'" aria-label="'+(c?'取消今天在 '+esc(p.n)+' 的打卡':'在 '+esc(p.n)+' 打卡，傳到群組')+'">'+(c?'✓ 已打卡':'📍 打卡')+'</button>'}
+function decoratePlan(){
+ const ok=cur()&&DATA&&!DATA.deleted_at&&VIS;
+ document.querySelectorAll('#itin .stop').forEach(st=>{
+  const rm=st.querySelector('button[data-rm]'),old=st.querySelector('button[data-gck]');
+  if(!rm||!ok){old&&old.remove();return}
+  const id=J.S.items[+rm.dataset.rm];if(!id){old&&old.remove();return}
+  const t=st.querySelector('.t'),w=document.createElement('div');w.innerHTML=ckBtn(id);const nb=w.firstChild;if(!nb)return;
+  if(old)old.replaceWith(nb);else t.appendChild(nb);
+ });
+}
+async function checkIn(b,id){
+ const g=cur(),p=J.P[id];if(!g||!p)return;
+ const c=myCheck(p);
+ if(c){if(!confirm('取消今天在「'+p.n+'」的打卡？'))return;
+  return act(b,async()=>{await rpc('jfw_uncheckin',{p_group_id:ST.cur,p_member_token:g.token,p_checkin_id:c.id});await loadVis();body();decoratePlan();msg('已取消「'+p.n+'」的打卡。')})}
+ act(b,async()=>{const ll=p.ll||[];
+  await rpc('jfw_checkin',{p_group_id:ST.cur,p_member_token:g.token,p_city:p.city,p_place_id:p.mine?null:p.id,p_name:p.n,p_lat:p.mine?ll[0]:null,p_lng:p.mine?ll[1]:null,p_date:today()});
+  await loadVis();body();decoratePlan();msg('已在「'+p.n+'」打卡，群組聊天看得到。');try{window.dispatchEvent(new Event('jfw-visits'))}catch(e){}});
+}
 async function loadVotes(){const g=cur();if(!g)return;try{VOTES=await rpc('jfw_votes',{p_group_id:ST.cur,p_member_token:g.token})||{}}catch(e){VOTES={}}}
 function body(){
  const b=$('gBody'),g=cur();if(!b||!g)return;
@@ -131,12 +157,13 @@ function body(){
  else h+='<ul>'+mine.map(s=>{
   const p=s.place_id&&J.P[s.place_id]&&J.P[s.place_id].city==ck?J.P[s.place_id]:null,uid='u-'+s.id,on=p?J.S.items.includes(p.id):J.S.items.includes(uid);
   const gm=p?J.gmPlace(p):'https://www.google.com/maps/search/?api=1&query='+s.lat+','+s.lng;
-  return '<li class="place"><span class="dot" style="background:var(--purple)"></span><div class="t"><b>'+esc(s.name)+'</b>'+
+  const tid=p?p.id:uid;
+  return '<li class="place gsp"><span class="dot" style="background:var(--purple)"></span><div class="t"><b>'+esc(s.name)+'</b>'+
   (s.note?'<small>'+esc(s.note)+'</small>':'')+
-  '<small>'+esc(s.nickname)+' 加的 · '+when(s.created_at)+' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a></small>'+voteRow(s)+'</div>'+
+  '<small>'+esc(s.nickname)+' 加的 · '+when(s.created_at)+' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a></small>'+(on&&VIS?ckBtn(tid):'')+'</div>'+
   (p?'<button data-gtrip="'+esc(p.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':
    (s.lat!=null&&J.addMine?'<button data-gmine="'+esc(s.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':''))+
-  '<button data-grm="'+esc(s.id)+'" aria-label="從群組移除 '+esc(s.name)+'">×</button></li>'}).join('')+'</ul>';
+  '<button data-grm="'+esc(s.id)+'" aria-label="從群組移除 '+esc(s.name)+'">×</button><div class="vwrap">'+voteRow(s)+'</div></li>'}).join('')+'</ul>';
  const ok=Object.keys(others);
  if(ok.length)h+='<p class="note">其他都市：'+ok.map(k=>esc(cityName(k))+' '+others[k]+' 個').join('、')+'。上面切換都市就看得到。</p>';
  h+='<div class="acts"><button id="gRefresh">重新整理</button><span class="note" style="align-self:center">'+(lastAt?'更新於 '+when(lastAt):'')+'</span></div>';
@@ -167,8 +194,8 @@ function drawMap(){
   });
  }catch(e){}
 }
-function paint(){body();decorateList();drawMap()}
-J.onRender.push(()=>{decorateList();if(cur()){body();drawMap()}});
+function paint(){body();decorateList();decoratePlan();drawMap()}
+J.onRender.push(()=>{decorateList();decoratePlan();if(cur()){body();drawMap()}});
 
 // ---------- 📍 大頭針：長按地圖（電腦按右鍵）放一個，填名稱加到群組 ----------
 let pin=null;
@@ -235,14 +262,14 @@ async function load(quiet){
  busy=true;if(!quiet)msg('');
  try{const d=await rpc('jfw_get_group',{p_group_id:ST.cur,p_member_token:g.token});
   if(ST.cur!==d.id)return;
-  DATA=d;lastAt=Date.now();await loadVotes();if(d.name&&d.name!==g.name){g.name=d.name;saveST();const h=$('gH');h&&(h.textContent='群組：'+d.name)}
+  DATA=d;lastAt=Date.now();await loadVotes();await loadVis();if(d.name&&d.name!==g.name){g.name=d.name;saveST();const h=$('gH');h&&(h.textContent='群組：'+d.name)}
  }catch(e){
   if(e.message=='not_member'){const n=g.name;delete ST.list[ST.cur];ST.cur=null;saveST();DATA=null;shell();msg('「'+n+'」'+ERR.not_member,1);return}
   if(!quiet)msg(errMsg(e),1);
  }finally{busy=false}
  paint();
 }
-function select(id){removePin();VOTES={};ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
+function select(id){removePin();VOTES={};VIS=null;ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
 window.JFW_groupSelect=select; // chat.js 從通知打開別的群組時用
 const adminCode=()=>($('gAdmin')?.value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
 const need=(v,t)=>{if(!v){msg(t,1);return false}return true};
@@ -254,6 +281,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.gadd){const p=J.P[b.dataset.gadd],g=cur();if(!p||!g)return;
   act(b,async()=>{await rpc('jfw_add_spot',{p_group_id:ST.cur,p_member_token:g.token,p_city:p.city,p_place_id:p.id,p_name:p.n,p_lat:null,p_lng:null,p_note:null});msg('已把「'+p.n+'」丟到群組。');await load(1)});return}
+ if(b.dataset.gck){checkIn(b,b.dataset.gck);return}
  if(!sec.contains(b))return;
  const g=cur();
  if(b.dataset.vote){const g=cur();if(!g)return;const sid=b.dataset.vote,v=b.dataset.v,mine=(VOTES[sid]||{}).mine;

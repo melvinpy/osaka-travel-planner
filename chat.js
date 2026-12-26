@@ -14,7 +14,7 @@ const PUSH_FN=URL_+'/functions/v1/jfw-push';
 
 const ERR={too_fast:'傳太快了，等一下再傳。',bad_body:'訊息要 1 到 1000 個字。',no_peer:'對方已經離開群組。',
  group_deleted:'這個群組已經刪除，不能再傳訊息。',not_member:'你已經不在這個群組裡。',no_message:'這則訊息已經收回了。',
- bad_push:'這個瀏覽器的通知服務沒辦法用。',network:'連不上，可能是網路不穩。訊息沒送出，請再試一次。'};
+ bad_push:'這個瀏覽器的通知服務沒辦法用。',no_checkin:'這個點的打卡已經取消了。',no_note:'這則留言已經刪掉了。',network:'連不上，可能是網路不穩。訊息沒送出，請再試一次。'};
 const errMsg=e=>ERR[e&&e.message]||ERR.network;
 async function rpc(fn,args){
  const h={'Content-Type':'application/json',apikey:KEY};if(/^eyJ/.test(KEY))h.Authorization='Bearer '+KEY;
@@ -68,7 +68,7 @@ css.textContent=`
 .ch-ex th{font-size:13px;color:var(--mute);font-weight:600}
 .ch-ex .day{display:flex;justify-content:space-between;margin:14px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--ink);font-weight:800}
 .ch-ex .it{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
-.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
+.ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
 .ch-ex .dk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .ch-ex .card{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
 .ch-msg{font-size:14px;color:var(--red);margin:6px 12px}
@@ -118,6 +118,7 @@ function paintList(){
  if(DELETED)h+='<p class="ch-msg">這個群組已經刪除，不能再傳訊息。</p>';
  h+='<button type="button" class="ch-row" data-c="open" data-p=""><span class="t"><b>群組聊天（'+MEMBERS.length+' 人）</b><small>'+(preview('g')||'大家都看得到')+'</small></span>'+badge(unreadOf(null))+'</button>';
  h+='<button type="button" class="ch-row" data-c="exp"><span class="t"><b>群組費用</b><small>大家記帳時選了這個群組的花費、總計和均分</small></span></button>';
+ h+='<button type="button" class="ch-row" data-c="vis"><span class="t"><b>去過的點</b><small>大家打卡的地方，依日期排，每個點都可以留言</small></span></button>';
  const others=MEMBERS.filter(m=>m.id!=ME);
  h+='<p class="ch-sub">一對一私訊（只有你和對方看得到）</p>';
  if(!others.length)h+='<p class="ch-note">群組裡還沒有其他人。邀請朋友加入後就可以私訊。</p>';
@@ -130,7 +131,7 @@ function paintThread(keepScroll){
  const p=view.peer,k=tkey(p),t=thr(k),body=panel.querySelector('.ch-msgs');
  if(!body){
   const title=p?esc(nick(p)||'已離開的成員')+'（私訊）':esc(G.name)+'（群組）';
-  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回聊天清單">‹ 返回</button><b>'+title+'</b>'+(p?'':'<button type="button" class="ch-exp" data-c="exp">群組費用</button>')+'<button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
+  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回聊天清單">‹ 返回</button><b>'+title+'</b>'+(p?'':'<button type="button" class="ch-exp" data-c="exp">費用</button><button type="button" class="ch-exp" data-c="vis">打卡</button>')+'<button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
   '<div class="ch-body" id="chBody"><div id="chMore"></div><div class="ch-msgs"></div></div><p class="ch-msg" id="chErr" role="status"></p>'+
   '<div class="ch-foot">'+(CAN_REC&&!DELETED&&!(p&&!nick(p))?'<button type="button" class="ch-mic" id="chMic" aria-label="按住錄語音，放開送出">🎤</button>':'')+'<textarea id="chIn" rows="1" maxlength="1000" placeholder="'+(DELETED?'群組已刪除':'輸入訊息')+'" aria-label="輸入訊息"'+(DELETED||(p&&!nick(p))?' disabled':'')+'></textarea><button type="button" class="pri" data-c="send"'+(DELETED?' disabled':'')+'>傳送</button></div>';
   setTimeout(()=>{const i=$('chIn');if(i&&!MOBILE)i.focus()},50);
@@ -148,7 +149,7 @@ function paintThread(keepScroll){
  if(keepScroll==='top')sc.scrollTop=sc.scrollHeight-oldH;
  else if(keepScroll!=='stay'||atBottom)sc.scrollTop=sc.scrollHeight;
 }
-function paint(keep){if(panel.hidden||(view&&view.exp))return;if(view)paintThread(keep);else paintList()}
+function paint(keep){if(panel.hidden||(view&&(view.exp||view.vis)))return;if(view)paintThread(keep);else paintList()}
 
 const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function fitViewport(){if(panel.hidden||!window.visualViewport||window.innerWidth>=700)return;const v=visualViewport;panel.style.height=v.height+'px';panel.style.top=v.offsetTop+'px'}
@@ -232,8 +233,11 @@ panel.addEventListener('keydown',e=>{if(e.target.id=='chIn'&&e.key=='Enter'&&!e.
 panel.addEventListener('click',async e=>{
  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;
  if(c=='close')closePanel();
- else if(c=='back'){if(view&&view.exp&&view.from){openThread(null);return}view=null;paintList();schedule()}
+ else if(c=='back'){if(view&&(view.exp||view.vis)&&view.from){openThread(null);return}view=null;paintList();schedule()}
  else if(c=='exp')openExp();
+ else if(c=='vis')openVis();
+ else if(c=='vnote')sendVisNote(b);
+ else if(c=='vdel')delVisNote(b);
  else if(c=='expadd'){const gid=G.id;closePanel();if(window.JFW_BUDGET&&window.JFW_BUDGET.open)window.JFW_BUDGET.open(null,{g:gid});else{const s=document.getElementById('budget');s&&s.scrollIntoView({behavior:'smooth'})}}
  else if(c=='play')playVoice(b);
  else if(c=='open')openThread(b.dataset.p||null);
@@ -383,6 +387,53 @@ function paintExp(d){
   return '<div class="it"><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+esc(x.nickname)+(x.member==d.me?'（你）':'')+' · '+c[0]+' · '+(EPAY[x.pay]||'')+'</small></span><span class="a"><b>'+emoney(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></div>'}).join('')}).join('');
  h+='<p class="ch-note">均分是總額除以群組現在的 '+n+' 人，外幣用記帳當時的匯率換成台幣，四捨五入到元。只有記的人能改或刪那一筆：到自己的「旅費記帳」修改，這裡會跟著更新。</p>'+addBtn;
  b.innerHTML=h;
+}
+
+// ---------- 去過的點（打卡）和留言 ----------
+const VERR={bad_body:'留言要 1 到 500 個字。',no_checkin:'這個點的打卡已經取消了。',no_note:'這則留言已經刪掉了。',too_fast:'留太快了，等一下再試。'};
+const vErr=e=>VERR[e&&e.message]||errMsg(e);
+let VD=null;
+async function openVis(){
+ const from=view&&!view.exp&&!view.vis&&view.peer===null?'thread':null;
+ view={vis:true,from};
+ panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="返回">‹ 返回</button><b>'+esc(G.name)+' 去過的點</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div><div class="ch-body ch-ex" id="chVis"><p class="ch-note">讀取中…</p></div><p class="ch-msg" id="chErr" role="status"></p>';
+ await loadVisView();
+}
+async function loadVisView(keep){
+ try{VD=await rpc('jfw_visits',{p_group_id:G.id,p_member_token:G.token});if(view&&view.vis)paintVis(keep)}
+ catch(e){const b=$('chVis');if(b)b.innerHTML='<p class="ch-msg">'+esc(vErr(e))+'</p>'}
+}
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function paintVis(keep){
+ const b=$('chVis');if(!b||!VD)return;
+ const st=b.scrollTop,drafts={};b.querySelectorAll('textarea[data-k]').forEach(t=>{if(t.value)drafts[t.dataset.k]=t.value});
+ const cs=VD.checkins||[],ns=VD.notes||[];
+ if(!cs.length){b.innerHTML='<p class="ch-note">還沒有人打卡。到了行程裡的點，在「我的行程」或群組清單按「📍 打卡」，就會出現在這裡，大家都看得到，也可以在每個點留言。</p>';return}
+ const days={};cs.forEach(c=>{const d=days[c.date]=days[c.date]||{};const p=d[c.key]=d[c.key]||{key:c.key,name:c.name,city:c.city,place_id:c.place_id,lat:c.lat,lng:c.lng,who:[],first:c.at};p.who.push(c)});
+ let h='';
+ Object.keys(days).sort().reverse().forEach(k=>{
+  const pl=Object.values(days[k]).sort((a,b2)=>a.first<b2.first?-1:1);
+  h+='<div class="day"><span>'+edays(k)+'</span><span>'+pl.length+' 個點</span></div>';
+  pl.forEach(p=>{
+   const P=J.P[p.place_id],gm=P&&J.gmPlace?J.gmPlace(P):(p.lat!=null?'https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng:'');
+   const nl=ns.filter(n=>n.key==p.key&&n.date==k),dk=k+'|'+p.key;
+   h+='<div class="vis"><b>📍 '+esc(p.name)+'</b><small>'+p.who.map(c=>esc(c.nickname)+(c.member==VD.me?'（你）':'')+' '+hm(c.at)).join('、')+' 打卡'+(gm?' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a>':'')+'</small>'+
+   nl.map(n=>'<div class="vn"><span class="t"><b>'+esc(n.nickname)+(n.member==VD.me?'（你）':'')+'</b> '+esc(n.body)+'<small>'+hm(n.at)+'</small></span>'+(n.member==VD.me?'<button type="button" data-c="vdel" data-id="'+esc(n.id)+'" aria-label="刪除這則留言">×</button>':'')+'</div>').join('')+
+   '<div class="vin"><textarea rows="1" maxlength="500" placeholder="留下想法…" aria-label="在 '+esc(p.name)+' 留言" data-k="'+esc(dk)+'">'+esc(drafts[dk]||'')+'</textarea><button type="button" data-c="vnote" data-k="'+esc(p.key)+'" data-d="'+esc(k)+'">留言</button></div></div>';
+  });
+ });
+ h+='<p class="ch-note">打卡和留言群組每個人都看得到。只能取消自己的打卡（在行程裡再按一次「✓ 已打卡」）、刪自己的留言。</p>';
+ b.innerHTML=h;if(keep)b.scrollTop=st;
+}
+async function sendVisNote(btn){
+ const box=btn.parentNode.querySelector('textarea'),t=(box.value||'').trim();if(!t){box.focus();return}
+ btn.disabled=true;err('');
+ try{await rpc('jfw_visit_note',{p_group_id:G.id,p_member_token:G.token,p_place_key:btn.dataset.k,p_date:btn.dataset.d,p_body:t});box.value='';await loadVisView(1)}
+ catch(e){err(vErr(e))}finally{if(document.body.contains(btn))btn.disabled=false}
+}
+async function delVisNote(btn){
+ if(!confirm('刪除這則留言？'))return;btn.disabled=true;
+ try{await rpc('jfw_visit_note_delete',{p_group_id:G.id,p_member_token:G.token,p_note_id:btn.dataset.id});await loadVisView(1)}catch(e){err(vErr(e));btn.disabled=false}
 }
 
 // ---------- 推播通知 ----------
