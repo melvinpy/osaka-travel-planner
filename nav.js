@@ -11,7 +11,7 @@ css.textContent=
 '#navBtn{position:fixed;left:10px;top:calc(var(--tmh,0px) + 10px + env(safe-area-inset-top));z-index:1060;width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;font-size:22px;line-height:1;background:var(--bg);border:1px solid var(--line);box-shadow:0 2px 10px #0002;color:var(--ink)}'+
 'header{padding-left:68px!important}'+
 '.navsec{display:none!important}'+
-'body[data-view] .navsec.navon{display:block!important;position:fixed;z-index:1050;top:calc(var(--tmh,0px) + 62px + env(safe-area-inset-top));left:0;right:0;bottom:0;margin:0!important;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding:0 16px calc(96px + env(safe-area-inset-bottom))}'+
+'body[data-view] .navsec.navon{display:block!important;position:fixed;z-index:1050;top:calc(var(--tmh,0px) + 62px + env(safe-area-inset-top));left:0;right:0;bottom:0;margin:0!important;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-top:0!important;padding:14px 16px calc(96px + env(safe-area-inset-bottom))}'+
 '#navTop{display:none;position:fixed;z-index:1055;left:0;right:0;top:var(--tmh,0px);height:calc(62px + env(safe-area-inset-top));box-sizing:border-box;align-items:center;gap:8px;padding:env(safe-area-inset-top) 12px 0 68px;background:var(--bg);border-bottom:1px solid var(--line)}'+
 'body[data-view] #navTop{display:flex}#navTop b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#navTop button{min-height:40px;padding:0 12px}'+
 '@media(min-width:900px){body[data-view] .navsec.navon,body[data-view] #navTop{left:auto;width:min(560px,50vw);border-left:1px solid var(--line);box-shadow:-6px 0 24px #0002}body[data-view] #navTop{padding-left:12px}}'+
