@@ -36,9 +36,10 @@ Deno.serve(async (req) => {
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d?.audioContent) {
       const reason = d?.error?.status || "";
-      console.log("tts error", r.status, reason);
+      const why = (d?.error?.details || []).map((x: { reason?: string }) => x?.reason).filter(Boolean).join(",");
+      console.log("tts error", r.status, reason, why, String(d?.error?.message || "").slice(0, 300));
       // PERMISSION_DENIED / API 沒開：告訴網頁還沒設定好，網頁會改用手機內建語音
-      return json({ error: r.status === 403 ? "tts_not_enabled" : "tts_failed" }, 502);
+      return json({ error: r.status === 403 ? "tts_not_enabled" : "tts_failed", why }, 502);
     }
     return json({ ok: true, audio: d.audioContent });
   } catch (e) {
