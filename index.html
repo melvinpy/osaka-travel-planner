@@ -19,7 +19,22 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.1;margin:0}
-h1{font-size:clamp(30px,7vw,46px);font-weight:800}
+h1{font-size:min(clamp(30px,7vw,46px),calc((100vw - 32px) / 12.4));font-weight:800;display:flex;align-items:center;gap:.25em;white-space:nowrap}
+/* 招財貓機長（原創小動畫） */
+.jp-pilot{flex:none;display:block;width:1.76em;height:1.1em;transform:translateY(-.04em);animation:jpIn 1.4s cubic-bezier(.2,.8,.3,1) both}
+.jp-pilot svg{display:block;width:100%;height:100%;overflow:visible}
+.jp-fly{transform-box:fill-box;transform-origin:center;animation:jpBob 2.6s ease-in-out infinite}
+.jp-paw{transform-origin:41px 18.5px;animation:jpWave 1.1s ease-in-out infinite}
+.jp-prop{transform-origin:60px 25px;animation:jpProp .18s linear infinite}
+.jp-trail{animation:jpTrail .8s linear infinite}
+.jp-scarf{transform-origin:30px 18.5px;animation:jpScarf .45s ease-in-out infinite alternate}
+@keyframes jpIn{from{opacity:0;transform:translate(-.9em,.15em)}to{opacity:1;transform:translateY(-.04em)}}
+@keyframes jpBob{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-1.5px) rotate(1.5deg)}}
+@keyframes jpWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(18deg)}}
+@keyframes jpProp{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.2)}}
+@keyframes jpTrail{to{stroke-dashoffset:6}}
+@keyframes jpScarf{from{transform:rotate(-7deg)}to{transform:rotate(5deg) scaleX(.92)}}
+@media(prefers-reduced-motion:reduce){.jp-pilot,.jp-pilot *{animation:none!important}}
 h2{font-size:22px;font-weight:800;margin-bottom:10px}
 button,select,a.btn{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -98,7 +113,7 @@ window.JFW_INAPP=/\bLine\//i.test(navigator.userAgent);
 if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');document.getElementById('inappGo').href=u.toString();document.getElementById('inapp').hidden=false}
 </script>
 <header>
-  <div><h1>JAPAN FREE Walking</h1><p>先選都市，再選車站和想去的地方，排成一天的路線。</p></div>
+  <div><h1><span>JAPAN FREE Walking</span><span class="jp-pilot" aria-hidden="true"><svg viewBox="0 0 64 40" focusable="false"><g fill="none" stroke-linecap="round"><path class="jp-trail" d="M1 24H13M5 29H14" stroke="#9aa4b2" stroke-width="1.6" stroke-dasharray="3 3"/></g><g class="jp-fly"><path d="M14 24 11 13Q11 11 13 12L22 22Z" fill="#e6261f" stroke="#2a1d16" stroke-width=".6" stroke-linejoin="round"/><path class="jp-scarf" d="M30.5 18Q25 15.5 21 17.8Q24 19.4 21.4 21.2Q26 21.4 30.8 19.6Z" fill="#ffb400" stroke="#2a1d16" stroke-width=".5" stroke-linejoin="round"/><path d="M29.4 8.4 29.8 1.6 35.2 5.6ZM36.8 5.6 42.2 1.6 42.6 8.4Z" fill="#fff" stroke="#2a1d16" stroke-width=".7" stroke-linejoin="round"/><path d="M30.6 6.6 30.8 3.6 33.2 5.4Z" fill="#f7a8b8"/><path d="M38.2 5.2 41.6 2.6 41.8 6.4Z" fill="#f08300"/><ellipse cx="36" cy="21" rx="7" ry="5" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><ellipse cx="36" cy="12" rx="8" ry="7" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><path d="M39.6 5.8Q42.8 6.4 43.4 9.4Q41.2 8.4 39.4 8.6Z" fill="#f08300"/><path d="M28.4 8.6Q36 5.2 43.6 8.6" stroke="#0a5cff" stroke-width="1.6" fill="none"/><circle cx="33.4" cy="7.1" r="1.7" fill="#bfe3ff" stroke="#0a5cff" stroke-width=".8"/><circle cx="38.6" cy="7.1" r="1.7" fill="#bfe3ff" stroke="#0a5cff" stroke-width=".8"/><g fill="none" stroke="#2a1d16" stroke-linecap="round"><path d="M32 11.6q1.3-1.4 2.6 0M37.4 11.6q1.3-1.4 2.6 0" stroke-width=".9"/><path d="M34.6 14.4q.7.9 1.4 0q.7.9 1.4 0" stroke-width=".6"/><path d="M30.2 13.4 26.6 12.8M30.2 14.6 26.8 15.2M41.8 13.4 45.4 12.8M41.8 14.6 45.2 15.2" stroke-width=".45"/></g><path d="M35.2 12.9h1.6l-.8.9z" fill="#f7a8b8"/><circle cx="31.6" cy="14.2" r="1" fill="#f7a8b8" opacity=".7"/><circle cx="40.4" cy="14.2" r="1" fill="#f7a8b8" opacity=".7"/><path d="M30.4 17.6Q36 19.8 41.6 17.6" stroke="#e6261f" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="36" cy="19" r="1.4" fill="#ffb400" stroke="#2a1d16" stroke-width=".5"/><path d="M13 23Q14 20 22 20H48Q57 20 58 25Q57 31 48 31H22Q15 31 13 27Z" fill="#e6261f" stroke="#2a1d16" stroke-width=".6"/><path d="M16 25.6H55" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 20 41.6 14.6H45.4L48.4 20Z" fill="#bfe3ff" opacity=".85" stroke="#2a1d16" stroke-width=".5" stroke-linejoin="round"/><path d="M25 27.5H40L35 36.4Q34 37.8 31.8 37.2Z" fill="#b51d17" stroke="#2a1d16" stroke-width=".6" stroke-linejoin="round"/><circle cx="58.2" cy="25" r="2" fill="#ffb400" stroke="#2a1d16" stroke-width=".5"/><ellipse class="jp-prop" cx="60.4" cy="25" rx="1.3" ry="8" fill="#5b6470" opacity=".65"/><g class="jp-paw"><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#2a1d16" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="44" cy="9.4" r="2.4" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><circle cx="44" cy="9.6" r=".95" fill="#f7a8b8"/></g></g></svg></span></h1><p>先選都市，再選車站和想去的地方，排成一天的路線。</p></div>
   <p class="note" id="saveNote">行程會自動存在這支手機</p>
 </header>
 <nav class="chips cities" id="cities" aria-label="都市"></nav>
@@ -154,7 +169,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
-const VERSION='v2026.12.26-4';
+const VERSION='v2026.12.26-5';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
