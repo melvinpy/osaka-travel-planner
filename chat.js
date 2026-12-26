@@ -68,7 +68,7 @@ css.textContent=`
 .ch-ex th{font-size:13px;color:var(--mute);font-weight:600}
 .ch-ex .day{display:flex;justify-content:space-between;margin:14px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--ink);font-weight:800}
 .ch-ex .it{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
-.ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-od .od-cam{display:flex;gap:8px;margin:8px 0}.ch-od .od-cam label{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);font-weight:700;cursor:pointer;background:var(--panel)}.ch-od .od-cam label.pri{background:var(--red);border-color:var(--red);color:#fff}.ch-od .od-cam label.dis{opacity:.5;pointer-events:none}.ch-foot button[disabled]{opacity:.45}.od-list{margin:8px 0}.od-it{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.od-it input[type=checkbox]{width:24px;height:24px;flex:none}.od-it .od-t{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid transparent;border-radius:8px;padding:6px;background:transparent;color:var(--mute)}.od-it.on .od-t{color:var(--ink);border-color:var(--line);background:var(--panel)}.od-q{display:flex;align-items:center;gap:4px;flex:none}.od-q button{min-width:36px;min-height:36px;padding:0;border-radius:999px}.od-q b{min-width:20px;text-align:center}.od-it:not(.on) .od-q{opacity:.4}.od-staff{background:#fff;color:#111}.od-staff .od-hi{font-size:30px;font-weight:800;line-height:1.35;margin:8px 0 16px}.od-staff ul{list-style:none;padding:0;margin:0}.od-staff li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:28px;font-weight:700;padding:12px 0;border-bottom:2px solid #ddd}.od-staff li b{white-space:nowrap}.od-staff .ch-note{color:#666}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
+.ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-od .od-cam{display:flex;gap:8px;margin:8px 0}.ch-od .od-cam label{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);font-weight:700;cursor:pointer;background:var(--panel)}.ch-od .od-cam label.pri{background:var(--red);border-color:var(--red);color:#fff}.ch-od .od-cam label.dis{opacity:.5;pointer-events:none}.ch-foot button[disabled]{opacity:.45}.od-voice{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:#666}.od-voice select{flex:1;min-height:40px;font:inherit;font-size:15px}.od-list{margin:8px 0}.od-it{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.od-it input[type=checkbox]{width:24px;height:24px;flex:none}.od-it .od-t{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid transparent;border-radius:8px;padding:6px;background:transparent;color:var(--mute)}.od-it.on .od-t{color:var(--ink);border-color:var(--line);background:var(--panel)}.od-q{display:flex;align-items:center;gap:4px;flex:none}.od-q button{min-width:36px;min-height:36px;padding:0;border-radius:999px}.od-q b{min-width:20px;text-align:center}.od-it:not(.on) .od-q{opacity:.4}.od-staff{background:#fff;color:#111}.od-staff .od-hi{font-size:30px;font-weight:800;line-height:1.35;margin:8px 0 16px}.od-staff ul{list-style:none;padding:0;margin:0}.od-staff li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:28px;font-weight:700;padding:12px 0;border-bottom:2px solid #ddd}.od-staff li b{white-space:nowrap}.od-staff .ch-note{color:#666}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
 .ch-ex .dk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .ch-ex .card{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
 .ch-msg{font-size:14px;color:var(--red);margin:6px 12px}
@@ -472,26 +472,32 @@ function paintOrder(){
 // 用手機內建的日文語音唸出整張點餐單（價格不唸）
 const spokenName=t=>t.replace(/[（(]\s*税[^）)]*[）)]/g,'').replace(/\s*[¥￥]?\s*\d[\d,，]*\s*(円|えん|yen)?\s*[~〜～]?\s*$/i,'').trim()||t;
 const count=q=>q<10?q+'つ':q+'個';
+// 日文聲音由自然到生硬排序：高品質(Premium)、加強(Enhanced)、Google、一般；iPhone 的搞笑聲音排最後
+function vscore(v){const n=v.name;if(/Eddy|Flo|Grand|Reed|Rocko|Sandy|Shelley|Bells|Bubbles|Jester|Organ|Whisper|Zarvox|Trinoids|Bahh|Boing|Cellos|Wobble|Superstar|Albert|Bad News|Good News/i.test(n))return -1;
+ return /Premium|プレミアム|高品質/i.test(n)?5:/Enhanced|拡張|強化/i.test(n)?4:/Siri/i.test(n)?3.5:/Google/i.test(n)?3:/O-ren|Hattori/i.test(n)?2:1}
+function jaVoices(){try{return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){return []}}
+function voicePick(){const v=jaVoices();if(v.length<2)return '';const cur=localStorage.getItem('jfw-voice');
+ return '<label class="od-voice">聲音 <select data-ovoice>'+v.map(x=>'<option value="'+esc(x.voiceURI)+'"'+(x.voiceURI==cur?' selected':'')+'>'+esc(x.name.replace(/\s*\(?日本語.*?\)?$/,''))+'</option>').join('')+'</select></label>'}
 function sayStop(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}const b=$('odSay');if(b)b.textContent='🔊 唸出來'}
-function sayOrder(){
+function sayOrder(force){
  const ss=window.speechSynthesis;if(!ss)return;
- if(ss.speaking||ss.pending){sayStop();return}
+ if(!force&&(ss.speaking||ss.pending)){sayStop();return}
  const it=picked();
- const txt='すみません、注文をお願いします。'+it.map(x=>spokenName(x.t)+'を、'+count(x.q)+'。').join('')+'以上でお願いします。';
- const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=.85;
- const v=ss.getVoices().filter(v=>/^ja/i.test(v.lang));if(v.length)u.voice=v.find(x=>/Kyoko|Otoya|Google/i.test(x.name))||v[0];
+ const txt='すみません、注文をお願いします。'+it.map(x=>spokenName(x.t)+'を'+count(x.q)).join('、')+'。以上でお願いします。';
+ const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=.95;u.pitch=1;
+ const v=jaVoices();if(v.length)u.voice=v.find(x=>x.voiceURI==localStorage.getItem('jfw-voice'))||v[0];
  u.onend=u.onerror=()=>{const b=$('odSay');if(b)b.textContent='🔊 唸出來'};
  ss.cancel();ss.speak(u);const b=$('odSay');if(b)b.textContent='■ 停止';
  if(!v.length&&ss.getVoices().length)err('這支手機沒有日文語音，可能會用其他語言唸。iPhone 可到 設定 › 輔助使用 › 朗讀內容 › 聲音 加日文。');
 }
-if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
+if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(view&&view.order&&view.staff&&!panel.querySelector('[data-ovoice]')&&jaVoices().length>1)paintStaff()}}catch(e){}}
 function paintStaff(){
  const it=picked();
  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回去修改">‹ 修改</button><b>給店員看</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
   '<div class="ch-body od-staff"><p class="od-hi">すみません、<br>注文をお願いします。</p>'+
   '<ul>'+it.map(x=>'<li><span>'+esc(x.t)+'</span><b>×'+x.q+'</b></li>').join('')+'</ul>'+
   '<p class="od-hi" style="font-size:24px">以上でお願いします。</p>'+
-  '<p class="ch-note">（不好意思，我要點餐。……以上，麻煩了。）</p></div>'+
+  '<p class="ch-note">（不好意思，我要點餐。……以上，麻煩了。）</p>'+(window.speechSynthesis?voicePick():'')+'</div>'+
   '<p class="ch-msg" id="chErr" role="status"></p>'+
   '<div class="ch-foot">'+(window.speechSynthesis?'<button type="button" class="pri" data-c="o:say" id="odSay" style="flex:1.4">🔊 唸出來</button>':'')+'<button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
 }
@@ -499,6 +505,7 @@ panel.addEventListener('change',async e=>{
  const t=e.target;if(!view||!view.order)return;
  if(t.dataset.oi!=null){const x=OD.items[+t.dataset.oi];if(x){x.on=t.checked;osave();paintOrder()}return}
  if(t.dataset.ot!=null){const x=OD.items[+t.dataset.ot];if(x){x.t=t.value.slice(0,80);if(x.t.trim())x.on=true;osave();paintOrder()}return}
+ if(t.dataset.ovoice!=null){try{localStorage.setItem('jfw-voice',t.value)}catch(e){}sayOrder(true);return}
  if(t.dataset.ocr!=null&&t.files&&t.files[0]){const f=t.files[0];t.value='';ocrFile(f)}
 });
 async function shrink(file){
