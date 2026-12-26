@@ -11,10 +11,10 @@ css.textContent=
 '#navBtn{position:fixed;left:10px;top:calc(var(--tmh,0px) + 10px + env(safe-area-inset-top));z-index:1060;width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;font-size:22px;line-height:1;background:var(--bg);border:1px solid var(--line);box-shadow:0 2px 10px #0002;color:var(--ink)}'+
 'header{padding-left:68px!important}'+
 '.navsec{display:none!important}'+
-'body[data-view] .navsec.navon{display:block!important;position:fixed;z-index:1050;top:var(--tmh,0px);left:0;right:0;bottom:0;margin:0!important;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding:0 16px calc(96px + env(safe-area-inset-bottom))}'+
-'@media(min-width:900px){body[data-view] .navsec.navon{left:auto;width:min(560px,50vw);border-left:1px solid var(--line);box-shadow:-6px 0 24px #0002}}'+
-'.navhead{position:sticky;top:0;z-index:2;display:none;align-items:center;gap:8px;margin:0 -16px 6px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px 66px;background:var(--bg);border-bottom:1px solid var(--line)}'+
-'.navsec.navon>.navhead{display:flex}.navhead b{flex:1;font-size:17px}.navhead button{min-height:40px;padding:0 12px}'+
+'body[data-view] .navsec.navon{display:block!important;position:fixed;z-index:1050;top:calc(var(--tmh,0px) + 62px + env(safe-area-inset-top));left:0;right:0;bottom:0;margin:0!important;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding:0 16px calc(96px + env(safe-area-inset-bottom))}'+
+'#navTop{display:none;position:fixed;z-index:1055;left:0;right:0;top:var(--tmh,0px);height:calc(62px + env(safe-area-inset-top));box-sizing:border-box;align-items:center;gap:8px;padding:env(safe-area-inset-top) 12px 0 68px;background:var(--bg);border-bottom:1px solid var(--line)}'+
+'body[data-view] #navTop{display:flex}#navTop b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#navTop button{min-height:40px;padding:0 12px}'+
+'@media(min-width:900px){body[data-view] .navsec.navon,body[data-view] #navTop{left:auto;width:min(560px,50vw);border-left:1px solid var(--line);box-shadow:-6px 0 24px #0002}body[data-view] #navTop{padding-left:12px}}'+
 '#navDrawer{position:fixed;inset:0;z-index:1250;background:rgba(0,0,0,.35)}#navDrawer[hidden]{display:none}'+
 '#navDrawer .dw{position:absolute;left:0;top:0;bottom:0;width:min(300px,84vw);background:var(--bg);color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;box-shadow:6px 0 24px #0003}'+
 '#navDrawer .dh{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}#navDrawer .dh b{font-size:18px}'+
@@ -25,17 +25,18 @@ document.head.appendChild(css);
 
 const btn=document.createElement('button');btn.id='navBtn';btn.type='button';btn.setAttribute('aria-label','打開選單');btn.setAttribute('aria-haspopup','true');btn.textContent='☰';
 document.body.appendChild(btn);
+const top=document.createElement('div');top.id='navTop';top.innerHTML='<b></b><button type="button" data-navclose>回地圖</button>';document.body.appendChild(top);
 const dr=document.createElement('div');dr.id='navDrawer';dr.hidden=true;document.body.appendChild(dr);
 
 function mark(){
- SECS.forEach(([id,,label])=>{const s=$(id);if(!s||s.classList.contains('navsec'))return;s.classList.add('navsec');
-  const h=document.createElement('div');h.className='navhead';h.innerHTML='<b>'+label+'</b><button type="button" data-navclose>回地圖</button>';s.insertBefore(h,s.firstChild)});
+ SECS.forEach(([id])=>{const s=$(id);if(s)s.classList.add('navsec')});
 }
 function cur(){return document.body.dataset.view||''}
 function show(id,push){
  mark();const s=$(id);if(!s)return;
  document.querySelectorAll('.navsec.navon').forEach(x=>x!==s&&x.classList.remove('navon'));
  s.classList.add('navon');document.body.dataset.view=id;s.scrollTop=0;
+ const L=SECS.find(x=>x[0]==id);top.firstChild.textContent=L?L[2]:'';
  if(push!==false){try{if(history.state&&history.state.jfwNav)history.replaceState({jfwNav:id},'');else history.pushState({jfwNav:id},'')}catch(e){}}
 }
 function hide(fromPop){
