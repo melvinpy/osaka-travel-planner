@@ -84,10 +84,10 @@ let syncing=false,again=false;
 async function gSync(){
  if(!SB||!navigator.onLine)return;if(syncing){again=true;return}syncing=true;let changed=false;
  try{
-  for(const d of (D.gdel||[]).slice()){try{await gDel(d.g,d.id);D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}catch(e){if(e.message=='not_member'){D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}}}
+  for(const d of (D.gdel||[]).slice()){try{await gDel(d.g,d.id);D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}catch(e){if(e.message=='not_member'||e.message=='group_readonly'||e.message=='group_expired'){D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}}}
   for(const x of D.items.filter(x=>x.g&&x.gs!='ok'&&okId(x.id))){
    try{await gPut(x);x.gs='ok';changed=true}
-   catch(e){if(e.message=='not_member'||e.message=='group_deleted'){x.gs='gone';changed=true}else if(e.message=='bad_expense'||e.message=='bad_payer'||e.message=='bad_share'){x.gs='bad';changed=true}}
+   catch(e){if(e.message=='not_member'||e.message=='group_deleted'||e.message=='group_readonly'||e.message=='group_expired'){x.gs='gone';changed=true}else if(e.message=='bad_expense'||e.message=='bad_payer'||e.message=='bad_share'){x.gs='bad';changed=true}}
   }
  }finally{syncing=false;if(changed){save();paint()}}
  if(again){again=false;return gSync()}

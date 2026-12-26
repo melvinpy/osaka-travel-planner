@@ -111,3 +111,13 @@
 - `jfw.expenses` 加 `share_ids`、`share_names`；`jfw_exp_put` 多一個 13 參數版本（`p_share`，成員 id 陣列，都要是同群組成員，否則 `bad_share`）。12、11 參數版本留著。
 - `share_ids` 空的（舊資料或選「全員均分」）= 群組現在全部成員平分。勾到的人後來離開，那份還是算他的。
 - 網頁：選了群組時，記帳表單的「均分人數」換成「誰分這筆」（全員均分／勾選成員）；沒選群組的個人記帳還是填人數。
+
+## 群組起訖日、結束後唯讀、自動刪除、開群組碼限 2 團（2026-12-27，`014_trip_dates.sql`）
+
+- `jfw.groups` 加 `trip_start`、`trip_end`。日期一律用台灣時間（Asia/Taipei）。
+- 建群組 `jfw_create_group` 新的 5 參數版本（多 `p_start`、`p_end`）：出發日前 5 天才能建（`too_early`）、回程日不能早於今天（`trip_over`）、一趟最多 30 天（`trip_too_long`）。舊的 3 參數版本只回 `need_dates`。
+- 回程日當天還能正常用；回程日 +1 到 +5 天唯讀：觸發器 `jfw.ro_guard` 擋地點、投票、訊息、語音、打卡、留言、費用、倒數、點餐和唸出來的紀錄，回 `group_readonly`；加入回 `trip_over_join`。讀資料和下載照常。
+- 下載：`jfw_export` 一次回傳成員看得到的聊天（語音只給長度）、想去的點和投票、打卡和留言、群組費用。網頁把它做成一個 HTML 檔存到手機。
+- 回程日 +6 天起 `jfw.member()` 回 `group_expired`，每天 00:05（台灣）排程 `jfw-trip-purge` 執行 `jfw.purge()` 真的刪掉。
+- 開群組碼：`jfw.create_code` 加 `uses`。每開一團 +1，滿 2 團自動換一組新碼、`uses` 歸 0。新碼在後台 Table Editor → schema `jfw` → `create_code` 的 `code` 那一格。
+- 沒有起訖日的舊群組（`trip_end` 是 null）不受影響。

@@ -24,7 +24,10 @@ const ERR={
  too_many_attempts:'加入碼錯太多次，請 15 分鐘後再試。',
  too_many_groups:'這支手機（或這個網路）1 小時內建了太多群組，請晚點再試。',
  bad_create_code:'開群組碼不對，請跟網站主人確認。',too_many_create_code:'開群組碼錯太多次，請 15 分鐘後再試。',
- need_create_code:'開新群組要開群組碼，請重新整理網頁再試。',
+ need_create_code:'開新群組要開群組碼，請重新整理網頁再試。',need_dates:'開新群組要填出發日和回程日，請重新整理網頁再試。',
+ bad_dates:'請填出發日和回程日，回程日不能早於出發日。',trip_too_long:'一趟最多 30 天，請確認回程日。',trip_over:'回程日已經過了，不能再開這趟的群組。',
+ trip_over_join:'這趟旅程已經結束，群組不能再加入。',group_readonly:'旅程已經結束，群組只能看、不能改。可以按「下載這趟的資料」存到手機。',
+ group_expired:'旅程結束超過 5 天，群組資料已經自動刪除。',
  bad_name:'名稱要 1 到 40 個字。',bad_nickname:'暱稱要 1 到 20 個字。',
  group_full:'這個群組已經 50 人，滿了。',not_member:'你已經不在這個群組裡（可能已離開，或群組已永久刪除）。',
  group_deleted:'這個群組已刪除，不能再加地點。',too_many_spots:'這個群組已經有 300 個點，先刪掉一些。',
@@ -32,7 +35,11 @@ const ERR={
  bad_admin:'管理碼不對。',admin_locked:'管理碼錯太多次，請 15 分鐘後再試。',no_group:'找不到這個群組。',
  bad_choice:'投票選項不對。',bad_date:'手機日期不對，請檢查手機時間。',bad_place:'這個點沒有位置，不能打卡。',no_checkin:'這個打卡已經取消了。',bad_minutes:'倒數要 5 分鐘到 10 小時。',too_many_timers:'這個群組已經有 5 個倒數在跑，先取消一些。',no_timer:'這個倒數已經結束或取消了。',too_fast:'按太快了，等一下再試。',network:'連不上群組資料庫。可能是網路不穩，或資料庫閒置太久被暫停了（建立群組的人到 Supabase 後台按 Resume 就會恢復）。'
 };
-const errMsg=e=>ERR[e&&e.message]||ERR.network;
+const errMsg=e=>{const m=e&&e.message||'';if(m.startsWith('too_early_'))return '出發日前 5 天才能建立，'+md(m.slice(10))+' 起就可以建。';return ERR[m]||ERR.network};
+// 日期都照台灣時間
+const tpDay=()=>new Date(Date.now()+8*36e5).toISOString().slice(0,10);
+const addDays=(d,n)=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const md=d=>{const p=String(d||'').split('-');return p.length==3?(+p[1])+'/'+(+p[2]):''};
 
 async function rpc(fn,args){
  const h={'Content-Type':'application/json',apikey:KEY};
@@ -88,8 +95,10 @@ function joinView(){
  '<div class="air"><h3>建立新群組</h3>'+
  '<label for="gName">群組名稱</label><input id="gName" maxlength="40" placeholder="例如 大阪五人行">'+
  '<label for="gNick2" style="margin-top:8px">你的暱稱</label><input id="gNick2" maxlength="20" value="'+esc(nick)+'">'+
+ '<div class="row" style="margin-top:8px"><div><label for="gStart">出發日</label><input type="date" id="gStart"></div><div><label for="gEnd">回程日</label><input type="date" id="gEnd"></div></div>'+
+ '<p class="note" style="margin:6px 0 0">出發日前 5 天才能建立。回程後 5 天群組只能看、可以下載這趟的資料，之後自動刪除。</p>'+
  '<label for="gCC" style="margin-top:8px">開群組碼</label><input id="gCC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="網站主人給的碼" value="'+esc(ST.cc||'')+'">'+
- '<p class="note" style="margin:6px 0 0">開新群組要有開群組碼。只是要加入朋友的群組，用上面的加入碼就好。</p>'+
+ '<p class="note" style="margin:6px 0 0">開新群組要有開群組碼，一組碼最多開 2 團。只是要加入朋友的群組，用上面的加入碼就好。</p>'+
  '<div class="acts"><button id="gCreateBtn">建立</button></div></div>';
 }
 function groupView(){
@@ -107,6 +116,42 @@ function groupView(){
  '<div class="acts"><button id="gLeave">離開這個群組</button></div>'+
  '<p class="note">離開會刪掉你的暱稱，你加過的點會留著。</p></details>';
 }
+
+// ---------- 旅程起訖：唯讀和下載 ----------
+function tripBox(){
+ if(!DATA||!DATA.trip_end)return '<div class="acts" style="margin-top:0"><button id="gExport">下載這趟的資料</button></div>';
+ const rng=md(DATA.trip_start)+' 到 '+md(DATA.trip_end),del=md(DATA.delete_on);
+ if(DATA.state=='readonly')return '<div class="air" style="border-color:var(--red)"><b style="color:var(--red)">旅程已經結束，群組只能看、不能改</b><p class="note" style="margin:4px 0 8px">旅程 '+rng+'。'+del+' 群組資料會自動刪除，請先下載這趟的資料存到手機。</p><div class="acts" style="margin-top:0"><button class="pri" id="gExport">下載這趟的資料</button></div></div>';
+ return '<p class="note" style="margin-top:0">旅程 '+rng+'。回程後 5 天只能看，'+del+' 自動刪除。</p><div class="acts" style="margin-top:0"><button id="gExport">下載這趟的資料</button></div>';
+}
+const ECAT={food:'餐食',trans:'交通',shop:'購物',fun:'娛樂',ticket:'門票',topup:'儲值'},EPAY={card:'信用卡',cash:'現金'};
+function exportHtml(d){
+ const e=t=>esc(t==null?'':String(t)),tm=t=>{const x=new Date(t);return (x.getMonth()+1)+'/'+x.getDate()+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+ const ntd=n=>'NT$ '+Math.round(+n||0).toLocaleString('en-US');
+ const kn={};(d.checkins||[]).forEach(c=>{kn[c.key]=c.name});
+ let h='<h1>'+e(d.name)+'</h1><p>旅程 '+e(d.trip_start||'')+(d.trip_end?' 到 '+e(d.trip_end):'')+'。下載的人：'+e(d.my_name)+'，下載時間 '+e(tm(d.exported_at))+'。</p>';
+ h+='<p>成員：'+(d.members||[]).map(m=>e(m.nickname)).join('、')+'</p>';
+ h+='<h2>想去的點和投票（'+(d.spots||[]).length+'）</h2>'+((d.spots||[]).length?'<ul>'+d.spots.map(s=>'<li><b>'+e(s.name)+'</b>（'+e(cityName(s.city))+'，'+e(s.nickname)+' 加的）'+(s.note?'：'+e(s.note):'')+'<br>👍 同意 '+(s.yes||[]).length+(s.yes&&s.yes.length?'（'+s.yes.map(e).join('、')+'）':'')+'　🤔 沒想法 '+(s.meh||[]).length+'　😴 想休息 '+(s.rest||[]).length+'</li>').join('')+'</ul>':'<p>沒有。</p>');
+ const byDay={};(d.checkins||[]).forEach(c=>{(byDay[c.date]=byDay[c.date]||[]).push(c)});
+ h+='<h2>去過的點和留言</h2>';
+ const days=Object.keys(byDay).sort();
+ if(!days.length)h+='<p>沒有打卡。</p>';
+ days.forEach(k=>{h+='<h3>'+e(k)+'</h3><ul>';const seen={};byDay[k].forEach(c=>{(seen[c.key]=seen[c.key]||{name:c.name,who:[]}).who.push(c.nickname)});
+  Object.keys(seen).forEach(key=>{const notes=(d.notes||[]).filter(n=>n.key==key&&n.date==k);h+='<li><b>'+e(seen[key].name)+'</b>：'+seen[key].who.map(e).join('、')+' 去過'+(notes.length?'<ul>'+notes.map(n=>'<li>'+e(n.nickname)+'：'+e(n.body)+'</li>').join('')+'</ul>':'')+'</li>'});h+='</ul>'});
+ const ex=d.expenses||[],tot=ex.reduce((s,x)=>s+(+x.twd||0),0);
+ h+='<h2>群組費用（'+ex.length+' 筆，共 '+ntd(tot)+'）</h2>'+(ex.length?'<table><tr><th>日期</th><th>項目</th><th>誰付</th><th>誰分</th><th>金額</th><th>台幣</th></tr>'+ex.map(x=>'<tr><td>'+e(x.date)+'</td><td>'+e(x.note||ECAT[x.cat]||x.cat)+'<br><small>'+e(ECAT[x.cat]||x.cat)+' · '+e(EPAY[x.pay]||x.pay)+'</small></td><td>'+e(x.payer_name)+'</td><td>'+(x.share_names&&x.share_names.length?x.share_names.map(e).join('、'):'全員')+'</td><td>'+e(x.cur)+' '+e((+x.amt).toLocaleString('en-US'))+'</td><td>'+ntd(x.twd)+'</td></tr>').join('')+'</table>':'<p>沒有。</p>');
+ const ms=d.messages||[];
+ h+='<h2>聊天（'+ms.length+' 則）</h2>'+(ms.length?'<div class="chat">'+ms.map(m=>'<p><small>'+e(tm(m.at))+'</small> <b>'+e(m.nickname)+'</b>'+(m.to?' → '+e(m.to_name||'已離開的成員')+'（私訊）':'')+'：'+(m.kind=='voice'?'（語音 '+Math.round((+m.dur||0)/1000)+' 秒，聲音沒有存進檔案）':e(m.body))+'</p>').join('')+'</div>':'<p>沒有。</p>');
+ const css='body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;max-width:760px;margin:0 auto;padding:16px;line-height:1.6;color:#111}h1{font-size:24px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #111}h3{font-size:16px;margin-bottom:4px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-top:1px solid #ccc;padding:6px 4px;text-align:left;vertical-align:top}small{color:#666}.chat p{margin:4px 0}';
+ return '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(d.name)+' 旅程資料</title><style>'+css+'</style></head><body>'+h+'<p><small>JAPAN FREE Walking 群組「'+e(d.name)+'」的資料備份。原始資料放在這個檔案最後面。</small></p><script type="application/json" id="jfw-export">'+JSON.stringify(d).replace(/</g,'\\u003c')+'</script></body></html>';
+}
+async function exportTrip(b){const g=cur();if(!g)return;
+ act(b,async()=>{msg('整理中…');const d=await rpc('jfw_export',{p_group_id:ST.cur,p_member_token:g.token});
+  const html=exportHtml(d),name=(d.name||'群組').replace(/[\\/:*?"<>|]/g,'')+'-旅程資料-'+tpDay()+'.html';
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'}),file=typeof File=='function'?new File([blob],name,{type:'text/html'}):null;
+  if(MOBILE&&file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});msg('已整理好「'+name+'」。');return}catch(e){if(e&&e.name=='AbortError'){msg('');return}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+  msg('已下載「'+name+'」，用瀏覽器打開就能看。')})}
 
 // ---------- dynamic body ----------
 // ---------- 投票：同意／沒想法／想休息，投完才看得到結果 ----------
@@ -223,7 +268,8 @@ function body(){
  }
  const ck=J.city,mine=DATA.spots.filter(s=>s.city==ck),others={};
  DATA.spots.forEach(s=>{if(s.city!=ck)others[s.city]=(others[s.city]||0)+1});
- let h='<p class="note" style="margin-top:0">成員：'+DATA.members.map(m=>esc(m.nickname)+(m.id==DATA.me?'（你）':'')).join('、')+'</p>';
+ let h=tripBox();
+ h+='<p class="note" style="margin-top:0">成員：'+DATA.members.map(m=>esc(m.nickname)+(m.id==DATA.me?'（你）':'')).join('、')+'</p>';
  h+='<h3 style="font-size:17px;margin:6px 0">'+esc(cityName(ck))+'想去的點（'+mine.length+'）</h3>';
  if(!mine.length)h+='<p class="empty">還沒有人加'+esc(cityName(ck))+'的點。在上面清單按「群組」，或在下面加自訂地點。</p>';
  else h+='<ul>'+mine.map(s=>{
@@ -336,7 +382,7 @@ async function load(quiet){
   if(ST.cur!==d.id)return;
   DATA=d;lastAt=Date.now();await loadVotes();await loadVis();await loadTimers();if(d.name&&d.name!==g.name){g.name=d.name;saveST();const h=$('gH');h&&(h.textContent='群組：'+d.name)}
  }catch(e){
-  if(e.message=='not_member'){const n=g.name;delete ST.list[ST.cur];ST.cur=null;saveST();DATA=null;shell();msg('「'+n+'」'+ERR.not_member,1);return}
+  if(e.message=='not_member'||e.message=='group_expired'){const n=g.name,m=e.message;delete ST.list[ST.cur];ST.cur=null;saveST();DATA=null;shell();msg('「'+n+'」'+ERR[m],1);return}
   if(!quiet)msg(errMsg(e),1);
  }finally{busy=false}
  paint();
@@ -377,12 +423,14 @@ document.addEventListener('click',e=>{
    if(!need(code.length>=6,'請輸入朋友給你的加入碼。')||!need(nick,'請打一個暱稱，朋友才知道是誰加的。'))return;
    act(b,async()=>{msg('加入中…');const d=await rpc('jfw_join_group',{p_join_code:code,p_nickname:nick});
     ST.list[d.group_id]={name:d.name,token:d.member_token,nick,join:code};saveST();select(d.group_id);msg('已加入「'+d.name+'」。')});return}
-  case 'gCreateBtn':{const name=$('gName').value.trim(),nick=$('gNick2').value.trim(),cc=$('gCC').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
-   if(!need(name,'請取一個群組名稱。')||!need(nick,'請打一個暱稱。')||!need(cc.length>=6,'請輸入開群組碼。'))return;
-   act(b,async()=>{msg('建立中…');const d=await rpc('jfw_create_group',{p_name:name,p_nickname:nick,p_create_code:cc});ST.cc=cc;
+  case 'gCreateBtn':{const name=$('gName').value.trim(),nick=$('gNick2').value.trim(),cc=$('gCC').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase(),ds=$('gStart').value,de=$('gEnd').value;
+   if(!need(name,'請取一個群組名稱。')||!need(nick,'請打一個暱稱。')||!need(ds&&de,'請填出發日和回程日。')||!need(de>=ds,'回程日不能早於出發日。')||!need(cc.length>=6,'請輸入開群組碼。'))return;
+   const open=addDays(ds,-5);if(open>tpDay()){msg('出發日前 5 天才能建立，'+md(open)+' 起就可以建。',1);return}
+   act(b,async()=>{msg('建立中…');let d;try{d=await rpc('jfw_create_group',{p_name:name,p_nickname:nick,p_create_code:cc,p_start:ds,p_end:de})}catch(e){if(e.message=='too_early')throw new Error('too_early_'+open);throw e}ST.cc='';
     ST.list[d.group_id]={name:d.name,token:d.member_token,nick,join:d.join_code,admin:d.admin_code};saveST();
     select(d.group_id);newInfo={join:d.join_code,admin:d.admin_code};shell();paint();$('gNew')?.scrollIntoView({behavior:'smooth',block:'center'})});return}
   case 'gNewOk':newInfo=null;$('gNew')?.remove();return;
+  case 'gExport':exportTrip(b);return;
   case 'gRefresh':load();return;
   case 'gLine':case 'gShare':case 'gCopy':{
    const url=inviteUrl(g.join),text='一起來排「'+g.name+'」想去的地方！打開連結就能加入（加入碼 '+fmtCode(g.join)+'）：';

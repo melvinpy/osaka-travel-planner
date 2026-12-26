@@ -13,7 +13,7 @@ const esc=J.esc,$=i=>document.getElementById(i);
 const PUSH_FN=URL_+'/functions/v1/jfw-push';
 
 const ERR={too_fast:'傳太快了，等一下再傳。',bad_body:'訊息要 1 到 1000 個字。',no_peer:'對方已經離開群組。',
- group_deleted:'這個群組已經刪除，不能再傳訊息。',not_member:'你已經不在這個群組裡。',no_message:'這則訊息已經收回了。',
+ group_deleted:'這個群組已經刪除，不能再傳訊息。',not_member:'你已經不在這個群組裡。',group_readonly:'旅程已經結束，群組只能看、不能改。可以到「群組」下載這趟的資料。',group_expired:'旅程結束超過 5 天，群組資料已經刪除。',no_message:'這則訊息已經收回了。',
  bad_push:'這個瀏覽器的通知服務沒辦法用。',no_checkin:'這個點的打卡已經取消了。',no_note:'這則留言已經刪掉了。',network:'連不上，可能是網路不穩。訊息沒送出，請再試一次。'};
 const errMsg=e=>ERR[e&&e.message]||ERR.network;
 async function rpc(fn,args){
@@ -457,7 +457,7 @@ async function delVisNote(btn){
 
 // ---------- 點餐：拍菜單轉文字，勾選後出日文點餐畫面 ----------
 const OCR_FN=URL_+'/functions/v1/jfw-ocr';
-const OERR={not_member:'你已經不在這個群組裡。',group_deleted:'這個群組已經刪除。',too_fast:'拍太快了，等一下再試。',
+const OERR={not_member:'你已經不在這個群組裡。',group_deleted:'這個群組已經刪除。',group_readonly:'旅程已經結束，群組只能看、不能改。',group_expired:'旅程結束超過 5 天，群組資料已經刪除。',too_fast:'拍太快了，等一下再試。',
  group_not_allowed:'這個群組不能用拍照轉文字，可以直接手打要點的餐。',ocr_group_limit:'這個群組今天已經轉了 30 張，明天再試，或直接手打要點的餐。',ocr_month_limit:'這個月的免費轉文字次數用完了，可以先手打要點的餐。',
  bad_image:'照片讀不出來，換一張試試。',ocr_failed:'轉文字失敗，換一張清楚一點的照片再試。',no_key:'轉文字的服務還沒設定好。'};
 const okey=()=>'jfw-order-'+(G&&G.id);
