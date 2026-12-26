@@ -69,3 +69,14 @@
 - 開了 `pg_cron`：排程 `jfw-timer-tick` 每 30 秒跑 `jfw.timer_tick()`，剩 10 分鐘和時間到各在群組聊天貼一則「集合提醒」並透過 jfw-push 推播（網站沒開也收得到，前提是那支手機開了通知）。
 - 網頁開著時，頂端有倒數列，剩 10 分鐘和到點會跳提醒、震動、嗶一聲。
 - 停用排程：`select cron.unschedule('jfw-timer-tick');`
+
+## 008_ocr.sql＋Edge Function jfw-ocr：點餐（v2026.12.26-13）
+
+- 群組聊天裡「點餐」：拍菜單（或從相簿選）→ 網頁把照片縮到長邊 1600px → `jfw-ocr` 用 Google Cloud Vision 轉成一行一行的文字 → 勾選、改字、設數量 → 「點餐」出一張大字的日文點餐畫面（すみません、注文をお願いします。…以上でお願いします。），也可以傳到群組聊天。
+- Vision 金鑰是 Supabase Edge Function secret `GOOGLE_VISION_API_KEY`（Melvin 自己設定，限制只能用 Cloud Vision API），不在 repo 裡。
+- `jfw.ocr_claim` 驗成員憑證並限制次數：每群組 24 小時 30 張、每人每分鐘 6 張、全站每月 900 張（Vision 每月免費 1000 張）。只有 Edge Function 呼叫得到。
+- 照片不存檔；點餐清單只存在那支手機。
+
+## nav.js：左上角 ☰ 選單（v2026.12.26-13）
+
+- 地圖和推薦景點常駐；我的行程、群組、旅費記帳、機場交通收進選單，點哪個就只打開那一頁（手機全螢幕、電腦在右半邊）。群組有加入時，選單也能直接開群組聊天、去過的點、點餐、群組費用。

@@ -68,7 +68,7 @@ css.textContent=`
 .ch-ex th{font-size:13px;color:var(--mute);font-weight:600}
 .ch-ex .day{display:flex;justify-content:space-between;margin:14px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--ink);font-weight:800}
 .ch-ex .it{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
-.ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
+.ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-od .od-cam{display:flex;gap:8px;margin:8px 0}.ch-od .od-cam label{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);font-weight:700;cursor:pointer;background:var(--panel)}.ch-od .od-cam label.pri{background:var(--red);border-color:var(--red);color:#fff}.ch-od .od-cam label.dis{opacity:.5;pointer-events:none}.od-list{margin:8px 0}.od-it{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.od-it input[type=checkbox]{width:24px;height:24px;flex:none}.od-it .od-t{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid transparent;border-radius:8px;padding:6px;background:transparent;color:var(--mute)}.od-it.on .od-t{color:var(--ink);border-color:var(--line);background:var(--panel)}.od-q{display:flex;align-items:center;gap:4px;flex:none}.od-q button{min-width:36px;min-height:36px;padding:0;border-radius:999px}.od-q b{min-width:20px;text-align:center}.od-it:not(.on) .od-q{opacity:.4}.od-staff{background:#fff;color:#111}.od-staff .od-hi{font-size:30px;font-weight:800;line-height:1.35;margin:8px 0 16px}.od-staff ul{list-style:none;padding:0;margin:0}.od-staff li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:28px;font-weight:700;padding:12px 0;border-bottom:2px solid #ddd}.od-staff li b{white-space:nowrap}.od-staff .ch-note{color:#666}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
 .ch-ex .dk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .ch-ex .card{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
 .ch-msg{font-size:14px;color:var(--red);margin:6px 12px}
@@ -118,6 +118,7 @@ function paintList(){
  if(DELETED)h+='<p class="ch-msg">這個群組已經刪除，不能再傳訊息。</p>';
  h+='<button type="button" class="ch-row" data-c="open" data-p=""><span class="t"><b>群組聊天（'+MEMBERS.length+' 人）</b><small>'+(preview('g')||'大家都看得到')+'</small></span>'+badge(unreadOf(null))+'</button>';
  h+='<button type="button" class="ch-row" data-c="exp"><span class="t"><b>群組費用</b><small>大家記帳時選了這個群組的花費、總計和均分</small></span></button>';
+ h+='<button type="button" class="ch-row" data-c="order"><span class="t"><b>點餐</b><small>拍菜單轉成文字，勾要點的，出一張日文點餐畫面給店員看</small></span></button>';
  h+='<button type="button" class="ch-row" data-c="vis"><span class="t"><b>去過的點</b><small>大家打卡的地方，依日期排，每個點都可以留言</small></span></button>';
  const others=MEMBERS.filter(m=>m.id!=ME);
  h+='<p class="ch-sub">一對一私訊（只有你和對方看得到）</p>';
@@ -131,7 +132,7 @@ function paintThread(keepScroll){
  const p=view.peer,k=tkey(p),t=thr(k),body=panel.querySelector('.ch-msgs');
  if(!body){
   const title=p?esc(nick(p)||'已離開的成員')+'（私訊）':esc(G.name)+'（群組）';
-  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回聊天清單">‹ 返回</button><b>'+title+'</b>'+(p?'':'<button type="button" class="ch-exp" data-c="exp">費用</button><button type="button" class="ch-exp" data-c="vis">打卡</button>')+'<button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
+  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回聊天清單">‹ 返回</button><b>'+title+'</b>'+(p?'':'<button type="button" class="ch-exp" data-c="exp">費用</button><button type="button" class="ch-exp" data-c="vis">打卡</button><button type="button" class="ch-exp" data-c="order">點餐</button>')+'<button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
   '<div class="ch-body" id="chBody"><div id="chMore"></div><div class="ch-msgs"></div></div><p class="ch-msg" id="chErr" role="status"></p>'+
   '<div class="ch-foot">'+(CAN_REC&&!DELETED&&!(p&&!nick(p))?'<button type="button" class="ch-mic" id="chMic" aria-label="按住錄語音，放開送出">🎤</button>':'')+'<textarea id="chIn" rows="1" maxlength="1000" placeholder="'+(DELETED?'群組已刪除':'輸入訊息')+'" aria-label="輸入訊息"'+(DELETED||(p&&!nick(p))?' disabled':'')+'></textarea><button type="button" class="pri" data-c="send"'+(DELETED?' disabled':'')+'>傳送</button></div>';
   setTimeout(()=>{const i=$('chIn');if(i&&!MOBILE)i.focus()},50);
@@ -149,7 +150,7 @@ function paintThread(keepScroll){
  if(keepScroll==='top')sc.scrollTop=sc.scrollHeight-oldH;
  else if(keepScroll!=='stay'||atBottom)sc.scrollTop=sc.scrollHeight;
 }
-function paint(keep){if(panel.hidden||(view&&(view.exp||view.vis)))return;if(view)paintThread(keep);else paintList()}
+function paint(keep){if(panel.hidden||(view&&(view.exp||view.vis||view.order)))return;if(view)paintThread(keep);else paintList()}
 
 const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function fitViewport(){if(panel.hidden||!window.visualViewport||window.innerWidth>=700)return;const v=visualViewport;panel.style.height=v.height+'px';panel.style.top=v.offsetTop+'px'}
@@ -233,9 +234,11 @@ panel.addEventListener('keydown',e=>{if(e.target.id=='chIn'&&e.key=='Enter'&&!e.
 panel.addEventListener('click',async e=>{
  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;
  if(c=='close')closePanel();
- else if(c=='back'){if(view&&(view.exp||view.vis)&&view.from){openThread(null);return}view=null;paintList();schedule()}
+ else if(c=='back'){if(view&&view.order&&view.staff){view.staff=false;paintOrder();return}if(view&&(view.exp||view.vis||view.order)&&view.from){openThread(null);return}view=null;paintList();schedule()}
  else if(c=='exp')openExp();
  else if(c=='vis')openVis();
+ else if(c=='order')openOrder();
+ else if(c.slice(0,2)=='o:')orderAct(c.slice(2),b);
  else if(c=='vnote')sendVisNote(b);
  else if(c=='vdel')delVisNote(b);
  else if(c=='expadd'){const gid=G.id;closePanel();if(window.JFW_BUDGET&&window.JFW_BUDGET.open)window.JFW_BUDGET.open(null,{g:gid});else{const s=document.getElementById('budget');s&&s.scrollIntoView({behavior:'smooth'})}}
@@ -251,6 +254,8 @@ panel.addEventListener('click',async e=>{
  else if(c=='pushoff')pushOff(b);
 });
 fab.addEventListener('click',()=>openPanel());
+// 給左上角選單用：打開聊天或其中一頁（vis 去過的點、order 點餐、exp 群組費用）
+window.JFW_CHAT={get ready(){return !!G&&!!ME},open(v){if(!G||!ME)return false;openPanel();if(v=='vis')openVis();else if(v=='order')openOrder();else if(v=='exp')openExp();else if(v=='group')openThread(null);return true}};
 
 // ---------- 語音訊息 ----------
 const CAN_REC=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
@@ -434,6 +439,87 @@ async function sendVisNote(btn){
 async function delVisNote(btn){
  if(!confirm('刪除這則留言？'))return;btn.disabled=true;
  try{await rpc('jfw_visit_note_delete',{p_group_id:G.id,p_member_token:G.token,p_note_id:btn.dataset.id});await loadVisView(1)}catch(e){err(vErr(e));btn.disabled=false}
+}
+
+// ---------- 點餐：拍菜單轉文字，勾選後出日文點餐畫面 ----------
+const OCR_FN=URL_+'/functions/v1/jfw-ocr';
+const OERR={not_member:'你已經不在這個群組裡。',group_deleted:'這個群組已經刪除。',too_fast:'拍太快了，等一下再試。',
+ ocr_group_limit:'這個群組今天已經轉了 30 張，明天再試，或直接手打要點的餐。',ocr_month_limit:'這個月的免費轉文字次數用完了，可以先手打要點的餐。',
+ bad_image:'照片讀不出來，換一張試試。',ocr_failed:'轉文字失敗，換一張清楚一點的照片再試。',no_key:'轉文字的服務還沒設定好。'};
+const okey=()=>'jfw-order-'+(G&&G.id);
+let OD=null;
+function oload(){try{OD=JSON.parse(localStorage.getItem(okey())||'null')}catch(e){OD=null}if(!OD||!Array.isArray(OD.items))OD={items:[]}}
+function osave(){try{localStorage.setItem(okey(),JSON.stringify(OD))}catch(e){}}
+function openOrder(){const from=view&&!view.exp&&!view.vis&&!view.order&&view.peer===null?'thread':null;view={order:true,from,staff:false};oload();paintOrder()}
+const picked=()=>OD.items.filter(x=>x.on&&x.t.trim());
+function paintOrder(){
+ if(view.staff)return paintStaff();
+ const n=picked().length,busyOcr=!!view.busy;
+ let h='<div class="ch-head"><button type="button" data-c="back" aria-label="返回">‹ 返回</button><b>點餐</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
+  '<div class="ch-body ch-ex ch-od" id="chOd">'+
+  '<p class="ch-note">拍菜單（可以拍好幾張），轉出來的每一行勾選要點的，字不對可以直接改，再設數量。最後按「點餐」給店員看。</p>'+
+  '<div class="od-cam"><label class="pri'+(busyOcr?' dis':'')+'">📷 拍菜單<input type="file" accept="image/*" capture="environment" data-ocr hidden'+(busyOcr?' disabled':'')+'></label>'+
+  '<label class="'+(busyOcr?' dis':'')+'">從相簿選<input type="file" accept="image/*" data-ocr hidden'+(busyOcr?' disabled':'')+'></label></div>'+
+  (busyOcr?'<p class="ch-note">轉文字中…</p>':'')+
+  (OD.items.length?'<div class="od-list">'+OD.items.map((x,i)=>'<div class="od-it'+(x.on?' on':'')+'"><input type="checkbox" aria-label="點這道" data-oi="'+i+'"'+(x.on?' checked':'')+'><input type="text" class="od-t" maxlength="80" value="'+esc(x.t)+'" data-ot="'+i+'" aria-label="餐點名稱">'+
+   '<span class="od-q"><button type="button" data-c="o:dec" data-i="'+i+'" aria-label="減少">−</button><b>'+x.q+'</b><button type="button" data-c="o:inc" data-i="'+i+'" aria-label="增加">＋</button></span></div>').join('')+'</div>':
+   '<p class="ch-note">還沒有餐點。拍一張菜單，或按下面「自己加一道」。</p>')+
+  '<div class="acts"><button type="button" data-c="o:add">＋ 自己加一道</button>'+(OD.items.length?'<button type="button" data-c="o:clean">刪掉沒勾的</button><button type="button" data-c="o:clear">全部清空</button>':'')+'</div>'+
+  '</div><p class="ch-msg" id="chErr" role="status"></p>'+
+  '<div class="ch-foot"><button type="button" class="pri" style="flex:1" data-c="o:go"'+(n?'':' disabled')+'>點餐（'+n+' 道）</button></div>';
+ const st=$('chOd')?$('chOd').scrollTop:0;panel.innerHTML=h;const b=$('chOd');if(b)b.scrollTop=st;
+}
+function paintStaff(){
+ const it=picked();
+ panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回去修改">‹ 修改</button><b>給店員看</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
+  '<div class="ch-body od-staff"><p class="od-hi">すみません、<br>注文をお願いします。</p>'+
+  '<ul>'+it.map(x=>'<li><span>'+esc(x.t)+'</span><b>×'+x.q+'</b></li>').join('')+'</ul>'+
+  '<p class="od-hi" style="font-size:24px">以上でお願いします。</p>'+
+  '<p class="ch-note">（不好意思，我要點餐。……以上，麻煩了。）</p></div>'+
+  '<p class="ch-msg" id="chErr" role="status"></p>'+
+  '<div class="ch-foot"><button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
+}
+panel.addEventListener('change',async e=>{
+ const t=e.target;if(!view||!view.order)return;
+ if(t.dataset.oi!=null){const x=OD.items[+t.dataset.oi];if(x){x.on=t.checked;osave();paintOrder()}return}
+ if(t.dataset.ot!=null){const x=OD.items[+t.dataset.ot];if(x){x.t=t.value.slice(0,80);if(x.t.trim())x.on=true;osave();paintOrder()}return}
+ if(t.dataset.ocr!=null&&t.files&&t.files[0]){const f=t.files[0];t.value='';ocrFile(f)}
+});
+async function shrink(file){
+ const url=URL.createObjectURL(file);
+ try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.85).split(',')[1];
+ }finally{URL.revokeObjectURL(url)}
+}
+async function ocrFile(f){
+ view.busy=true;paintOrder();let msg='',ok=false;
+ try{
+  const b64=await shrink(f).catch(()=>{throw new Error('bad_image')});
+  let r;try{r=await fetch(OCR_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({group_id:G.id,token:G.token,image:b64})})}catch(e){throw new Error('network')}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.ok)throw new Error(d.error||'network');
+  const have=new Set(OD.items.map(x=>x.t));
+  const add=(d.lines||[]).filter(t=>!have.has(t)).map(t=>({t,q:1,on:false}));
+  OD.items=OD.items.concat(add);osave();
+  msg=add.length?'轉出 '+add.length+' 行，勾選要點的。':'這張照片沒轉出新的文字，換個角度再拍一次。';ok=true;
+ }catch(e){msg=OERR[e.message]||'連不上，可能是網路不穩，再試一次。'}
+ view.busy=false;paintOrder();err(msg,ok);
+}
+async function orderAct(a,b){
+ const i=+b.dataset.i,x=OD.items[i];
+ if(a=='inc'&&x){x.q=Math.min(20,x.q+1);x.on=true}
+ else if(a=='dec'&&x){x.q=Math.max(1,x.q-1)}
+ else if(a=='add'){OD.items.push({t:'',q:1,on:true});osave();paintOrder();const ins=panel.querySelectorAll('.od-t');ins.length&&ins[ins.length-1].focus();return}
+ else if(a=='clean'){OD.items=OD.items.filter(y=>y.on&&y.t.trim())}
+ else if(a=='clear'){if(!confirm('清空這次點餐的所有餐點？'))return;OD.items=[]}
+ else if(a=='go'){view.staff=true;paintOrder();return}
+ else if(a=='share'){const it=picked();if(!it.length)return;b.disabled=true;
+  const text='🍽 我要點：\n'+it.map(y=>'・'+y.t+' ×'+y.q).join('\n');
+  try{await rpc('jfw_chat_send',{p_group_id:G.id,p_member_token:G.token,p_to:null,p_body:text.slice(0,1000)});err('已傳到群組聊天。',1)}catch(e){err(errMsg(e));b.disabled=false}
+  return}
+ osave();paintOrder();
 }
 
 // ---------- 推播通知 ----------
