@@ -77,7 +77,7 @@ async function grpc(fn,args){
 }
 const okId=id=>/^[a-z0-9]{6,24}$/.test(id);
 async function gPut(x){const g=myGroups()[x.g];if(!SB||!g)throw new Error('not_member');
- await grpc('jfw_exp_put',{p_group_id:x.g,p_member_token:g.token,p_client_id:x.id,p_date:x.date,p_cur:x.cur,p_amt:x.amt,p_rate:x.rate,p_pay:x.pay,p_cat:x.cat,p_note:x.note||'',p_n:sp(x)})}
+ await grpc('jfw_exp_put',{p_group_id:x.g,p_member_token:g.token,p_client_id:x.id,p_date:x.date,p_cur:x.cur,p_amt:x.amt,p_rate:x.rate,p_pay:x.pay,p_cat:x.cat,p_note:x.note||'',p_n:sp(x),p_payer:x.p||null})}
 async function gDel(gid,id){const g=myGroups()[gid];if(!SB||!g)return;await grpc('jfw_exp_del',{p_group_id:gid,p_member_token:g.token,p_client_id:id})}
 // 傳不上去的先記著，下次開網站或下次記帳再傳
 let syncing=false,again=false;
@@ -87,7 +87,7 @@ async function gSync(){
   for(const d of (D.gdel||[]).slice()){try{await gDel(d.g,d.id);D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}catch(e){if(e.message=='not_member'){D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}}}
   for(const x of D.items.filter(x=>x.g&&x.gs!='ok'&&okId(x.id))){
    try{await gPut(x);x.gs='ok';changed=true}
-   catch(e){if(e.message=='not_member'||e.message=='group_deleted'){x.gs='gone';changed=true}else if(e.message=='bad_expense'){x.gs='bad';changed=true}}
+   catch(e){if(e.message=='not_member'||e.message=='group_deleted'){x.gs='gone';changed=true}else if(e.message=='bad_expense'||e.message=='bad_payer'){x.gs='bad';changed=true}}
   }
  }finally{syncing=false;if(changed){save();paint()}}
  if(again){again=false;return gSync()}
@@ -187,6 +187,7 @@ dlg.innerHTML='<form method="dialog" id="bdForm" novalidate>'+
  '<div class="f"><label for="bdSplit">6. 均分人數（這筆幾個人分）</label><input id="bdSplit" inputmode="numeric" autocomplete="off" placeholder="1"><div id="bdSplitTxt" class="note" style="margin-top:4px"></div></div>'+
  '<div class="f"><label for="bdDate">日期</label><input id="bdDate" type="date"></div>'+
  '<div class="f"><label for="bdGrp">7. 群組（可不選）</label><select id="bdGrp"></select><div id="bdGrpTxt" class="note" style="margin-top:4px"></div></div>'+
+ '<div class="f" id="bdPyRow" hidden><label for="bdPayer">8. 誰付的（群組結算用）</label><select id="bdPayer"></select><div id="bdPyTxt" class="note" style="margin-top:4px"></div></div>'+
  '<p class="msg" id="bdErr" role="alert" style="color:var(--red)"></p>'+
  '<div class="acts"><button type="button" class="danger" id="bdDel" hidden>刪除</button><button type="submit" class="pri" id="bdSave">儲存</button></div>'+
  '</form>';
@@ -244,13 +245,37 @@ function grpSel(cur){
  if(cur&&!gs[cur])opts.push('<option value="'+esc(cur)+'">（已離開的群組）</option>');
  sel.innerHTML=opts.join('');sel.value=cur&&(gs[cur]||cur)?cur:'';sel.disabled=!ids.length&&!cur;
  const upd=()=>{txt.textContent=!ids.length?'還沒有加入群組。加入或建立群組後，這裡就可以選。':sel.value&&gs[sel.value]?'這筆會分享給「'+gs[sel.value].name+'」的成員，在群組聊天的「群組費用」看得到。':''};
- sel.onchange=upd;upd();
+ sel.onchange=()=>{upd();payerSel()};upd();payerSel();
+}
+// ---------- 誰付的 ----------
+// 選了群組才出現，選項是群組成員（先用手機裡記著的名單，再從群組更新），預設是自己
+const memKey=g=>'jfw-gmem-'+g;
+const memCache=g=>{try{const d=JSON.parse(localStorage.getItem(memKey(g))||'null');return d&&Array.isArray(d.members)?d:null}catch(e){return null}};
+async function memLoad(g){const gr=myGroups()[g];if(!SB||!gr)return null;
+ try{const d=await grpc('jfw_members',{p_group_id:g,p_member_token:gr.token});try{localStorage.setItem(memKey(g),JSON.stringify(d))}catch(e){}return d}catch(e){return null}}
+function payerOpts(g,d){
+ const sel=$('bdPayer'),txt=$('bdPyTxt'),keep=sel.value||F.p||'';
+ const mem=d?d.members:[],me=d?d.me:'';
+ let opts=mem.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.nickname)+(m.id==me?'（我）':'')+'</option>');
+ if(!mem.length)opts=['<option value="">我</option>'];
+ if(keep&&!mem.some(m=>m.id==keep)&&mem.length)opts.push('<option value="'+esc(keep)+'">'+esc(F.pn||'已離開的成員')+'</option>');
+ sel.innerHTML=opts.join('');
+ sel.value=keep&&[...sel.options].some(o=>o.value==keep)?keep:(me||'');
+ txt.textContent=mem.length?'群組費用會照「誰付的」算每個人多付或少付。':'還沒拿到群組名單，先記成你付的，有網路時再改。';
+}
+function payerSel(){
+ const g=$('bdGrp').value,row=$('bdPyRow');
+ if(!g||!myGroups()[g]){row.hidden=true;return}
+ row.hidden=false;
+ if(F._pg!==g){F._pg=g;if(F.g!==g){F.p='';F.pn=''}$('bdPayer').value=''}
+ payerOpts(g,memCache(g));
+ memLoad(g).then(d=>{if(d&&F&&$('bdGrp').value==g)payerOpts(g,d)});
 }
 
 function open(id,opt){
  const it=id?D.items.find(x=>x.id==id):null;
  if(id&&!it)return;
- F=it?{id:it.id,cur:it.cur,rate:it.rate,pay:it.pay,cat:it.cat,orig:{cur:it.cur,rate:it.rate},manual:false,g:it.g||''}
+ F=it?{id:it.id,cur:it.cur,rate:it.rate,pay:it.pay,cat:it.cat,orig:{cur:it.cur,rate:it.rate},manual:false,g:it.g||'',p:it.p||'',pn:it.pn||''}
      :{id:null,cur:D.last.cur||'JPY',rate:0,pay:D.last.pay||'cash',cat:null,orig:null,manual:false,g:(opt&&opt.g)||(D.last.g&&myGroups()[D.last.g]?D.last.g:'')};
  if(!CUR[F.cur])F.cur='JPY';
  if(!it)F.rate=twdPer(F.cur);
@@ -279,7 +304,9 @@ $('bdForm').addEventListener('submit',e=>{
  const rate=F.cur=='TWD'?1:F.rate;
  const gsel=$('bdGrp').value||'';
  const rec={id:F.id||uid(),date,cur:F.cur,amt:a,rate,twd:Math.round(a*rate),pay:F.pay,cat:F.cat,note:$('bdNote').value.trim().slice(0,80),n:nn,city:(window.JFW&&window.JFW.city)||'',at:Date.now()};
- if(gsel)rec.g=gsel;
+ if(gsel){rec.g=gsel;const ps=$('bdPayer'),pv=ps.value||'',d=memCache(gsel);
+  if(d&&d.members.length&&!pv){err.textContent='請選這筆是群組裡誰付的。';ps.focus();return}
+  if(pv){rec.p=pv;rec.pn=(ps.selectedOptions[0]?ps.selectedOptions[0].textContent:'').replace(/（我）$/,'')}}
  const old=D.items.slice(),prev=F.id?D.items.find(x=>x.id==F.id):null;
  if(F.id){const i=D.items.findIndex(x=>x.id==F.id);if(i>=0){rec.created=D.items[i].created||D.items[i].at;D.items[i]=rec}}
  else{rec.created=rec.at;D.items.push(rec)}
@@ -358,7 +385,7 @@ function paint(){
  $('bdList').innerHTML=ks.length?ks.map(k=>{
   const l=days[k].sort((a,b)=>(b.created||b.at)-(a.created||a.at)),st=l.reduce((s,x)=>s+x.twd,0);
   return '<div class="day"><span>'+dayLbl(k)+'</span><span>'+ntd(st)+'</span></div>'+l.map(x=>{const c=CAT[x.cat]||['其他','#888'];
-   return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+(sp(x)>1?' · '+sp(x)+' 人分，每人 '+ntd(x.twd/sp(x)):'')+(x.g?' · 群組：'+esc(gName(x.g)||'已離開')+(x.gs=='ok'?'':x.gs=='gone'?'（沒分享）':'（等待上傳）'):'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
+   return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+(sp(x)>1?' · '+sp(x)+' 人分，每人 '+ntd(x.twd/sp(x)):'')+(x.g?' · 群組：'+esc(gName(x.g)||'已離開')+(x.p&&x.pn&&!(memCache(x.g)&&memCache(x.g).me==x.p)?'，'+esc(x.pn)+' 付':'')+(x.gs=='ok'?'':x.gs=='gone'?'（沒分享）':'（等待上傳）'):'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
  }).join(''):'<p class="empty" style="margin-top:12px">還沒有記錄。按「＋ 記一筆花費」或畫面下方的「＋ 記帳」，選貨幣、打金額，會自動換算台幣。</p>';
  const r=$('bdRate');
  if(r)r.textContent=rateBusy?'正在抓匯率…':R?'匯率來源 '+R.src+'，資料日期 '+R.day+'（'+Object.keys(R.r).filter(c=>c!='TWD').slice(0,3).map(c=>rateTxt(c,1/R.r[c])).join('；')+'）。刷卡實際金額以銀行帳單為準，通常還有約 1.5% 海外手續費。'+(rateErr?' 剛剛更新失敗，用的是上次存的匯率。':''):(rateErr?'抓不到匯率（可能沒網路）。外幣要自己在記帳時填匯率。':'還沒抓到匯率。');

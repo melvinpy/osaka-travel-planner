@@ -117,7 +117,7 @@ function paintList(){
  let h='<div class="ch-head"><b>'+esc(G.name)+' 聊天</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div><div class="ch-body">';
  if(DELETED)h+='<p class="ch-msg">這個群組已經刪除，不能再傳訊息。</p>';
  h+='<button type="button" class="ch-row" data-c="open" data-p=""><span class="t"><b>群組聊天（'+MEMBERS.length+' 人）</b><small>'+(preview('g')||'大家都看得到')+'</small></span>'+badge(unreadOf(null))+'</button>';
- h+='<button type="button" class="ch-row" data-c="exp"><span class="t"><b>群組費用</b><small>大家記帳時選了這個群組的花費、總計和均分</small></span></button>';
+ h+='<button type="button" class="ch-row" data-c="exp"><span class="t"><b>群組費用</b><small>大家記帳時選了這個群組的花費、誰付的、怎麼結清</small></span></button>';
  h+='<button type="button" class="ch-row" data-c="order"><span class="t"><b>點餐</b><small>拍菜單轉成文字，勾要點的，出一張日文點餐畫面給店員看</small></span></button>';
  h+='<button type="button" class="ch-row" data-c="vis"><span class="t"><b>去過的點</b><small>大家打卡的地方，依日期排，每個點都可以留言</small></span></button>';
  const others=MEMBERS.filter(m=>m.id!=ME);
@@ -379,18 +379,26 @@ function paintExp(d){
  const addBtn='<div class="acts" style="margin-top:12px"><button type="button" class="pri" data-c="expadd">＋ 記一筆到這個群組</button></div>';
  if(!items.length){b.innerHTML='<p class="ch-note">還沒有人把花費記到這個群組。在「旅費記帳」記一筆時，「群組」選「'+esc(G.name)+'」，就會出現在這裡，群組每個人都看得到。</p>'+addBtn;return}
  const tot=items.reduce((s,x)=>s+(+x.twd),0),avg=tot/n;
- const paid={};items.forEach(x=>{const k=x.member||('left:'+x.nickname);paid[k]=paid[k]||{name:x.nickname,left:!x.member,v:0};paid[k].v+=(+x.twd)});
+ // 誰付的：舊資料沒記付款人的，算記的人付的
+ const pid=x=>x.payer!==undefined?x.payer:x.member,pnm=x=>x.payer_name||x.nickname,ids=new Set(mem.map(m=>m.id));
+ const paid={};items.forEach(x=>{const id=pid(x),k=id&&ids.has(id)?id:('left:'+pnm(x));paid[k]=paid[k]||{name:pnm(x),left:!ids.has(id),v:0};paid[k].v+=(+x.twd)});
  mem.forEach(m=>{if(!paid[m.id])paid[m.id]={name:m.nickname,left:false,v:0};paid[m.id].name=m.nickname;paid[m.id].me=m.id==d.me});
+ // 每人應付 = 總額 ÷ 現在人數；離開的人應付 0。多付的收錢、少付的付錢，配對出最少幾筆轉帳
+ Object.values(paid).forEach(p=>p.bal=p.v-(p.left?0:avg));
+ const cr=Object.values(paid).filter(p=>p.bal>=1).map(p=>({p,v:p.bal})).sort((a,b2)=>b2.v-a.v),db=Object.values(paid).filter(p=>p.bal<=-1).map(p=>({p,v:-p.bal})).sort((a,b2)=>b2.v-a.v),tr=[];
+ for(let i=0,j=0;i<db.length&&j<cr.length;){const v=Math.min(db[i].v,cr[j].v);if(v>=1)tr.push([db[i].p,cr[j].p,v]);db[i].v-=v;cr[j].v-=v;if(db[i].v<1)i++;if(cr[j].v<1)j++}
  const bc={};items.forEach(x=>bc[x.cat]=(bc[x.cat]||0)+(+x.twd));
  let h='<div class="card"><div class="ch-note" style="margin:0">'+items.length+' 筆，群組 '+n+' 人</div><div class="big">'+ntd(tot)+'</div><div style="font-size:18px;font-weight:800;margin-top:4px">每人均分 '+ntd(avg)+'</div></div>';
  h+='<div class="card"><b>誰付了多少</b><table><tr><th>成員</th><th>付了</th><th>跟均分比</th></tr>'+Object.values(paid).map(p=>{
-  const diff=p.left?0:p.v-avg,dt=p.left?'<span style="color:var(--mute)">已離開</span>':Math.abs(diff)<1?'剛好':diff>0?'<span style="color:var(--green)">多付 '+ntd(diff)+'</span>':'<span style="color:var(--red)">少付 '+ntd(-diff)+'</span>';
-  return '<tr><td>'+esc(p.name)+(p.me?'（你）':'')+'</td><td>'+ntd(p.v)+'</td><td>'+dt+'</td></tr>'}).join('')+'</table></div>';
+  const diff=p.bal,dt=p.left&&Math.abs(diff)<1?'<span style="color:var(--mute)">已離開</span>':Math.abs(diff)<1?'剛好':diff>0?'<span style="color:var(--green)">多付 '+ntd(diff)+'</span>':'<span style="color:var(--red)">少付 '+ntd(-diff)+'</span>';
+  return '<tr><td>'+esc(p.name)+(p.me?'（你）':p.left?'（已離開）':'')+'</td><td>'+ntd(p.v)+'</td><td>'+dt+'</td></tr>'}).join('')+'</table></div>';
+ const who=p=>esc(p.name)+(p.me?'（你）':'');
+ h+='<div class="card"><b>怎麼結清</b>'+(tr.length?tr.map(t=>'<div class="it"><span class="t"><b>'+who(t[0])+' 給 '+who(t[1])+'</b></span><span class="a"><b>'+ntd(t[2])+'</b></span></div>').join(''):'<p class="ch-note" style="margin:6px 0 0">大家付的跟均分差不多，不用轉帳。</p>')+'</div>';
  h+='<div class="card"><b>依項目</b><table><tr><th>項目</th><th>合計</th><th>每人</th></tr>'+Object.keys(bc).sort((a,b2)=>bc[b2]-bc[a]).map(k=>{const c=ECAT[k]||[k,'#888'];return '<tr><td><i class="dk" style="background:'+c[1]+'"></i>'+c[0]+'</td><td>'+ntd(bc[k])+'</td><td>'+ntd(bc[k]/n)+'</td></tr>'}).join('')+'</table></div>';
  const days={};items.forEach(x=>(days[x.date]=days[x.date]||[]).push(x));
  h+=Object.keys(days).sort().reverse().map(k=>{const l=days[k];return '<div class="day"><span>'+edays(k)+'</span><span>'+ntd(l.reduce((s,x)=>s+(+x.twd),0))+'</span></div>'+l.map(x=>{const c=ECAT[x.cat]||[x.cat,'#888'];
-  return '<div class="it"><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+esc(x.nickname)+(x.member==d.me?'（你）':'')+' · '+c[0]+' · '+(EPAY[x.pay]||'')+'</small></span><span class="a"><b>'+emoney(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></div>'}).join('')}).join('');
- h+='<p class="ch-note">均分是總額除以群組現在的 '+n+' 人，外幣用記帳當時的匯率換成台幣，四捨五入到元。只有記的人能改或刪那一筆：到自己的「旅費記帳」修改，這裡會跟著更新。</p>'+addBtn;
+  return '<div class="it"><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+esc(pnm(x))+(pid(x)==d.me?'（你）':'')+' 付'+(pid(x)!=x.member?'（'+esc(x.nickname)+(x.member==d.me?'（你）':'')+' 記）':'')+' · '+c[0]+' · '+(EPAY[x.pay]||'')+'</small></span><span class="a"><b>'+emoney(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></div>'}).join('')}).join('');
+ h+='<p class="ch-note">每人應付是總額除以群組現在的 '+n+' 人，照每筆記的「誰付的」算多付少付，外幣用記帳當時的匯率換成台幣，四捨五入到元。只有記的人能改或刪那一筆：到自己的「旅費記帳」修改，這裡會跟著更新。</p>'+addBtn;
  b.innerHTML=h;
 }
 
