@@ -163,7 +163,7 @@ function openPanel(peer){
  if(peer===undefined){view=null;paintList();return}
  openThread(peer);
 }
-function closePanel(){view=null;panel.hidden=true;panel.innerHTML='';document.documentElement.style.overflow='';paintFab();schedule()}
+function closePanel(){sayStop();view=null;panel.hidden=true;panel.innerHTML='';document.documentElement.style.overflow='';paintFab();schedule()}
 async function openThread(peer){
  view={peer:peer||null};panel.innerHTML='';paintThread();
  const k=tkey(peer),t=thr(k);
@@ -234,7 +234,7 @@ panel.addEventListener('keydown',e=>{if(e.target.id=='chIn'&&e.key=='Enter'&&!e.
 panel.addEventListener('click',async e=>{
  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;
  if(c=='close')closePanel();
- else if(c=='back'){if(view&&view.order&&view.staff){view.staff=false;paintOrder();return}if(view&&(view.exp||view.vis||view.order)&&view.from){openThread(null);return}view=null;paintList();schedule()}
+ else if(c=='back'){if(view&&view.order&&view.staff){sayStop();view.staff=false;paintOrder();return}if(view&&(view.exp||view.vis||view.order)&&view.from){openThread(null);return}view=null;paintList();schedule()}
  else if(c=='exp')openExp();
  else if(c=='vis')openVis();
  else if(c=='order')openOrder();
@@ -469,6 +469,22 @@ function paintOrder(){
   '<div class="ch-foot"><button type="button" class="pri" style="flex:1" data-c="o:go"'+(n?'':' disabled')+'>點餐（'+n+' 道）</button></div>';
  const st=$('chOd')?$('chOd').scrollTop:0;panel.innerHTML=h;const b=$('chOd');if(b)b.scrollTop=st;
 }
+// 用手機內建的日文語音唸出整張點餐單（價格不唸）
+const spokenName=t=>t.replace(/[（(]\s*税[^）)]*[）)]/g,'').replace(/\s*[¥￥]?\s*\d[\d,，]*\s*(円|えん|yen)?\s*[~〜～]?\s*$/i,'').trim()||t;
+const count=q=>q<10?q+'つ':q+'個';
+function sayStop(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}const b=$('odSay');if(b)b.textContent='🔊 唸出來'}
+function sayOrder(){
+ const ss=window.speechSynthesis;if(!ss)return;
+ if(ss.speaking||ss.pending){sayStop();return}
+ const it=picked();
+ const txt='すみません、注文をお願いします。'+it.map(x=>spokenName(x.t)+'を、'+count(x.q)+'。').join('')+'以上でお願いします。';
+ const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=.85;
+ const v=ss.getVoices().filter(v=>/^ja/i.test(v.lang));if(v.length)u.voice=v.find(x=>/Kyoko|Otoya|Google/i.test(x.name))||v[0];
+ u.onend=u.onerror=()=>{const b=$('odSay');if(b)b.textContent='🔊 唸出來'};
+ ss.cancel();ss.speak(u);const b=$('odSay');if(b)b.textContent='■ 停止';
+ if(!v.length&&ss.getVoices().length)err('這支手機沒有日文語音，可能會用其他語言唸。iPhone 可到 設定 › 輔助使用 › 朗讀內容 › 聲音 加日文。');
+}
+if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
 function paintStaff(){
  const it=picked();
  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回去修改">‹ 修改</button><b>給店員看</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
@@ -477,7 +493,7 @@ function paintStaff(){
   '<p class="od-hi" style="font-size:24px">以上でお願いします。</p>'+
   '<p class="ch-note">（不好意思，我要點餐。……以上，麻煩了。）</p></div>'+
   '<p class="ch-msg" id="chErr" role="status"></p>'+
-  '<div class="ch-foot"><button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
+  '<div class="ch-foot">'+(window.speechSynthesis?'<button type="button" class="pri" data-c="o:say" id="odSay" style="flex:1.4">🔊 唸出來</button>':'')+'<button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
 }
 panel.addEventListener('change',async e=>{
  const t=e.target;if(!view||!view.order)return;
@@ -515,6 +531,7 @@ async function orderAct(a,b){
  else if(a=='clean'){OD.items=OD.items.filter(y=>y.on&&y.t.trim())}
  else if(a=='clear'){if(!confirm('清空這次點餐的所有餐點？'))return;OD.items=[]}
  else if(a=='go'){view.staff=true;paintOrder();return}
+ else if(a=='say'){sayOrder();return}
  else if(a=='share'){const it=picked();if(!it.length)return;b.disabled=true;
   const text='🍽 我要點：\n'+it.map(y=>'・'+y.t+' ×'+y.q).join('\n');
   try{await rpc('jfw_chat_send',{p_group_id:G.id,p_member_token:G.token,p_to:null,p_body:text.slice(0,1000)});err('已傳到群組聊天。',1)}catch(e){err(errMsg(e));b.disabled=false}
