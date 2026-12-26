@@ -44,10 +44,10 @@ css.textContent=`
 .ch-row .t{flex:1;min-width:0}.ch-row .t b{display:block}.ch-row .t small{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch-sub{font-size:14px;color:var(--mute);margin:14px 2px 6px}
 .ch-msgs{display:flex;flex-direction:column;gap:6px}
-.ch-m{display:flex;flex-direction:column;align-items:flex-start;width:100%}.ch-m.me{align-items:flex-end}
+.ch-m{display:flex;flex-direction:column;align-items:flex-start;width:100%}.ch-m.ch-mine{align-items:flex-end}
 .ch-m .who{font-size:12px;color:var(--mute);margin:0 4px 2px}
 .ch-m .bub{display:block;max-width:80%;text-align:left;padding:8px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.4}
-.ch-m.me .bub{background:var(--purple);border-color:var(--purple);color:#fff;cursor:pointer}
+.ch-m.ch-mine .bub{background:var(--purple);border-color:var(--purple);color:#fff;cursor:pointer}
 .ch-m.gone .bub{background:none;color:var(--mute);font-style:italic;cursor:default}
 .ch-m .tm{font-size:11px;color:var(--mute);margin:2px 6px 0}
 .ch-m.pending .bub{opacity:.55}
@@ -123,7 +123,7 @@ function paintThread(keepScroll){
  if(!t.loaded)list.innerHTML='<p class="ch-note">讀取中…</p>';
  else if(!t.msgs.length)list.innerHTML='<p class="ch-note">'+(p?'還沒有私訊。只有你和 '+esc(nick(p))+' 看得到。':'還沒有訊息。群組裡每個人都看得到。')+'</p>';
  else list.innerHTML=t.msgs.map(m=>{const me=m.from==ME;
-  return '<div class="ch-m'+(me?' me':'')+(m.deleted?' gone':'')+(m.pending?' pending':'')+'">'+(!me&&!p?'<div class="who">'+esc(m.nickname)+'</div>':'')+
+  return '<div class="ch-m'+(me?' ch-mine':'')+(m.deleted?' gone':'')+(m.pending?' pending':'')+'">'+(!me&&!p?'<div class="who">'+esc(m.nickname)+'</div>':'')+
   '<div class="bub"'+(me&&!m.deleted&&!m.pending?' data-c="del" data-id="'+esc(m.id)+'" role="button" tabindex="0" aria-label="收回這則訊息"':'')+'>'+(m.deleted?'訊息已收回':esc(m.body))+'</div>'+
   '<div class="tm">'+(m.pending?'傳送中…':fmt(m.created_at))+'</div></div>'}).join('');
  if(keepScroll==='top')sc.scrollTop=sc.scrollHeight-oldH;
