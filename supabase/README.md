@@ -93,3 +93,9 @@
 - 碼在套用時隨機產生，不在 repo 裡。存在 `jfw.create_code`（只有一列），公開金鑰讀不到。網站主人在 Supabase 後台 Table Editor，上方 schema 選 `jfw`，打開 `create_code` 表就看得到，也可以直接改 `code` 那一格換碼（英文和數字 6 到 20 個字）。也可以用 SQL 換：`update jfw.create_code set code = jfw.code(8), updated_at = now() where id = 1;`
 - `jfw.groups.paid_features`：只有這種群組能用拍照轉文字（jfw-ocr）和 Google 語音（jfw-tts），兩個 claim 函式都會驗，不符合回 `group_not_allowed`（網頁改手打或手機內建語音）。010 套用時既有群組都標成可用；之後用開群組碼建的群組自動可用。
 - 沒有開群組碼的人照樣能用地圖、行程、記帳，也能用加入碼加入別人的群組。
+
+## 011_feedback.sql：意見回饋（v2026.12.26-18）
+
+- 網站頁尾「意見回饋」按鈕（`feedback.js`）：填一段話（最多 1000 字）和選填暱稱，透過 `jfw_feedback` 存進 `jfw.feedback`，也記下當時的網站版本。不存 IP。
+- 公開金鑰只能寫、不能讀。網站主人在 Supabase 後台 Table Editor，上方 schema 選 `jfw`，打開 `feedback` 表看。
+- 防灌水：同一個網路 1 小時 5 則、24 小時 20 則；全站 24 小時 300 則。
