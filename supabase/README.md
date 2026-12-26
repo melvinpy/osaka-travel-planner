@@ -80,3 +80,9 @@
 ## nav.js：左上角 ☰ 選單（v2026.12.26-13）
 
 - 地圖和推薦景點常駐；我的行程、群組、旅費記帳、機場交通收進選單，點哪個就只打開那一頁（手機全螢幕、電腦在右半邊）。群組有加入時，選單也能直接開群組聊天、去過的點、點餐、群組費用。
+
+## 009_tts.sql＋Edge Function jfw-tts：點餐朗讀用 Google 日文語音（v2026.12.26-16）
+
+- 點餐「給店員看」畫面的「🔊 唸出來」先找 `jfw-tts`，它用 Google Cloud Text-to-Speech 的 Neural2 日文聲音（女聲／男聲可選）唸整張點餐單，價格不唸。Google 還沒開好或失敗時，網頁改用手機內建語音。
+- 金鑰：Edge Function secret `GOOGLE_TTS_API_KEY`，沒有就用 `GOOGLE_VISION_API_KEY`（那把金鑰要在 Google Cloud 另外允許 Cloud Text-to-Speech API，專案也要開這個 API）。
+- `jfw.tts_claim` 驗成員憑證並限制次數：每人每分鐘 10 次、每群組 24 小時 100 次、全站每月 90 萬字（Neural2 每月免費 100 萬字）。同一張點餐單在同一支手機上重唸不會再算一次。

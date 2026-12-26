@@ -476,35 +476,68 @@ const count=q=>q<10?q+'つ':q+'個';
 function vscore(v){const n=v.name;if(/Eddy|Flo|Grand|Reed|Rocko|Sandy|Shelley|Bells|Bubbles|Jester|Organ|Whisper|Zarvox|Trinoids|Bahh|Boing|Cellos|Wobble|Superstar|Albert|Bad News|Good News/i.test(n))return -1;
  return /Premium|プレミアム|高品質/i.test(n)?5:/Enhanced|拡張|強化/i.test(n)?4:/Siri/i.test(n)?3.5:/Google/i.test(n)?3:/O-ren|Hattori/i.test(n)?2:1}
 function jaVoices(){try{return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a))}catch(e){return []}}
-function voicePick(){const v=jaVoices();if(v.length<2)return '';const cur=localStorage.getItem('jfw-voice');
+function voicePick(){if(!ttsDown){const cur=localStorage.getItem('jfw-gvoice')||GVOICES[0][0];return '<label class="od-voice">聲音 <select data-ogvoice>'+GVOICES.map(([k,l])=>'<option value="'+k+'"'+(k==cur?' selected':'')+'>Google '+l+'</option>').join('')+'</select></label>'}const v=jaVoices();if(v.length<2)return '';const cur=localStorage.getItem('jfw-voice');
  return '<label class="od-voice">聲音 <select data-ovoice>'+v.map(x=>'<option value="'+esc(x.voiceURI)+'"'+(x.voiceURI==cur?' selected':'')+'>'+esc(x.name.replace(/\s*\(?日本語.*?\)?$/,''))+'</option>').join('')+'</select></label>'}
-function sayStop(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}const b=$('odSay');if(b)b.textContent='🔊 唸出來'}
-function sayOrder(force){
- const ss=window.speechSynthesis;if(!ss)return;
- if(!force&&(ss.speaking||ss.pending)){sayStop();return}
- const it=picked();
- const txt='すみません、注文をお願いします。'+it.map(x=>spokenName(x.t)+'を'+count(x.q)).join('、')+'。以上でお願いします。';
- const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=.95;u.pitch=1;
+// 先用 Google 的日文語音（Edge Function jfw-tts，自然很多）；Google 還沒開好或失敗時，改用手機內建語音。
+const TTS_FN=URL_+'/functions/v1/jfw-tts';
+const GVOICES=[['ja-JP-Neural2-B','女聲'],['ja-JP-Neural2-C','男聲'],['ja-JP-Neural2-D','男聲（低）']];
+let oAud=null,ttsDown=false,sayTok=0;const AUDC=new Map();
+function sayLabel(t){const b=$('odSay');if(b)b.textContent=t}
+function sayStop(){sayTok++;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(oAud){try{oAud.pause()}catch(e){}}sayLabel('🔊 唸出來')}
+function orderText(){return 'すみません、注文をお願いします。'+picked().map(x=>spokenName(x.t)+'を'+count(x.q)).join('、')+'。以上でお願いします。'}
+function sayLocal(txt){
+ const ss=window.speechSynthesis;if(!ss){sayLabel('🔊 唸出來');return}
+ const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=.95;
  const v=jaVoices();if(v.length)u.voice=v.find(x=>x.voiceURI==localStorage.getItem('jfw-voice'))||v[0];
- u.onend=u.onerror=()=>{const b=$('odSay');if(b)b.textContent='🔊 唸出來'};
- ss.cancel();ss.speak(u);const b=$('odSay');if(b)b.textContent='■ 停止';
- if(!v.length&&ss.getVoices().length)err('這支手機沒有日文語音，可能會用其他語言唸。iPhone 可到 設定 › 輔助使用 › 朗讀內容 › 聲音 加日文。');
+ u.onend=u.onerror=()=>sayLabel('🔊 唸出來');ss.cancel();ss.speak(u);sayLabel('■ 停止');
 }
-if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(view&&view.order&&view.staff&&!panel.querySelector('[data-ovoice]')&&jaVoices().length>1)paintStaff()}}catch(e){}}
+async function sayOrder(force){
+ const playing=(oAud&&!oAud.paused&&oAud.src!==SILENT)||(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending));
+ if(!force&&(playing||$('odSay')&&$('odSay').textContent!='🔊 唸出來')){sayStop();return}
+ sayStop();const tok=++sayTok,txt=orderText();
+ if(ttsDown){sayLocal(txt);return}
+ // iPhone 只准在按下的那一刻開始放聲音：先用同一個 audio 放一段無聲，等語音回來再換成真的
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!oAud){oAud=new Audio();oAud.onended=()=>{if(oAud.src!==SILENT)sayLabel('🔊 唸出來')}}
+ oAud.src=SILENT;oAud.play().catch(()=>{});sayLabel('… 準備語音');
+ const gv=localStorage.getItem('jfw-gvoice')||GVOICES[0][0],ck=gv+'|'+txt;
+ try{
+  let b64=AUDC.get(ck);
+  if(!b64){
+   let r;try{r=await fetch(TTS_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({group_id:G.id,token:G.token,text:txt,voice:gv})})}catch(e){throw new Error('network')}
+   const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||'network');
+   b64=d.audio;AUDC.set(ck,b64);
+  }
+  if(tok!==sayTok)return;
+  oAud.src='data:audio/mpeg;base64,'+b64;await oAud.play();sayLabel('■ 停止');
+ }catch(e){
+  if(tok!==sayTok)return;
+  const m=e&&(e.name=='NotAllowedError'?'NotAllowedError':e.message);
+  if(m=='tts_not_enabled'||m=='no_key'){ttsDown=true;paintStaff();err('Google 語音還沒開好，先用手機內建的聲音。')}
+  else if(m=='tts_group_limit')err('這個群組今天已經唸了 100 次，先用手機內建的聲音。');
+  else if(m=='tts_month_limit')err('這個月的 Google 語音額度用完了，先用手機內建的聲音。');
+  else if(m=='too_fast')err('按太快了，等一下再試。');
+  else if(m=='NotAllowedError')err('手機擋住了自動播放，請再按一次 🔊。');
+  if(m=='too_fast'||m=='NotAllowedError'){sayLabel('🔊 唸出來');return}
+  sayLocal(txt);
+ }
+}
+if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(ttsDown&&view&&view.order&&view.staff&&!panel.querySelector('[data-ovoice]')&&jaVoices().length>1)paintStaff()}}catch(e){}}
 function paintStaff(){
  const it=picked();
  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回去修改">‹ 修改</button><b>給店員看</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
   '<div class="ch-body od-staff"><p class="od-hi">すみません、<br>注文をお願いします。</p>'+
   '<ul>'+it.map(x=>'<li><span>'+esc(x.t)+'</span><b>×'+x.q+'</b></li>').join('')+'</ul>'+
   '<p class="od-hi" style="font-size:24px">以上でお願いします。</p>'+
-  '<p class="ch-note">（不好意思，我要點餐。……以上，麻煩了。）</p>'+(window.speechSynthesis?voicePick():'')+'</div>'+
+  '<p class="ch-note">（不好意思，我要點餐。……以上，麻煩了。）</p>'+voicePick()+'</div>'+
   '<p class="ch-msg" id="chErr" role="status"></p>'+
-  '<div class="ch-foot">'+(window.speechSynthesis?'<button type="button" class="pri" data-c="o:say" id="odSay" style="flex:1.4">🔊 唸出來</button>':'')+'<button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
+  '<div class="ch-foot">'+'<button type="button" class="pri" data-c="o:say" id="odSay" style="flex:1.4">🔊 唸出來</button>'+'<button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
 }
 panel.addEventListener('change',async e=>{
  const t=e.target;if(!view||!view.order)return;
  if(t.dataset.oi!=null){const x=OD.items[+t.dataset.oi];if(x){x.on=t.checked;osave();paintOrder()}return}
  if(t.dataset.ot!=null){const x=OD.items[+t.dataset.ot];if(x){x.t=t.value.slice(0,80);if(x.t.trim())x.on=true;osave();paintOrder()}return}
+ if(t.dataset.ogvoice!=null){try{localStorage.setItem('jfw-gvoice',t.value)}catch(e){}sayOrder(true);return}
  if(t.dataset.ovoice!=null){try{localStorage.setItem('jfw-voice',t.value)}catch(e){}sayOrder(true);return}
  if(t.dataset.ocr!=null&&t.files&&t.files[0]){const f=t.files[0];t.value='';ocrFile(f)}
 });
