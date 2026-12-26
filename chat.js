@@ -71,7 +71,7 @@ css.textContent=`
 .ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
 .ch-ex .dk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .ch-ex .card{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
-.ch-msg{font-size:14px;color:var(--red);margin:6px 2px}
+.ch-msg{font-size:14px;color:var(--red);margin:6px 12px}
 .ch-note{font-size:14px;color:var(--mute);margin:6px 2px;line-height:1.5}
 #chatToast{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:1400;width:min(92vw,420px);text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 6px 24px #0005;display:flex;gap:10px;align-items:flex-start}
 #chatToast .t{flex:1;min-width:0}#chatToast small{display:block;color:var(--mute);font-size:12px}#chatToast span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -268,18 +268,20 @@ function getVoice(id){
 }
 function prefetchVoices(msgs){msgs.filter(m=>m.kind=='voice'&&!m.deleted&&!m.pending&&!VC[m.id]).slice(-6).forEach(m=>getVoice(m.id).catch(()=>{}))}
 function repaintVoice(){if(view&&!view.exp&&!panel.hidden)paintThread('stay')}
+const BADFMT='這支手機播不了這則語音（格式不支援或檔案壞了）。';
+function playFail(e){if(!playing)return;playing=null;repaintVoice();err(e&&e.name=='NotAllowedError'?'播放被手機擋下來了，再按一次▶試試。':BADFMT)}
 function playVoice(b){
  const id=b.dataset.id;
  if(!player){player=new Audio();player.preload='auto';
   player.addEventListener('ended',()=>{playing=null;repaintVoice()});
-  player.addEventListener('error',()=>{if(playing&&player.src!==SILENT){playing=null;repaintVoice();err('這支手機播不了這則語音（格式不支援或檔案壞了）。')}});}
+  player.addEventListener('error',()=>{if(playing&&player.src!==SILENT){playing=null;repaintVoice();err(BADFMT)}});}
  if(playing==id){player.pause();playing=null;repaintVoice();return}
  err('');playing=id;
  const c=VC[id];
- if(c&&c.url){player.src=c.url;player.play().catch(()=>{playing=null;repaintVoice();err('播放被手機擋下來了，再按一次▶試試。')});repaintVoice();return}
+ if(c&&c.url){player.src=c.url;player.play().catch(playFail);repaintVoice();return}
  // iPhone 要在按下去的當下先播一次，之後讀到檔案才能自動播放
  try{player.src=SILENT;player.play().catch(()=>{})}catch(x){}
- getVoice(id).then(url=>{repaintVoice();if(playing!==id)return;player.src=url;return player.play()}).catch(e=>{if(playing==id){playing=null;err(e&&e.message=='no_message'?'這則語音已經收回了。':'語音讀不到，可能是網路不穩，再按一次試試。')}repaintVoice()});
+ getVoice(id).then(url=>{repaintVoice();if(playing!==id)return;player.src=url;return player.play().catch(playFail)}).catch(e=>{if(playing==id){playing=null;err(e&&e.message=='no_message'?'這則語音已經收回了。':'語音讀不到，可能是網路不穩，再按一次試試。')}repaintVoice()});
  repaintVoice();
 }
 function showRec(st){
