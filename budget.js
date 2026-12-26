@@ -59,6 +59,7 @@ const ntd=n=>'NT$ '+Math.round(n).toLocaleString('en-US');
 const money=(c,a)=>{const u=CUR[c]||[c,c+' ',2];return u[1]+(+a).toLocaleString('en-US',{maximumFractionDigits:u[2],minimumFractionDigits:0})};
 const rateTxt=(c,rt)=>{if(c=='TWD')return '';const n=rt>=1?rt.toFixed(3):rt.toPrecision(4);return '1 '+CUR[c][0]+' ≈ '+(+n)+' 台幣'};
 const shortDay=s=>{if(!s)return '';const p=s.split('-');return (+p[1])+'/'+(+p[2])};
+const sp=x=>Math.max(1,Math.min(99,Math.floor(+x.n)||1));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 // ---------- 樣式 ----------
@@ -80,8 +81,11 @@ css.textContent=`
 #budget .ent small{display:block;color:var(--mute);font-size:13px}
 #budget .ent .a{text-align:right;flex:none}
 #budget .ent .a b{font-size:16px}
-#budget .sf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 84px;gap:8px;margin-bottom:8px}
+#budget .sf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
 #budget .sf input{min-height:42px;font-size:16px;padding:0 8px}
+#budget input[type=date],#bdDlg input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left;line-height:42px}
+#budget .sn{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}#budget .sn>div{width:110px;flex:none}#budget .sn .qk{margin:0;width:auto}
+#budget td small{display:block;color:var(--mute);font-size:12px;font-weight:400}
 #budget .qk{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}#budget .qk button{min-height:34px;font-size:13px;border-radius:999px;padding:0 12px}
 #budget table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
 #budget th,#budget td{padding:6px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
@@ -119,8 +123,8 @@ const sec=document.createElement('section');
 sec.id='budget';sec.style.marginTop='22px';
 sec.innerHTML='<h2>旅費記帳</h2><div class="sum" id="bdSum"></div>'+
  '<button class="pri" id="bdAdd" style="width:100%;min-height:50px;font-size:17px">＋ 記一筆花費</button>'+
- '<div class="sum" style="margin-top:12px"><h3 style="font-size:17px;margin-bottom:8px">總結</h3><div class="sf"><div><label for="bdFrom">從</label><input type="date" id="bdFrom"></div><div><label for="bdTo">到</label><input type="date" id="bdTo"></div><div><label for="bdN">均分人數</label><input id="bdN" inputmode="numeric" placeholder="1" autocomplete="off"></div></div>'+
- '<div class="qk"><button type="button" data-bq="all">全部日期</button><button type="button" data-bq="today">只看今天</button></div><div id="bdRep"></div></div><div id="bdList"></div>'+
+ '<div class="sum" style="margin-top:12px"><h3 style="font-size:17px;margin-bottom:8px">總結</h3><div class="sf"><div><label for="bdFrom">從</label><input type="date" id="bdFrom"></div><div><label for="bdTo">到</label><input type="date" id="bdTo"></div></div>'+
+ '<div class="sn"><div><label for="bdN">總額均分人數</label><input id="bdN" inputmode="numeric" placeholder="1" autocomplete="off"></div><div class="qk"><button type="button" data-bq="all">全部日期</button><button type="button" data-bq="today">只看今天</button></div></div><div id="bdRep"></div></div><div id="bdList"></div>'+
  '<details class="more"><summary>匯率、預算和備份</summary><p class="note" id="bdRate"></p><div class="acts"><button id="bdRefresh">重新抓匯率</button><button id="bdSetB">設定預算</button></div>'+
  '<div class="acts"><button id="bdCsv">匯出 CSV（Excel 可開）</button><button id="bdBak">下載備份檔</button><button id="bdRes">從備份檔還原</button><input type="file" id="bdFile" accept=".json,application/json" hidden></div>'+
  '<p class="note">記帳只存在這支手機的這個瀏覽器裡，不會上傳，也不會分享到群組。換手機、清除瀏覽紀錄或用無痕模式會不見，建議旅途中偶爾下載備份檔。iPhone 從主畫面圖示打開和從 Safari 打開是分開存的，請固定用同一個。</p></details>';
@@ -140,6 +144,7 @@ dlg.innerHTML='<form method="dialog" id="bdForm" novalidate>'+
  '<div class="f"><label>3. 支付</label><div class="seg" id="bdPay"></div></div>'+
  '<div class="f"><label>4. 項目</label><div class="grid" id="bdCat"></div></div>'+
  '<div class="f"><label for="bdNote">5. 備註</label><input id="bdNote" maxlength="80" autocomplete="off" placeholder="例如：一蘭拉麵、Suica 加值"></div>'+
+ '<div class="f"><label for="bdSplit">6. 均分人數（這筆幾個人分）</label><input id="bdSplit" inputmode="numeric" autocomplete="off" placeholder="1"><div id="bdSplitTxt" class="note" style="margin-top:4px"></div></div>'+
  '<div class="f"><label for="bdDate">日期</label><input id="bdDate" type="date"></div>'+
  '<p class="msg" id="bdErr" role="alert" style="color:var(--red)"></p>'+
  '<div class="acts"><button type="button" class="danger" id="bdDel" hidden>刪除</button><button type="submit" class="pri" id="bdSave">儲存</button></div>'+
@@ -167,7 +172,7 @@ function segs(){
  $('bdCat').innerHTML=Object.entries(CAT).map(([k,c])=>'<button type="button" data-bk="'+k+'" aria-pressed="'+(k==F.cat)+'"'+(k==F.cat?' style="background:'+c[1]+';border-color:'+c[1]+'"':'')+'>'+c[0]+'</button>').join('');
 }
 function conv(){
- const a=num($('bdAmt').value),rr=$('bdRateRow');
+ const a=num($('bdAmt').value),rr=$('bdRateRow');splitTxt();
  if(F.cur=='TWD'){rr.hidden=true;$('bdConv').innerHTML=isFinite(a)&&a>0?'台幣，不用換算':'';return}
  if(!(F.rate>0)){rr.hidden=false;$('bdConv').innerHTML=rateBusy?'正在抓匯率…':'抓不到匯率，請在下面自己填匯率。';return}
  if(!F.manual)$('bdRateIn').value=+(F.rate>=1?F.rate.toFixed(4):F.rate.toPrecision(5));
@@ -175,7 +180,14 @@ function conv(){
  $('bdConv').innerHTML=(isFinite(a)&&a>0?'≈ <b>'+ntd(a*F.rate)+'</b>　':'')+esc(rateTxt(F.cur,F.rate))+'（'+src+'） <a href="#" id="bdRateEd">改匯率</a>';
  const ed=$('bdRateEd');if(ed)ed.onclick=e=>{e.preventDefault();rr.hidden=false;$('bdRateIn').focus()};
 }
+function splitTxt(){
+ const a=num($('bdAmt').value),n=Math.floor(num($('bdSplit').value))||1,t=$('bdSplitTxt');
+ if(!t)return;
+ const tw=F&&F.cur=='TWD'?a:a*(F&&F.rate||0);
+ t.textContent=n>1&&a>0&&tw>0?n+' 人分，每人 ≈ '+ntd(tw/n):'';
+}
 $('bdAmt').addEventListener('input',conv);
+$('bdSplit').addEventListener('input',splitTxt);
 $('bdRateIn').addEventListener('input',()=>{const v=num($('bdRateIn').value);if(v>0){F.rate=v;F.manual=true}conv()});
 dlg.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -196,6 +208,7 @@ function open(id){
  $('bdTitle').textContent=it?'修改這筆':'記一筆花費';
  $('bdAmt').value=it?String(it.amt):'';
  $('bdNote').value=it?it.note||'':'';
+ $('bdSplit').value=it&&sp(it)>1?String(sp(it)):'';
  $('bdDate').value=it?it.date:today();
  $('bdRateIn').value='';$('bdRateRow').hidden=true;
  $('bdDel').hidden=!it;$('bdErr').textContent='';
@@ -211,9 +224,11 @@ $('bdForm').addEventListener('submit',e=>{
  if(a>1e9){err.textContent='金額太大了，請再確認。';return}
  if(F.cur!='TWD'&&!(F.rate>0)){err.textContent='還沒有匯率，請在「匯率」欄填 1 '+CUR[F.cur][0]+' 等於多少台幣。';$('bdRateRow').hidden=false;$('bdRateIn').focus();return}
  if(!F.cat){err.textContent='請選一個項目（餐食、交通…）。';return}
+ const nRaw=$('bdSplit').value.trim(),nn=nRaw?Math.floor(num(nRaw)):1;
+ if(!(nn>=1&&nn<=99)){err.textContent='均分人數請填 1 到 99。';$('bdSplit').focus();return}
  const date=/^\d{4}-\d{2}-\d{2}$/.test($('bdDate').value)?$('bdDate').value:today();
  const rate=F.cur=='TWD'?1:F.rate;
- const rec={id:F.id||uid(),date,cur:F.cur,amt:a,rate,twd:Math.round(a*rate),pay:F.pay,cat:F.cat,note:$('bdNote').value.trim().slice(0,80),city:(window.JFW&&window.JFW.city)||'',at:Date.now()};
+ const rec={id:F.id||uid(),date,cur:F.cur,amt:a,rate,twd:Math.round(a*rate),pay:F.pay,cat:F.cat,note:$('bdNote').value.trim().slice(0,80),n:nn,city:(window.JFW&&window.JFW.city)||'',at:Date.now()};
  const old=D.items.slice();
  if(F.id){const i=D.items.findIndex(x=>x.id==F.id);if(i>=0){rec.created=D.items[i].created||D.items[i].at;D.items[i]=rec}}
  else{rec.created=rec.at;D.items.push(rec)}
@@ -261,9 +276,16 @@ function report(){
  h+='<div class="big">'+ntd(tot)+'</div>'+(col?'<div style="font-size:18px;font-weight:800;margin-top:4px">每人 '+per(tot)+'</div>':'');
  h+='<table>'+head('支付')+Object.keys(PAY).filter(k=>bp[k]).map(k=>row(PAY[k],bp[k])).join('')+'</table>';
  h+='<table>'+head('項目')+Object.keys(CAT).filter(k=>bc[k]).map(k=>row(CAT[k][0],bc[k],CAT[k][1])).join('')+'<tr class="g"><td>總計</td><td>'+ntd(tot)+'</td>'+(col?'<td>'+per(tot)+'</td>':'')+'</tr></table>';
+ const sl=it.filter(x=>sp(x)>1).sort((a,b)=>a.date.localeCompare(b.date)||(a.created||a.at)-(b.created||b.at));
+ if(sl.length){
+  const st=sl.reduce((s,x)=>s+x.twd,0),sper=sl.reduce((s,x)=>s+x.twd/sp(x),0);
+  h+='<h3 style="font-size:15px;margin:16px 0 0">單筆均分（'+sl.length+' 筆）</h3><table><tr><th>項目</th><th>金額</th><th>每人</th></tr>'+
+   sl.map(x=>{const c=CAT[x.cat]||['其他','#888'];return '<tr><td><i class="dk" style="background:'+c[1]+'"></i>'+esc(x.note||c[0])+'<small>'+shortDay(x.date)+' · '+c[0]+' · '+sp(x)+' 人分</small></td><td>'+ntd(x.twd)+'</td><td>'+ntd(x.twd/sp(x))+'</td></tr>'}).join('')+
+   '<tr class="g"><td>合計</td><td>'+ntd(st)+'</td><td>'+ntd(sper)+'</td></tr></table>';
+ }
  const cashJ=it.filter(x=>x.pay=='cash'&&x.cur=='JPY').reduce((s,x)=>s+x.amt,0);
  if(cashJ)h+='<p class="note" style="margin:8px 0 0">日圓現金用掉 '+money('JPY',cashJ)+'</p>';
- if(col)h+='<p class="note" style="margin:4px 0 0">每人金額四捨五入到元，加起來可能差 1–2 元。</p>';
+ if(col||sl.length)h+='<p class="note" style="margin:4px 0 0">'+(col?'上面的每人是總額除以 '+n+' 人。':'')+(sl.length?'單筆均分用每筆自己的人數。':'')+'每人金額四捨五入到元，加起來可能差 1–2 元。</p>';
  $('bdRep').innerHTML=h;
 }
 function paint(){
@@ -283,7 +305,7 @@ function paint(){
  $('bdList').innerHTML=ks.length?ks.map(k=>{
   const l=days[k].sort((a,b)=>(b.created||b.at)-(a.created||a.at)),st=l.reduce((s,x)=>s+x.twd,0);
   return '<div class="day"><span>'+dayLbl(k)+'</span><span>'+ntd(st)+'</span></div>'+l.map(x=>{const c=CAT[x.cat]||['其他','#888'];
-   return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
+   return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+(sp(x)>1?' · '+sp(x)+' 人分，每人 '+ntd(x.twd/sp(x)):'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
  }).join(''):'<p class="empty" style="margin-top:12px">還沒有記錄。按「＋ 記一筆花費」或畫面下方的「＋ 記帳」，選貨幣、打金額，會自動換算台幣。</p>';
  const r=$('bdRate');
  if(r)r.textContent=rateBusy?'正在抓匯率…':R?'匯率來源 '+R.src+'，資料日期 '+R.day+'（'+Object.keys(R.r).filter(c=>c!='TWD').slice(0,3).map(c=>rateTxt(c,1/R.r[c])).join('；')+'）。刷卡實際金額以銀行帳單為準，通常還有約 1.5% 海外手續費。'+(rateErr?' 剛剛更新失敗，用的是上次存的匯率。':''):(rateErr?'抓不到匯率（可能沒網路）。外幣要自己在記帳時填匯率。':'還沒抓到匯率。');
@@ -310,7 +332,7 @@ function dl(name,text,type){
 $('bdCsv').onclick=()=>{
  if(!D.items.length){alert('還沒有記錄可以匯出。');return}
  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
- const rows=[['日期','項目','支付','貨幣','金額','匯率(台幣)','台幣','備註']].concat(D.items.slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.created||a.at)-(b.created||b.at)).map(x=>[x.date,CAT[x.cat]?CAT[x.cat][0]:x.cat,PAY[x.pay]||x.pay,x.cur,x.amt,x.rate,x.twd,x.note]));
+ const rows=[['日期','項目','支付','貨幣','金額','匯率(台幣)','台幣','均分人數','每人台幣','備註']].concat(D.items.slice().sort((a,b)=>a.date.localeCompare(b.date)||(a.created||a.at)-(b.created||b.at)).map(x=>[x.date,CAT[x.cat]?CAT[x.cat][0]:x.cat,PAY[x.pay]||x.pay,x.cur,x.amt,x.rate,x.twd,sp(x),Math.round(x.twd/sp(x)),x.note]));
  dl('旅費記帳-'+today()+'.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');
 };
 $('bdBak').onclick=()=>dl('旅費記帳備份-'+today()+'.json',JSON.stringify({app:'jfw-budget',v:1,saved:new Date().toISOString(),data:D}),'application/json');
@@ -320,7 +342,7 @@ $('bdFile').onchange=async e=>{
  try{
   const j=JSON.parse(await f.text()),d=j&&j.app=='jfw-budget'?j.data:null;
   if(!d||!Array.isArray(d.items))throw 0;
-  const ok=d.items.filter(x=>x&&x.id&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&CUR[x.cur]&&x.amt>0&&x.rate>0&&CAT[x.cat]&&PAY[x.pay]).map(x=>({id:String(x.id),date:x.date,cur:x.cur,amt:+x.amt,rate:+x.rate,twd:Math.round(x.amt*x.rate),pay:x.pay,cat:x.cat,note:String(x.note||'').slice(0,80),city:String(x.city||''),at:+x.at||Date.now(),created:+x.created||+x.at||Date.now()}));
+  const ok=d.items.filter(x=>x&&x.id&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&CUR[x.cur]&&x.amt>0&&x.rate>0&&CAT[x.cat]&&PAY[x.pay]).map(x=>({id:String(x.id),date:x.date,cur:x.cur,amt:+x.amt,rate:+x.rate,twd:Math.round(x.amt*x.rate),pay:x.pay,cat:x.cat,note:String(x.note||'').slice(0,80),n:sp(x),city:String(x.city||''),at:+x.at||Date.now(),created:+x.created||+x.at||Date.now()}));
   const have=new Set(D.items.map(x=>x.id)),add=ok.filter(x=>!have.has(x.id));
   if(!confirm('備份檔裡有 '+ok.length+' 筆，其中 '+add.length+' 筆是這支手機沒有的。要加進來嗎？（不會刪掉現有的記錄）'))return;
   const old=D.items.slice();D.items=D.items.concat(add);if(!D.budget&&d.budget>0)D.budget=Math.round(d.budget);
