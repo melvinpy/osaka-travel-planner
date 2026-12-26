@@ -8,7 +8,7 @@
 window.JFW_CONFIG={
  groups:true,
  budget:true,
- chat:false,
+ chat:true,
  pushKey:'BD5bSVUV7STjB-mfhlJzJKvb4dcVuLKdfVQQdcQt2I-VysbXPR7H4bpB-jlrLUbkkAG4W4Eo2hcBMbEgn9QvLe8',
  supabaseUrl:'https://jbpfgsdnjowylfdorzux.supabase.co',
  supabaseKey:'sb_publishable_S0bDf-T3RoboC9L6zGq8rw_aYyqYWXY'
