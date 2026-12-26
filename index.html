@@ -48,7 +48,7 @@ header p{margin:4px 0 0;color:var(--mute)}
 .rail{height:8px;background:linear-gradient(90deg,var(--red) 0 25%,var(--orange) 25% 50%,var(--green) 50% 75%,var(--blue) 75%)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}
 .chips button{flex:none;border-radius:999px;font-weight:600}
-.cities{padding-bottom:0}.cities button{font-size:17px;padding:0 18px}#cities button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.cities button span{font-weight:400;opacity:.65;font-size:13px}
+.pickers{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px;padding:10px 16px 2px;max-width:1240px;margin:0 auto;box-sizing:border-box}.pk{position:relative;display:block;margin:0;font-size:inherit;color:inherit}.pk span{position:absolute;left:14px;top:6px;font-size:11px;line-height:1;color:var(--mute);pointer-events:none}.pk select{-webkit-appearance:none;appearance:none;width:100%;min-height:54px;padding:17px 36px 3px 14px;border-radius:14px;font-size:17px;font-weight:700;color:var(--ink);background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa4b2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9.5l5-5 5 5M7 14.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center/16px;border:1px solid var(--line);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.pk-city span{color:rgba(255,255,255,.8)}.pk-city select{background-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9.5l5-5 5 5M7 14.5l5 5 5-5'/%3E%3C/svg%3E");border-color:var(--red);color:#fff}.cities{padding-bottom:0}.cities button{font-size:17px;padding:0 18px}#cities button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.cities button span{font-weight:400;opacity:.65;font-size:13px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#mapwrap{position:sticky;top:12px;align-self:start}#map{height:calc(100vh - 140px)!important}}
@@ -118,8 +118,10 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
   <div><h1><span>JAPAN FREE Walking</span></h1><p>先選都市，再選車站和想去的地方，排成一天的路線。<span class="jp-pilot" aria-hidden="true"><svg viewBox="0 0 64 40" focusable="false"><g fill="none" stroke-linecap="round"><path class="jp-trail" d="M1 24H13M5 29H14" stroke="#9aa4b2" stroke-width="1.6" stroke-dasharray="3 3"/></g><g class="jp-fly"><path d="M14 24 11 13Q11 11 13 12L22 22Z" fill="#e6261f" stroke="#2a1d16" stroke-width=".6" stroke-linejoin="round"/><path class="jp-scarf" d="M30.5 18Q25 15.5 21 17.8Q24 19.4 21.4 21.2Q26 21.4 30.8 19.6Z" fill="#ffb400" stroke="#2a1d16" stroke-width=".5" stroke-linejoin="round"/><path d="M29.4 8.4 29.8 1.6 35.2 5.6ZM36.8 5.6 42.2 1.6 42.6 8.4Z" fill="#fff" stroke="#2a1d16" stroke-width=".7" stroke-linejoin="round"/><path d="M30.6 6.6 30.8 3.6 33.2 5.4Z" fill="#f7a8b8"/><path d="M38.2 5.2 41.6 2.6 41.8 6.4Z" fill="#f08300"/><ellipse cx="36" cy="21" rx="7" ry="5" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><ellipse cx="36" cy="12" rx="8" ry="7" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><path d="M39.6 5.8Q42.8 6.4 43.4 9.4Q41.2 8.4 39.4 8.6Z" fill="#f08300"/><path d="M28.4 8.6Q36 5.2 43.6 8.6" stroke="#0a5cff" stroke-width="1.6" fill="none"/><circle cx="33.4" cy="7.1" r="1.7" fill="#bfe3ff" stroke="#0a5cff" stroke-width=".8"/><circle cx="38.6" cy="7.1" r="1.7" fill="#bfe3ff" stroke="#0a5cff" stroke-width=".8"/><g fill="none" stroke="#2a1d16" stroke-linecap="round"><path d="M32 11.6q1.3-1.4 2.6 0M37.4 11.6q1.3-1.4 2.6 0" stroke-width=".9"/><path d="M34.6 14.4q.7.9 1.4 0q.7.9 1.4 0" stroke-width=".6"/><path d="M30.2 13.4 26.6 12.8M30.2 14.6 26.8 15.2M41.8 13.4 45.4 12.8M41.8 14.6 45.2 15.2" stroke-width=".45"/></g><path d="M35.2 12.9h1.6l-.8.9z" fill="#f7a8b8"/><circle cx="31.6" cy="14.2" r="1" fill="#f7a8b8" opacity=".7"/><circle cx="40.4" cy="14.2" r="1" fill="#f7a8b8" opacity=".7"/><path d="M30.4 17.6Q36 19.8 41.6 17.6" stroke="#e6261f" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="36" cy="19" r="1.4" fill="#ffb400" stroke="#2a1d16" stroke-width=".5"/><path d="M13 23Q14 20 22 20H48Q57 20 58 25Q57 31 48 31H22Q15 31 13 27Z" fill="#e6261f" stroke="#2a1d16" stroke-width=".6"/><path d="M16 25.6H55" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 20 41.6 14.6H45.4L48.4 20Z" fill="#bfe3ff" opacity=".85" stroke="#2a1d16" stroke-width=".5" stroke-linejoin="round"/><path d="M25 27.5H40L35 36.4Q34 37.8 31.8 37.2Z" fill="#b51d17" stroke="#2a1d16" stroke-width=".6" stroke-linejoin="round"/><circle cx="58.2" cy="25" r="2" fill="#ffb400" stroke="#2a1d16" stroke-width=".5"/><ellipse class="jp-prop" cx="60.4" cy="25" rx="1.3" ry="8" fill="#5b6470" opacity=".65"/><g class="jp-paw"><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#2a1d16" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="44" cy="9.4" r="2.4" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><circle cx="44" cy="9.6" r=".95" fill="#f7a8b8"/></g></g></svg></span></p></div>
   <p class="note" id="saveNote">行程會自動存在這支手機</p>
 </header>
-<nav class="chips cities" id="cities" aria-label="都市"></nav>
-<nav class="chips" id="areas" aria-label="區域"></nav>
+<div class="pickers" id="pickers">
+  <label class="pk pk-city"><span>都市</span><select id="citySel"></select></label>
+  <label class="pk"><span>區域</span><select id="areaSel"></select></label>
+</div>
 <main>
   <div id="mapwrap">
     <div id="map" role="region" aria-label="大阪地圖"></div>
@@ -172,7 +174,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.26-24';
+const VERSION='v2026.12.26-25';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -255,14 +257,19 @@ if(map){map.on('zoomend',()=>drawMap(0));map.on('popupopen',e=>{const a=e.popup.
 
 // ---- UI ----
 function renderCities(){
- $('cities').innerHTML=Object.entries(CITIES).map(([k,c])=>'<button data-city="'+k+'" aria-pressed="'+(k==G.city)+'">'+c.n+' <span>'+c.en+'</span></button>').join('');
+ $('citySel').innerHTML=Object.entries(CITIES).map(([k,c])=>'<option value="'+k+'"'+(k==G.city?' selected':'')+'>'+c.n+' '+c.en+'</option>').join('');
  $('fakeBtn').textContent='假裝我在'+CITY.n+'（測試）';
  $('airH').textContent='從機場進'+CITY.n+'市區';$('airNote').textContent='班次和營運時間會變動，出發前請到各交通公司網站確認。'+CITY.airNote;
  $('map').setAttribute('aria-label',CITY.n+'地圖');
 }
 function renderAreas(){
- $('areas').innerHTML=CITY.areas.map(a=>'<button data-a="'+a.id+'" aria-pressed="'+(a.id==S.area)+'">'+a.n+'</button>').join('')+'<button data-a="air" aria-pressed="false">機場交通</button>';
+ $('areaSel').innerHTML=CITY.areas.map(a=>'<option value="'+a.id+'"'+(a.id==S.area?' selected':'')+'>'+a.n+'</option>').join('')+'<option value="air">機場交通</option>';
 }
+// 都市、區域用下拉選單：iPhone 會跳出上下滑的滾輪來選
+$('citySel').addEventListener('change',e=>switchCity(e.target.value));
+$('areaSel').addEventListener('change',e=>{const v=e.target.value;
+ if(v=='air'){e.target.value=S.area;$('airport').scrollIntoView({behavior:'smooth'});fitPts(CITY.air.map(x=>x.p).concat([CITY.center]),12);return}
+ S.area=v;S.st=areaOf(S.area).st[0][0];render(1)});
 function stationOpts(sel){
  return CITY.areas.map(a=>'<optgroup label="'+a.n+'">'+a.st.map(s=>'<option value="'+s[0]+'"'+(s[0]==sel?' selected':'')+'>'+s[1]+'</option>').join('')+'</optgroup>').join('')+'<optgroup label="機場">'+CITY.air.map(x=>'<option value="air-'+x.id+'"'+('air-'+x.id==sel?' selected':'')+'>'+x.n+'</option>').join('')+'</optgroup>';
 }
