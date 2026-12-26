@@ -4,8 +4,11 @@
 (function(){
 'use strict';
 const $=i=>document.getElementById(i);
-const SECS=[['plan','🗺️','我的行程'],['group','👥','群組'],['budget','💰','旅費記帳'],['airport','✈️','機場交通']];
-const CHAT=[['group','💬','群組聊天'],['vis','📍','去過的點'],['order','🍽️','點餐'],['exp','💴','群組費用']];
+const ICO={"map": "<path d='M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z'/><path d='M9 4v13.5M15 6.5V20'/>", "plan": "<circle cx='6' cy='18' r='2'/><circle cx='18' cy='6' r='2'/><path d='M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16'/>", "group": "<circle cx='9' cy='8' r='3.2'/><path d='M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2'/><path d='M15.5 5.2a3 3 0 0 1 0 5.6'/><path d='M17.5 14.6c1.8.6 3 2.4 3.5 4.9'/>", "budget": "<path d='M4 8V7.5A2.5 2.5 0 0 1 6.5 5H17v2.5'/><rect x='4' y='7.5' width='16' height='12' rx='2.5'/><path d='M20 11.5h-3.5a2 2 0 0 0 0 4H20'/>", "airport": "<path d='M2.5 15.5l19-7.5c.8-.3 1.3.8.6 1.3L9 18H5.5z'/><path d='M8 11.5L5 7h2.5l5 3'/><path d='M3 21h18'/>", "chat": "<path d='M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z'/><path d='M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01' stroke-width='2.6'/>", "vis": "<path d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/><path d='M9.3 10l1.9 1.9 3.6-3.6'/>", "order": "<circle cx='12' cy='12.5' r='5'/><path d='M3 4v4.5a1.5 1.5 0 0 0 3 0V4M4.5 9v11'/><path d='M21 4c-1.7 0-2.5 2-2.5 5v2.5H21M21 4v16'/>", "exp": "<path d='M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z'/><path d='M9.5 7.5l2.5 3 2.5-3M12 10.5v5.5M9.8 12h4.4M9.8 14h4.4'/>"};
+// 線條圖示：自己畫的，24×24、線寬 1.8、圓角端點，顏色跟著文字（currentColor），深色模式也看得清楚
+const svg=k=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+ICO[k]+'</svg>';
+const SECS=[['plan','plan','我的行程'],['group','group','群組'],['budget','budget','旅費記帳'],['airport','airport','機場交通']];
+const CHAT=[['group','chat','群組聊天'],['vis','vis','去過的點'],['order','order','點餐'],['exp','exp','群組費用']];
 const css=document.createElement('style');
 css.textContent=
 '#navBtn{position:fixed;left:10px;top:calc(var(--tmh,0px) + 10px + env(safe-area-inset-top));z-index:1060;width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;font-size:22px;line-height:1;background:var(--bg);border:1px solid var(--line);box-shadow:0 2px 10px #0002;color:var(--ink)}'+
@@ -19,7 +22,7 @@ css.textContent=
 '#navDrawer .dw{position:absolute;left:0;top:0;bottom:0;width:min(300px,84vw);background:var(--bg);color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;box-shadow:6px 0 24px #0003}'+
 '#navDrawer .dh{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}#navDrawer .dh b{font-size:18px}'+
 '#navDrawer .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;padding:0 12px;margin-bottom:6px;border-radius:12px;font-size:17px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}'+
-'#navDrawer .it.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}#navDrawer .it span{font-size:20px;width:26px;text-align:center}'+
+'#navDrawer .it.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}#navDrawer .it span{width:26px;height:26px;flex:none;display:grid;place-items:center;color:var(--ink)}#navDrawer .it span svg{width:24px;height:24px;display:block}#navDrawer .it.on span{color:var(--blue)}'+
 '#navDrawer .sub{font-size:13px;color:var(--mute);margin:14px 6px 6px}';
 document.head.appendChild(css);
 
@@ -47,9 +50,9 @@ function hide(fromPop){
 function openDrawer(){
  mark();const v=cur(),chat=window.JFW_CHAT&&window.JFW_CHAT.ready;
  dr.innerHTML='<div class="dw" role="dialog" aria-label="選單"><div class="dh"><b>選單</b><button type="button" data-navx aria-label="關閉選單">✕</button></div>'+
-  '<button type="button" class="it'+(v?'':' on')+'" data-navgo=""><span>🗾</span>地圖和推薦景點</button>'+
-  SECS.filter(([id])=>$(id)).map(([id,ic,l])=>'<button type="button" class="it'+(v==id?' on':'')+'" data-navgo="'+id+'"><span>'+ic+'</span>'+l+'</button>').join('')+
-  (chat?'<p class="sub">群組聊天裡的功能</p>'+CHAT.map(([k,ic,l])=>'<button type="button" class="it" data-navchat="'+k+'"><span>'+ic+'</span>'+l+'</button>').join(''):'<p class="sub">加入或建立群組後，這裡還會有群組聊天、去過的點、點餐和群組費用。</p>')+
+  '<button type="button" class="it'+(v?'':' on')+'" data-navgo=""><span>'+svg('map')+'</span>地圖和推薦景點</button>'+
+  SECS.filter(([id])=>$(id)).map(([id,ic,l])=>'<button type="button" class="it'+(v==id?' on':'')+'" data-navgo="'+id+'"><span>'+svg(ic)+'</span>'+l+'</button>').join('')+
+  (chat?'<p class="sub">群組聊天裡的功能</p>'+CHAT.map(([k,ic,l])=>'<button type="button" class="it" data-navchat="'+k+'"><span>'+svg(ic)+'</span>'+l+'</button>').join(''):'<p class="sub">加入或建立群組後，這裡還會有群組聊天、去過的點、點餐和群組費用。</p>')+
   '</div>';
  dr.hidden=false;btn.setAttribute('aria-expanded','true');
  const f=dr.querySelector('.it.on')||dr.querySelector('.it');f&&f.focus();
