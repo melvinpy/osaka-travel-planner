@@ -1,6 +1,6 @@
 # JAPAN FREE Walking
 
-給自由行的人用的日本旅遊規劃網站（大阪、東京、福岡），手機打開就能用，不用安裝、不用註冊。
+給自由行的人用的日本旅遊規劃網站（大阪、東京、福岡、沖繩），手機打開就能用，不用安裝、不用註冊。
 
 網站：https://melvinpy.github.io/osaka-travel-planner/
 

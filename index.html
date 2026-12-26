@@ -167,12 +167,12 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <footer style="max-width:1240px;margin:0 auto;padding:0 16px 32px" class="note">版本 <span id="ver"></span> · 地圖 © OpenStreetMap contributors</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="cities.js?v=15"></script>
+<script src="cities.js?v=16"></script>
 <script src="config.js?v=14"></script>
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.26-22';
+const VERSION='v2026.12.26-23';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -301,7 +301,7 @@ function renderPlan(){
  $('itin').innerHTML=h;
 }
 function renderAir(){
- const T={rail:['電車','var(--red)'],bus:['巴士','var(--green)'],car:['計程車','var(--mute)']};
+ const T={rail:['電車','var(--red)'],bus:['巴士','var(--green)'],car:['計程車','var(--mute)'],rent:['租車','var(--blue)']};
  $('airList').innerHTML=CITY.air.map(x=>'<div class="air"><h3>'+x.n+'</h3><ul>'+x.opt.map(o=>'<li><span class="tag" style="background:'+T[o[0]][1]+'">'+T[o[0]][0]+'</span><b>'+o[1]+'</b><br><span class="note">'+o[2]+'</span>'+(o[3]&&P[o[3]]?' · <a href="'+gmDir(x.p,P[o[3]].ll,'transit')+'" target="_blank" rel="noopener">查路線</a>':'')+'</li>').join('')+'</ul><div class="acts"><button data-start="air-'+x.id+'">把這個機場設為行程起點</button></div></div>').join('');
 }
 function render(fit){renderCities();renderAreas();renderPick();renderPlan();drawMap(fit);drawRoute();save();hook()}
@@ -372,10 +372,10 @@ $('locBtn').onclick=()=>{
   const ll=[pos.coords.latitude,pos.coords.longitude],acc=Math.round(pos.coords.accuracy||0);
   const ck=nearestCity(ll),d=dist(ll,CITIES[ck].center);
   realMe=ll;
-  if(d>50000){
+  if(d>(CITIES[ck].r||50000)){
    me=null;if(S.start=='me')S.start=CITY.home;
    if(map){meMk&&meMk.remove();meMk=L.marker(ll,{icon:meIcon(),zIndexOffset:2000}).addTo(map)}
-   m.innerHTML='定位成功，但你現在離最近的'+CITIES[ck].n+'約 <b>'+Math.round(d/1000).toLocaleString()+' km</b>，不在大阪、東京或福岡，所以不幫你找最近車站，行程照常用車站當起點。到了當地再按一次就會自動切換都市、找最近的車站。';
+   m.innerHTML='定位成功，但你現在離最近的'+CITIES[ck].n+'約 <b>'+Math.round(d/1000).toLocaleString()+' km</b>，不在大阪、東京、福岡或沖繩，所以不幫你找最近車站，行程照常用車站當起點。到了當地再按一次就會自動切換都市、找最近的車站。';
    $('seeMeBtn').hidden=false;render(0);return;
   }
   setMe(ll,'定位成功（誤差約 '+acc+' m）。');

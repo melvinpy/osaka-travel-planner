@@ -1,0 +1,4863 @@
+{
+ "checked": "2026-12-26",
+ "method": "同大阪、東京、福岡：台灣(t)、日本在地(j)、英文圈(e)三種來源，至少兩種都推才收錄；每區每類每種來源取2篇推薦文當 panel 算 hits。必去＝每區每類取全沖繩熱門清單(台日英各3篇)分數最高的1–2個（≥4分且至少兩邊點名，沒有就取≥3分的1個）。座標：OpenStreetMap(Mapcarta/Nominatim)、維基百科、日本國土地理院地址查詢(gsi-address)、るるぶ地圖(rurubu-map)；unverified＝估計值。",
+ "groups": [
+  "t",
+  "j",
+  "e"
+ ],
+ "places": {
+  "o-st-kenchomae": {
+   "area": "kokusai",
+   "name": "縣廳前站",
+   "ja": "県庁前駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N6540547646"
+  },
+  "o-st-miebashi": {
+   "area": "kokusai",
+   "name": "美榮橋站",
+   "ja": "美栄橋駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473022"
+  },
+  "o-st-makishi": {
+   "area": "kokusai",
+   "name": "牧志站",
+   "ja": "牧志駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473024"
+  },
+  "o-st-asato": {
+   "area": "kokusai",
+   "name": "安里站",
+   "ja": "安里駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473026"
+  },
+  "o-st-asahibashi": {
+   "area": "naminoue",
+   "name": "旭橋站",
+   "ja": "旭橋駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473048"
+  },
+  "o-st-tsubogawa": {
+   "area": "naminoue",
+   "name": "壺川站",
+   "ja": "壺川駅",
+   "type": "station",
+   "coord_src": "unverified",
+   "coord_url": "https://ja.wikipedia.org/wiki/壺川駅"
+  },
+  "o-st-omoromachi": {
+   "area": "shintoshin",
+   "name": "歌町站（おもろまち）",
+   "ja": "おもろまち駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473028"
+  },
+  "o-st-furujima": {
+   "area": "shintoshin",
+   "name": "古島站",
+   "ja": "古島駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473030"
+  },
+  "o-st-shuri": {
+   "area": "shuri",
+   "name": "首里站",
+   "ja": "首里駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473036"
+  },
+  "o-st-gibo": {
+   "area": "shuri",
+   "name": "儀保站",
+   "ja": "儀保駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/es/N6540583675"
+  },
+  "o-st-shikinaen-mae": {
+   "area": "shuri",
+   "name": "識名園前（巴士站）",
+   "ja": "識名園前",
+   "type": "station",
+   "coord_src": "unverified",
+   "coord_url": "https://mapcarta.com/W124875236"
+  },
+  "o-st-naha-airport": {
+   "area": "south",
+   "name": "那霸機場站",
+   "ja": "那覇空港駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473040"
+  },
+  "o-st-akamine": {
+   "area": "south",
+   "name": "赤嶺站",
+   "ja": "赤嶺駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N6540630177"
+  },
+  "o-st-oroku": {
+   "area": "south",
+   "name": "小祿站",
+   "ja": "小禄駅",
+   "type": "station",
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/27473042"
+  },
+  "o-st-kuwae": {
+   "area": "chatan",
+   "name": "桑江（巴士站）",
+   "ja": "桑江",
+   "type": "station",
+   "coord_src": "osm-nominatim",
+   "coord_url": "https://www.airtrip.jp/travel-column/16814"
+  },
+  "o-st-onna-yakuba": {
+   "area": "onna",
+   "name": "恩納村役場前（巴士站）",
+   "ja": "恩納村役場前",
+   "type": "station",
+   "coord_src": "osm-nominatim",
+   "coord_url": "https://www.openstreetmap.org/node/3990045056"
+  },
+  "o-st-nago-bt": {
+   "area": "motobu",
+   "name": "名護巴士總站（巴士站）",
+   "ja": "名護バスターミナル",
+   "type": "station",
+   "coord_src": "wikipedia",
+   "coord_url": "https://ja.wikipedia.org/wiki/%E5%90%8D%E8%AD%B7%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB"
+  },
+  "o-st-kinenkoen-mae": {
+   "area": "motobu",
+   "name": "記念公園前（巴士站）",
+   "ja": "記念公園前",
+   "type": "station",
+   "coord_src": "osm-nominatim",
+   "coord_url": "https://www.veltra.com/jp/guide/domestic/spot-domestic/62/"
+  },
+  "o-blueseal-kokusai": {
+   "area": "kokusai",
+   "name": "Blue Seal 冰淇淋 國際通店",
+   "ja": "ブルーシール 国際通り店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市牧志1-3-63",
+   "status": "open",
+   "status_note": "Tabelog sweets matome 2025-07-14 and Funliday 2026 list it. Note: GLT names a different branch, BLUE SEAL CAFE 国際通り店 (牧志1-2-32).",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026okinawa-kokusaidori-food-top10/",
+     "https://uptogo.com.tw/國際/國際通地圖/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/29152/",
+     "https://rurubu.jp/andmore/spot/80042564"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/okinawa/places/naha/restaurants",
+     "https://japanactivity.com/naha-food-guide"
+    ]
+   }
+  },
+  "o-potama": {
+   "area": "kokusai",
+   "name": "豬肉蛋飯糰 牧志市場店",
+   "ja": "ポーたま 牧志市場店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市松尾2-8-35",
+   "status": "open",
+   "status_note": "Listed in GLT guide updated 2026-12-17 and Tabelog matome updated 2026-11-16.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026okinawa-kokusaidori-food-top10/",
+     "https://www.gltjp.com/zh-hant/article/item/21027/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/6667/",
+     "https://www.mapple.net/region/a0705010101/spot/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21027/"
+    ]
+   }
+  },
+  "o-hanagasa": {
+   "area": "kokusai",
+   "name": "花笠食堂",
+   "ja": "花笠食堂",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県那覇市牧志3-2-48",
+   "status": "open",
+   "status_note": "Hoshino Resorts guide modified 2025-06-19 recommends it; tw source is an older blog (title only seen).",
+   "sources": {
+    "tw": [
+     "https://www.funtime.com.tw/blog/dreamycat/%e3%80%90%e9%82%a3%e9%9c%b8%e3%80%82%e8%8a%b1%e7%ac%a0%e9%a3%9f%e5%a0%82%e3%80%91%e6%b2%96%e7%b9%a9%e9%a2%a8%e5%ae%b6%e5%ba%ad%e6%96%99%e7%90%86"
+    ],
+    "jp": [
+     "https://hoshinoresorts.com/jp/guide/area/okinawa-area/okinawa/okinawa-island/naha-lunch/",
+     "https://www.mapple.net/original/459770/"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/74004"
+    ]
+   }
+  },
+  "o-steak88-kokusai": {
+   "area": "kokusai",
+   "name": "牛排屋88 國際通店",
+   "ja": "ステーキハウス88 国際通り店",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市牧志3丁目1-6 勉強堂ビル2階",
+   "status": "open",
+   "status_note": "Tabelog matome updated 2026-11-16; Mapple article updated 2025-03-20.",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://tabelog.com/matome/6667/",
+     "https://www.mapple.net/article/51238/",
+     "https://www.mapple.net/original/459770/"
+    ],
+    "en": [
+     "https://japancheapo.com/place/kokusai-dori/"
+    ]
+   }
+  },
+  "o-yataimura": {
+   "area": "kokusai",
+   "name": "國際通屋台村",
+   "ja": "国際通り屋台村",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市牧志3-11-17",
+   "status": "open",
+   "status_note": "GLT guide updated 2026-12-17; UpToGo 2026-07-12.",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/21027/",
+     "https://www.gltjp.com/zh-hant/article/item/20210/",
+     "https://uptogo.com.tw/國際/國際通地圖/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/51121/"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/jp-best-okinawa-dining-areas",
+     "https://japancheapo.com/place/kokusai-dori/"
+    ]
+   }
+  },
+  "o-lucky-tacos": {
+   "area": "kokusai",
+   "name": "LUCKY TACOS 塔可餅",
+   "ja": "LUCKY TACOS",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市牧志3丁目1-11",
+   "status": "open",
+   "status_note": "Funliday 2026-07 and Tabelog matome 2026-11 list it. Closed Tue and Sun per Wanderlog listing (undated).",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026okinawa-kokusaidori-food-top10/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/6667/"
+    ],
+    "en": []
+   }
+  },
+  "o-aw-matsuo": {
+   "area": "kokusai",
+   "name": "A&W 國際通松尾店",
+   "ja": "A&W 国際通り松尾店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市松尾1丁目1-1 2F",
+   "status": "open",
+   "status_note": "Funliday 2026-07 article; Funliday POI page shows daily 9:00-22:30.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026okinawa-kokusaidori-food-top10/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/51238/",
+     "https://www.mapple.net/article/51121/",
+     "https://allabout.co.jp/gm/gc/475410/"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/74004"
+    ]
+   }
+  },
+  "o-danbo-makishi": {
+   "area": "kokusai",
+   "name": "暖暮拉麵 那霸牧志店",
+   "ja": "ラーメン暖暮 那覇牧志店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市牧志2-16-10",
+   "status": "open",
+   "status_note": "Funliday 2026-07 and UpToGo 2026-07 recommend it. English sources are listing pages, not articles.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/2026okinawa-kokusaidori-food-top10/",
+     "https://uptogo.com.tw/國際/國際通地圖/",
+     "https://today.line.me/tw/v2/article/lagYq3"
+    ],
+    "jp": [],
+    "en": [
+     "https://savorjapan.com/0004050391",
+     "https://wanderlog.com/place/details/409305/ramen-danbo-naha-makishi"
+    ]
+   }
+  },
+  "o-makishi-market": {
+   "area": "kokusai",
+   "name": "第一牧志公設市場",
+   "ja": "那覇市第一牧志公設市場",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 3
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W533600878",
+   "addr": "沖縄県那覇市松尾2-10-1",
+   "status": "open",
+   "status_note": "Rebuilt market in use; GLT 2026-12 and UpToGo 2026 describe current 1F/2F setup. Japancheapo text about reconstruction is outdated.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/國際/國際通地圖/",
+     "https://www.gltjp.com/zh-hant/article/item/21027/",
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/"
+    ],
+    "jp": [
+     "https://allabout.co.jp/gm/gc/475410/",
+     "https://www.veltra.com/jp/yokka/article/kokusai-street/",
+     "https://www.nap-camp.com/mag/3249"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/best-places-shopping-naha",
+     "https://japancheapo.com/place/kokusai-dori/",
+     "https://www.fodors.com/world/asia/japan/okinawa/places/naha/things-to-do/sights"
+    ]
+   }
+  },
+  "o-heiwadori": {
+   "area": "kokusai",
+   "name": "平和通・市場本通商店街",
+   "ja": "平和通り・市場本通り商店街",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 3
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N4788735123",
+   "addr": "沖縄県那覇市牧志3丁目・松尾2丁目",
+   "status": "open",
+   "status_note": "GLT guide 2026-12 and UpToGo 2026-07. Coordinate is the OSM node for 市場本通.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/國際/國際通地圖/",
+     "https://www.gltjp.com/zh-hant/article/item/21027/"
+    ],
+    "jp": [
+     "https://www.veltra.com/jp/yokka/article/kokusai-street/"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/best-places-shopping-naha",
+     "https://www.gltjp.com/en/article/item/21027/"
+    ]
+   }
+  },
+  "o-donki-kokusai": {
+   "area": "kokusai",
+   "name": "唐吉訶德 國際通店",
+   "ja": "ドン・キホーテ 国際通り店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W298450301",
+   "addr": "沖縄県那覇市松尾2-8-19",
+   "status": "open",
+   "status_note": "Funliday donki guide updated 2026-12-21: 9:00-5:00, no holidays.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/國際/國際通地圖/",
+     "https://www.gltjp.com/zh-hant/article/item/21027/",
+     "https://www.funliday.com/posts/okinawa-donki-guide/"
+    ],
+    "jp": [
+     "https://www.veltra.com/jp/yokka/article/kokusai-street/",
+     "https://www.mapple.net/article/51121/"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/best-places-shopping-naha"
+    ]
+   }
+  },
+  "o-okashigoten-matsuo": {
+   "area": "kokusai",
+   "name": "御菓子御殿 國際通松尾店",
+   "ja": "御菓子御殿 国際通り松尾店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市松尾1-2-5",
+   "status": "open",
+   "status_note": "GLT guide 2026-12; GLT directory: 9:00-22:00, no closed days.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/國際/國際通地圖/",
+     "https://www.gltjp.com/zh-hant/article/item/21027/"
+    ],
+    "jp": [
+     "https://allabout.co.jp/gm/gc/475410/",
+     "https://tabelog.com/matome/29152/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21027/"
+    ]
+   }
+  },
+  "o-palette-kumoji": {
+   "area": "kokusai",
+   "name": "Palette久茂地・RYUBO百貨",
+   "ja": "パレットくもじ（デパートリウボウ）",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市久茂地1-1-1",
+   "status": "open",
+   "status_note": "UpToGo 2026-07 lists 琉貿百貨. Note: Naha City History Museum (4F) closed 2025-08-31.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/國際/國際通地圖/"
+    ],
+    "jp": [
+     "https://www.veltra.com/jp/yokka/article/kokusai-street/"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/best-places-shopping-naha"
+    ]
+   }
+  },
+  "o-sakaemachi": {
+   "area": "kokusai",
+   "name": "榮町市場",
+   "ja": "栄町市場",
+   "type": "shop",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "wikipedia",
+   "coord_url": "https://ja.wikipedia.org/wiki/栄町市場",
+   "addr": "沖縄県那覇市安里388",
+   "status": "open",
+   "status_note": "Aumo article updated 2026-07-06 lists 8 shops there.",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://aumo.jp/articles/2192328",
+     "https://tabelog.com/matome/18917/"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/best-places-shopping-naha",
+     "https://www.hotels.com/go/japan/jp-best-okinawa-dining-areas"
+    ]
+   }
+  },
+  "o-kokusaidori": {
+   "area": "kokusai",
+   "name": "國際通",
+   "ja": "国際通り",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市牧志・松尾・久茂地（県庁前〜安里 約1.6km）",
+   "status": "open",
+   "status_note": "Street; GLT 2026-12, nap-camp 2026-10. Point is mid-street estimate.",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20210/",
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/",
+     "https://www.jeepe.jp/zh_TW/articles/naha-city-things-to-do-2146"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/51121/",
+     "https://www.nap-camp.com/mag/3249",
+     "https://www.airtrip.jp/travel-column/11394"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/okinawa/places/naha/things-to-do/sights",
+     "https://ca.hotels.com/go/japan/best-things-to-do-naha"
+    ]
+   }
+  },
+  "o-tsuboya-yachimun": {
+   "area": "kokusai",
+   "name": "壺屋陶器街",
+   "ja": "壺屋やちむん通り",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 2
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市壺屋1丁目",
+   "status": "open",
+   "status_note": "Street with shops; JeePe 2026-11 and UpToGo 2026-04. Tsuboya Pottery Museum at its west end is closed 2026-09-01 to 2027-03-31.",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20210/",
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/",
+     "https://www.jeepe.jp/zh_TW/articles/naha-city-things-to-do-2146",
+     "https://today.line.me/tw/v2/article/R9ozDY"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/51121/",
+     "https://www.airtrip.jp/travel-column/11394"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/okinawa/places/naha/things-to-do/sights",
+     "https://ca.hotels.com/go/japan/best-things-to-do-naha",
+     "https://Japan-guide.com/e/e7115.html"
+    ]
+   }
+  },
+  "o-sakurazaka": {
+   "area": "kokusai",
+   "name": "櫻坂劇場",
+   "ja": "桜坂劇場",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W405576956",
+   "addr": "沖縄県那覇市牧志3丁目",
+   "status": "open",
+   "status_note": "Ryukyu Shimpo 2025-07-03: 20th anniversary, operating, renovated lobby/cafe.",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.mapple.net/article/51121/",
+     "https://ryukyushimpo.jp/region/entry-4403417.html"
+    ],
+    "en": [
+     "https://okinawahai.com/?p=3614"
+    ]
+   }
+  },
+  "o-tembusu-kogeikan": {
+   "area": "kokusai",
+   "name": "那霸市傳統工藝館",
+   "ja": "那覇市伝統工芸館（てんぶす那覇）",
+   "type": "sight",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市牧志3-2-10 てんぶす那覇2F",
+   "status": "unsure",
+   "status_note": "iko-yo listing (undated): 9:00-17:00, closed Dec 31-Jan 2; no 2025-26 dated source found.",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://www.mapple.net/article/51121/",
+     "https://www.airtrip.jp/travel-column/11394",
+     "https://iko-yo.net/facilities/15639"
+    ],
+    "en": [
+     "https://www.lonelyplanet.com/points-of-interest/naha-city-traditional-arts-crafts-center/1233830"
+    ]
+   }
+  },
+  "o-ukishima-dori": {
+   "area": "kokusai",
+   "name": "浮島通",
+   "ja": "浮島通り",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市松尾・牧志（浮島通り）",
+   "status": "open",
+   "status_note": "Street; UpToGo 2026-04 recommends it; Mapple article updated 2025-04.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/51121/"
+    ],
+    "en": []
+   }
+  },
+  "o-jacks-steak": {
+   "area": "naminoue",
+   "name": "傑克牛排館",
+   "ja": "ジャッキーステーキハウス",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "city_score": {
+    "t": 0,
+    "j": 2,
+    "e": 1
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市西1丁目7-3",
+   "status": "unsure",
+   "status_note": "Mapple article updated 2024-12-13 and Tabelog matome 2024-06; Wanderlog list (read Nov 2026) ranks it #2. No 2025-26 dated article found.",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v2/article/2mVGnB",
+     "https://www.funtime.com.tw/blog/?p=39594"
+    ],
+    "jp": [
+     "https://www.mapple.net/original/459770/",
+     "https://tabelog.com/matome/19778/",
+     "https://rurubu.jp/andmore/spot/80042587"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/74004"
+    ]
+   }
+  },
+  "o-marutama": {
+   "area": "naminoue",
+   "name": "味噌飯屋 Marutama",
+   "ja": "味噌めしや まるたま",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市泉崎2-4-3 1階",
+   "status": "open",
+   "status_note": "Ryukyu Shimpo 2025-04-04: closed Sundays and 2nd/4th Thursdays.",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://hoshinoresorts.com/jp/guide/area/okinawa-area/okinawa/okinawa-island/naha-lunch/",
+     "https://ryukyushimpo.jp/style/gourmet/entry-4116502.html"
+    ],
+    "en": [
+     "https://wanderlog.com/place/details/381176/marutama",
+     "https://travel.navitime.com/en/area/jp/spot/02301-1800209"
+    ]
+   }
+  },
+  "o-tomari-iyumachi": {
+   "area": "naminoue",
+   "name": "泊港漁市場（泊伊悠町）",
+   "ja": "泊いゆまち",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県那覇市港町1-1-18",
+   "status": "open",
+   "status_note": "UpToGo 2026-07-06 recommends it (incl. まぐろや本舗); Ryukyu Shimpo coverage to 2024-12.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/沖繩海鮮哪裡吃？/",
+     "https://today.line.me/tw/v2/article/2mVGnB",
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/"
+    ],
+    "jp": [],
+    "en": [
+     "https://visitokinawajapan.com/travel-inspiration/fresh-seafood-markets/",
+     "https://www.oki-islandguide.com/attractions/tomari-iyumachi-fish-market"
+    ]
+   }
+  },
+  "o-donki-tsubogawa": {
+   "area": "naminoue",
+   "name": "唐吉訶德 那霸壺川店",
+   "ja": "ドン・キホーテ 那覇壺川店",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県那覇市壺川3-2-1",
+   "status": "open",
+   "status_note": "Funliday guide updated 2026-12-21: 8:00-3:00, no holidays; shares building with Tokyu Stay.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/okinawa-donki-guide/"
+    ],
+    "jp": [],
+    "en": [
+     "https://livejapan.com/en/in-tokyo/in-pref-other/in-pref-okinawa/spot-lj0131481"
+    ]
+   }
+  },
+  "o-naminouegu": {
+   "area": "naminoue",
+   "name": "波上宮",
+   "ja": "波上宮",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 1,
+    "e": 3
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W1337981786",
+   "addr": "沖縄県那覇市若狭1丁目",
+   "status": "open",
+   "status_note": "nap-camp 2026-10 and JeePe 2026-11 list it.",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20210/",
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/",
+     "https://www.jeepe.jp/zh_TW/articles/naha-city-things-to-do-2146"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/3249",
+     "https://www.airtrip.jp/travel-column/11394"
+    ],
+    "en": [
+     "https://ca.hotels.com/go/japan/best-things-to-do-naha",
+     "https://www.trip.com/blog/naha-must-do-activities"
+    ]
+   }
+  },
+  "o-naminoue-beach": {
+   "area": "naminoue",
+   "name": "波之上海灘",
+   "ja": "波の上ビーチ",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "must": true,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 3
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W51392303",
+   "addr": "沖縄県那覇市若狭1丁目（波の上うみそら公園）",
+   "status": "open",
+   "status_note": "nap-camp 2026-10, UpToGo 2026-04. Swimming season/hours not checked.",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20210/",
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/3249",
+     "https://www.airtrip.jp/travel-column/11394"
+    ],
+    "en": []
+   }
+  },
+  "o-fukushuen": {
+   "area": "naminoue",
+   "name": "福州園",
+   "ja": "福州園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W53579264",
+   "addr": "沖縄県那覇市久米2-29-19",
+   "status": "open",
+   "status_note": "JeePe (2026-11) lists it. Japan Experience: 9:00-18:00, closed Wed (Thu if Wed is a holiday), adult 200 yen. Night lighting not verified here.",
+   "sources": {
+    "tw": [
+     "https://www.jeepe.jp/zh_TW/articles/naha-city-things-to-do-2146",
+     "https://crossing.cw.com.tw/index.php/article/17896"
+    ],
+    "jp": [
+     "https://www.airtrip.jp/travel-column/11394",
+     "https://ryukyushimpo.jp/style/article/entry-929736.html"
+    ],
+    "en": [
+     "https://www.trip.com/blog/naha-must-do-activities",
+     "https://www.japan-experience.com/all-about-japan/okinawa/parks-gardens/fukushu-en-garden-naha"
+    ]
+   }
+  },
+  "o-tsushimamaru": {
+   "area": "naminoue",
+   "name": "對馬丸紀念館",
+   "ja": "対馬丸記念館",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W169954343",
+   "addr": "沖縄県那覇市若狭1-25-37",
+   "status": "open",
+   "status_note": "Ryukyu Shimpo articles on events at the museum dated 2026-12-26.",
+   "sources": {
+    "tw": [
+     "https://crossing.cw.com.tw/index.php/article/17896"
+    ],
+    "jp": [
+     "https://ryukyushimpo.jp/style/article/entry-929736.html",
+     "https://ryukyushimpo.jp/tag/%e5%af%be%e9%a6%ac%e4%b8%b8%e8%a8%98%e5%bf%b5%e9%a4%a8"
+    ],
+    "en": []
+   }
+  },
+  "o-kenpa-soba": {
+   "area": "shintoshin",
+   "name": "けんぱーのすばやー",
+   "ja": "沖縄そば専門店 けんぱーのすばやー 新都心本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042522",
+   "addr": "沖縄県那覇市おもろまち4-9-11",
+   "status": "open",
+   "status_note": "retty 2026 lunch & dinner rankings; NEWT 2025-11. Rurubu: 11:00-17:00 until sold out.",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/R7OJDz"
+    ],
+    "jp": [
+     "https://retty.me/theme/100382800/",
+     "https://retty.me/theme/200246091/",
+     "https://newt.net/jpn/okinawa/mag-06825759740"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/54370"
+    ]
+   }
+  },
+  "o-paikaji-omoro": {
+   "area": "shintoshin",
+   "name": "ぱいかじ 沖縄本店",
+   "ja": "沖縄の台所 ぱいかじ 沖縄本店",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市おもろまち4-8-26",
+   "status": "open",
+   "status_note": "NEWT 2025-11, retty 2026 ranking; retty latest review 2025-07. Dinner 17:00-24:00, open daily.",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://retty.me/theme/200246091/",
+     "https://newt.net/jpn/okinawa/mag-06825759740",
+     "https://www.mapple.net/region/a0705010103/spot/"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/54370"
+    ]
+   }
+  },
+  "o-ginji-shintoshin": {
+   "area": "shintoshin",
+   "name": "目利きの銀次 新都心",
+   "ja": "目利きの銀次 新都心店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市天久1-9-19",
+   "status": "open",
+   "status_note": "kimiyo 2026-07 (author visited), japanactivity 2026-11. Dinner 17:00-23:00 (Fri/Sat to 24:00) per gnavi.",
+   "sources": {
+    "tw": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://today.line.me/tw/v3/article/R7OJDz",
+     "https://boo2k.com/okinawa-shintoshin/",
+     "https://gogojp.tw/shintoshin-all/",
+     "https://www.wingontravel.com/travel/feature/128-2/"
+    ],
+    "jp": [],
+    "en": [
+     "https://japanactivity.com/naha-food-guide",
+     "https://byfood.com/restaurant/mekiki-no-ginji-shintoshin-branch-8213"
+    ]
+   }
+  },
+  "o-aw-omoro": {
+   "area": "shintoshin",
+   "name": "A&W 新都心おもろ店",
+   "ja": "A&W 那覇新都心おもろ店",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市おもろまち4-21-22",
+   "status": "open",
+   "status_note": "aumo 2026 Shintoshin ranking (#18); gogojp 2026-09 & kimiyo 2026-07 mention A&W in Shintoshin. ~7-8 min walk from Furujima stn (tabelog).",
+   "sources": {
+    "tw": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://gogojp.tw/shintoshin-all/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/1607"
+    ],
+    "en": []
+   }
+  },
+  "o-dfs-galleria": {
+   "area": "shintoshin",
+   "name": "T Galleria 沖繩 DFS",
+   "ja": "Tギャラリア 沖縄 by DFS",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 3
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042624",
+   "addr": "沖縄県那覇市おもろまち4-1",
+   "status": "open",
+   "status_note": "kimiyo 2026-07, NEWT 2025-11; rurubu: 10:00-20:00 (varies by shop).",
+   "sources": {
+    "tw": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://www.kkday.com/zh-tw/blog/14151/asia-japan-okinawa-omoromachi-detailed-city-guide",
+     "https://boo2k.com/okinawa-shintoshin/",
+     "https://gogojp.tw/shintoshin-all/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/okinawa/mag-06825759740",
+     "https://www.mapple.net/region/a0705010103/spot/"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa",
+     "https://www.yui-rail.co.jp/navi/en/?p=1460"
+    ]
+   }
+  },
+  "o-san-a-main-place": {
+   "area": "shintoshin",
+   "name": "San-A 那霸 Main Place",
+   "ja": "サンエー那覇メインプレイス",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W104013355",
+   "addr": "沖縄県那覇市おもろまち4-4-9",
+   "status": "open",
+   "status_note": "kimiyo 2026-07, NEWT 2025-11; rurubu: 9:00-22:00, food hall to 23:00.",
+   "sources": {
+    "tw": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://www.kkday.com/zh-tw/blog/14151/asia-japan-okinawa-omoromachi-detailed-city-guide",
+     "https://boo2k.com/okinawa-shintoshin/",
+     "https://uptogo.com.tw/美食/沖繩金楚糕哪裡買？/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/okinawa/mag-06825759740",
+     "https://www.mapple.net/region/a0705010103/spot/"
+    ],
+    "en": []
+   }
+  },
+  "o-ryubo-rakuichi": {
+   "area": "shintoshin",
+   "name": "天久 RYUBO 樂市",
+   "ja": "天久りうぼう楽市",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80114370",
+   "addr": "沖縄県那覇市天久1-2-1",
+   "status": "open",
+   "status_note": "Ryukyu Shimpo 2026-12-24: Best Denki and Uniqlo withdrew from Aug 2026; Nitori to open Mar 2027. Supermarket etc. still operating.",
+   "sources": {
+    "tw": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://www.kkday.com/zh-tw/blog/14151/asia-japan-okinawa-omoromachi-detailed-city-guide"
+    ],
+    "jp": [
+     "https://newt.net/jpn/okinawa/mag-06825759740",
+     "https://www.mapple.net/region/a0705010103/spot/"
+    ],
+    "en": [
+     "https://www.yui-rail.co.jp/navi/en/?p=1460"
+    ]
+   }
+  },
+  "o-apple-town": {
+   "area": "shintoshin",
+   "name": "Coop Apple Town",
+   "ja": "コープあっぷるタウン",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市おもろまち3-3-1",
+   "status": "open",
+   "status_note": "NEWT 2025-11, boo2k (mod. 2026-04); hotpepper shop page inside it fetched 2026-11. Coord estimated.",
+   "sources": {
+    "tw": [
+     "https://www.kkday.com/zh-tw/blog/14151/asia-japan-okinawa-omoromachi-detailed-city-guide",
+     "https://boo2k.com/okinawa-shintoshin/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/okinawa/mag-06825759740"
+    ],
+    "en": []
+   }
+  },
+  "o-okimu": {
+   "area": "shintoshin",
+   "name": "沖繩縣立博物館・美術館",
+   "ja": "沖縄県立博物館・美術館（おきみゅー）",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W104013354",
+   "addr": "沖縄県那覇市おもろまち3-1-1",
+   "status": "open",
+   "status_note": "NEWT 2025-11, kimiyo 2026-07. Rurubu: 9:00-18:00 (Fri/Sat to 20:00), closed Mon.",
+   "sources": {
+    "tw": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://www.kkday.com/zh-tw/blog/14151/asia-japan-okinawa-omoromachi-detailed-city-guide"
+    ],
+    "jp": [
+     "https://newt.net/jpn/okinawa/mag-06825759740",
+     "https://www.mapple.net/region/a0705010103/spot/",
+     "https://aumo.jp/areas/1607"
+    ],
+    "en": [
+     "https://nz.hotels.com/go/japan/best-things-to-do-naha",
+     "https://wanderlog.com/list/geoCategory/1835218",
+     "https://www.yui-rail.co.jp/navi/en/?p=1460"
+    ]
+   }
+  },
+  "o-teamlab-okinawa": {
+   "area": "shintoshin",
+   "name": "teamLab 未來遊樂園 沖繩",
+   "ja": "チームラボ 学ぶ！未来の遊園地 沖縄",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042624",
+   "addr": "沖縄県那覇市おもろまち4-1 Tギャラリア沖縄 3F",
+   "status": "open",
+   "status_note": "teamLab official: permanent since 2023-12-15, 10:00-20:00, closed 3rd Thu. Same building/coords as DFS.",
+   "sources": {
+    "tw": [
+     "https://kimiyo.tw/shintoshin/"
+    ],
+    "jp": [
+     "https://newt.net/jpn/okinawa/mag-06825759740",
+     "https://kids.rurubu.jp/article/145316/"
+    ],
+    "en": []
+   }
+  },
+  "o-shuri-soba": {
+   "area": "shuri",
+   "name": "首里そば",
+   "ja": "首里そば",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 0,
+    "j": 2,
+    "e": 2
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042467",
+   "addr": "沖縄県那覇市首里赤田町1-7",
+   "status": "open",
+   "status_note": "okinawa-navi 2026-10-30 and kkday 2026-09 list it; retty review 2026-03. Hours ~11:30-14:00 until sold out; closed Thu & Sun (okinawa-navi/rurubu; retty says Sun & holidays).",
+   "sources": {
+    "tw": [
+     "https://www.kkday.com/zh-tw/blog/252092/asia-japan-okinawa-shuri-castle",
+     "https://beauty-upgrade.tw/26481",
+     "https://www.gltjp.com/zh-hant/review/item/12632/",
+     "https://today.line.me/tw/v3/article/2mVGnB"
+    ],
+    "jp": [
+     "https://okinawa-navi.jp/magazine/shurijo-lunch/",
+     "https://tabelog.com/matome/14013/",
+     "https://www.mapple.net/region/a0705010102/spot/"
+    ],
+    "en": [
+     "https://www.oki-islandguide.com/areaguide/shuri",
+     "https://wanderlog.com/list/geoCategory/54370",
+     "https://theculturetrip.com/asia/japan/articles/the-best-restaurants-in-naha"
+    ]
+   }
+  },
+  "o-shuri-horikawa": {
+   "area": "shuri",
+   "name": "首里ほりかわ",
+   "ja": "首里 ほりかわ",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市首里真和志町1-27",
+   "status": "open",
+   "status_note": "okinawa-navi 2026-10-30, retty 2026 ranking, kkday 2026-09. 11:00-15:30 until sold out; closed Wed & Thu (okinawa-navi).",
+   "sources": {
+    "tw": [
+     "https://www.kkday.com/zh-tw/blog/252092/asia-japan-okinawa-shuri-castle",
+     "https://beauty-upgrade.tw/26481"
+    ],
+    "jp": [
+     "https://okinawa-navi.jp/magazine/shurijo-lunch/",
+     "https://retty.me/theme/100385600/",
+     "https://tabelog.com/matome/14013/",
+     "https://www.mapple.net/region/a0705010102/spot/"
+    ],
+    "en": []
+   }
+  },
+  "o-shimujo": {
+   "area": "shuri",
+   "name": "しむじょう",
+   "ja": "しむじょう",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042588",
+   "addr": "沖縄県那覇市首里末吉町2-124-1",
+   "status": "open",
+   "status_note": "Listed in aumo 2026 ranking (rank 2, Shintoshin page) and rurubu spot page (fetched 2026-12). 10:45 until sold out; closed Tue & Wed (rurubu). No dated 2025-26 review read.",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://tabelog.com/matome/14013/",
+     "https://www.mapple.net/region/a0705010102/spot/",
+     "https://aumo.jp/areas/1607"
+    ],
+    "en": [
+     "https://www.oki-islandguide.com/areaguide/shuri"
+    ]
+   }
+  },
+  "o-sui-dunchi": {
+   "area": "shuri",
+   "name": "首里殿內",
+   "ja": "泡盛と創作うちなー料理 首里殿内",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042419",
+   "addr": "沖縄県那覇市首里金城町2-81",
+   "status": "open",
+   "status_note": "okinawa-navi 2026-10-30: lunch 11:00-15:00, dinner 17:00-23:00, open daily.",
+   "sources": {
+    "tw": [],
+    "jp": [
+     "https://okinawa-navi.jp/magazine/shurijo-lunch/"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/54370",
+     "https://stripes.com/living/sui-dunchi-a-must-for-foodies-looking-for-quality-fare-in-a-traditional-okinawan-setting-1.423450"
+    ]
+   }
+  },
+  "o-fukuya": {
+   "area": "shuri",
+   "name": "富久屋",
+   "ja": "富久屋",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市首里当蔵町1-14",
+   "status": "open",
+   "status_note": "okinawa-navi 2026-10-30 and retty 2026 ranking. Lunch 11:30-14:30; closed Mon-Wed per okinawa-navi (other sources list dinner too; check).",
+   "sources": {
+    "tw": [
+     "https://beauty-upgrade.tw/26481"
+    ],
+    "jp": [
+     "https://okinawa-navi.jp/magazine/shurijo-lunch/",
+     "https://retty.me/theme/100385600/"
+    ],
+    "en": []
+   }
+  },
+  "o-ashibiuna": {
+   "area": "shuri",
+   "name": "琉球茶房 あしびうなぁ",
+   "ja": "琉球茶房 あしびうなぁ",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市首里当蔵町2-13",
+   "status": "unsure",
+   "status_note": "No 2025-2026 dated source read; beauty-upgrade (undated) gives 11:00-15:00, 17:00-23:00.",
+   "sources": {
+    "tw": [
+     "https://beauty-upgrade.tw/26481"
+    ],
+    "jp": [],
+    "en": [
+     "https://www.oki-islandguide.com/areaguide/shuri",
+     "https://en.japantravel.com/okinawa/ashibiuna/40480",
+     "https://www-lonelyplanet-com-57e2.imagizer.com/japan/okinawa-and-the-southwest-islands/naha/restaurants/ashibiuna/a/poi-eat/1233841/356792"
+    ]
+   }
+  },
+  "o-saikabo": {
+   "area": "shuri",
+   "name": "齊華房",
+   "ja": "齊華房",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県那覇市首里汀良町3-101-1",
+   "status": "open",
+   "status_note": "retty 2026 Shuri lunch ranking (#7). Lunch only Wed/Sat/Sun, dinner daily per beauty-upgrade (undated).",
+   "sources": {
+    "tw": [
+     "https://beauty-upgrade.tw/26481"
+    ],
+    "jp": [
+     "https://retty.me/theme/100385600/"
+    ],
+    "en": []
+   }
+  },
+  "o-ishidatami-shinju": {
+   "area": "shuri",
+   "name": "石疊茶屋 真珠",
+   "ja": "石畳茶屋 真珠",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042449",
+   "addr": "沖縄県那覇市首里金城町1-23",
+   "status": "open",
+   "status_note": "okinawa-navi 2026-10-30: 11:00-16:00, closed Tue; irregular in bad weather (rurubu).",
+   "sources": {
+    "tw": [
+     "https://beauty-upgrade.tw/26481"
+    ],
+    "jp": [
+     "https://okinawa-navi.jp/magazine/shurijo-lunch/",
+     "https://www.mapple.net/region/a0705010102/spot/"
+    ],
+    "en": []
+   }
+  },
+  "o-shuri-ryusen": {
+   "area": "shuri",
+   "name": "首里琉染",
+   "ja": "首里琉染",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042463",
+   "addr": "沖縄県那覇市首里山川町1-54",
+   "status": "open",
+   "status_note": "GLT page updated 2026-12-17: 9:00-18:00, open daily; coral-dye experience ~50 min, same-day booking OK.",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/21345/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010102/spot/",
+     "https://aumo.jp/leisure/areas/1608",
+     "https://rurubu.jp/andmore/article/17898"
+    ],
+    "en": [
+     "https://www.oki-islandguide.com/areaguide/shuri",
+     "https://wanderlog.com/list/geoCategory/1835218"
+    ]
+   }
+  },
+  "o-zuisen": {
+   "area": "shuri",
+   "name": "瑞泉酒造",
+   "ja": "瑞泉酒造",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042455",
+   "addr": "沖縄県那覇市首里崎山町1-35",
+   "status": "open",
+   "status_note": "GLT culture article updated 2026-03-29. Rurubu: 9:00-16:00, closed Sat/Sun/holidays; mapple says Sat until 16:00 - confirm.",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/21345/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010102_g02000000/spot/"
+    ],
+    "en": [
+     "https://www.oki-islandguide.com/areaguide/shuri",
+     "https://yui-rail.co.jp/navi/en/?p=1470",
+     "https://en.japantravel.com/okinawa/two-awamori-distilleries-in-shuri/29128"
+    ]
+   }
+  },
+  "o-arakaki-samukawa": {
+   "area": "shuri",
+   "name": "新垣菓子店 首里寒川店",
+   "ja": "ちんすこう本舗 新垣菓子店 首里寒川店",
+   "type": "shop",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042578",
+   "addr": "沖縄県那覇市首里寒川町1-81-8",
+   "status": "open",
+   "status_note": "uptogo 2026-07-08 recommends it. Rurubu: 9:30-18:30 (Sun to 17:30), no fixed holiday.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/沖繩金楚糕哪裡買？/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010102_g02000000/spot/",
+     "https://travel.navitime.com/ja/area/jp/guide/NTJmat1221/"
+    ],
+    "en": []
+   }
+  },
+  "o-shurijo": {
+   "area": "shuri",
+   "name": "首里城公園",
+   "ja": "首里城公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/29581090",
+   "addr": "沖縄県那覇市首里金城町1-2",
+   "status": "open",
+   "status_note": "Main hall (Seiden) reopened 2026-11-23 (japan-guide, rurubu, letsgojp 2026-12-21). Interior needs timed reservation (Webket, opens 2 months ahead); paid area ¥1,000. North/South halls still under reconstruction. Includes Shureimon & Sonohyan-utaki gate.",
+   "sources": {
+    "tw": [
+     "https://www.kkday.com/zh-tw/blog/252092/asia-japan-okinawa-shuri-castle",
+     "https://okinawa.letsgojp.com/archives/14911/",
+     "https://www.tsunagujapan.com/zh-hant/wow_01841/",
+     "https://vocus.cc/article/6b253aa1fd89780001554ffc"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010102/spot/",
+     "https://aumo.jp/leisure/areas/1608",
+     "https://rurubu.jp/andmore/article/24658"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/shuri/",
+     "https://yui-rail.co.jp/navi/en/?p=1470",
+     "https://www.japan-guide.com/blog/thomas/261124.html"
+    ]
+   }
+  },
+  "o-tamaudun": {
+   "area": "shuri",
+   "name": "玉陵",
+   "ja": "玉陵",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 3
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/fr/W53763966",
+   "addr": "沖縄県那覇市首里金城町1-3",
+   "status": "open",
+   "status_note": "Listed by kkday 2026-09, letsgojp 2026-12, jeepe 2026-11.",
+   "sources": {
+    "tw": [
+     "https://www.kkday.com/zh-tw/blog/252092/asia-japan-okinawa-shuri-castle",
+     "https://okinawa.letsgojp.com/archives/14911/",
+     "https://www.tsunagujapan.com/zh-hant/wow_01841/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010102/spot/",
+     "https://aumo.jp/leisure/areas/1608",
+     "https://www.gltjp.com/ja/article/item/20342/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/shuri/",
+     "https://yui-rail.co.jp/navi/en/?p=1470",
+     "https://nz.hotels.com/go/japan/best-things-to-do-naha",
+     "https://www.jeepe.jp/en/articles/naha-city-things-to-do-2146"
+    ]
+   }
+  },
+  "o-kinjocho-ishidatami": {
+   "area": "shuri",
+   "name": "首里金城町石疊道",
+   "ja": "首里金城町石畳道",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042496",
+   "addr": "沖縄県那覇市首里金城町",
+   "status": "open",
+   "status_note": "Public street; kkday 2026-09, letsgojp 2026-12. Coord is rurubu's pin (top of path).",
+   "sources": {
+    "tw": [
+     "https://www.kkday.com/zh-tw/blog/252092/asia-japan-okinawa-shuri-castle",
+     "https://okinawa.letsgojp.com/archives/14911/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010102/spot/",
+     "https://aumo.jp/leisure/areas/1608",
+     "https://www.gltjp.com/ja/article/item/20342/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/shuri/",
+     "https://yui-rail.co.jp/navi/en/?p=1470"
+    ]
+   }
+  },
+  "o-shikinaen": {
+   "area": "shuri",
+   "name": "識名園",
+   "ja": "識名園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W124875236",
+   "addr": "沖縄県那覇市字真地421-7",
+   "status": "open",
+   "status_note": "jeepe 2026-11 lists it. GLT: 9:00-18:00 (Oct-Mar to 17:30), closed Wed, ¥400; bus 2/3/5/14 to 識名園前.",
+   "sources": {
+    "tw": [
+     "https://www.fun-japan.jp/tw/articles/10713",
+     "https://www.gltjp.com/zh-hant/directory/item/13316/"
+    ],
+    "jp": [
+     "https://www.gltjp.com/ja/article/item/20342/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/shuri/",
+     "https://yui-rail.co.jp/navi/en/?p=1470",
+     "https://nz.hotels.com/go/japan/best-things-to-do-naha",
+     "https://www.jeepe.jp/en/articles/naha-city-things-to-do-2146"
+    ]
+   }
+  },
+  "o-ryutan": {
+   "area": "shuri",
+   "name": "龍潭",
+   "ja": "龍潭",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W54499859",
+   "addr": "沖縄県那覇市首里真和志町",
+   "status": "open",
+   "status_note": "letsgojp 2026-12-21: night illumination 2026-11-07 to 2027-02-28.",
+   "sources": {
+    "tw": [
+     "https://www.kkday.com/zh-tw/blog/252092/asia-japan-okinawa-shuri-castle",
+     "https://okinawa.letsgojp.com/archives/14911/"
+    ],
+    "jp": [
+     "https://aumo.jp/leisure/areas/1608"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/1835218"
+    ]
+   }
+  },
+  "o-daruma-ji": {
+   "area": "shuri",
+   "name": "西來院達摩寺",
+   "ja": "西来院（達磨寺）",
+   "type": "sight",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N9089918451",
+   "addr": "沖縄県那覇市首里赤田町1-5-1",
+   "status": "open",
+   "status_note": "itravelblog 2026-11-19 (rev. 2026-12-20): free, 7:00-18:00.",
+   "sources": {
+    "tw": [
+     "https://okinawa.letsgojp.com/archives/14911/",
+     "https://vocus.cc/article/6b253aa1fd89780001554ffc"
+    ],
+    "jp": [],
+    "en": [
+     "https://en.itravelblog.net/okinawa-daruma-temple/"
+    ]
+   }
+  },
+  "o-hamabe-no-chaya": {
+   "area": "south",
+   "name": "濱邊茶屋",
+   "ja": "浜辺の茶屋",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県南城市玉城字玉城2-1",
+   "status": "open",
+   "status_note": "Listed in Funliday (updated 2026-09) and nap-camp (updated 2026-10); hours 8:00-18:00 (weekends to 19:00)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/",
+     "https://today.line.me/tw/v2/article/gkg0xa"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/51625",
+     "https://aumo.jp/areas/652?sort_index=recommend"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-south/",
+     "https://wanderlog.com/list/geoCategory/282503/cafes",
+     "https://okinawa.stripes.com/food-drink/hamabe-no-chaya-cafe-okinawa.html"
+    ]
+   }
+  },
+  "o-nakamoto-tempura": {
+   "area": "south",
+   "name": "奧武島 中本鮮魚天婦羅店",
+   "ja": "中本鮮魚てんぷら店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県南城市玉城奥武9",
+   "status": "open",
+   "status_note": "Funliday 2026 and jeepe (updated 2026-11): 10:30-18:00, closed Thursdays; rurubu lists it as 元祖中本てんぷら店",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/"
+    ],
+    "jp": [
+     "https://tabelog.com/matome/28362/",
+     "https://rurubu.jp/andmore/spot/80043050"
+    ],
+    "en": [
+     "https://www.jeepe.jp/en/articles/oujima-island-guide-2172"
+    ]
+   }
+  },
+  "o-shokudo-karika": {
+   "area": "south",
+   "name": "食堂 Kalika（尼泊爾咖哩）",
+   "ja": "食堂かりか",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "estimate-near-beach",
+   "coord_url": "",
+   "addr": "沖縄県南城市玉城百名1360",
+   "status": "open",
+   "status_note": "Listed in UpToGo (2026-07) and aumo 2026 ranking; hours vary with season/weather (aumo)",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://aumo.jp/articles/69725"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-south/",
+     "https://wanderlog.com/list/geoCategory/197987"
+    ]
+   }
+  },
+  "o-itoman-gyomin-shokudo": {
+   "area": "south",
+   "name": "糸滿漁民食堂",
+   "ja": "糸満漁民食堂",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県糸満市西崎町4-17",
+   "status": "open",
+   "status_note": "nap-camp (updated 2026-10) and Retty 2026 list it; lunch 11:30-14:30 LO, dinner 18:00-21:30 LO, closed Tuesdays",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v2/article/gkg0xa"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/51625",
+     "https://retty.me/theme/200248970/"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/366963",
+     "https://savorjapan.com/0006057203"
+    ]
+   }
+  },
+  "o-makabe-chinaa": {
+   "area": "south",
+   "name": "茶處 真壁ちなー",
+   "ja": "茶処 真壁ちなー",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県糸満市真壁223",
+   "status": "open",
+   "status_note": "nap-camp (updated 2026-10): 11:00-16:00, closed Sun & Mon",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v2/article/gkg0xa"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/51625"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/310619/"
+    ]
+   }
+  },
+  "o-yagiya": {
+   "area": "south",
+   "name": "屋宜家（古民家沖繩麵）",
+   "ja": "沖縄そばと茶処 屋宜家",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県島尻郡八重瀬町大頓1172",
+   "status": "open",
+   "status_note": "Ryukyu Shimpo article 2026-05-21: 11:00-15:00, closed Tuesdays",
+   "sources": {
+    "jp": [
+     "https://www.nap-camp.com/mag/51625",
+     "https://ryukyushimpo.jp/gourmet/entry-5258343.html",
+     "https://rurubu.jp/andmore/spot/80043445"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/197987"
+    ],
+    "tw": []
+   }
+  },
+  "o-happy-pancake-umikaji": {
+   "area": "south",
+   "name": "幸福鬆餅 瀨長島店",
+   "ja": "幸せのパンケーキ 瀬長島ウミカジテラス 沖縄店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県豊見城市瀬長174-6（ウミカジテラス内）",
+   "status": "open",
+   "status_note": "gofunit (2025-12-31) lists 11:00-21:00 with online reservation; aumo 2026 ranking",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%e7%80%a8%e9%95%b7%e5%b3%b6/",
+     "https://www.gltjp.com/zh-hant/directory/item/16654/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-south/"
+    ]
+   }
+  },
+  "o-posillipo": {
+   "area": "south",
+   "name": "POSILLIPO 海景義大利餐廳",
+   "ja": "POSILLIPO cucina meridionale",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県豊見城市瀬長174-5",
+   "status": "open",
+   "status_note": "nap-camp (updated 2026-10): open daily, lunch & dinner; gofunit 2025-12",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%e7%80%a8%e9%95%b7%e5%b3%b6/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/51625",
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://www.walkerplus.com/article/48524/"
+    ],
+    "en": []
+   }
+  },
+  "o-ashibinaa": {
+   "area": "south",
+   "name": "Ashibinaa 沖繩Outlet",
+   "ja": "沖縄アウトレットモール あしびなー",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 3,
+    "e": 2
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県豊見城市豊崎1-188",
+   "status": "open",
+   "status_note": "yam (2025-06) and nap-camp (updated 2026-10); 10:00-20:00, open year-round (GLT)",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/137593",
+     "https://today.line.me/tw/v2/article/gkg0xa",
+     "https://www.gltjp.com/zh-hant/article/item/21497/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/?p=92771",
+     "https://www.gltjp.com/ja/article/item/20878/",
+     "https://rurubu.jp/andmore/spot/80042916"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa",
+     "https://www.gltjp.com/en/summary/area/okinawa-south/",
+     "https://www.gltjp.com/en/directory/item/14433"
+    ]
+   }
+  },
+  "o-umikaji-terrace": {
+   "area": "south",
+   "name": "瀨長島海風露台",
+   "ja": "瀬長島ウミカジテラス",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県豊見城市瀬長174-6",
+   "status": "open",
+   "status_note": "Funliday (updated 2026-09): 10:00-21:00, some shops differ",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://gofunit.com/%e7%80%a8%e9%95%b7%e5%b3%b6/"
+    ],
+    "jp": [
+     "https://www.gltjp.com/ja/article/item/20878/"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa",
+     "https://www.gltjp.com/en/summary/area/okinawa-south/",
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160"
+    ]
+   }
+  },
+  "o-iias-toyosaki": {
+   "area": "south",
+   "name": "iias沖繩豐崎",
+   "ja": "イーアス沖縄豊崎",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W710277652",
+   "addr": "沖縄県豊見城市豊崎",
+   "status": "open",
+   "status_note": "yam (2025-06) and nap-camp (updated 2026-10) list it",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/137593"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/?p=92771"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-south/"
+    ]
+   }
+  },
+  "o-nanjo-bussankan": {
+   "area": "south",
+   "name": "南城市地域物產館",
+   "ja": "南城市地域物産館",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県南城市知念字久手堅539",
+   "status": "open",
+   "status_note": "Funliday (2026-09): 9:00-18:00, sells Sefa-utaki tickets; jeepe 2026 says tickets sold here",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/"
+    ],
+    "en": [
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160"
+    ],
+    "jp": []
+   }
+  },
+  "o-okinawa-world": {
+   "area": "south",
+   "name": "沖繩世界・玉泉洞",
+   "ja": "おきなわワールド 玉泉洞",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 2
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N1068014185",
+   "addr": "沖縄県南城市玉城前川1336",
+   "status": "open",
+   "status_note": "Funliday (2026-09): 9:00-17:30, adult ¥2,000",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/",
+     "https://today.line.me/tw/v2/article/gkg0xa"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/itoman-and-nanjo/",
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160",
+     "https://www.fodors.com/world/asia/japan/okinawa/places/south-of-naha/things-to-do/sights"
+    ]
+   }
+  },
+  "o-senagajima": {
+   "area": "south",
+   "name": "瀨長島",
+   "ja": "瀬長島",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 1
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/16051164",
+   "addr": "沖縄県豊見城市瀬長",
+   "status": "open",
+   "status_note": "Funliday (2026-09) covers Senaga-jima/Umikaji Terrace; island, always open",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-south/"
+    ]
+   }
+  },
+  "o-seifa-utaki": {
+   "area": "south",
+   "name": "齋場御嶽",
+   "ja": "斎場御嶽",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "coord_src": "wikipedia",
+   "coord_url": "https://en.wikipedia.org/wiki/Sefa-utaki",
+   "addr": "沖縄県南城市知念字知念1241",
+   "status": "open",
+   "status_note": "Funliday (2026-09): 9:00-18:00 (Nov-Feb to 17:30), adult ¥300; possible price change from 2026-10",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/itoman-and-nanjo/",
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160"
+    ]
+   }
+  },
+  "o-gangala": {
+   "area": "south",
+   "name": "嘎嘎拉之谷",
+   "ja": "ガンガラーの谷",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 3,
+    "e": 1
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県南城市玉城字前川202-1",
+   "status": "open",
+   "status_note": "Funliday (2026-09): reservation-only ~80 min guided tours, about ¥2,500",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/itoman-and-nanjo/",
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160",
+     "https://www.gltjp.com/en/summary/area/okinawa-south/"
+    ]
+   }
+  },
+  "o-peace-memorial-park": {
+   "area": "south",
+   "name": "平和祈念公園",
+   "ja": "沖縄県営平和祈念公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W420670062",
+   "addr": "沖縄県糸満市摩文仁444",
+   "status": "open",
+   "status_note": "Funliday (2026-09): park open all day, museum 9:00-17:00",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://today.line.me/tw/v2/article/gkg0xa"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/itoman-and-nanjo/",
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160",
+     "https://www.fodors.com/world/asia/japan/okinawa/places/south-of-naha/things-to-do/sights"
+    ]
+   }
+  },
+  "o-himeyuri": {
+   "area": "south",
+   "name": "姬百合之塔・和平祈念資料館",
+   "ja": "ひめゆりの塔・ひめゆり平和祈念資料館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N602895164",
+   "addr": "沖縄県糸満市伊原671-1",
+   "status": "open",
+   "status_note": "Funliday (2026-09): museum 9:00-17:30 (last entry 17:00), adult ¥310; coords are the museum",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/"
+    ],
+    "jp": [
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/itoman-and-nanjo/",
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160",
+     "https://www.fodors.com/world/asia/japan/okinawa/places/south-of-naha/things-to-do/sights"
+    ]
+   }
+  },
+  "o-nirai-kanai-bridge": {
+   "area": "south",
+   "name": "Niraikanai橋",
+   "ja": "ニライカナイ橋",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県南城市知念字久手堅",
+   "status": "open",
+   "status_note": "Funliday (2026-09) and aumo 2026 list it; free public road (scenic spot is the upper tunnel exit)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/",
+     "https://today.line.me/tw/v2/article/gkg0xa"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-south/"
+    ]
+   }
+  },
+  "o-chinen-cape": {
+   "area": "south",
+   "name": "知念岬公園",
+   "ja": "知念岬公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県南城市知念字知念",
+   "status": "open",
+   "status_note": "Funliday (2026-09): no closing time, free, free parking",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/",
+     "https://today.line.me/tw/v2/article/gkg0xa"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": [
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160",
+     "https://www.gltjp.com/en/summary/area/okinawa-south/"
+    ]
+   }
+  },
+  "o-niibaru-beach": {
+   "area": "south",
+   "name": "新原海灘",
+   "ja": "新原ビーチ",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県南城市玉城字百名",
+   "status": "open",
+   "status_note": "Funliday (2026-09) lists it with glass-bottom boat tours; swimming season roughly Apr-Oct",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/"
+    ],
+    "jp": [
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/itoman-and-nanjo/"
+    ]
+   }
+  },
+  "o-kijimuna-depot": {
+   "area": "chatan",
+   "name": "塔可飯 Kijimuna（Depot Island）",
+   "ja": "タコライスカフェ きじむなぁ デポアイランド店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町美浜 デポアイランドC棟2F",
+   "status": "open",
+   "status_note": "Funliday (updated 2026-12-25): 11:30-22:00, open year-round; Retty 2026 list",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/美國村美食推薦/",
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "jp": [
+     "https://retty.me/theme/100469600/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/"
+    ]
+   }
+  },
+  "o-hamaya-soba": {
+   "area": "chatan",
+   "name": "濱屋沖繩麵",
+   "ja": "そば専門店 浜屋",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町宮城2-99",
+   "status": "open",
+   "status_note": "mapple 2026 gourmet list and aumo 2026 ranking; UpToGo 2026-06 mentions it",
+   "sources": {
+    "tw": [
+     "https://travel.yam.com/article/108272",
+     "https://uptogo.com.tw/美食/浜屋そば/",
+     "https://uptogo.com.tw/旅遊/沖繩北谷玩什麼？/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g03000000_s-situation=family/spot/",
+     "https://aumo.jp/areas/654",
+     "https://ssl.tabelog.com/en/okinawa/A4703/A470304/47000013/dtlmap/"
+    ],
+    "en": []
+   }
+  },
+  "o-gordies": {
+   "area": "chatan",
+   "name": "Gordie's 漢堡",
+   "ja": "ゴーディーズ（GORDIE'S）",
+   "type": "food",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "https://www.oki-islandguide.com/food_and_drink/gordies",
+   "addr": "沖縄県中頭郡北谷町砂辺（砂辺馬場公園附近）",
+   "status": "open",
+   "status_note": "mapple 2026 and aumo 2026 list it; Okinawa Island Guide: weekdays 11:00-21:30, weekends from 8:00, irregular closures. Coords from that site's Google Maps link",
+   "sources": {
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g03000000_s-situation=family/spot/",
+     "https://aumo.jp/areas/654"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/367069",
+     "https://www.oki-islandguide.com/food_and_drink/gordies",
+     "https://pen-online.com/food/gordies-hamburger/"
+    ],
+    "tw": []
+   }
+  },
+  "o-blue-seal-depot": {
+   "area": "chatan",
+   "name": "Blue Seal 冰淇淋（Depot Island）",
+   "ja": "ブルーシール デポアイランドシーサイド店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町美浜 デポアイランド シーサイドビル2F",
+   "status": "open",
+   "status_note": "Funliday (2026-12) lists Depot Island Seaside store 10:00-22:00 (seasonal)",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/美國村美食推薦/",
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/"
+    ],
+    "jp": []
+   }
+  },
+  "o-aw-mihama": {
+   "area": "chatan",
+   "name": "A&W 美濱店",
+   "ja": "A&W 美浜店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町美浜2-5-5",
+   "status": "open",
+   "status_note": "Funliday (2026-12) and mapple 2026 list it",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g03000000_s-situation=family/spot/"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/367069",
+     "https://wanderlog.com/list/geoCategory/183951"
+    ]
+   }
+  },
+  "o-gourmet-sushi-mihama": {
+   "area": "chatan",
+   "name": "迴轉壽司市場 美濱店",
+   "ja": "グルメ回転寿司市場 美浜店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町美浜2-4-5",
+   "status": "open",
+   "status_note": "UpToGo (2026-07): closed Wednesdays; Funliday 2026-12 lists 11:00-23:00 (hours differ between sources)",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/美國村美食推薦/",
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/",
+     "https://wanderlog.com/list/geoCategory/367069"
+    ],
+    "jp": []
+   }
+  },
+  "o-potama-chatan": {
+   "area": "chatan",
+   "name": "豬肉蛋飯糰 北谷店",
+   "ja": "ポークたまごおにぎり 北谷店",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町美浜 デポアイランド シーサイドビル1F",
+   "status": "open",
+   "status_note": "Funliday (2026-12): 7:00-21:00; UpToGo 2026: 7:00-19:00; Will Fly for Food (2026-10) lists Po-Tama Chatan",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/美國村美食推薦/",
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "en": [
+     "https://www.willflyforfood.net/okinawa-restaurants/"
+    ],
+    "jp": []
+   }
+  },
+  "o-zhyvago": {
+   "area": "chatan",
+   "name": "Zhyvago Coffee Works",
+   "ja": "ZHYVAGO COFFEE WORKS OKINAWA",
+   "type": "food",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町美浜 デポアイランド シーサイドビル3F",
+   "status": "open",
+   "status_note": "Funliday (2026-12): 8:00-20:00 (seasonal)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/",
+     "https://wanderlog.com/list/geoCategory/367069"
+    ],
+    "jp": []
+   }
+  },
+  "o-rycom": {
+   "area": "chatan",
+   "name": "永旺夢樂城沖繩來客夢",
+   "ja": "イオンモール沖縄ライカム",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 1
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 2
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W396524453",
+   "addr": "沖縄県中頭郡北中城村",
+   "status": "open",
+   "status_note": "nap-camp shopping list updated 2026-10; hotels.com guide (c) 2026",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/aeon-mall-okinawa-ryoom/",
+     "https://matcha-jp.com/tw/11764"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/?p=92771",
+     "https://www.gltjp.com/ja/article/item/20878/"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa"
+    ]
+   }
+  },
+  "o-plaza-house": {
+   "area": "chatan",
+   "name": "Plaza House 購物中心",
+   "ja": "プラザハウス ショッピングセンター",
+   "type": "shop",
+   "groups": "je",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 0
+   },
+   "must": true,
+   "city_score": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W674081244",
+   "addr": "沖縄県沖縄市",
+   "status": "open",
+   "status_note": "nap-camp (updated 2026-10) lists it as 沖縄市; mapcarta places the building at the Kitanakagusuku boundary",
+   "sources": {
+    "jp": [
+     "https://www.nap-camp.com/mag/?p=92771",
+     "https://www.gltjp.com/ja/article/item/20878/"
+    ],
+    "en": [
+     "https://gltjp.com/en/directory/item/13688",
+     "https://www.oki-islandguide.com/attractions/plaza-house"
+    ],
+    "tw": []
+   }
+  },
+  "o-depot-island": {
+   "area": "chatan",
+   "name": "Depot Island",
+   "ja": "デポアイランド",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町美浜",
+   "status": "open",
+   "status_note": "Funliday (2026-12): most shops 10:00-21:00; mapple 2026 lists デポアイランド",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/okinawa-american-village/",
+     "https://uptogo.com.tw/旅遊/沖繩北谷玩什麼？/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g04000000/spot/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/"
+    ]
+   }
+  },
+  "o-american-depot": {
+   "area": "chatan",
+   "name": "American Depot",
+   "ja": "アメリカンデポ",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W189827099",
+   "addr": "沖縄県中頭郡北谷町美浜",
+   "status": "open",
+   "status_note": "Funliday (2026-12): 11:00-20:00 (varies by store)",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/okinawa-american-village/",
+     "https://uptogo.com.tw/旅遊/沖繩北谷玩什麼？/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/"
+    ],
+    "jp": []
+   }
+  },
+  "o-okinawaya-mihama": {
+   "area": "chatan",
+   "name": "沖繩屋 美濱店",
+   "ja": "おきなわ屋 美浜店",
+   "type": "shop",
+   "groups": "te",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "",
+   "addr": "沖縄県中頭郡北谷町美浜 アメリカンデポB棟",
+   "status": "open",
+   "status_note": "Funliday (2026-12): in American Depot B, 10:00-21:00; coords copied from American Depot",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/"
+    ],
+    "jp": []
+   }
+  },
+  "o-american-village": {
+   "area": "chatan",
+   "name": "美國村",
+   "ja": "美浜タウンリゾート・アメリカンビレッジ",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N4443303792",
+   "addr": "沖縄県中頭郡北谷町美浜",
+   "status": "open",
+   "status_note": "Funliday (2026-12), mapple/aumo 2026; free to walk, shop hours vary",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/旅遊/沖繩北谷玩什麼？/",
+     "https://vocus.cc/article/67cc60befd89780001e7978b",
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g04000000/spot/",
+     "https://aumo.jp/areas/654",
+     "https://www.ana.co.jp/ja/us/japan-travel-planner/okinawa/0000010.html"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/",
+     "https://www.japan-experience.com/all-about-japan/okinawa/attractions-excursions/sights-in-central-okinawa",
+     "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa"
+    ]
+   }
+  },
+  "o-cape-zanpa": {
+   "area": "chatan",
+   "name": "殘波岬",
+   "ja": "残波岬",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 1,
+    "e": 2
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/16041674",
+   "addr": "沖縄県中頭郡読谷村宇座",
+   "status": "open",
+   "status_note": "vocus (2025-03) and VELTRA (updated 2024-08) list it; natural cape, always open",
+   "sources": {
+    "tw": [
+     "https://vocus.cc/article/67cc60befd89780001e7978b"
+    ],
+    "jp": [
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "en": []
+   }
+  },
+  "o-sunset-beach": {
+   "area": "chatan",
+   "name": "日落海灘",
+   "ja": "サンセットビーチ",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 3
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W188840514",
+   "addr": "沖縄県中頭郡北谷町美浜",
+   "status": "open",
+   "status_note": "UpToGo (2026-06) and mapple/aumo 2026; swimming season limited",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/旅遊/沖繩北谷玩什麼？/",
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g04000000/spot/",
+     "https://aumo.jp/areas/654"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/"
+    ]
+   }
+  },
+  "o-araha-beach": {
+   "area": "chatan",
+   "name": "安良波海灘",
+   "ja": "アラハビーチ",
+   "type": "sight",
+   "groups": "tj",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W541344402",
+   "addr": "沖縄県中頭郡北谷町",
+   "status": "open",
+   "status_note": "UpToGo (2026-06) and mapple 2026 list it",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/旅遊/沖繩北谷玩什麼？/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g04000000/spot/",
+     "https://www.ana.co.jp/ja/us/japan-travel-planner/okinawa/0000010.html"
+    ],
+    "en": []
+   }
+  },
+  "o-nakagusuku-castle": {
+   "area": "chatan",
+   "name": "中城城跡",
+   "ja": "中城城跡",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "coord_src": "wikipedia",
+   "coord_url": "https://en.wikipedia.org/wiki/Nakagusuku_Castle",
+   "addr": "沖縄県中頭郡中城村",
+   "status": "open",
+   "status_note": "vocus (2025-03) and mapple 2026 list it; paid entry",
+   "sources": {
+    "tw": [
+     "https://vocus.cc/article/67cc60befd89780001e7978b"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g04000000/spot/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/article/item/21095/",
+     "https://www.japan-experience.com/all-about-japan/okinawa/attractions-excursions/sights-in-central-okinawa"
+    ]
+   }
+  },
+  "o-katsuren-castle": {
+   "area": "chatan",
+   "name": "勝連城跡",
+   "ja": "勝連城跡",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 2
+   },
+   "coord_src": "wikipedia",
+   "coord_url": "https://en.wikipedia.org/wiki/Katsuren_Castle",
+   "addr": "沖縄県うるま市勝連南風原",
+   "status": "open",
+   "status_note": "mapple and aumo 2026 lists; mapcarta node https://mapcarta.com/N6367488601 also exists",
+   "sources": {
+    "tw": [
+     "https://www.ana.co.jp/zh/tw/japan-travel-planner/okinawa/0000026.html"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g04000000/spot/",
+     "https://aumo.jp/areas/654"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/okinawa/attractions-excursions/sights-in-central-okinawa"
+    ]
+   }
+  },
+  "o-zakimi-castle": {
+   "area": "chatan",
+   "name": "座喜味城跡",
+   "ja": "座喜味城跡",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 2
+   },
+   "coord_src": "wikipedia",
+   "coord_url": "https://en.wikipedia.org/wiki/Zakimi_Castle",
+   "addr": "沖縄県中頭郡読谷村",
+   "status": "open",
+   "status_note": "jeepe zh_TW (updated 2026-10-30): free park, parking 8:30-18:00; museum next door closed Wednesdays",
+   "sources": {
+    "tw": [
+     "https://www.fun-japan.jp/tw/articles/10682",
+     "https://www.jeepe.jp/zh_TW/articles/zakimi-castle-ruins-yomitan-1907"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/spot/80043280"
+    ],
+    "en": [
+     "https://www.japan-experience.com/all-about-japan/okinawa/attractions-excursions/sights-in-central-okinawa"
+    ]
+   }
+  },
+  "o-kaichu-doro": {
+   "area": "chatan",
+   "name": "海中道路",
+   "ja": "海中道路",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "",
+   "addr": "沖縄県うるま市与那城",
+   "status": "open",
+   "status_note": "mapple and aumo 2026 lists; public road (coords estimated near mid-road rest stop)",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/directory/item/16711/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010300_g04000000/spot/",
+     "https://aumo.jp/areas/654"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/directory/item/16711/"
+    ]
+   }
+  },
+  "o-nakayukui": {
+   "area": "onna",
+   "name": "恩納休息站 中休市場",
+   "ja": "おんなの駅 なかゆくい市場",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "must": true,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043233",
+   "addr": "沖縄県国頭郡恩納村仲泊1656-9",
+   "status": "open",
+   "status_note": "rurubu: 10:00-19:00, no holidays (page retrieved 2026-12); hoshino guide modified 2026-11. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/M39nja",
+     "https://www.gltjp.com/zh-hant/directory/item/16107/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/10375",
+     "https://aumo.jp/articles/32397"
+    ],
+    "en": [
+     "https://hoshinoresorts.com/en/guide/area/okinawa-area/okinawa/okinawa-island/omiyage-michinoeki/"
+    ]
+   }
+  },
+  "o-michinoeki-kyoda": {
+   "area": "onna",
+   "name": "許田休息站（山原物產中心）",
+   "ja": "道の駅許田（やんばる物産センター）",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042852",
+   "addr": "沖縄県名護市許田17-1",
+   "status": "open",
+   "status_note": "funliday 2026-09, aumo 2026; rurubu: 8:30-19:00, irregular holidays. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/649",
+     "https://rurubu.jp/andmore/spot/80042852"
+    ],
+    "en": [
+     "https://hoshinoresorts.com/en/guide/area/okinawa-area/okinawa/okinawa-island/omiyage-michinoeki/",
+     "https://en.activityjapan.com/blog/ajblog_tourist_attractions_okinawa_north"
+    ]
+   }
+  },
+  "o-okashigoten-onna": {
+   "area": "onna",
+   "name": "御菓子御殿 恩納店",
+   "ja": "御菓子御殿 恩納店",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043203",
+   "addr": "沖縄県国頭郡恩納村瀬良垣100",
+   "status": "open",
+   "status_note": "GLT zh 2026-11 lists it; rurubu: shop 9:00-18:00, open daily. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://www.gltjp.com/zh-hant/article/item/20916/",
+     "https://today.line.me/tw/v3/article/M39nja"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/10375",
+     "https://rurubu.jp/andmore/spot/80043203"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/directory/item/16373/"
+    ]
+   }
+  },
+  "o-manzamo": {
+   "area": "onna",
+   "name": "萬座毛",
+   "ja": "万座毛",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   },
+   "coord_src": "wikipedia",
+   "coord_url": "https://en.wikipedia.org/wiki/Cape_Manzamo",
+   "addr": "沖縄県国頭郡恩納村恩納",
+   "status": "open",
+   "status_note": "gofunit 2026-10, activityjapan 2025-10, hankyu-travel current guide.",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/",
+     "https://today.line.me/tw/v3/article/M39nja"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://rurubu.jp/andmore/article/10375"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://en.itravelblog.net/okinawa-north-attractions/"
+    ]
+   }
+  },
+  "o-cape-maeda": {
+   "area": "onna",
+   "name": "真榮田岬（青之洞窟）",
+   "ja": "真栄田岬（青の洞窟）",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 3
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043197",
+   "addr": "沖縄県国頭郡恩納村字真栄田469-1",
+   "status": "open",
+   "status_note": "gofunit 2026-10, activityjapan 2025-10; rurubu: parking ¥100/hr 7-19h; cave tours depend on sea conditions. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://en.itravelblog.net/okinawa-north-attractions/"
+    ]
+   }
+  },
+  "o-busena": {
+   "area": "onna",
+   "name": "部瀨名海中公園",
+   "ja": "ブセナ海中公園",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80042865",
+   "addr": "沖縄県名護市喜瀬1744-1",
+   "status": "open",
+   "status_note": "rurubu: 9:00-18:00 (Nov-Mar to 17:30), open year-round, may stop for sea conditions; tower ¥1,050. gofunit 2026-10. Coords from rurubu map link (cape: mapcarta 16075006).",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://rurubu.jp/andmore/article/10375"
+    ],
+    "en": [
+     "https://en.itravelblog.net/okinawa-north-attractions/"
+    ]
+   }
+  },
+  "o-kishimoto": {
+   "area": "motobu",
+   "name": "岸本食堂（本店）",
+   "ja": "きしもと食堂 本店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 1
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043168",
+   "addr": "沖縄県国頭郡本部町渡久地5",
+   "status": "open",
+   "status_note": "Retty: latest review 2026-09; 11:00-17:00, closed Wednesdays, closes when sold out. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/美麗海餐廳/",
+     "https://today.line.me/tw/v3/article/2mVGnB"
+    ],
+    "jp": [
+     "https://retty.me/theme/200246469/",
+     "https://aumo.jp/areas/649"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/jp-best-okinawa-restaurants",
+     "https://wanderlog.com/list/geoCategory/54528"
+    ]
+   }
+  },
+  "o-kajinhou": {
+   "area": "motobu",
+   "name": "花人逢",
+   "ja": "ピザ喫茶 花人逢（かじんほう）",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043164",
+   "addr": "沖縄県国頭郡本部町字山里1153-2",
+   "status": "open",
+   "status_note": "uptogo 2026-07, gofunit 2026-06, aumo 2026 list it; rurubu: 11:30-18:30 LO, closed Tue & Wed. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/美麗海餐廳/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e7%be%8e%e9%a3%9f/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/649",
+     "https://rurubu.jp/andmore/spot/80043164"
+    ],
+    "en": [
+     "https://www.fodors.com/world/asia/japan/okinawa/places/northern-okinawa/restaurants",
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   }
+  },
+  "o-ufuya": {
+   "area": "motobu",
+   "name": "百年古家 大家",
+   "ja": "百年古家 大家（うふやー）",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N2168734483",
+   "addr": "沖縄県名護市中山90",
+   "status": "open",
+   "status_note": "gofunit 2026-06, aumo 2026; rurubu: lunch 11:00-16:00, dinner 17:30-21:00, open daily.",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e7%be%8e%e9%a3%9f/",
+     "https://today.line.me/tw/v3/article/2mVGnB"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/649",
+     "https://tabelog.com/matome/17673/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   }
+  },
+  "o-kouri-shrimp": {
+   "area": "motobu",
+   "name": "古宇利蝦蝦飯",
+   "ja": "KOURI SHRIMP",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80114441",
+   "addr": "沖縄県国頭郡今帰仁村古宇利314",
+   "status": "open",
+   "status_note": "watabi 2026-12-06: still on Kouri only, 11:00-16:00 daily, closes for typhoons; prices raised 2026-05. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://today.line.me/tw/v3/article/2mVGnB",
+     "https://www.funliday.com/posts/northern-okinawa/",
+     "https://watabi.org/articles/kouri-shrimp-okinawa-guide"
+    ],
+    "jp": [
+     "https://www.mapple.net/article/49844/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   }
+  },
+  "o-motobu-bokujo": {
+   "area": "motobu",
+   "name": "燒肉本部牧場（本部店）",
+   "ja": "焼肉 もとぶ牧場 もとぶ店",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043148",
+   "addr": "沖縄県国頭郡本部町大浜881-1",
+   "status": "open",
+   "status_note": "uptogo 2026-07, gofunit 2026-06, Retty 2026 list; rurubu: lunch 11:30-14:00, dinner 17:00-21:30, closed 2nd & 4th Tue. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/美麗海餐廳/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e7%be%8e%e9%a3%9f/"
+    ],
+    "jp": [
+     "https://retty.me/theme/200246469/"
+    ],
+    "en": [
+     "https://wanderlog.com/list/geoCategory/54528"
+    ]
+   }
+  },
+  "o-shisa-en": {
+   "area": "motobu",
+   "name": "やちむん喫茶 石獅園",
+   "ja": "やちむん喫茶シーサー園",
+   "type": "food",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 1
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "https://tabelog.com/en/okinawa/A4702/A470202/47000272/",
+   "addr": "沖縄県国頭郡本部町伊豆味1439",
+   "status": "open",
+   "status_note": "rurubu 2026-06: 11:00-16:30 LO, closed Mon/Tue & 4th Sun; Tabelog (review Aug 2025) says closed Mon/Tue/Fri - check before going. Coords ROUGH estimate (Izumi area), verify on OSM.",
+   "sources": {
+    "tw": [
+     "https://uptogo.com.tw/美食/美麗海餐廳/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/24862",
+     "https://rurubu.jp/andmore/article/32"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/jp-best-okinawa-restaurants"
+    ]
+   }
+  },
+  "o-higashi-shokudo": {
+   "area": "motobu",
+   "name": "東食堂（ひがし食堂）",
+   "ja": "ひがし食堂",
+   "type": "food",
+   "groups": "tj",
+   "hits": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 0
+   },
+   "coord_src": "gsi-address",
+   "coord_url": "https://ssl.tabelog.com/en/okinawa/A4702/A470201/47004701/",
+   "addr": "沖縄県名護市大東2丁目7-1",
+   "status": "open",
+   "status_note": "funliday 2026-09, nap-camp 2026-10, blog visit 2025-03. Hours not confirmed. Coords ROUGH estimate (central Nago), verify on OSM.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/"
+    ],
+    "jp": [
+     "https://www.nap-camp.com/mag/48091"
+    ],
+    "en": []
+   }
+  },
+  "o-kouri-sorahashi": {
+   "area": "motobu",
+   "name": "古宇利島之站 Sorahashi",
+   "ja": "古宇利島の駅 ソラハシ",
+   "type": "shop",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 1,
+    "e": 0
+   },
+   "coord_src": "unverified",
+   "coord_url": "https://www.gltjp.com/ja/directory/item/18366/",
+   "addr": "沖縄県国頭郡今帰仁村古宇利323-1",
+   "status": "open",
+   "status_note": "funliday 2026-09, mapple 2026; GLT: 9:00-19:00 (summer to 20:00), irregular holidays. Coords from GLT embedded map.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/"
+    ],
+    "jp": [
+     "https://www.mapple.net/region/a0705010700_g02000000_s-situation=couple/spot/"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   }
+  },
+  "o-churaumi": {
+   "area": "motobu",
+   "name": "美麗海水族館",
+   "ja": "沖縄美ら海水族館",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 3,
+    "e": 2
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W378128429",
+   "addr": "沖縄県国頭郡本部町石川424",
+   "status": "open",
+   "status_note": "Official hours page (Dec 2026): 8:30-18:30, no scheduled closing days until 31 Mar 2027.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://aumo.jp/areas/649"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   }
+  },
+  "o-kouri-bridge": {
+   "area": "motobu",
+   "name": "古宇利大橋・古宇利島",
+   "ja": "古宇利大橋・古宇利島",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "must": true,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 2
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/fr/W1122563416",
+   "addr": "沖縄県国頭郡今帰仁村古宇利",
+   "status": "open",
+   "status_note": "Public bridge/island; funliday 2026-09, gofunit 2026-10. Coords = bridge midpoint (island itself: mapcarta N715680199, 26.7037,128.0179).",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://aumo.jp/areas/649"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   }
+  },
+  "o-emerald-beach": {
+   "area": "motobu",
+   "name": "翡翠海灘",
+   "ja": "海洋博公園 エメラルドビーチ",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 0
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 0,
+    "e": 2
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043175",
+   "addr": "沖縄県国頭郡本部町石川424（海洋博公園内）",
+   "status": "open",
+   "status_note": "In Ocean Expo Park; funliday 2026-09 and aumo 2026 list it; rurubu: swim season Apr-Oct. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://aumo.jp/areas/649"
+    ],
+    "en": [
+     "https://www.hotels.com/go/japan/best-beaches-okinawa",
+     "https://japan-guide.com/e/e7119.html"
+    ]
+   }
+  },
+  "o-bise-fukugi": {
+   "area": "motobu",
+   "name": "備瀨福木林道",
+   "ja": "備瀬のフクギ並木",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043135",
+   "addr": "沖縄県国頭郡本部町備瀬",
+   "status": "open",
+   "status_note": "Free open-air village lane; funliday 2026-09, aumo 2026, activityjapan 2025-10. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://aumo.jp/areas/649"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   }
+  },
+  "o-heart-rock": {
+   "area": "motobu",
+   "name": "心形岩（提努海灘）",
+   "ja": "ハートロック（ティーヌ浜）",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043127",
+   "addr": "沖縄県国頭郡今帰仁村古宇利",
+   "status": "open",
+   "status_note": "Natural rock, free; funliday 2026-09, activityjapan 2025-10. rurubu says no official parking (private paid lots nearby). Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing"
+    ]
+   }
+  },
+  "o-kouri-ocean-tower": {
+   "area": "motobu",
+   "name": "古宇利海洋塔",
+   "ja": "古宇利オーシャンタワー",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 2,
+    "j": 0,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 1,
+    "e": 0
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/N4592400200",
+   "addr": "沖縄県国頭郡今帰仁村古宇利538",
+   "status": "open",
+   "status_note": "funliday 2026-09, gofunit 2026-10; rurubu spot: 10:00-18:00, no closing day, adult ¥1,000.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "jp": [
+     "https://rurubu.jp/andmore/article/15936",
+     "https://rurubu.jp/andmore/spot/80043126"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-north/",
+     "https://en.itravelblog.net/okinawa-north-attractions/"
+    ]
+   }
+  },
+  "o-nakijin-castle": {
+   "area": "motobu",
+   "name": "今歸仁城跡",
+   "ja": "今帰仁城跡",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 1,
+    "j": 3,
+    "e": 3
+   },
+   "coord_src": "wikipedia",
+   "coord_url": "https://en.wikipedia.org/wiki/Nakijin_Castle",
+   "addr": "沖縄県国頭郡今帰仁村今泊",
+   "status": "open",
+   "status_note": "UNESCO gusuku site; funliday 2026-09, wanderlust 2026-02, activityjapan 2025-10. Address lot number not verified.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://www.veltra.com/jp/yokka/article/okinawa-northern-area-trip/"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://www.wanderlustmagazine.com/?p=117771"
+    ]
+   }
+  },
+  "o-sesoko-beach": {
+   "area": "motobu",
+   "name": "瀨底海灘",
+   "ja": "瀬底ビーチ",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 0,
+    "j": 2,
+    "e": 0
+   },
+   "coord_src": "rurubu-map",
+   "coord_url": "https://rurubu.jp/andmore/spot/80043144",
+   "addr": "沖縄県国頭郡本部町瀬底5583-1",
+   "status": "open",
+   "status_note": "rurubu: swim season mid-Mar to late Nov, lifeguard 9:00-17:00; funliday 2026-09, aumo 2026. Coords from rurubu map link.",
+   "sources": {
+    "tw": [
+     "https://www.funliday.com/posts/northern-okinawa/"
+    ],
+    "jp": [
+     "https://aumo.jp/areas/649",
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing"
+    ]
+   }
+  },
+  "o-nago-pineapple": {
+   "area": "motobu",
+   "name": "名護鳳梨園",
+   "ja": "ナゴパイナップルパーク",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 2,
+    "e": 1
+   },
+   "must": false,
+   "city_score": {
+    "t": 3,
+    "j": 2,
+    "e": 1
+   },
+   "coord_src": "osm-mapcarta",
+   "coord_url": "https://mapcarta.com/W1213088169",
+   "addr": "沖縄県名護市為又1195",
+   "status": "open",
+   "status_note": "gofunit 2026-10, aumo 2026, itravelblog 2026-08.",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://aumo.jp/areas/649"
+    ],
+    "en": [
+     "https://www.gltjp.com/en/summary/area/okinawa-north/",
+     "https://en.itravelblog.net/okinawa-north-attractions/"
+    ]
+   }
+  },
+  "o-junglia": {
+   "area": "motobu",
+   "name": "JUNGLIA沖繩",
+   "ja": "JUNGLIA OKINAWA（ジャングリア沖縄）",
+   "type": "sight",
+   "groups": "tje",
+   "hits": {
+    "t": 1,
+    "j": 1,
+    "e": 2
+   },
+   "must": false,
+   "city_score": {
+    "t": 2,
+    "j": 2,
+    "e": 2
+   },
+   "coord_src": "osm-nominatim",
+   "coord_url": "https://www.walkerplus.com/spot/ar1047s539239/map.html",
+   "addr": "沖縄県国頭郡今帰仁村字呉我山553-1",
+   "status": "open",
+   "status_note": "Opened 25 Jul 2025; iko-yo shows Dec 2025/Jan 2026 reviews; hours vary by season; 1-Day ¥6,300+ (domestic price, tax excl.); parking booked ¥2,000. Coords = walkerplus map centre, verify.",
+   "sources": {
+    "tw": [
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "jp": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php"
+    ],
+    "en": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   }
+  }
+ },
+ "panels": {
+  "kokusai": {
+   "food": {
+    "t": [
+     "https://www.funliday.com/posts/2026okinawa-kokusaidori-food-top10/",
+     "https://www.gltjp.com/zh-hant/article/item/21027/"
+    ],
+    "j": [
+     "https://tabelog.com/matome/6667/",
+     "https://www.mapple.net/article/51238/"
+    ],
+    "e": [
+     "https://www.fodors.com/world/asia/japan/okinawa/places/naha/restaurants",
+     "https://japanactivity.com/naha-food-guide"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://uptogo.com.tw/國際/國際通地圖/",
+     "https://www.gltjp.com/zh-hant/article/item/21027/"
+    ],
+    "j": [
+     "https://allabout.co.jp/gm/gc/475410/",
+     "https://www.veltra.com/jp/yokka/article/kokusai-street/"
+    ],
+    "e": [
+     "https://www.hotels.com/go/japan/best-places-shopping-naha",
+     "https://japancheapo.com/place/kokusai-dori/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.gltjp.com/zh-hant/article/item/20210/",
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/"
+    ],
+    "j": [
+     "https://www.mapple.net/article/51121/",
+     "https://www.nap-camp.com/mag/3249"
+    ],
+    "e": [
+     "https://www.fodors.com/world/asia/japan/okinawa/places/naha/things-to-do/sights",
+     "https://ca.hotels.com/go/japan/best-things-to-do-naha"
+    ]
+   }
+  },
+  "naminoue": {
+   "food": {
+    "t": [
+     "https://today.line.me/tw/v2/article/2mVGnB",
+     "https://www.gltjp.com/zh-hant/article/item/20210/"
+    ],
+    "j": [
+     "https://www.mapple.net/original/459770/",
+     "https://hoshinoresorts.com/jp/guide/area/okinawa-area/okinawa/okinawa-island/naha-lunch/"
+    ],
+    "e": [
+     "https://wanderlog.com/list/geoCategory/74004",
+     "https://japanactivity.com/naha-food-guide"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.funliday.com/posts/okinawa-donki-guide/",
+     "https://uptogo.com.tw/美食/沖繩海鮮哪裡吃？/"
+    ],
+    "j": [],
+    "e": [
+     "https://visitokinawajapan.com/travel-inspiration/fresh-seafood-markets/",
+     "https://livejapan.com/en/in-tokyo/in-pref-other/in-pref-okinawa/spot-lj0131481"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.gltjp.com/zh-hant/article/item/20210/",
+     "https://uptogo.com.tw/%e6%97%85%e9%81%8a/%e6%97%a5%e6%9c%ac%e6%97%85%e9%81%8a/%e6%b2%96%e7%b9%a9%e9%82%a3%e9%9c%b8%e7%8e%a9%e4%bb%80%e9%ba%bc%ef%bc%9f/"
+    ],
+    "j": [
+     "https://www.nap-camp.com/mag/3249",
+     "https://www.airtrip.jp/travel-column/11394"
+    ],
+    "e": [
+     "https://ca.hotels.com/go/japan/best-things-to-do-naha",
+     "https://www.trip.com/blog/naha-must-do-activities"
+    ]
+   }
+  },
+  "shuri": {
+   "food": {
+    "t": [
+     "https://www.kkday.com/zh-tw/blog/252092/asia-japan-okinawa-shuri-castle",
+     "https://beauty-upgrade.tw/26481"
+    ],
+    "j": [
+     "https://okinawa-navi.jp/magazine/shurijo-lunch/",
+     "https://retty.me/theme/100385600/"
+    ],
+    "e": [
+     "https://www.oki-islandguide.com/areaguide/shuri",
+     "https://wanderlog.com/list/geoCategory/54370"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.gltjp.com/zh-hant/article/item/21345/",
+     "https://uptogo.com.tw/美食/沖繩金楚糕哪裡買？/"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0705010102_g02000000/spot/",
+     "https://travel.navitime.com/ja/area/jp/guide/NTJmat1221/"
+    ],
+    "e": [
+     "https://www.oki-islandguide.com/areaguide/shuri",
+     "https://yui-rail.co.jp/navi/en/?p=1470"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.kkday.com/zh-tw/blog/252092/asia-japan-okinawa-shuri-castle",
+     "https://okinawa.letsgojp.com/archives/14911/"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0705010102/spot/",
+     "https://aumo.jp/leisure/areas/1608"
+    ],
+    "e": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/shuri/",
+     "https://yui-rail.co.jp/navi/en/?p=1470"
+    ]
+   }
+  },
+  "shintoshin": {
+   "food": {
+    "t": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://today.line.me/tw/v3/article/R7OJDz"
+    ],
+    "j": [
+     "https://retty.me/theme/100382800/",
+     "https://retty.me/theme/200246091/"
+    ],
+    "e": [
+     "https://wanderlog.com/list/geoCategory/54370",
+     "https://japanactivity.com/naha-food-guide"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://www.kkday.com/zh-tw/blog/14151/asia-japan-okinawa-omoromachi-detailed-city-guide"
+    ],
+    "j": [
+     "https://newt.net/jpn/okinawa/mag-06825759740",
+     "https://www.mapple.net/region/a0705010103/spot/"
+    ],
+    "e": [
+     "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa",
+     "https://www.yui-rail.co.jp/navi/en/?p=1460"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://kimiyo.tw/shintoshin/",
+     "https://www.kkday.com/zh-tw/blog/14151/asia-japan-okinawa-omoromachi-detailed-city-guide"
+    ],
+    "j": [
+     "https://newt.net/jpn/okinawa/mag-06825759740",
+     "https://www.mapple.net/region/a0705010103/spot/"
+    ],
+    "e": [
+     "https://nz.hotels.com/go/japan/best-things-to-do-naha",
+     "https://wanderlog.com/list/geoCategory/1835218"
+    ]
+   }
+  },
+  "south": {
+   "food": {
+    "t": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/"
+    ],
+    "j": [
+     "https://www.nap-camp.com/mag/51625",
+     "https://aumo.jp/areas/652?sort_index=recommend"
+    ],
+    "e": [
+     "https://www.gltjp.com/en/summary/area/okinawa-south/",
+     "https://wanderlog.com/list/geoCategory/197987"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://travel.yam.com/article/137593"
+    ],
+    "j": [
+     "https://www.nap-camp.com/mag/?p=92771",
+     "https://www.gltjp.com/ja/article/item/20878/"
+    ],
+    "e": [
+     "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa",
+     "https://www.gltjp.com/en/summary/area/okinawa-south/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://www.funliday.com/posts/southern-okinawa/",
+     "https://uptogo.com.tw/旅遊/玉泉洞附近有什麼景點？/"
+    ],
+    "j": [
+     "https://aumo.jp/areas/652?sort_index=recommend",
+     "https://www.veltra.com/jp/guide/domestic/spot-domestic/771/"
+    ],
+    "e": [
+     "https://visitokinawajapan.com/destinations/okinawa-main-island/southern-okinawa-main-island/itoman-and-nanjo/",
+     "https://www.jeepe.jp/en/articles/okinawa-south-nanjo-itoman-2160"
+    ]
+   }
+  },
+  "chatan": {
+   "food": {
+    "t": [
+     "https://uptogo.com.tw/美食/美國村美食推薦/",
+     "https://www.funliday.com/posts/okinawa-american-village/"
+    ],
+    "j": [
+     "https://retty.me/theme/100469600/",
+     "https://www.mapple.net/region/a0705010300_g03000000_s-situation=family/spot/"
+    ],
+    "e": [
+     "https://www.gltjp.com/en/article/item/21095/",
+     "https://wanderlog.com/list/geoCategory/367069"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.funliday.com/posts/okinawa-american-village/",
+     "https://uptogo.com.tw/旅遊/沖繩北谷玩什麼？/"
+    ],
+    "j": [
+     "https://www.nap-camp.com/mag/?p=92771",
+     "https://www.gltjp.com/ja/article/item/20878/"
+    ],
+    "e": [
+     "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa",
+     "https://www.gltjp.com/en/article/item/21095/"
+    ]
+   },
+   "sight": {
+    "t": [
+     "https://uptogo.com.tw/旅遊/沖繩北谷玩什麼？/",
+     "https://vocus.cc/article/67cc60befd89780001e7978b"
+    ],
+    "j": [
+     "https://www.mapple.net/region/a0705010300_g04000000/spot/",
+     "https://aumo.jp/areas/654"
+    ],
+    "e": [
+     "https://www.gltjp.com/en/article/item/21095/",
+     "https://www.japan-experience.com/all-about-japan/okinawa/attractions-excursions/sights-in-central-okinawa"
+    ]
+   }
+  },
+  "onna": {
+   "sight": {
+    "t": [
+     "https://www.funliday.com/posts/northern-okinawa/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "j": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://aumo.jp/areas/649"
+    ],
+    "e": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   },
+   "food": {
+    "t": [
+     "https://uptogo.com.tw/美食/美麗海餐廳/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e7%be%8e%e9%a3%9f/"
+    ],
+    "j": [
+     "https://retty.me/theme/200246469/",
+     "https://aumo.jp/areas/649"
+    ],
+    "e": [
+     "https://www.fodors.com/world/asia/japan/okinawa/places/northern-okinawa/restaurants",
+     "https://www.hotels.com/go/japan/jp-best-okinawa-restaurants"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.funliday.com/posts/northern-okinawa/",
+     "https://www.gltjp.com/zh-hant/article/item/20916/"
+    ],
+    "j": [
+     "https://www.veltra.com/jp/yokka/article/okinawa-northern-area-trip/",
+     "https://www.mapple.net/region/a0705010700_g02000000_s-situation=couple/spot/"
+    ],
+    "e": [
+     "https://www.gltjp.com/en/summary/area/okinawa-north/",
+     "https://hoshinoresorts.com/en/guide/area/okinawa-area/okinawa/okinawa-island/omiyage-michinoeki/"
+    ]
+   }
+  },
+  "motobu": {
+   "sight": {
+    "t": [
+     "https://www.funliday.com/posts/northern-okinawa/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e6%99%af%e9%bb%9e/"
+    ],
+    "j": [
+     "https://www.hankyu-travel.com/guide/okinawa/hokubu.php",
+     "https://aumo.jp/areas/649"
+    ],
+    "e": [
+     "https://en.activityjapan.com/feature/okinawa-north-sightseeing",
+     "https://www.gltjp.com/en/summary/area/okinawa-north/"
+    ]
+   },
+   "food": {
+    "t": [
+     "https://uptogo.com.tw/美食/美麗海餐廳/",
+     "https://gofunit.com/%e6%b2%96%e7%b9%a9%e7%be%8e%e9%a3%9f/"
+    ],
+    "j": [
+     "https://retty.me/theme/200246469/",
+     "https://aumo.jp/areas/649"
+    ],
+    "e": [
+     "https://www.fodors.com/world/asia/japan/okinawa/places/northern-okinawa/restaurants",
+     "https://www.hotels.com/go/japan/jp-best-okinawa-restaurants"
+    ]
+   },
+   "shop": {
+    "t": [
+     "https://www.funliday.com/posts/northern-okinawa/",
+     "https://www.gltjp.com/zh-hant/article/item/20916/"
+    ],
+    "j": [
+     "https://www.veltra.com/jp/yokka/article/okinawa-northern-area-trip/",
+     "https://www.mapple.net/region/a0705010700_g02000000_s-situation=couple/spot/"
+    ],
+    "e": [
+     "https://www.gltjp.com/en/summary/area/okinawa-north/",
+     "https://hoshinoresorts.com/en/guide/area/okinawa-area/okinawa/okinawa-island/omiyage-michinoeki/"
+    ]
+   }
+  }
+ },
+ "dropped": [
+  {
+   "area": "naminoue",
+   "id": "o-steak88-tsuji",
+   "reason": "No 2025-26 source and no street address; the same chain is kept on Kokusai-dori."
+  },
+  {
+   "area": "naminoue",
+   "id": "o-kume-shiseibyo",
+   "reason": "No panel hits and no 2025-26 source."
+  },
+  {
+   "area": "naminoue",
+   "id": "o-gokokuji",
+   "reason": "No 2025-26 source; thin panel coverage."
+  },
+  {
+   "area": "shintoshin",
+   "id": "o-yoshizaki-omoro",
+   "reason": "Status unsure (no 2025-26 source) and only one Taiwanese/Japanese mention."
+  },
+  {
+   "area": "shuri",
+   "id": "o-arakaki-kami",
+   "reason": "Address conflicts between sources (首里儀保町 vs 首里赤田町); status unsure."
+  },
+  {
+   "area": "shuri",
+   "id": "o-kinjo-akagi",
+   "reason": "Access around the trees reported closed after a typhoon; no 2025-26 source."
+  },
+  {
+   "area": "shuri",
+   "id": "o-enkakuji",
+   "reason": "Status unsure, thin sources (one English mention)."
+  },
+  {
+   "area": "motobu",
+   "id": "o-anettai-chaya",
+   "reason": "Japanese hours data only from 2021; status unsure."
+  }
+ ],
+ "city_panels": {
+  "food": {
+   "t": [
+    "https://www.funliday.com/posts/2026-okinawa-travel-food/",
+    "https://supertaste.tvbs.com.tw/pack/354501",
+    "https://www.funliday.com/posts/2025-okinawa-musteat/"
+   ],
+   "j": [
+    "https://tabelog.com/matome/28148/",
+    "https://tabelog.com/matome/25659/",
+    "https://tabelog.com/matome/8991/"
+   ],
+   "e": [
+    "https://www.mstravelsolo.com/best-food-in-okinawa-japan/",
+    "https://www.hotels.com/go/japan/jp-best-okinawa-restaurants",
+    "https://theculturetrip.com/asia/japan/okinawa/articles/a-guide-to-the-best-restaurants-in-okinawa"
+   ]
+  },
+  "shop": {
+   "t": [
+    "https://www.funliday.com/posts/okinawa-shopping-spots/",
+    "https://www.gltjp.com/zh-hant/article/item/20878/",
+    "https://www.marieclaire.com.tw/lifestyle/travel/86739"
+   ],
+   "j": [
+    "https://www.mapple.net/region/a0705010000_g02000000/spot/",
+    "https://www.nap-camp.com/mag/92771",
+    "https://okinawa-navi.jp/magazine/shopping-mall-guide/"
+   ],
+   "e": [
+    "https://www.hotels.com/go/japan/jp-best-places-shopping-okinawa",
+    "https://japanvacation.org/where-to-shop-in-okinawa-top-districts-for-every-traveler/",
+    "https://skyticket.com/guide/40346"
+   ]
+  },
+  "sight": {
+   "t": [
+    "https://www.funliday.com/posts/2025-okinawa-top20-sightseeing-place/",
+    "https://gofunit.com/%E6%B2%96%E7%B9%A9%E6%99%AF%E9%BB%9E/",
+    "https://www.tripool.app/zh-TW/articles/japan-okinawa-attractions"
+   ],
+   "j": [
+    "https://article.his-j.com/kokunai/okinawa/okinawa-honto/post-6701/",
+    "https://www.kkday.com/ja/blog/37681/asia-japan-okinawa-main-land",
+    "https://www.travel.co.jp/guide/matome/86/"
+   ],
+   "e": [
+    "https://livinginjapanguide.com/destinations/okinawa",
+    "https://theculturetrip.com/asia/japan/articles/the-best-things-to-do-okinawas-main-island",
+    "https://www.gltjp.com/en/article/item/20222/"
+   ]
+  }
+ }
+}
