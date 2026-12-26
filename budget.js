@@ -401,7 +401,11 @@ function report(){
    '<tr class="g"><td>合計</td><td>'+ntd(st)+'</td><td>'+ntd(sper)+'</td></tr></table>';
  }
  const cashJ=it.filter(x=>x.pay=='cash'&&x.cur=='JPY').reduce((s,x)=>s+x.amt,0);
- if(cashJ)h+='<p class="note" style="margin:8px 0 0">日圓現金用掉 '+money('JPY',cashJ)+'</p>';
+ // 有現金預算：整趟現金預算減掉所有現金花費（台幣），用目前匯率換回日圓，約略剩多少
+ let yl='';const jr=twdPer('JPY');
+ if(splitOn()&&D.bc>0&&jr>0){const lt=D.bc-D.items.filter(x=>x.pay=='cash').reduce((s,x)=>s+x.twd,0),y=Math.round(Math.abs(lt)/jr/100)*100;yl=lt>=0?'，約剩 <b style="color:var(--green)">'+money('JPY',y)+'</b>':'，<b style="color:var(--red)">約超過 '+money('JPY',y)+'</b>'}
+ if(cashJ||yl)h+='<p class="note" style="margin:8px 0 0">日圓現金用掉 '+money('JPY',cashJ)+yl+'</p>';
+ if(yl)h+='<p class="note" style="margin:2px 0 0">剩多少是整趟現金預算減掉所有現金花費，用目前匯率換成日圓，實際以換匯為準。</p>';
  if(col||sl.length)h+='<p class="note" style="margin:4px 0 0">'+(col?'上面的每人是總額除以 '+n+' 人。':'')+(sl.length?'單筆均分用每筆自己的人數。':'')+'每人金額四捨五入到元，加起來可能差 1–2 元。</p>';
  $('bdRep').innerHTML=h;
 }
