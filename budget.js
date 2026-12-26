@@ -1,5 +1,7 @@
 // JAPAN FREE Walking：旅費記帳（預算計算機）
-// 資料只存在這支手機的瀏覽器（localStorage 的 jfw-budget），不上傳、不分享到群組。
+// 資料存在這支手機的瀏覽器（localStorage 的 jfw-budget）。
+// 記一筆時「群組」選了某個群組，那筆也會傳到 Supabase（supabase/004_voice_expenses.sql 的 jfw_exp_* 函式），
+// 同群組成員可以在聊天的「群組費用」看到；沒選群組的只存在手機，不上傳。
 // 匯率：open.er-api.com（每天更新），失敗改用 jsDelivr 上的 fawazahmed0 currency-api，再失敗用上次存的匯率。
 // 每筆記錄存下「當時用的匯率」，之後匯率變了舊帳也不會跟著變。
 (function(){
@@ -61,6 +63,44 @@ const rateTxt=(c,rt)=>{if(c=='TWD')return '';const n=rt>=1?rt.toFixed(3):rt.toPr
 const shortDay=s=>{if(!s)return '';const p=s.split('-');return (+p[1])+'/'+(+p[2])};
 const sp=x=>Math.max(1,Math.min(99,Math.floor(+x.n)||1));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+// ---------- 群組共用 ----------
+const SB=CFG.groups&&CFG.supabaseUrl&&CFG.supabaseKey&&!/^sb_secret_/.test(String(CFG.supabaseKey))?{u:String(CFG.supabaseUrl).replace(/\/+$/,''),k:String(CFG.supabaseKey)}:null;
+const myGroups=()=>{try{const g=JSON.parse(localStorage.getItem('jfw-groups')||'null');return g&&g.list?g.list:{}}catch(e){return {}}};
+const gName=id=>{const g=myGroups()[id];return g?g.name:''};
+async function grpc(fn,args){
+ const h={'Content-Type':'application/json',apikey:SB.k};if(/^eyJ/.test(SB.k))h.Authorization='Bearer '+SB.k;
+ const r=await fetch(SB.u+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});
+ const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const er=new Error(d&&d.message||'network');er.code=d&&d.message;throw er}
+ return d;
+}
+const okId=id=>/^[a-z0-9]{6,24}$/.test(id);
+async function gPut(x){const g=myGroups()[x.g];if(!SB||!g)throw new Error('not_member');
+ await grpc('jfw_exp_put',{p_group_id:x.g,p_member_token:g.token,p_client_id:x.id,p_date:x.date,p_cur:x.cur,p_amt:x.amt,p_rate:x.rate,p_pay:x.pay,p_cat:x.cat,p_note:x.note||'',p_n:sp(x)})}
+async function gDel(gid,id){const g=myGroups()[gid];if(!SB||!g)return;await grpc('jfw_exp_del',{p_group_id:gid,p_member_token:g.token,p_client_id:id})}
+// 傳不上去的先記著，下次開網站或下次記帳再傳
+let syncing=false,again=false;
+async function gSync(){
+ if(!SB||!navigator.onLine)return;if(syncing){again=true;return}syncing=true;let changed=false;
+ try{
+  for(const d of (D.gdel||[]).slice()){try{await gDel(d.g,d.id);D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}catch(e){if(e.message=='not_member'){D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}}}
+  for(const x of D.items.filter(x=>x.g&&x.gs!='ok'&&okId(x.id))){
+   try{await gPut(x);x.gs='ok';changed=true}
+   catch(e){if(e.message=='not_member'||e.message=='group_deleted'){x.gs='gone';changed=true}else if(e.message=='bad_expense'){x.gs='bad';changed=true}}
+  }
+ }finally{syncing=false;if(changed){save();paint()}}
+ if(again){again=false;return gSync()}
+}
+async function gAfterSave(rec,old){
+ if(!SB)return;
+ if(old&&old.g&&old.g!==rec.g){(D.gdel=D.gdel||[]).push({g:old.g,id:old.id});save()}
+ if(rec.g){rec.gs='wait';save()}
+ await gSync();
+ for(let i=0;i<50&&(syncing||again);i++)await new Promise(r=>setTimeout(r,200));
+ const now=D.items.find(x=>x.id==rec.id);
+ if(rec.g&&now&&now.gs!='ok')toast(now.gs=='gone'?'你已經不在「'+(gName(rec.g)||'這個群組')+'」，這筆只存在手機':'群組那邊還沒收到，有網路時會自動補傳');
+}
 
 // ---------- 樣式 ----------
 const css=document.createElement('style');
@@ -127,7 +167,7 @@ sec.innerHTML='<h2>旅費記帳</h2><div class="sum" id="bdSum"></div>'+
  '<div class="sn"><div><label for="bdN">總額均分人數</label><input id="bdN" inputmode="numeric" placeholder="1" autocomplete="off"></div><div class="qk"><button type="button" data-bq="all">全部日期</button><button type="button" data-bq="today">只看今天</button></div></div><div id="bdRep"></div></div><div id="bdList"></div>'+
  '<details class="more"><summary>匯率、預算和備份</summary><p class="note" id="bdRate"></p><div class="acts"><button id="bdRefresh">重新抓匯率</button><button id="bdSetB">設定預算</button></div>'+
  '<div class="acts"><button id="bdCsv">匯出 CSV（Excel 可開）</button><button id="bdBak">下載備份檔</button><button id="bdRes">從備份檔還原</button><input type="file" id="bdFile" accept=".json,application/json" hidden></div>'+
- '<p class="note">記帳只存在這支手機的這個瀏覽器裡，不會上傳，也不會分享到群組。換手機、清除瀏覽紀錄或用無痕模式會不見，建議旅途中偶爾下載備份檔。iPhone 從主畫面圖示打開和從 Safari 打開是分開存的，請固定用同一個。</p></details>';
+ '<p class="note">沒選群組的記錄只存在這支手機的這個瀏覽器裡，不會上傳；選了群組的那筆也會傳到群組，群組成員看得到。換手機、清除瀏覽紀錄或用無痕模式會不見，建議旅途中偶爾下載備份檔。iPhone 從主畫面圖示打開和從 Safari 打開是分開存的，請固定用同一個。</p></details>';
 const anchor=$('airport');anchor.parentNode.insertBefore(sec,anchor);
 
 const fab=document.createElement('button');
@@ -146,6 +186,7 @@ dlg.innerHTML='<form method="dialog" id="bdForm" novalidate>'+
  '<div class="f"><label for="bdNote">5. 備註</label><input id="bdNote" maxlength="80" autocomplete="off" placeholder="例如：一蘭拉麵、Suica 加值"></div>'+
  '<div class="f"><label for="bdSplit">6. 均分人數（這筆幾個人分）</label><input id="bdSplit" inputmode="numeric" autocomplete="off" placeholder="1"><div id="bdSplitTxt" class="note" style="margin-top:4px"></div></div>'+
  '<div class="f"><label for="bdDate">日期</label><input id="bdDate" type="date"></div>'+
+ '<div class="f"><label for="bdGrp">7. 群組（可不選）</label><select id="bdGrp"></select><div id="bdGrpTxt" class="note" style="margin-top:4px"></div></div>'+
  '<p class="msg" id="bdErr" role="alert" style="color:var(--red)"></p>'+
  '<div class="acts"><button type="button" class="danger" id="bdDel" hidden>刪除</button><button type="submit" class="pri" id="bdSave">儲存</button></div>'+
  '</form>';
@@ -197,12 +238,20 @@ dlg.addEventListener('click',e=>{
 });
 $('bdX').onclick=()=>close();
 function close(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
+function grpSel(cur){
+ const gs=myGroups(),ids=Object.keys(gs),sel=$('bdGrp'),txt=$('bdGrpTxt');
+ const opts=['<option value="">'+(ids.length?'不選（只存這支手機）':'')+'</option>'].concat(ids.map(i=>'<option value="'+esc(i)+'">'+esc(gs[i].name)+'</option>'));
+ if(cur&&!gs[cur])opts.push('<option value="'+esc(cur)+'">（已離開的群組）</option>');
+ sel.innerHTML=opts.join('');sel.value=cur&&(gs[cur]||cur)?cur:'';sel.disabled=!ids.length&&!cur;
+ const upd=()=>{txt.textContent=!ids.length?'還沒有加入群組。加入或建立群組後，這裡就可以選。':sel.value&&gs[sel.value]?'這筆會分享給「'+gs[sel.value].name+'」的成員，在群組聊天的「群組費用」看得到。':''};
+ sel.onchange=upd;upd();
+}
 
-function open(id){
+function open(id,opt){
  const it=id?D.items.find(x=>x.id==id):null;
  if(id&&!it)return;
- F=it?{id:it.id,cur:it.cur,rate:it.rate,pay:it.pay,cat:it.cat,orig:{cur:it.cur,rate:it.rate},manual:false}
-     :{id:null,cur:D.last.cur||'JPY',rate:0,pay:D.last.pay||'cash',cat:null,orig:null,manual:false};
+ F=it?{id:it.id,cur:it.cur,rate:it.rate,pay:it.pay,cat:it.cat,orig:{cur:it.cur,rate:it.rate},manual:false,g:it.g||''}
+     :{id:null,cur:D.last.cur||'JPY',rate:0,pay:D.last.pay||'cash',cat:null,orig:null,manual:false,g:(opt&&opt.g)||(D.last.g&&myGroups()[D.last.g]?D.last.g:'')};
  if(!CUR[F.cur])F.cur='JPY';
  if(!it)F.rate=twdPer(F.cur);
  $('bdTitle').textContent=it?'修改這筆':'記一筆花費';
@@ -212,7 +261,7 @@ function open(id){
  $('bdDate').value=it?it.date:today();
  $('bdRateIn').value='';$('bdRateRow').hidden=true;
  $('bdDel').hidden=!it;$('bdErr').textContent='';
- curBtns();segs();conv();
+ curBtns();segs();conv();grpSel(F.g);
  if(!F.rate&&F.cur!='TWD')loadRates(true).then(()=>{if(F&&!F.manual&&!(F.rate>0)){F.rate=twdPer(F.cur);conv()}});
  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
  if(!it)setTimeout(()=>$('bdAmt').focus(),60);
@@ -228,22 +277,26 @@ $('bdForm').addEventListener('submit',e=>{
  if(!(nn>=1&&nn<=99)){err.textContent='均分人數請填 1 到 99。';$('bdSplit').focus();return}
  const date=/^\d{4}-\d{2}-\d{2}$/.test($('bdDate').value)?$('bdDate').value:today();
  const rate=F.cur=='TWD'?1:F.rate;
+ const gsel=$('bdGrp').value||'';
  const rec={id:F.id||uid(),date,cur:F.cur,amt:a,rate,twd:Math.round(a*rate),pay:F.pay,cat:F.cat,note:$('bdNote').value.trim().slice(0,80),n:nn,city:(window.JFW&&window.JFW.city)||'',at:Date.now()};
- const old=D.items.slice();
+ if(gsel)rec.g=gsel;
+ const old=D.items.slice(),prev=F.id?D.items.find(x=>x.id==F.id):null;
  if(F.id){const i=D.items.findIndex(x=>x.id==F.id);if(i>=0){rec.created=D.items[i].created||D.items[i].at;D.items[i]=rec}}
  else{rec.created=rec.at;D.items.push(rec)}
- D.last={cur:F.cur,pay:F.pay};
+ D.last={cur:F.cur,pay:F.pay,g:gsel};
  if(!save()){D.items=old;return}
- const was=F.id;close();paint();toast(was?'已修改':'已記下 '+ntd(rec.twd));
+ const was=F.id;close();paint();toast((was?'已修改':'已記下 '+ntd(rec.twd))+(rec.g&&gName(rec.g)?'，也分享到「'+gName(rec.g)+'」':''));
+ gAfterSave(rec,prev);
 });
 $('bdDel').onclick=()=>{
  const it=D.items.find(x=>x.id==F.id);if(!it)return;
  if(!confirm('刪除這筆？\n'+dayLbl(it.date)+' '+CAT[it.cat][0]+' '+money(it.cur,it.amt)))return;
  const old=D.items.slice();
  D.items=D.items.filter(x=>x.id!=it.id);
+ if(it.g)(D.gdel=D.gdel||[]).push({g:it.g,id:it.id});
  if(!save()){D.items=old;return}
- close();paint();
- toast('已刪除 '+CAT[it.cat][0]+' '+money(it.cur,it.amt),()=>{D.items=old;save();paint()});
+ close();paint();gSync();
+ toast('已刪除 '+CAT[it.cat][0]+' '+money(it.cur,it.amt)+(it.g?'（群組那邊也會刪掉）':''),()=>{D.items=old;if(it.g){D.gdel=(D.gdel||[]).filter(x=>!(x.g==it.g&&x.id==it.id));it.gs='wait'}save();paint();gSync()});
 };
 
 // ---------- 提示 ----------
@@ -305,7 +358,7 @@ function paint(){
  $('bdList').innerHTML=ks.length?ks.map(k=>{
   const l=days[k].sort((a,b)=>(b.created||b.at)-(a.created||a.at)),st=l.reduce((s,x)=>s+x.twd,0);
   return '<div class="day"><span>'+dayLbl(k)+'</span><span>'+ntd(st)+'</span></div>'+l.map(x=>{const c=CAT[x.cat]||['其他','#888'];
-   return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+(sp(x)>1?' · '+sp(x)+' 人分，每人 '+ntd(x.twd/sp(x)):'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
+   return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+(sp(x)>1?' · '+sp(x)+' 人分，每人 '+ntd(x.twd/sp(x)):'')+(x.g?' · 群組：'+esc(gName(x.g)||'已離開')+(x.gs=='ok'?'':x.gs=='gone'?'（沒分享）':'（等待上傳）'):'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
  }).join(''):'<p class="empty" style="margin-top:12px">還沒有記錄。按「＋ 記一筆花費」或畫面下方的「＋ 記帳」，選貨幣、打金額，會自動換算台幣。</p>';
  const r=$('bdRate');
  if(r)r.textContent=rateBusy?'正在抓匯率…':R?'匯率來源 '+R.src+'，資料日期 '+R.day+'（'+Object.keys(R.r).filter(c=>c!='TWD').slice(0,3).map(c=>rateTxt(c,1/R.r[c])).join('；')+'）。刷卡實際金額以銀行帳單為準，通常還有約 1.5% 海外手續費。'+(rateErr?' 剛剛更新失敗，用的是上次存的匯率。':''):(rateErr?'抓不到匯率（可能沒網路）。外幣要自己在記帳時填匯率。':'還沒抓到匯率。');
@@ -353,5 +406,6 @@ $('bdFile').onchange=async e=>{
 
 paint();
 loadRates(false);
-window.JFW_BUDGET={get data(){return D},get rates(){return R},open};
+setTimeout(gSync,1500);window.addEventListener('online',gSync);
+window.JFW_BUDGET={get data(){return D},get rates(){return R},open,cats:CAT,pays:PAY};
 })();

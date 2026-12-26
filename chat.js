@@ -54,6 +54,23 @@ css.textContent=`
 .ch-foot{flex:none;display:flex;gap:8px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
 .ch-foot textarea{flex:1;resize:none;min-height:44px;max-height:120px;font:inherit;font-size:16px;padding:10px 12px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .ch-foot button{min-height:44px;border-radius:22px;padding:0 16px}
+.ch-foot .ch-mic{padding:0;width:46px;flex:none;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ch-foot .ch-mic.on{background:var(--red);border-color:var(--red);color:#fff}
+#chRec{flex:1;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:22px;background:var(--panel);border:1px solid var(--red);color:var(--red);font-weight:700;font-size:15px;user-select:none;-webkit-user-select:none}
+#chRec.away{border-color:var(--mute);color:var(--mute)}
+.ch-m .bub .vplay{min-height:36px;border-radius:999px;padding:0 14px;font-size:15px;font-weight:700;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+.ch-m.ch-mine .bub .vplay{background:#fff;color:var(--purple);border-color:#fff}
+.ch-head .ch-exp{font-size:14px;padding:0 10px}
+.ch-ex .big{font-size:30px;font-weight:800;line-height:1.1}
+.ch-ex table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.ch-ex th,.ch-ex td{padding:6px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.ch-ex th:first-child,.ch-ex td:first-child{text-align:left}
+.ch-ex th{font-size:13px;color:var(--mute);font-weight:600}
+.ch-ex .day{display:flex;justify-content:space-between;margin:14px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--ink);font-weight:800}
+.ch-ex .it{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
+.ch-ex .dk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.ch-ex .card{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
 .ch-msg{font-size:14px;color:var(--red);margin:6px 2px}
 .ch-note{font-size:14px;color:var(--mute);margin:6px 2px;line-height:1.5}
 #chatToast{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:1400;width:min(92vw,420px);text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 6px 24px #0005;display:flex;gap:10px;align-items:flex-start}
@@ -100,6 +117,7 @@ function paintList(){
  let h='<div class="ch-head"><b>'+esc(G.name)+' 聊天</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div><div class="ch-body">';
  if(DELETED)h+='<p class="ch-msg">這個群組已經刪除，不能再傳訊息。</p>';
  h+='<button type="button" class="ch-row" data-c="open" data-p=""><span class="t"><b>群組聊天（'+MEMBERS.length+' 人）</b><small>'+(preview('g')||'大家都看得到')+'</small></span>'+badge(unreadOf(null))+'</button>';
+ h+='<button type="button" class="ch-row" data-c="exp"><span class="t"><b>群組費用</b><small>大家記帳時選了這個群組的花費、總計和均分</small></span></button>';
  const others=MEMBERS.filter(m=>m.id!=ME);
  h+='<p class="ch-sub">一對一私訊（只有你和對方看得到）</p>';
  if(!others.length)h+='<p class="ch-note">群組裡還沒有其他人。邀請朋友加入後就可以私訊。</p>';
@@ -112,9 +130,9 @@ function paintThread(keepScroll){
  const p=view.peer,k=tkey(p),t=thr(k),body=panel.querySelector('.ch-msgs');
  if(!body){
   const title=p?esc(nick(p)||'已離開的成員')+'（私訊）':esc(G.name)+'（群組）';
-  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回聊天清單">‹ 返回</button><b>'+title+'</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
+  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回聊天清單">‹ 返回</button><b>'+title+'</b>'+(p?'':'<button type="button" class="ch-exp" data-c="exp">群組費用</button>')+'<button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
   '<div class="ch-body" id="chBody"><div id="chMore"></div><div class="ch-msgs"></div></div><p class="ch-msg" id="chErr" role="status"></p>'+
-  '<div class="ch-foot"><textarea id="chIn" rows="1" maxlength="1000" placeholder="'+(DELETED?'群組已刪除':'輸入訊息')+'" aria-label="輸入訊息"'+(DELETED||(p&&!nick(p))?' disabled':'')+'></textarea><button type="button" class="pri" data-c="send"'+(DELETED?' disabled':'')+'>傳送</button></div>';
+  '<div class="ch-foot">'+(CAN_REC&&!DELETED&&!(p&&!nick(p))?'<button type="button" class="ch-mic" id="chMic" aria-label="按住錄語音，放開送出">🎤</button>':'')+'<textarea id="chIn" rows="1" maxlength="1000" placeholder="'+(DELETED?'群組已刪除':'輸入訊息')+'" aria-label="輸入訊息"'+(DELETED||(p&&!nick(p))?' disabled':'')+'></textarea><button type="button" class="pri" data-c="send"'+(DELETED?' disabled':'')+'>傳送</button></div>';
   setTimeout(()=>{const i=$('chIn');if(i&&!MOBILE)i.focus()},50);
  }
  const sc=$('chBody'),atBottom=sc.scrollHeight-sc.scrollTop-sc.clientHeight<80,oldH=sc.scrollHeight;
@@ -124,12 +142,13 @@ function paintThread(keepScroll){
  else if(!t.msgs.length)list.innerHTML='<p class="ch-note">'+(p?'還沒有私訊。只有你和 '+esc(nick(p))+' 看得到。':'還沒有訊息。群組裡每個人都看得到。')+'</p>';
  else list.innerHTML=t.msgs.map(m=>{const me=m.from==ME;
   return '<div class="ch-m'+(me?' ch-mine':'')+(m.deleted?' gone':'')+(m.pending?' pending':'')+'">'+(!me&&!p?'<div class="who">'+esc(m.nickname)+'</div>':'')+
-  '<div class="bub"'+(me&&!m.deleted&&!m.pending?' data-c="del" data-id="'+esc(m.id)+'" role="button" tabindex="0" aria-label="收回這則訊息"':'')+'>'+(m.deleted?'訊息已收回':esc(m.body))+'</div>'+
+  '<div class="bub"'+(me&&!m.deleted&&!m.pending?' data-c="del" data-id="'+esc(m.id)+'" role="button" tabindex="0" aria-label="收回這則訊息"':'')+'>'+(m.deleted?'訊息已收回':m.kind=='voice'?voiceBtn(m):esc(m.body))+'</div>'+
   '<div class="tm">'+(m.pending?'傳送中…':fmt(m.created_at))+'</div></div>'}).join('');
+ prefetchVoices(t.msgs);
  if(keepScroll==='top')sc.scrollTop=sc.scrollHeight-oldH;
  else if(keepScroll!=='stay'||atBottom)sc.scrollTop=sc.scrollHeight;
 }
-function paint(keep){if(panel.hidden)return;if(view)paintThread(keep);else paintList()}
+function paint(keep){if(panel.hidden||(view&&view.exp))return;if(view)paintThread(keep);else paintList()}
 
 const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function fitViewport(){if(panel.hidden||!window.visualViewport||window.innerWidth>=700)return;const v=visualViewport;panel.style.height=v.height+'px';panel.style.top=v.offsetTop+'px'}
@@ -151,9 +170,10 @@ async function openThread(peer){
   if(view&&view.peer==(peer||null))paintThread()}
  markRead();schedule();
 }
-function err(t){const e=$('chErr');if(e)e.textContent=t||''}
+function err(t,soft){const e=$('chErr');if(e){e.textContent=t||'';e.style.color=soft?'var(--mute)':''}}
+const hint=t=>err(t,1);
 function markRead(){clearTimeout(readT);readT=setTimeout(async()=>{
- if(!view||document.visibilityState!='visible'||!G)return;
+ if(!view||view.exp||document.visibilityState!='visible'||!G)return;
  const p=view.peer,th=p||G.id;if(!UNREAD[th])return;
  try{UNREAD=await rpc('jfw_chat_read',{p_group_id:G.id,p_member_token:G.token,p_peer:p})||{};paintFab()}catch(e){}
 },400)}
@@ -182,7 +202,7 @@ async function poll(){
    if(t.loaded||!t.ids.has(m.id))add(k,m);
    if(!seen.has(m.id)){seen.add(m.id);
     if(m.from!=ME&&!m.deleted&&new Date(m.created_at).getTime()>started-60000){
-     const open=view&&tkey(view.peer)==k&&!panel.hidden;
+     const open=view&&!view.exp&&tkey(view.peer)==k&&!panel.hidden;
      if(!open)fresh=m}}});
   if(first&&!view)paintFab();
   if(fresh&&document.visibilityState=='visible')showToast(fresh);
@@ -197,7 +217,7 @@ window.addEventListener('jfw-group',()=>{const g=curG();if((g&&g.id)!==(G&&G.id)
 
 // ---------- 動作 ----------
 async function sendMsg(){
- const i=$('chIn');if(!i||!view)return;const text=i.value.trim();if(!text)return;
+ const i=$('chIn');if(!i||!view||view.exp)return;const text=i.value.trim();if(!text)return;
  if(text.length>1000){err(ERR.bad_body);return}
  const p=view.peer,k=tkey(p),tmp={id:'tmp'+Date.now(),from:ME,nickname:G.nick||'',to:p,body:text,created_at:new Date().toISOString(),pending:1};
  add(k,tmp);i.value='';autoGrow(i);err('');paintThread();
@@ -212,7 +232,10 @@ panel.addEventListener('keydown',e=>{if(e.target.id=='chIn'&&e.key=='Enter'&&!e.
 panel.addEventListener('click',async e=>{
  const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;
  if(c=='close')closePanel();
- else if(c=='back'){view=null;paintList();schedule()}
+ else if(c=='back'){if(view&&view.exp&&view.from){openThread(null);return}view=null;paintList();schedule()}
+ else if(c=='exp')openExp();
+ else if(c=='expadd'){const gid=G.id;closePanel();if(window.JFW_BUDGET&&window.JFW_BUDGET.open)window.JFW_BUDGET.open(null,{g:gid});else{const s=document.getElementById('budget');s&&s.scrollIntoView({behavior:'smooth'})}}
+ else if(c=='play')playVoice(b);
  else if(c=='open')openThread(b.dataset.p||null);
  else if(c=='send')sendMsg();
  else if(c=='more'){const k=tkey(view.peer),t=thr(k),old=t.msgs.find(m=>!m.pending);if(!old)return;b.disabled=true;
@@ -224,6 +247,141 @@ panel.addEventListener('click',async e=>{
  else if(c=='pushoff')pushOff(b);
 });
 fab.addEventListener('click',()=>openPanel());
+
+// ---------- 語音訊息 ----------
+const CAN_REC=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const REC_TYPES=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/aac','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+const SILENT='data:audio/wav;base64,UklGRsQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+const durTxt=ms=>{const s=Math.max(1,Math.round((ms||0)/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const VC={};let player=null,playing=null,R0=null;
+function voiceBtn(m){
+ if(m.pending)return '🎤 語音 '+durTxt(m.dur);
+ const on=playing==m.id,ld=VC[m.id]&&VC[m.id].p&&on;
+ return '<button type="button" class="vplay" data-c="play" data-id="'+esc(m.id)+'" aria-label="'+(on?'暫停語音':'播放語音 '+durTxt(m.dur))+'">'+(ld?'… 讀取中':on?'❚❚ 暫停':'▶ 語音 '+durTxt(m.dur))+'</button>';
+}
+function getVoice(id){
+ const c=VC[id];if(c&&c.url)return Promise.resolve(c.url);if(c&&c.p)return c.p;
+ const g=G,p=rpc('jfw_chat_voice',{p_group_id:g.id,p_member_token:g.token,p_message_id:id}).then(d=>{
+  const bin=atob(String(d.data).replace(/\s+/g,'')),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([u8],{type:d.mime||'audio/mp4'}));VC[id]={url};return url}).catch(e=>{delete VC[id];throw e});
+ VC[id]={p};return p;
+}
+function prefetchVoices(msgs){msgs.filter(m=>m.kind=='voice'&&!m.deleted&&!m.pending&&!VC[m.id]).slice(-6).forEach(m=>getVoice(m.id).catch(()=>{}))}
+function repaintVoice(){if(view&&!view.exp&&!panel.hidden)paintThread('stay')}
+function playVoice(b){
+ const id=b.dataset.id;
+ if(!player){player=new Audio();player.preload='auto';
+  player.addEventListener('ended',()=>{playing=null;repaintVoice()});
+  player.addEventListener('error',()=>{if(playing&&player.src!==SILENT){playing=null;repaintVoice();err('這支手機播不了這則語音（格式不支援或檔案壞了）。')}});}
+ if(playing==id){player.pause();playing=null;repaintVoice();return}
+ err('');playing=id;
+ const c=VC[id];
+ if(c&&c.url){player.src=c.url;player.play().catch(()=>{playing=null;repaintVoice();err('播放被手機擋下來了，再按一次▶試試。')});repaintVoice();return}
+ // iPhone 要在按下去的當下先播一次，之後讀到檔案才能自動播放
+ try{player.src=SILENT;player.play().catch(()=>{})}catch(x){}
+ getVoice(id).then(url=>{repaintVoice();if(playing!==id)return;player.src=url;return player.play()}).catch(e=>{if(playing==id){playing=null;err(e&&e.message=='no_message'?'這則語音已經收回了。':'語音讀不到，可能是網路不穩，再按一次試試。')}repaintVoice()});
+ repaintVoice();
+}
+function showRec(st){
+ const f=panel.querySelector('.ch-foot'),i=$('chIn'),mic=$('chMic');if(!f||!i)return;
+ let r=$('chRec');if(!r){r=document.createElement('div');r.id='chRec';r.setAttribute('role','status');f.insertBefore(r,i)}
+ i.hidden=true;mic&&mic.classList.add('on');
+ r.className=st.away?'away':'';
+ r.textContent=st.t0?(st.away?'放開就取消':'● '+durTxt(Date.now()-st.t0)+'　放開送出，手指滑開取消'):'準備麥克風…';
+}
+function hideRec(){const r=$('chRec');r&&r.remove();const i=$('chIn');i&&(i.hidden=false);const m=$('chMic');m&&m.classList.remove('on')}
+async function recStart(ev){
+ if(R0||!view||view.exp)return;
+ const st={down:true,away:false,cancel:false,t0:0,chunks:[],mr:null,stream:null,timer:null,peer:view.peer,x:ev.clientX,y:ev.clientY};
+ R0=st;err('');showRec(st);
+ const t=Date.now();let stream;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+ catch(e){R0=null;hideRec();err(e&&(e.name=='NotAllowedError'||e.name=='SecurityError')?'麥克風被拒絕了。'+(IOS?'到 iPhone「設定」→ Safari →「麥克風」改成允許，':'點網址列左邊的圖示把麥克風改成允許，')+'再按住🎤試一次。':'這支手機沒辦法錄音。');return}
+ if(!st.down||Date.now()-t>900){stream.getTracks().forEach(x=>x.stop());R0=null;hideRec();hint(st.down?'麥克風可以用了，請再按住🎤說話。':'麥克風可以用了，請按住🎤說話，講完再放開。');return}
+ const type=window.MediaRecorder.isTypeSupported?REC_TYPES.find(x=>MediaRecorder.isTypeSupported(x)):null;
+ let mr;
+ try{mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000})}
+ catch(e){try{mr=new MediaRecorder(stream)}catch(e2){stream.getTracks().forEach(x=>x.stop());R0=null;hideRec();err('這支手機沒辦法錄音。');return}}
+ st.mr=mr;st.stream=stream;st.type=type;
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)st.chunks.push(e.data)};
+ mr.onstop=()=>recDone(st);
+ try{mr.start(250)}catch(e){stream.getTracks().forEach(x=>x.stop());R0=null;hideRec();err('這支手機沒辦法錄音。');return}
+ st.t0=Date.now();showRec(st);
+ st.timer=setInterval(()=>{showRec(st);if(Date.now()-st.t0>=60000){hint('最長 60 秒，已自動送出。');recStop(false)}},250);
+}
+function recStop(cancel){
+ const st=R0;if(!st)return;st.down=false;if(cancel)st.cancel=true;
+ if(!st.mr)return;
+ clearInterval(st.timer);st.dur=Date.now()-st.t0;
+ try{if(st.mr.state!='inactive')st.mr.stop();else recDone(st)}catch(e){recDone(st)}
+}
+function recDone(st){
+ if(st.done)return;st.done=true;clearInterval(st.timer);
+ st.stream&&st.stream.getTracks().forEach(x=>x.stop());
+ if(R0===st)R0=null;hideRec();
+ const dur=Math.min(st.dur||Date.now()-st.t0,60000);
+ if(st.cancel){hint('已取消，沒有送出。');return}
+ if(dur<700||!st.chunks.length){hint('按住🎤久一點再放開，才錄得到。');return}
+ let mime=String((st.mr&&st.mr.mimeType)||st.type||st.chunks[0].type||'audio/mp4').toLowerCase().replace(/\s+/g,'');
+ if(!/^audio\/(mp4|webm|ogg|mpeg|aac|x-m4a)(;[a-z0-9=.,"-]*)?$/.test(mime)||mime.length>60)mime=/webm/.test(mime)?'audio/webm':'audio/mp4';
+ const blob=new Blob(st.chunks,{type:mime});
+ if(blob.size>1500000){err('語音太大了，請講短一點再試。');return}
+ sendVoice(st.peer,blob,mime,dur);
+}
+async function sendVoice(peer,blob,mime,dur){
+ const g=G,k=tkey(peer),tmp={id:'tmp'+Date.now(),from:ME,nickname:g.nick||'',to:peer,body:'',kind:'voice',dur,created_at:new Date().toISOString(),pending:1};
+ add(k,tmp);if(view&&!view.exp&&tkey(view.peer)==k)paintThread();
+ const drop=()=>{const t=thr(k);t.msgs=t.msgs.filter(x=>x.id!=tmp.id);t.ids.delete(tmp.id)};
+ try{
+  const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(blob)});
+  const m=await rpc('jfw_chat_send_voice',{p_group_id:g.id,p_member_token:g.token,p_to:peer,p_mime:mime,p_data:b64,p_dur_ms:Math.round(dur)});
+  drop();seen.add(m.id);VC[m.id]={url:URL.createObjectURL(blob)};add(k,m);
+ }catch(e){drop();err(e&&e.message=='bad_voice'?'這段語音的格式傳不上去，請再錄一次。':errMsg(e))}
+ if(view&&!view.exp&&tkey(view.peer)==k)paintThread();schedule(1500);
+}
+panel.addEventListener('pointerdown',e=>{const b=e.target.closest('#chMic');if(!b||e.button>0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}recStart(e)});
+panel.addEventListener('pointermove',e=>{if(!R0)return;const away=Math.hypot(e.clientX-R0.x,e.clientY-R0.y)>80;if(away!==R0.away){R0.away=away;showRec(R0)}});
+panel.addEventListener('pointerup',()=>{if(R0)recStop(R0.away)});
+panel.addEventListener('pointercancel',()=>{if(R0)recStop(true)});
+panel.addEventListener('contextmenu',e=>{if(e.target.closest('#chMic'))e.preventDefault()});
+// 鍵盤：按一下開始、再按一下送出
+panel.addEventListener('click',e=>{const b=e.target.closest('#chMic');if(!b||e.detail!==0)return;if(R0){R0.down=false;recStop(false)}else recStart({clientX:0,clientY:0}).then(()=>{if(R0)R0.down=true})});
+
+// ---------- 群組費用 ----------
+const ECAT={food:['餐食','#f08300'],trans:['交通','#0a5cff'],shop:['購物','#e6261f'],fun:['娛樂','#7a3cff'],ticket:['門票','#00a05a'],topup:['儲值','#5b6470']};
+const EPAY={card:'信用卡',cash:'現金'};
+const ECUR={JPY:'¥',TWD:'NT$',USD:'US$',KRW:'₩',HKD:'HK$',CNY:'CN¥',EUR:'€',THB:'฿',SGD:'S$'};
+const ntd=n=>'NT$ '+Math.round(n).toLocaleString('en-US');
+const emoney=(c,a)=>(ECUR[c]||c+' ')+(+a).toLocaleString('en-US',{maximumFractionDigits:2});
+const WK='日一二三四五六';
+const edays=s=>{const [y,m,d]=s.split('-').map(Number),dt=new Date(y,m-1,d);return m+'/'+d+'（'+WK[dt.getDay()]+'）'};
+async function openExp(){
+ const from=view&&!view.exp&&view.peer===null?'thread':null;
+ view={exp:true,from};
+ panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="返回">‹ 返回</button><b>'+esc(G.name)+' 費用</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div><div class="ch-body ch-ex" id="chEx"><p class="ch-note">讀取中…</p></div><p class="ch-msg" id="chErr" role="status"></p>';
+ try{const d=await rpc('jfw_exp_list',{p_group_id:G.id,p_member_token:G.token});if(view&&view.exp)paintExp(d)}
+ catch(e){const b=$('chEx');if(b)b.innerHTML='<p class="ch-msg">'+esc(errMsg(e))+'</p>'}
+}
+function paintExp(d){
+ const b=$('chEx');if(!b)return;
+ const items=d.items||[],mem=d.members||[],n=Math.max(1,mem.length);
+ const addBtn='<div class="acts" style="margin-top:12px"><button type="button" class="pri" data-c="expadd">＋ 記一筆到這個群組</button></div>';
+ if(!items.length){b.innerHTML='<p class="ch-note">還沒有人把花費記到這個群組。在「旅費記帳」記一筆時，「群組」選「'+esc(G.name)+'」，就會出現在這裡，群組每個人都看得到。</p>'+addBtn;return}
+ const tot=items.reduce((s,x)=>s+(+x.twd),0),avg=tot/n;
+ const paid={};items.forEach(x=>{const k=x.member||('left:'+x.nickname);paid[k]=paid[k]||{name:x.nickname,left:!x.member,v:0};paid[k].v+=(+x.twd)});
+ mem.forEach(m=>{if(!paid[m.id])paid[m.id]={name:m.nickname,left:false,v:0};paid[m.id].name=m.nickname;paid[m.id].me=m.id==d.me});
+ const bc={};items.forEach(x=>bc[x.cat]=(bc[x.cat]||0)+(+x.twd));
+ let h='<div class="card"><div class="ch-note" style="margin:0">'+items.length+' 筆，群組 '+n+' 人</div><div class="big">'+ntd(tot)+'</div><div style="font-size:18px;font-weight:800;margin-top:4px">每人均分 '+ntd(avg)+'</div></div>';
+ h+='<div class="card"><b>誰付了多少</b><table><tr><th>成員</th><th>付了</th><th>跟均分比</th></tr>'+Object.values(paid).map(p=>{
+  const diff=p.left?0:p.v-avg,dt=p.left?'<span style="color:var(--mute)">已離開</span>':Math.abs(diff)<1?'剛好':diff>0?'<span style="color:var(--green)">多付 '+ntd(diff)+'</span>':'<span style="color:var(--red)">少付 '+ntd(-diff)+'</span>';
+  return '<tr><td>'+esc(p.name)+(p.me?'（你）':'')+'</td><td>'+ntd(p.v)+'</td><td>'+dt+'</td></tr>'}).join('')+'</table></div>';
+ h+='<div class="card"><b>依項目</b><table><tr><th>項目</th><th>合計</th><th>每人</th></tr>'+Object.keys(bc).sort((a,b2)=>bc[b2]-bc[a]).map(k=>{const c=ECAT[k]||[k,'#888'];return '<tr><td><i class="dk" style="background:'+c[1]+'"></i>'+c[0]+'</td><td>'+ntd(bc[k])+'</td><td>'+ntd(bc[k]/n)+'</td></tr>'}).join('')+'</table></div>';
+ const days={};items.forEach(x=>(days[x.date]=days[x.date]||[]).push(x));
+ h+=Object.keys(days).sort().reverse().map(k=>{const l=days[k];return '<div class="day"><span>'+edays(k)+'</span><span>'+ntd(l.reduce((s,x)=>s+(+x.twd),0))+'</span></div>'+l.map(x=>{const c=ECAT[x.cat]||[x.cat,'#888'];
+  return '<div class="it"><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+esc(x.nickname)+(x.member==d.me?'（你）':'')+' · '+c[0]+' · '+(EPAY[x.pay]||'')+'</small></span><span class="a"><b>'+emoney(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></div>'}).join('')}).join('');
+ h+='<p class="ch-note">均分是總額除以群組現在的 '+n+' 人，外幣用記帳當時的匯率換成台幣，四捨五入到元。只有記的人能改或刪那一筆：到自己的「旅費記帳」修改，這裡會跟著更新。</p>'+addBtn;
+ b.innerHTML=h;
+}
 
 // ---------- 推播通知 ----------
 const IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
