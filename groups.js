@@ -119,12 +119,13 @@ function body(){
  h+='<h3 style="font-size:17px;margin:6px 0">'+esc(cityName(ck))+'想去的點（'+mine.length+'）</h3>';
  if(!mine.length)h+='<p class="empty">還沒有人加'+esc(cityName(ck))+'的點。在上面清單按「群組」，或在下面加自訂地點。</p>';
  else h+='<ul>'+mine.map(s=>{
-  const p=s.place_id&&J.P[s.place_id]&&J.P[s.place_id].city==ck?J.P[s.place_id]:null,on=p&&J.S.items.includes(p.id);
+  const p=s.place_id&&J.P[s.place_id]&&J.P[s.place_id].city==ck?J.P[s.place_id]:null,uid='u-'+s.id,on=p?J.S.items.includes(p.id):J.S.items.includes(uid);
   const gm=p?J.gmPlace(p):'https://www.google.com/maps/search/?api=1&query='+s.lat+','+s.lng;
   return '<li class="place"><span class="dot" style="background:var(--purple)"></span><div class="t"><b>'+esc(s.name)+'</b>'+
   (s.note?'<small>'+esc(s.note)+'</small>':'')+
   '<small>'+esc(s.nickname)+' 加的 · '+when(s.created_at)+' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a></small></div>'+
-  (p?'<button data-gtrip="'+esc(p.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':'')+
+  (p?'<button data-gtrip="'+esc(p.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':
+   (s.lat!=null&&J.addMine?'<button data-gmine="'+esc(s.id)+'" class="'+(on?'on':'')+'" aria-label="'+(on?'從我的行程移除 ':'加入我的行程 ')+esc(s.name)+'">'+(on?'✓':'＋')+'</button>':''))+
   '<button data-grm="'+esc(s.id)+'" aria-label="從群組移除 '+esc(s.name)+'">×</button></li>'}).join('')+'</ul>';
  const ok=Object.keys(others);
  if(ok.length)h+='<p class="note">其他都市：'+ok.map(k=>esc(cityName(k))+' '+others[k]+' 個').join('、')+'。上面切換都市就看得到。</p>';
@@ -246,6 +247,9 @@ document.addEventListener('click',e=>{
  if(!sec.contains(b))return;
  const g=cur();
  if(b.dataset.gtrip){J.toggle(b.dataset.gtrip);return}
+ if(b.dataset.gmine){const s=DATA&&DATA.spots.find(x=>x.id==b.dataset.gmine);if(!s)return;
+  const id=J.S.items.includes('u-'+s.id)?'u-'+s.id:J.addMine({id:s.id,name:s.name,note:s.note,lat:s.lat,lng:s.lng,city:s.city});
+  if(id)J.toggle(id);return}
  if(b.dataset.grm){const s=DATA&&DATA.spots.find(x=>x.id==b.dataset.grm);if(!s)return;
   const own=s.member_id==DATA.me,ac=adminCode();
   if(!own&&!ac){msg('「'+s.name+'」是 '+s.nickname+' 加的，要管理碼才能移除。請在下面「管理和離開」輸入管理碼。',1);sec.querySelector('details').open=true;return}

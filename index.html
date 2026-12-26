@@ -169,8 +169,8 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script src="config.js?v=14"></script>
 <script>
 {
-const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
-const VERSION='v2026.12.26-8';
+const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
+const VERSION='v2026.12.26-9';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -186,13 +186,22 @@ const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*
 const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 const how=m=>m<1100?'步行約 '+Math.max(1,Math.round(m*1.3/80))+' 分':'建議搭車';
 const gmDir=(o,d,mode)=>'https://www.google.com/maps/dir/?api=1'+(o?'&origin='+o.join(','):'')+'&destination='+d.join(',')+'&travelmode='+(mode||'transit');
-const gmPlace=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.j+' '+CITIES[p.city].hint);
+const gmPlace=p=>'https://www.google.com/maps/search/?api=1&query='+(p.mine?p.ll.join(','):encodeURIComponent(p.j+' '+CITIES[p.city].hint));
 
 // ---- state: one plan per city ----
 const fresh=ck=>{const c=CITIES[ck];return {area:c.areas[0].id,st:c.areas[0].st[0][0],cat:'all',sort:'near',start:c.home,items:[],at:0}};
 let G={city:'osaka',c:{}};
 try{const g=JSON.parse(localStorage.getItem('jfw-plan')||'null');if(g&&g.c)G=g}catch(e){}
 try{if(!G.c.osaka){const l=JSON.parse(localStorage.getItem('osaka-plan')||'null');if(l&&Array.isArray(l.items))G.c.osaka=l}}catch(e){}
+// 群組 📍 自訂地點：加進行程時存在這支手機（G.mine），重開網頁也找得到
+function nearArea(ck,ll){let best=null,bd=1e18;CITIES[ck].areas.forEach(a=>a.st.forEach(x=>{const d=dist(ll,[x[3],x[4]]);if(d<bd){bd=d;best=a.id}}));return best}
+function addMine(o){
+ if(!o||!CITIES[o.city]||!isFinite(o.lat)||!isFinite(o.lng))return null;
+ const id='u-'+String(o.id).replace(/[^a-z0-9-]/gi,'').slice(0,40),ll=[+o.lat,+o.lng];
+ const m={id,n:String(o.name||'自訂地點').slice(0,60),j:String(o.name||'').slice(0,60),t:'mine',ll,d:String(o.note||'群組自訂地點').slice(0,200),a:nearArea(o.city,ll),city:o.city,mine:1};
+ P[id]=m;(G.mine=G.mine||{})[id]=m;return id;
+}
+if(G.mine&&typeof G.mine=='object')for(const m of Object.values(G.mine)){try{if(m&&m.id&&CITIES[m.city]&&Array.isArray(m.ll))P[m.id]=Object.assign({},m,{t:'mine',mine:1,a:nearArea(m.city,m.ll)})}catch(e){}}
 for(const ck of Object.keys(CITIES)){
  const s=Object.assign(fresh(ck),G.c[ck]||{}),c=CITIES[ck];
  s.items=(s.items||[]).filter(i=>P[i]&&P[i].city==ck);
@@ -223,7 +232,7 @@ function drawMap(fit){
  Object.values(P).forEach(p=>{
   if(p.city!=G.city)return;
   const inA=p.a==S.area,on=S.items.includes(p.id),isSt=p.t=='station';
-  if(p.old&&!on)return;
+  if((p.old||p.mine)&&!on)return;
   if(!inA&&!isSt&&!on)return;
   if(!inA&&isSt&&p.a!='air'&&z<14&&!on)return;
   const mk=L.circleMarker(p.ll,{radius:isSt?(p.id==S.st?9:6):7,color:'#fff',weight:2,fillColor:C[p.t].h,fillOpacity:inA||p.a=='air'?1:.5}).addTo(layer);
@@ -295,7 +304,7 @@ function renderAir(){
 }
 function render(fit){renderCities();renderAreas();renderPick();renderPlan();drawMap(fit);drawRoute();save();hook()}
 // 給 groups.js 用的介面
-const JFW=window.JFW={P,esc,gmPlace,toggle:id=>toggle(id),get city(){return G.city},get S(){return S},get map(){return map},onRender:[]};
+const JFW=window.JFW={P,esc,gmPlace,toggle:id=>toggle(id),addMine:o=>addMine(o),get city(){return G.city},get S(){return S},get map(){return map},onRender:[]};
 function hook(){JFW.onRender.forEach(f=>{try{f()}catch(e){}})}
 function switchCity(ck){
  if(!CITIES[ck]||ck==G.city)return;
@@ -377,7 +386,7 @@ $('fakeBtn').onclick=()=>{
 };
 
 // ---- save (this phone only) ----
-function save(){if(!booted)return;S.at=Date.now();const o=JSON.parse(JSON.stringify(G));for(const k in o.c)if(o.c[k].start=='me')o.c[k].start=CITIES[k].home;try{localStorage.setItem('jfw-plan',JSON.stringify(o))}catch(e){}}
+function save(){if(!booted)return;S.at=Date.now();if(G.mine){const used=new Set(Object.values(G.c).flatMap(c=>c.items||[]));for(const k of Object.keys(G.mine))if(!used.has(k))delete G.mine[k]}const o=JSON.parse(JSON.stringify(G));for(const k in o.c)if(o.c[k].start=='me')o.c[k].start=CITIES[k].home;try{localStorage.setItem('jfw-plan',JSON.stringify(o))}catch(e){}}
 $('ver').textContent=VERSION;
 $('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，按「假裝我在'+CITY.n+'（測試）」試）。';
 drawLines();renderAir();render(1);booted=true;save();
@@ -385,7 +394,7 @@ addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow'
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>map&&map.invalidateSize(),200)});
 }
 </script>
-<script src="groups.js?v=15"></script>
+<script src="groups.js?v=16"></script>
 <script src="chat.js?v=6"></script>
 <script src="budget.js?v=5"></script>
 </body>
