@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JAPAN FREE Walking</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JAPAN FREE Walking">
+<meta name="theme-color" content="#e6261f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14171c,#eef1f5);--mute:light-dark(#5b6470,#9aa4b2);--line:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--orange:#f08300;--purple:#7a3cff;--map:light-dark(#f7f8fa,#121820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+h1{font-size:min(clamp(30px,7vw,46px),calc((100vw - 32px) / 12));font-weight:800;display:flex;align-items:center;gap:.18em;white-space:nowrap}
+/* 招財貓機長（原創小動畫） */
+.jp-pilot{flex:none;display:block;width:1.45em;height:.906em;transform:translateY(-.04em);animation:jpIn 1.4s cubic-bezier(.2,.8,.3,1) both}
+.jp-pilot svg{display:block;width:100%;height:100%;overflow:visible}
+.jp-fly{transform-box:fill-box;transform-origin:center;animation:jpBob 2.6s ease-in-out infinite}
+.jp-paw{transform-origin:41px 18.5px;animation:jpWave 1.1s ease-in-out infinite}
+.jp-prop{transform-origin:60px 25px;animation:jpProp .18s linear infinite}
+.jp-trail{animation:jpTrail .8s linear infinite}
+.jp-scarf{transform-origin:30px 18.5px;animation:jpScarf .45s ease-in-out infinite alternate}
+@keyframes jpIn{from{opacity:0;transform:translate(-.9em,.15em)}to{opacity:1;transform:translateY(-.04em)}}
+@keyframes jpBob{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-1.5px) rotate(1.5deg)}}
+@keyframes jpWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(18deg)}}
+@keyframes jpProp{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.2)}}
+@keyframes jpTrail{to{stroke-dashoffset:6}}
+@keyframes jpScarf{from{transform:rotate(-7deg)}to{transform:rotate(5deg) scaleX(.92)}}
+@media(prefers-reduced-motion:reduce){.jp-pilot,.jp-pilot *{animation:none!important}}
+h2{font-size:22px;font-weight:800;margin-bottom:10px}
+button,select,a.btn{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select{font-size:16px;width:100%}
+a{color:var(--blue)}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+header{padding:calc(18px + env(safe-area-inset-top)) 16px 10px;max-width:1240px;margin:0 auto;display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+header p{margin:4px 0 0;color:var(--mute)}
+.rail{height:8px;background:linear-gradient(90deg,var(--red) 0 25%,var(--orange) 25% 50%,var(--green) 50% 75%,var(--blue) 75%)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+.chips button{flex:none;border-radius:999px;font-weight:600}
+.cities{padding-bottom:0}.cities button{font-size:17px;padding:0 18px}#cities button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.cities button span{font-weight:400;opacity:.65;font-size:13px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#mapwrap{position:sticky;top:12px;align-self:start}#map{height:calc(100vh - 140px)!important}}
+#map{height:46vh;min-height:300px;border-radius:14px;background:var(--map);border:1px solid var(--line)}
+.leaflet-container{background:var(--map);font:inherit}
+@media(prefers-color-scheme:dark){.leaflet-tile-pane{filter:brightness(.7) invert(1) hue-rotate(180deg) contrast(.9)}}
+.lbl{background:none;border:0;box-shadow:none;color:var(--ink);font-size:12px;font-weight:600;padding:0;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
+.lbl:before{display:none}
+.num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 1px 4px #0005}
+.me{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 6px #0a5cff40}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.leaflet-popup-content{margin:10px 12px;font-size:14px}
+.maptools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.msg{font-size:14px;color:var(--mute);margin:6px 0 0}
+section{border-top:4px solid var(--ink);padding-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button{border-radius:999px;min-height:38px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+ul{list-style:none;margin:0;padding:0}
+.place{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{flex:none;width:12px;height:12px;border-radius:50%}
+.place .t{flex:1}
+.place b{display:block;font-weight:600}
+.place small{color:var(--mute);font-size:13px;display:block}
+.place button{flex:none;min-width:44px;padding:0 12px}
+.place button.on{background:var(--green);border-color:var(--green);color:#fff}
+.leg{margin:2px 0 2px 13px;padding:6px 0 6px 18px;border-left:3px dashed var(--line);font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.leg a{font-weight:600}
+.stop{display:flex;gap:10px;align-items:center;padding:8px 0}
+.stop .num{flex:none}
+.stop .t{flex:1}
+.stop .t b{font-weight:600}
+.stop .ctl{display:flex;gap:4px}
+.stop .ctl button{min-width:44px;padding:0;font-size:18px}
+.empty{background:var(--panel);border-radius:12px;padding:14px;color:var(--mute);font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.air{background:var(--panel);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.air h3{font-size:17px;margin-bottom:6px}
+.air li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.air li:first-child{border-top:0}
+.air li b{font-weight:600}
+.rsrc{font-size:12px;color:var(--mute);margin-right:2px}
+#recNote{font-size:13px;margin:6px 0 10px}#recNote .tag{margin:0 3px 0 6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;color:#fff;margin-right:6px;vertical-align:1px}
+.note{font-size:13px;color:var(--mute)}
+input{font:inherit;font-size:16px;min-height:44px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.place button.gbtn{font-size:13px;padding:0 10px;color:var(--purple);border-color:var(--purple)}
+.place button.gbtn.on{background:var(--purple);color:#fff;opacity:1}
+#group details summary{min-height:28px}
+.inapp{background:#fff4d6;color:#14171c;border-bottom:1px solid #e8d49a;padding:12px 16px;font-size:15px;line-height:1.5}.inapp a{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:10px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="rail"></div>
+<div class="inapp" id="inapp" hidden role="alert"><b>你現在是在 LINE 裡面打開這個網站。</b><br>LINE 內建的瀏覽器常常按「允許」也沒反應（定位、加入群組都可能卡住），行程和群組也不會跟 Safari／Chrome 共用。請按下面按鈕改用手機的瀏覽器打開：<br><a id="inappGo" href="#">用 Safari／Chrome 打開</a></div>
+<script>
+// LINE 內建瀏覽器偵測：網址加 openExternalBrowser=1，LINE 就會改用手機預設瀏覽器打開
+window.JFW_INAPP=/\bLine\//i.test(navigator.userAgent);
+if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');document.getElementById('inappGo').href=u.toString();document.getElementById('inapp').hidden=false}
+</script>
+<header>
+  <div><h1><span>JAPAN FREE Walking</span><span class="jp-pilot" aria-hidden="true"><svg viewBox="0 0 64 40" focusable="false"><g fill="none" stroke-linecap="round"><path class="jp-trail" d="M1 24H13M5 29H14" stroke="#9aa4b2" stroke-width="1.6" stroke-dasharray="3 3"/></g><g class="jp-fly"><path d="M14 24 11 13Q11 11 13 12L22 22Z" fill="#e6261f" stroke="#2a1d16" stroke-width=".6" stroke-linejoin="round"/><path class="jp-scarf" d="M30.5 18Q25 15.5 21 17.8Q24 19.4 21.4 21.2Q26 21.4 30.8 19.6Z" fill="#ffb400" stroke="#2a1d16" stroke-width=".5" stroke-linejoin="round"/><path d="M29.4 8.4 29.8 1.6 35.2 5.6ZM36.8 5.6 42.2 1.6 42.6 8.4Z" fill="#fff" stroke="#2a1d16" stroke-width=".7" stroke-linejoin="round"/><path d="M30.6 6.6 30.8 3.6 33.2 5.4Z" fill="#f7a8b8"/><path d="M38.2 5.2 41.6 2.6 41.8 6.4Z" fill="#f08300"/><ellipse cx="36" cy="21" rx="7" ry="5" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><ellipse cx="36" cy="12" rx="8" ry="7" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><path d="M39.6 5.8Q42.8 6.4 43.4 9.4Q41.2 8.4 39.4 8.6Z" fill="#f08300"/><path d="M28.4 8.6Q36 5.2 43.6 8.6" stroke="#0a5cff" stroke-width="1.6" fill="none"/><circle cx="33.4" cy="7.1" r="1.7" fill="#bfe3ff" stroke="#0a5cff" stroke-width=".8"/><circle cx="38.6" cy="7.1" r="1.7" fill="#bfe3ff" stroke="#0a5cff" stroke-width=".8"/><g fill="none" stroke="#2a1d16" stroke-linecap="round"><path d="M32 11.6q1.3-1.4 2.6 0M37.4 11.6q1.3-1.4 2.6 0" stroke-width=".9"/><path d="M34.6 14.4q.7.9 1.4 0q.7.9 1.4 0" stroke-width=".6"/><path d="M30.2 13.4 26.6 12.8M30.2 14.6 26.8 15.2M41.8 13.4 45.4 12.8M41.8 14.6 45.2 15.2" stroke-width=".45"/></g><path d="M35.2 12.9h1.6l-.8.9z" fill="#f7a8b8"/><circle cx="31.6" cy="14.2" r="1" fill="#f7a8b8" opacity=".7"/><circle cx="40.4" cy="14.2" r="1" fill="#f7a8b8" opacity=".7"/><path d="M30.4 17.6Q36 19.8 41.6 17.6" stroke="#e6261f" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="36" cy="19" r="1.4" fill="#ffb400" stroke="#2a1d16" stroke-width=".5"/><path d="M13 23Q14 20 22 20H48Q57 20 58 25Q57 31 48 31H22Q15 31 13 27Z" fill="#e6261f" stroke="#2a1d16" stroke-width=".6"/><path d="M16 25.6H55" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 20 41.6 14.6H45.4L48.4 20Z" fill="#bfe3ff" opacity=".85" stroke="#2a1d16" stroke-width=".5" stroke-linejoin="round"/><path d="M25 27.5H40L35 36.4Q34 37.8 31.8 37.2Z" fill="#b51d17" stroke="#2a1d16" stroke-width=".6" stroke-linejoin="round"/><circle cx="58.2" cy="25" r="2" fill="#ffb400" stroke="#2a1d16" stroke-width=".5"/><ellipse class="jp-prop" cx="60.4" cy="25" rx="1.3" ry="8" fill="#5b6470" opacity=".65"/><g class="jp-paw"><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#2a1d16" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="44" cy="9.4" r="2.4" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><circle cx="44" cy="9.6" r=".95" fill="#f7a8b8"/></g></g></svg></span></h1><p>先選都市，再選車站和想去的地方，排成一天的路線。</p></div>
+  <p class="note" id="saveNote">行程會自動存在這支手機</p>
+</header>
+<nav class="chips cities" id="cities" aria-label="都市"></nav>
+<nav class="chips" id="areas" aria-label="區域"></nav>
+<main>
+  <div id="mapwrap">
+    <div id="map" role="region" aria-label="大阪地圖"></div>
+    <div class="maptools">
+      <button id="locBtn">顯示我的位置</button>
+      <button id="fitBtn">看整條行程</button>
+      <button id="seeMeBtn" hidden>看我現在在哪</button>
+      <button id="fakeBtn">假裝我在大阪（測試）</button>
+      <a class="btn" id="gmMe" href="https://www.google.com/maps/search/?api=1&query=%E9%A7%85" target="_blank" rel="noopener">用 Google 地圖找附近車站</a>
+    </div>
+    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在大阪時，按「假裝我在大阪（測試）」試）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
+  </div>
+  <div>
+    <section id="pick">
+      <h2 id="areaTitle">梅田・大阪站</h2>
+      <div class="row">
+        <div><label for="stSel">你在哪個車站附近</label><select id="stSel"></select></div>
+        <div><label for="sortSel">排序</label><select id="sortSel"><option value="near">離車站近到遠</option><option value="type">依類型</option></select></div>
+      </div>
+      <p class="note" id="recNote" hidden></p>
+      <div class="seg" id="cats"></div>
+      <ul id="list"></ul>
+    </section>
+    <section id="plan" style="margin-top:22px">
+      <h2 id="planH">我的行程</h2>
+      <div class="row">
+        <div><label for="startSel">起點</label><select id="startSel"></select></div>
+        <div style="display:flex;align-items:end"><button id="optBtn" style="width:100%">依距離自動排順序</button></div>
+      </div>
+      <div id="itin"></div>
+      <div class="acts">
+        <button id="clearBtn">清空行程</button>
+        <button id="undoBtn" hidden>復原</button>
+      </div>
+      <p class="note">距離是兩點直線距離，實際路程通常多 20–40%。每一段按「Google 地圖」會開啟電車路線、時刻和轉乘。</p>
+    </section>
+    <section id="airport" style="margin-top:22px">
+      <h2 id="airH">從機場進市區</h2>
+      <div id="airList"></div>
+      <p class="note" id="airNote"></p>
+    </section>
+  </div>
+</main>
+<footer style="max-width:1240px;margin:0 auto;padding:0 16px 32px" class="note">版本 <span id="ver"></span> · 地圖 © OpenStreetMap contributors</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="cities.js?v=15"></script>
+<script src="config.js?v=12"></script>
+<script>
+{
+const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'}};
+const VERSION='v2026.12.26-5';
+// 推薦標籤：t 台灣 j 日本在地 e 英文圈
+const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
+const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
+// ---- index (all cities) ----
+const P={};
+for(const [ck,c] of Object.entries(CITIES)){
+ c.areas.forEach(a=>{a.st.forEach(s=>P[s[0]]={id:s[0],n:s[1],j:s[2],t:'station',ll:[s[3],s[4]],d:s[5],a:a.id,city:ck});a.pl.forEach(s=>P[s[0]]={id:s[0],n:s[1],j:s[2],t:s[3],ll:[s[4],s[5]],d:s[6],g:s[7]||'',mu:s[8]?1:0,a:a.id,city:ck});(a.old||[]).forEach(s=>P[s[0]]={id:s[0],n:s[1],j:s[2],t:s[3],ll:[s[4],s[5]],d:s[6],g:'',old:1,a:a.id,city:ck})});
+ c.air.forEach(x=>P['air-'+x.id]={id:'air-'+x.id,n:x.n,j:x.gm,t:'station',ll:x.p,d:'機場',a:'air',city:ck});
+}
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dist=(a,b)=>{const R=6371e3,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
+const how=m=>m<1100?'步行約 '+Math.max(1,Math.round(m*1.3/80))+' 分':'建議搭車';
+const gmDir=(o,d,mode)=>'https://www.google.com/maps/dir/?api=1'+(o?'&origin='+o.join(','):'')+'&destination='+d.join(',')+'&travelmode='+(mode||'transit');
+const gmPlace=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.j+' '+CITIES[p.city].hint);
+
+// ---- state: one plan per city ----
+const fresh=ck=>{const c=CITIES[ck];return {area:c.areas[0].id,st:c.areas[0].st[0][0],cat:'all',sort:'near',start:c.home,items:[],at:0}};
+let G={city:'osaka',c:{}};
+try{const g=JSON.parse(localStorage.getItem('jfw-plan')||'null');if(g&&g.c)G=g}catch(e){}
+try{if(!G.c.osaka){const l=JSON.parse(localStorage.getItem('osaka-plan')||'null');if(l&&Array.isArray(l.items))G.c.osaka=l}}catch(e){}
+for(const ck of Object.keys(CITIES)){
+ const s=Object.assign(fresh(ck),G.c[ck]||{}),c=CITIES[ck];
+ s.items=(s.items||[]).filter(i=>P[i]&&P[i].city==ck);
+ if(!P[s.start]||P[s.start].city!=ck)s.start=c.home;
+ if(!c.areas.find(a=>a.id==s.area))s.area=c.areas[0].id;
+ G.c[ck]=s;
+}
+if(!CITIES[G.city])G.city='osaka';
+let S=G.c[G.city],CITY=CITIES[G.city];
+const areaOf=id=>CITY.areas.find(a=>a.id==id);
+let undo=null,me=null,realMe=null,booted=false;
+
+// ---- map ----
+let map=null,layer=null,route=null,lineLayer=null,meMk=null;
+try{if(typeof L=='undefined')throw 0;
+ map=L.map('map',{zoomControl:true,minZoom:5,maxZoom:19}).setView(CITY.center,13);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ lineLayer=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);route=L.layerGroup().addTo(map);
+}catch(e){map=null;$('map').innerHTML='<p class="empty" style="margin:16px">地圖載入失敗，其他功能仍可使用。</p>'}
+function drawLines(){if(!map)return;try{lineLayer.clearLayers();CITY.lines.forEach(l=>{const pts=l.loop?l.p.concat([l.p[0]]):l.p;L.polyline(pts,{color:l.c,weight:l.w,opacity:.55,dashArray:l.dash?'8 8':null,interactive:false}).addTo(lineLayer)})}catch(e){}}
+function fitPts(pts,max){if(!map)return;try{map.stop();map.invalidateSize(false);map.fitBounds(pts,{padding:[30,30],maxZoom:max||16,animate:false})}catch(e){}}
+function fitArea(){const a=areaOf(S.area);fitPts(a.st.map(s=>[s[3],s[4]]).concat(a.pl.map(s=>[s[4],s[5]])))}
+function flyTo(ll,z){if(!map)return;try{map.stop();map.invalidateSize(false);map.setView(ll,z,{animate:false})}catch(e){}}
+function drawMap(fit){
+ if(!map)return;if(fit)fitArea();
+ try{layer.eachLayer(l=>l.unbindTooltip());layer.clearLayers();map.getPane('tooltipPane').innerHTML='';
+ const z=map.getZoom();
+ Object.values(P).forEach(p=>{
+  if(p.city!=G.city)return;
+  const inA=p.a==S.area,on=S.items.includes(p.id),isSt=p.t=='station';
+  if(p.old&&!on)return;
+  if(!inA&&!isSt&&!on)return;
+  if(!inA&&isSt&&p.a!='air'&&z<14&&!on)return;
+  const mk=L.circleMarker(p.ll,{radius:isSt?(p.id==S.st?9:6):7,color:'#fff',weight:2,fillColor:C[p.t].h,fillOpacity:inA||p.a=='air'?1:.5}).addTo(layer);
+  mk.bindPopup(()=>'<b>'+esc(p.n)+'</b><br><span style="opacity:.7">'+esc(p.j)+'</span><br>'+esc(p.d)+'<br><a href="#" data-add="'+p.id+'">'+(S.items.includes(p.id)?'從行程移除':'加入行程')+'</a> · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">Google 地圖</a>');
+  if(inA||p.a=='air')mk.bindTooltip(p.n.replace(/（.*）/,''),{permanent:inA&&(isSt||z>=15),direction:'right',offset:[6,0],className:'lbl'});
+ });
+ }catch(e){}
+}
+const startLL=()=>S.start=='me'&&me?me:(P[S.start]||P[CITY.home]).ll;
+function drawRoute(){
+ if(!map)return;try{route.clearLayers();
+ const pts=[startLL()].concat(S.items.map(i=>P[i].ll));
+ if(S.items.length)L.polyline(pts,{color:'#14171c',weight:3,dashArray:'2 7',opacity:.75,interactive:false}).addTo(route);
+ S.items.forEach((id,i)=>L.marker(P[id].ll,{icon:L.divIcon({className:'',html:'<div class="num">'+(i+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).on('click',()=>{S.area=P[id].a!='air'?P[id].a:S.area;render(1)}).addTo(route));
+ }catch(e){}
+}
+if(map){map.on('zoomend',()=>drawMap(0));map.on('popupopen',e=>{const a=e.popup.getElement().querySelector('[data-add]');a&&a.addEventListener('click',ev=>{ev.preventDefault();toggle(a.dataset.add);map.closePopup()})})}
+
+// ---- UI ----
+function renderCities(){
+ $('cities').innerHTML=Object.entries(CITIES).map(([k,c])=>'<button data-city="'+k+'" aria-pressed="'+(k==G.city)+'">'+c.n+' <span>'+c.en+'</span></button>').join('');
+ $('fakeBtn').textContent='假裝我在'+CITY.n+'（測試）';
+ $('airH').textContent='從機場進'+CITY.n+'市區';$('airNote').textContent='班次和營運時間會變動，出發前請到各交通公司網站確認。'+CITY.airNote;
+ $('map').setAttribute('aria-label',CITY.n+'地圖');
+}
+function renderAreas(){
+ $('areas').innerHTML=CITY.areas.map(a=>'<button data-a="'+a.id+'" aria-pressed="'+(a.id==S.area)+'">'+a.n+'</button>').join('')+'<button data-a="air" aria-pressed="false">機場交通</button>';
+}
+function stationOpts(sel){
+ return CITY.areas.map(a=>'<optgroup label="'+a.n+'">'+a.st.map(s=>'<option value="'+s[0]+'"'+(s[0]==sel?' selected':'')+'>'+s[1]+'</option>').join('')+'</optgroup>').join('')+'<optgroup label="機場">'+CITY.air.map(x=>'<option value="air-'+x.id+'"'+('air-'+x.id==sel?' selected':'')+'>'+x.n+'</option>').join('')+'</optgroup>';
+}
+function renderPick(){
+ const a=areaOf(S.area);
+ $('areaTitle').textContent=CITY.n+' · '+a.n;
+ $('recNote').hidden=!CITY.checked;if(CITY.checked)$('recNote').innerHTML='名單依台灣、日本在地、英文圈的網路推薦挑選，至少兩邊都推才收。<span class="tag" style="background:#b35c00">必去</span>每區每類在全市熱門清單最常被點名的 1–2 個 <span class="tag" style="background:var(--red)">台灣人最愛</span>台灣和日本推、英文圈少提 <span class="tag" style="background:#0b7a45">國際旅客推</span>台灣和英文圈推、日本人少提 <span class="tag" style="background:var(--blue)">在地人推</span>日本和英文圈推、台灣人少提。沒標籤的是三邊都推的一般推薦。查證日期 '+CITY.checked+'，營業時間以 Google 地圖為準。';
+ if(!a.st.find(s=>s[0]==S.st))S.st=a.st[0][0];
+ $('stSel').innerHTML=a.st.map(s=>'<option value="'+s[0]+'"'+(s[0]==S.st?' selected':'')+'>'+s[1]+'</option>').join('');
+ $('sortSel').value=S.sort;
+ const cats=['all'].concat(['shop','food','sight'].filter(c=>a.pl.some(p=>p[3]==c)));
+ if(!cats.includes(S.cat))S.cat='all';
+ $('cats').innerHTML=cats.map(c=>'<button data-c="'+c+'" aria-pressed="'+(c==S.cat)+'">'+(c=='all'?'全部':C[c].n)+'</button>').join('');
+ const o=P[S.st].ll;
+ let ps=a.pl.map(x=>P[x[0]]).filter(p=>S.cat=='all'||p.t==S.cat);
+ ps.forEach(p=>p.m=dist(o,p.ll));
+ ps.sort(S.sort=='near'?(x,y)=>x.m-y.m:(x,y)=>x.t.localeCompare(y.t)||x.m-y.m);
+ $('list').innerHTML=ps.map(p=>{const on=S.items.includes(p.id);return '<li class="place"><span class="dot" style="background:'+C[p.t].c+'"></span><div class="t"><b>'+esc(p.n)+'</b><small>'+(p.g?(REC(p.g,p.mu)?'<span class="tag" style="background:'+REC(p.g,p.mu)[1]+'">'+REC(p.g,p.mu)[0]+'</span>':'')+'<span class="rsrc">'+RECSRC(p.g)+'</span> · ':'')+esc(p.j)+' · '+esc(p.d)+'</small><small>離'+esc(P[S.st].n.replace(/（.*）/,''))+' '+fmt(p.m)+'，'+how(p.m)+' · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">營業時間與位置</a></small></div><button data-add="'+p.id+'" class="'+(on?'on':'')+'" aria-label="'+(on?'移除 ':'加入 ')+esc(p.n)+'">'+(on?'✓':'＋')+'</button></li>'}).join('');
+ hook();
+}
+function renderPlan(){
+ $('planH').textContent='我的'+CITY.n+'行程';
+ $('startSel').innerHTML=(me?'<option value="me"'+(S.start=='me'?' selected':'')+'>我目前的位置</option>':'')+stationOpts(S.start);
+ if(!S.items.length){$('itin').innerHTML='<p class="empty">還沒有'+CITY.n+'的行程。在上面的清單按「＋」把地方加進來，順序可以再調整。每個都市的行程分開存。</p>';$('optBtn').disabled=true;return}
+ $('optBtn').disabled=S.items.length<2;
+ const st=S.start=='me'&&me?{n:'我目前的位置',ll:me}:(P[S.start]||P[CITY.home]);
+ let h='<div class="stop"><div class="num" style="background:var(--blue)">起</div><div class="t"><b>'+esc(st.n)+'</b></div></div>';
+ let prev=st,tot=0;
+ S.items.forEach((id,i)=>{
+  const p=P[id],m=dist(prev.ll,p.ll);tot+=m;
+  h+='<div class="leg">'+fmt(m)+' · '+how(m)+' <a href="'+gmDir(prev.ll,p.ll,m<900?'walking':'transit')+'" target="_blank" rel="noopener">Google 地圖'+(m<900?'步行':'電車')+'路線</a></div>';
+  h+='<div class="stop"><div class="num">'+(i+1)+'</div><div class="t"><b>'+esc(p.n)+'</b><br><small class="note">'+esc(areaOf(p.a)?.n||'')+' · '+C[p.t].n+'</small></div><div class="ctl"><button data-up="'+i+'" aria-label="往前移"'+(i==0?' disabled':'')+'>↑</button><button data-dn="'+i+'" aria-label="往後移"'+(i==S.items.length-1?' disabled':'')+'>↓</button><button data-rm="'+i+'" aria-label="移除">×</button></div></div>';
+  prev=p;
+ });
+ h+='<p class="note" style="margin-top:8px">共 '+S.items.length+' 站，直線總距離約 '+fmt(tot)+'。</p>';
+ $('itin').innerHTML=h;
+}
+function renderAir(){
+ const T={rail:['電車','var(--red)'],bus:['巴士','var(--green)'],car:['計程車','var(--mute)']};
+ $('airList').innerHTML=CITY.air.map(x=>'<div class="air"><h3>'+x.n+'</h3><ul>'+x.opt.map(o=>'<li><span class="tag" style="background:'+T[o[0]][1]+'">'+T[o[0]][0]+'</span><b>'+o[1]+'</b><br><span class="note">'+o[2]+'</span>'+(o[3]&&P[o[3]]?' · <a href="'+gmDir(x.p,P[o[3]].ll,'transit')+'" target="_blank" rel="noopener">查路線</a>':'')+'</li>').join('')+'</ul><div class="acts"><button data-start="air-'+x.id+'">把這個機場設為行程起點</button></div></div>').join('');
+}
+function render(fit){renderCities();renderAreas();renderPick();renderPlan();drawMap(fit);drawRoute();save();hook()}
+// 給 groups.js 用的介面
+const JFW=window.JFW={P,esc,gmPlace,toggle:id=>toggle(id),get city(){return G.city},get S(){return S},get map(){return map},onRender:[]};
+function hook(){JFW.onRender.forEach(f=>{try{f()}catch(e){}})}
+function switchCity(ck){
+ if(!CITIES[ck]||ck==G.city)return;
+ G.city=ck;S=G.c[ck];CITY=CITIES[ck];undo=null;$('undoBtn').hidden=true;
+ if(me&&dist(me,CITY.center)>50000){me=null;if(meMk){meMk.remove();meMk=null}}
+ if(S.start=='me'&&!me)S.start=CITY.home;
+ $('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在'+CITY.n+'時，按「假裝我在'+CITY.n+'（測試）」試）。';
+ drawLines();renderAir();render(1);
+}
+
+function toggle(id){const i=S.items.indexOf(id);undo=S.items.slice();if(i<0)S.items.push(id);else S.items.splice(i,1);$('undoBtn').hidden=false;render(0)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.city){switchCity(b.dataset.city);return}
+ if(b.dataset.a){if(b.dataset.a=='air'){$('airport').scrollIntoView({behavior:'smooth'});fitPts(CITY.air.map(x=>x.p).concat([CITY.center]),12);return}S.area=b.dataset.a;S.st=areaOf(S.area).st[0][0];render(1);return}
+ if(b.dataset.c){S.cat=b.dataset.c;renderPick();save();return}
+ if(b.dataset.add){toggle(b.dataset.add);return}
+ const mv=(i,j)=>{undo=S.items.slice();[S.items[i],S.items[j]]=[S.items[j],S.items[i]];$('undoBtn').hidden=false;render(0)};
+ if(b.dataset.up){mv(+b.dataset.up,+b.dataset.up-1);return}
+ if(b.dataset.dn){mv(+b.dataset.dn,+b.dataset.dn+1);return}
+ if(b.dataset.rm){undo=S.items.slice();S.items.splice(+b.dataset.rm,1);$('undoBtn').hidden=false;render(0);return}
+ if(b.dataset.start){S.start=b.dataset.start;render(0);$('plan').scrollIntoView({behavior:'smooth'});return}
+});
+$('stSel').onchange=e=>{S.st=e.target.value;renderPick();drawMap(0);flyTo(P[S.st].ll,Math.max(map?map.getZoom():15,15));save()};
+$('sortSel').onchange=e=>{S.sort=e.target.value;renderPick();save()};
+$('startSel').onchange=e=>{S.start=e.target.value;render(0)};
+$('clearBtn').onclick=()=>{if(!S.items.length)return;undo=S.items.slice();S.items=[];$('undoBtn').hidden=false;render(0)};
+$('undoBtn').onclick=()=>{if(undo){S.items=undo;undo=null;$('undoBtn').hidden=true;render(0)}};
+$('optBtn').onclick=()=>{
+ undo=S.items.slice();let cur=startLL(),left=S.items.slice(),out=[];
+ while(left.length){left.sort((x,y)=>dist(cur,P[x].ll)-dist(cur,P[y].ll));const n=left.shift();out.push(n);cur=P[n].ll}
+ S.items=out;$('undoBtn').hidden=false;render(0);
+};
+$('fitBtn').onclick=()=>{if(!map)return;const pts=[startLL()].concat(S.items.map(i=>P[i].ll));if(pts.length>1)fitPts(pts,17);else flyTo(pts[0],15)};
+
+// ---- location ----
+const meIcon=()=>L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+function nearestCity(ll){return Object.keys(CITIES).sort((a,b)=>dist(ll,CITIES[a].center)-dist(ll,CITIES[b].center))[0]}
+function setMe(ll,label){
+ const ck=nearestCity(ll);if(ck!=G.city){G.city=ck;S=G.c[ck];CITY=CITIES[ck];drawLines();renderAir()}
+ me=ll;
+ const near=Object.values(P).filter(p=>p.city==G.city&&p.t=='station'&&p.a!='air').sort((x,y)=>dist(me,x.ll)-dist(me,y.ll))[0];
+ const far=dist(me,near.ll);
+ S.start='me';S.area=near.a;S.st=near.id;
+ $('locMsg').textContent=label+'你在'+CITY.n+'，最近的車站是'+near.n+'，約 '+fmt(far)+'（'+how(far)+'）。起點已改成目前位置，清單也換成這一區。';
+ if(map){meMk&&meMk.remove();meMk=L.marker(me,{icon:meIcon(),zIndexOffset:2000}).addTo(map)}
+ render(0);flyTo(me,16);
+}
+$('locBtn').onclick=()=>{
+ const m=$('locMsg');
+ const fail=e=>{
+  const c=e&&e.code;
+  if(c==1)m.innerHTML='位置權限被擋住了（錯誤：拒絕）。iPhone 有兩個地方要開：<br>1. 設定 > 隱私權與安全性 > 定位服務 > Safari 網站：使用 App 期間。<br>2. 在 Safari 打開這個網址，按網址左邊的「≡」按鈕（舊版 iOS 是「aA」）> 網站設定 > 位置，改成「允許」或「詢問」（也可以在 設定 > App > Safari > 位置 改）。<br>從主畫面圖示打開的話，改完要把它完全關掉（從多工畫面滑掉）再開；還是不行就刪掉主畫面圖示，在 Safari 重新「加入主畫面」。';
+  else if(c==3)m.textContent='定位逾時（GPS 太久沒回應）。到窗邊或室外再按一次。';
+  else if(c==2)m.textContent='手機暫時算不出位置（錯誤：無法取得）。確認定位服務有開，稍後再試。';
+  else m.textContent='這個瀏覽器不支援定位。';
+ };
+ if(window.JFW_INAPP){m.textContent='LINE 內建的瀏覽器沒辦法定位。請按最上面黃色框的「用 Safari／Chrome 打開」，在手機瀏覽器裡再按一次「顯示我的位置」。';$('inapp').scrollIntoView({behavior:'smooth'});return}
+ if(!navigator.geolocation){fail();return}
+ m.textContent='正在取得位置…（第一次會跳出詢問，請按「允許」）';
+ try{navigator.geolocation.getCurrentPosition(pos=>{
+  const ll=[pos.coords.latitude,pos.coords.longitude],acc=Math.round(pos.coords.accuracy||0);
+  const ck=nearestCity(ll),d=dist(ll,CITIES[ck].center);
+  realMe=ll;
+  if(d>50000){
+   me=null;if(S.start=='me')S.start=CITY.home;
+   if(map){meMk&&meMk.remove();meMk=L.marker(ll,{icon:meIcon(),zIndexOffset:2000}).addTo(map)}
+   m.innerHTML='定位成功，但你現在離最近的'+CITIES[ck].n+'約 <b>'+Math.round(d/1000).toLocaleString()+' km</b>，不在大阪、東京或福岡，所以不幫你找最近車站，行程照常用車站當起點。到了當地再按一次就會自動切換都市、找最近的車站。';
+   $('seeMeBtn').hidden=false;render(0);return;
+  }
+  setMe(ll,'定位成功（誤差約 '+acc+' m）。');
+ },fail,{enableHighAccuracy:true,timeout:15000,maximumAge:0})}catch(e){fail()}
+};
+$('seeMeBtn').onclick=()=>{if(realMe&&map){flyTo(realMe,10);$('mapwrap').scrollIntoView({behavior:'smooth'})}};
+$('fakeBtn').onclick=()=>{
+ const pts=CITY.fake,ll=pts[Math.floor(Math.random()*pts.length)].map(v=>v+(Math.random()-.5)*0.003);
+ setMe(ll,'測試模式：假裝你在'+CITY.n+'某處。');
+};
+
+// ---- save (this phone only) ----
+function save(){if(!booted)return;S.at=Date.now();const o=JSON.parse(JSON.stringify(G));for(const k in o.c)if(o.c[k].start=='me')o.c[k].start=CITIES[k].home;try{localStorage.setItem('jfw-plan',JSON.stringify(o))}catch(e){}}
+$('ver').textContent=VERSION;
+$('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，按「假裝我在'+CITY.n+'（測試）」試）。';
+drawLines();renderAir();render(1);booted=true;save();
+addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow',()=>setTimeout(fitArea,300));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>map&&map.invalidateSize(),200)});
+}
+</script>
+<script src="groups.js?v=13"></script>
+<script src="budget.js?v=4"></script>
+</body>
+</html>
