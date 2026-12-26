@@ -77,7 +77,7 @@ async function grpc(fn,args){
 }
 const okId=id=>/^[a-z0-9]{6,24}$/.test(id);
 async function gPut(x){const g=myGroups()[x.g];if(!SB||!g)throw new Error('not_member');
- await grpc('jfw_exp_put',{p_group_id:x.g,p_member_token:g.token,p_client_id:x.id,p_date:x.date,p_cur:x.cur,p_amt:x.amt,p_rate:x.rate,p_pay:x.pay,p_cat:x.cat,p_note:x.note||'',p_n:sp(x),p_payer:x.p||null})}
+ await grpc('jfw_exp_put',{p_group_id:x.g,p_member_token:g.token,p_client_id:x.id,p_date:x.date,p_cur:x.cur,p_amt:x.amt,p_rate:x.rate,p_pay:x.pay,p_cat:x.cat,p_note:x.note||'',p_n:sp(x),p_payer:x.p||null,p_share:x.sh&&x.sh.length?x.sh:null})}
 async function gDel(gid,id){const g=myGroups()[gid];if(!SB||!g)return;await grpc('jfw_exp_del',{p_group_id:gid,p_member_token:g.token,p_client_id:id})}
 // 傳不上去的先記著，下次開網站或下次記帳再傳
 let syncing=false,again=false;
@@ -87,7 +87,7 @@ async function gSync(){
   for(const d of (D.gdel||[]).slice()){try{await gDel(d.g,d.id);D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}catch(e){if(e.message=='not_member'){D.gdel=D.gdel.filter(x=>!(x.g==d.g&&x.id==d.id));changed=true}}}
   for(const x of D.items.filter(x=>x.g&&x.gs!='ok'&&okId(x.id))){
    try{await gPut(x);x.gs='ok';changed=true}
-   catch(e){if(e.message=='not_member'||e.message=='group_deleted'){x.gs='gone';changed=true}else if(e.message=='bad_expense'||e.message=='bad_payer'){x.gs='bad';changed=true}}
+   catch(e){if(e.message=='not_member'||e.message=='group_deleted'){x.gs='gone';changed=true}else if(e.message=='bad_expense'||e.message=='bad_payer'||e.message=='bad_share'){x.gs='bad';changed=true}}
   }
  }finally{syncing=false;if(changed){save();paint()}}
  if(again){again=false;return gSync()}
@@ -144,6 +144,7 @@ body.bd-pad{padding-bottom:84px}
 #bdDlg .f{margin-bottom:12px}
 #bdDlg .seg{margin-bottom:0}
 #bdDlg .seg button{min-height:42px;font-size:15px}
+#bdDlg .shl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#bdDlg .shl label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px;min-height:40px;margin:0;font-weight:600}#bdDlg .shl input{width:18px;height:18px;margin:0}
 #bdDlg .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #bdDlg .grid button{min-height:46px;border-radius:12px;font-weight:600}
 #bdDlg .grid button[aria-pressed=true]{color:#fff}
@@ -184,10 +185,11 @@ dlg.innerHTML='<form method="dialog" id="bdForm" novalidate>'+
  '<div class="f"><label>3. 支付</label><div class="seg" id="bdPay"></div></div>'+
  '<div class="f"><label>4. 項目</label><div class="grid" id="bdCat"></div></div>'+
  '<div class="f"><label for="bdNote">5. 備註</label><input id="bdNote" maxlength="80" autocomplete="off" placeholder="例如：一蘭拉麵、Suica 加值"></div>'+
- '<div class="f"><label for="bdSplit">6. 均分人數（這筆幾個人分）</label><input id="bdSplit" inputmode="numeric" autocomplete="off" placeholder="1"><div id="bdSplitTxt" class="note" style="margin-top:4px"></div></div>'+
+ '<div class="f" id="bdSpRow"><label for="bdSplit">6. 均分人數（這筆幾個人分）</label><input id="bdSplit" inputmode="numeric" autocomplete="off" placeholder="1"><div id="bdSplitTxt" class="note" style="margin-top:4px"></div></div>'+
  '<div class="f"><label for="bdDate">日期</label><input id="bdDate" type="date"></div>'+
  '<div class="f"><label for="bdGrp">7. 群組（可不選）</label><select id="bdGrp"></select><div id="bdGrpTxt" class="note" style="margin-top:4px"></div></div>'+
  '<div class="f" id="bdPyRow" hidden><label for="bdPayer">8. 誰付的（群組結算用）</label><select id="bdPayer"></select><div id="bdPyTxt" class="note" style="margin-top:4px"></div></div>'+
+ '<div class="f" id="bdShRow" hidden><label>9. 誰分這筆</label><div class="seg" id="bdShMode"><button type="button" data-bs="all">全員均分</button><button type="button" data-bs="pick">選擇成員</button></div><div id="bdShList" class="shl"></div><div id="bdShTxt" class="note" style="margin-top:4px"></div></div>'+
  '<p class="msg" id="bdErr" role="alert" style="color:var(--red)"></p>'+
  '<div class="acts"><button type="button" class="danger" id="bdDel" hidden>刪除</button><button type="submit" class="pri" id="bdSave">儲存</button></div>'+
  '</form>';
@@ -236,6 +238,7 @@ dlg.addEventListener('click',e=>{
  if(b.dataset.bc){setCur(b.dataset.bc);return}
  if(b.dataset.bp){F.pay=b.dataset.bp;segs();return}
  if(b.dataset.bk){F.cat=b.dataset.bk;segs();$('bdErr').textContent='';return}
+ if(b.dataset.bs){F.sm=b.dataset.bs;if(F.sm=='pick'&&!(F.sh&&F.sh.length)){const d=memCache($('bdGrp').value);F.sh=d?d.members.map(m=>m.id):[]}shareOpts();return}
 });
 $('bdX').onclick=()=>close();
 function close(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
@@ -265,17 +268,38 @@ function payerOpts(g,d){
 }
 function payerSel(){
  const g=$('bdGrp').value,row=$('bdPyRow');
- if(!g||!myGroups()[g]){row.hidden=true;return}
+ if(!g||!myGroups()[g]){row.hidden=true;shareOpts();return}
  row.hidden=false;
- if(F._pg!==g){F._pg=g;if(F.g!==g){F.p='';F.pn=''}$('bdPayer').value=''}
- payerOpts(g,memCache(g));
- memLoad(g).then(d=>{if(d&&F&&$('bdGrp').value==g)payerOpts(g,d)});
+ if(F._pg!==g){F._pg=g;if(F.g!==g){F.p='';F.pn='';F.sh=[];F.sm='all'}$('bdPayer').value=''}
+ payerOpts(g,memCache(g));shareOpts();
+ memLoad(g).then(d=>{if(d&&F&&$('bdGrp').value==g){payerOpts(g,d);shareOpts()}});
 }
+// 誰分這筆：全員均分，或勾選成員（至少一位）
+function shareOpts(){
+ const g=$('bdGrp').value,row=$('bdShRow'),sp6=$('bdSpRow');
+ const on=!!(g&&myGroups()[g]);row.hidden=!on;sp6.hidden=on;if(!on)return;
+ const d=memCache(g),mem=d?d.members:[];
+ if(!F.sm)F.sm=F.sh&&F.sh.length?'pick':'all';
+ if(!mem.length)F.sm='all';
+ $('bdShMode').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.bs==F.sm));b.disabled=b.dataset.bs=='pick'&&!mem.length});
+ const sel=new Set(F.sh||[]),list=$('bdShList');
+ list.hidden=F.sm!='pick';
+ list.innerHTML=F.sm=='pick'?mem.map(m=>'<label><input type="checkbox" data-sh="'+esc(m.id)+'"'+(sel.has(m.id)?' checked':'')+'>'+esc(m.nickname)+(m.id==d.me?'（我）':'')+'</label>').join(''):'';
+ shareTxt();
+}
+function shareTxt(){
+ const d=memCache($('bdGrp').value),mem=d?d.members:[],t=$('bdShTxt');if(!t)return;
+ const a=num($('bdAmt').value),tw=F.cur=='TWD'?a:a*(F.rate||0);
+ const k=F.sm=='pick'?(F.sh||[]).filter(id=>mem.some(m=>m.id==id)).length:mem.length;
+ t.textContent=!mem.length?'還沒拿到群組名單，先記成全員均分。':F.sm=='pick'&&!k?'請至少勾一位。':(F.sm=='pick'?'勾到的 '+k+' 人':'群組 '+k+' 人')+'分'+(a>0&&tw>0&&k?'，每人 ≈ '+ntd(tw/k):'');
+}
+dlg.addEventListener('change',e=>{const c=e.target.closest('[data-sh]');if(!c)return;const id=c.dataset.sh;F.sh=(F.sh||[]).filter(x=>x!=id);if(c.checked)F.sh.push(id);shareTxt()});
+$('bdAmt').addEventListener('input',()=>{if(F&&!$('bdShRow').hidden)shareTxt()});
 
 function open(id,opt){
  const it=id?D.items.find(x=>x.id==id):null;
  if(id&&!it)return;
- F=it?{id:it.id,cur:it.cur,rate:it.rate,pay:it.pay,cat:it.cat,orig:{cur:it.cur,rate:it.rate},manual:false,g:it.g||'',p:it.p||'',pn:it.pn||''}
+ F=it?{id:it.id,cur:it.cur,rate:it.rate,pay:it.pay,cat:it.cat,orig:{cur:it.cur,rate:it.rate},manual:false,g:it.g||'',p:it.p||'',pn:it.pn||'',sh:it.sh||[],sm:it.sh&&it.sh.length?'pick':'all'}
      :{id:null,cur:D.last.cur||'JPY',rate:0,pay:D.last.pay||'cash',cat:null,orig:null,manual:false,g:(opt&&opt.g)||(D.last.g&&myGroups()[D.last.g]?D.last.g:'')};
  if(!CUR[F.cur])F.cur='JPY';
  if(!it)F.rate=twdPer(F.cur);
@@ -298,7 +322,7 @@ $('bdForm').addEventListener('submit',e=>{
  if(a>1e9){err.textContent='金額太大了，請再確認。';return}
  if(F.cur!='TWD'&&!(F.rate>0)){err.textContent='還沒有匯率，請在「匯率」欄填 1 '+CUR[F.cur][0]+' 等於多少台幣。';$('bdRateRow').hidden=false;$('bdRateIn').focus();return}
  if(!F.cat){err.textContent='請選一個項目（餐食、交通…）。';return}
- const nRaw=$('bdSplit').value.trim(),nn=nRaw?Math.floor(num(nRaw)):1;
+ const gsel0=$('bdGrp').value||'',nRaw=gsel0?'':$('bdSplit').value.trim();let nn=nRaw?Math.floor(num(nRaw)):1;
  if(!(nn>=1&&nn<=99)){err.textContent='均分人數請填 1 到 99。';$('bdSplit').focus();return}
  const date=/^\d{4}-\d{2}-\d{2}$/.test($('bdDate').value)?$('bdDate').value:today();
  const rate=F.cur=='TWD'?1:F.rate;
@@ -306,7 +330,11 @@ $('bdForm').addEventListener('submit',e=>{
  const rec={id:F.id||uid(),date,cur:F.cur,amt:a,rate,twd:Math.round(a*rate),pay:F.pay,cat:F.cat,note:$('bdNote').value.trim().slice(0,80),n:nn,city:(window.JFW&&window.JFW.city)||'',at:Date.now()};
  if(gsel){rec.g=gsel;const ps=$('bdPayer'),pv=ps.value||'',d=memCache(gsel);
   if(d&&d.members.length&&!pv){err.textContent='請選這筆是群組裡誰付的。';ps.focus();return}
-  if(pv){rec.p=pv;rec.pn=(ps.selectedOptions[0]?ps.selectedOptions[0].textContent:'').replace(/（我）$/,'')}}
+  if(pv){rec.p=pv;rec.pn=(ps.selectedOptions[0]?ps.selectedOptions[0].textContent:'').replace(/（我）$/,'')}
+  const mem=d?d.members:[];
+  if(F.sm=='pick'&&mem.length){const ids=mem.filter(m=>(F.sh||[]).includes(m.id));if(!ids.length){err.textContent='「誰分這筆」請至少勾一位。';return}
+   rec.sh=ids.map(m=>m.id);rec.shn=ids.map(m=>m.nickname);rec.n=ids.length}
+  else rec.n=Math.max(1,Math.min(99,mem.length||1))}
  const old=D.items.slice(),prev=F.id?D.items.find(x=>x.id==F.id):null;
  if(F.id){const i=D.items.findIndex(x=>x.id==F.id);if(i>=0){rec.created=D.items[i].created||D.items[i].at;D.items[i]=rec}}
  else{rec.created=rec.at;D.items.push(rec)}
@@ -385,7 +413,7 @@ function paint(){
  $('bdList').innerHTML=ks.length?ks.map(k=>{
   const l=days[k].sort((a,b)=>(b.created||b.at)-(a.created||a.at)),st=l.reduce((s,x)=>s+x.twd,0);
   return '<div class="day"><span>'+dayLbl(k)+'</span><span>'+ntd(st)+'</span></div>'+l.map(x=>{const c=CAT[x.cat]||['其他','#888'];
-   return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+(sp(x)>1?' · '+sp(x)+' 人分，每人 '+ntd(x.twd/sp(x)):'')+(x.g?' · 群組：'+esc(gName(x.g)||'已離開')+(x.p&&x.pn&&!(memCache(x.g)&&memCache(x.g).me==x.p)?'，'+esc(x.pn)+' 付':'')+(x.gs=='ok'?'':x.gs=='gone'?'（沒分享）':'（等待上傳）'):'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
+   return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+(sp(x)>1?' · '+sp(x)+' 人分，每人 '+ntd(x.twd/sp(x)):'')+(x.g?' · 群組：'+esc(gName(x.g)||'已離開')+(x.p&&x.pn&&!(memCache(x.g)&&memCache(x.g).me==x.p)?'，'+esc(x.pn)+' 付':'')+(x.shn&&x.shn.length?'，'+esc(x.shn.join('、'))+' 分':'')+(x.gs=='ok'?'':x.gs=='gone'?'（沒分享）':'（等待上傳）'):'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
  }).join(''):'<p class="empty" style="margin-top:12px">還沒有記錄。按「＋ 記一筆花費」或畫面下方的「＋ 記帳」，選貨幣、打金額，會自動換算台幣。</p>';
  const r=$('bdRate');
  if(r)r.textContent=rateBusy?'正在抓匯率…':R?'匯率來源 '+R.src+'，資料日期 '+R.day+'（'+Object.keys(R.r).filter(c=>c!='TWD').slice(0,3).map(c=>rateTxt(c,1/R.r[c])).join('；')+'）。刷卡實際金額以銀行帳單為準，通常還有約 1.5% 海外手續費。'+(rateErr?' 剛剛更新失敗，用的是上次存的匯率。':''):(rateErr?'抓不到匯率（可能沒網路）。外幣要自己在記帳時填匯率。':'還沒抓到匯率。');
