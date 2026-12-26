@@ -30,7 +30,8 @@ const curG=()=>{const s=groups();return s.cur&&s.list[s.cur]?{id:s.cur,...s.list
 const css=document.createElement('style');
 css.textContent=`
 #chatFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1200;height:52px;padding:0 18px;border-radius:999px;border:0;background:var(--purple);color:#fff;font-weight:700;font-size:16px;box-shadow:0 4px 14px #0004;display:flex;align-items:center;gap:8px}
-#chatFab[hidden],#chatPanel[hidden],#chatToast[hidden]{display:none}
+#chatFab[hidden],#chatPanel[hidden],#chatToast[hidden],.cbadge[hidden]{display:none}
+@media(max-width:359px){#chatFab{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .cbadge{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
 #chatFab .cbadge{background:#fff;color:var(--red)}
 #chatPanel{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:1300;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
@@ -69,7 +70,7 @@ document.body.append(fab,panel,toast);
 // ---------- 狀態 ----------
 let G=null,ME=null,MEMBERS=[],UNREAD={},DELETED=false,since=null,view=null; // view: null=清單, {peer:null|id}
 let TH={};           // thread key → {msgs:[], ids:Set, more:bool, loaded:bool, last}
-let seen=new Set(),started=Date.now(),timer=null,polling=false,toastT=null,readT=null,flash='';
+let seen=new Set(),started=Date.now(),timer=null,polling=false,toastT=null,readT=null,sig='';
 const tkey=p=>p||'g';
 const thr=k=>TH[k]||(TH[k]={msgs:[],ids:new Set(),more:false,loaded:false,last:null});
 const nick=id=>{const m=MEMBERS.find(x=>x.id==id);return m?m.nickname:''};
@@ -87,7 +88,7 @@ function add(k,m){const t=thr(k);if(t.ids.has(m.id)){const i=t.msgs.findIndex(x=
 
 // ---------- 畫面 ----------
 function paintFab(){
- const show=!!G&&!!ME&&!view;fab.hidden=!show;
+ const show=!!G&&!!ME&&panel.hidden;fab.hidden=!show;
  const n=total(),b=$('chatFabN');b.hidden=!n;b.textContent=n>99?'99+':n;
  fab.setAttribute('aria-label','打開群組聊天'+(n?'，'+n+' 則未讀':''));
  try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}
@@ -174,6 +175,7 @@ async function poll(){
   const s=since?new Date(new Date(since).getTime()-5000).toISOString():null;
   const d=await rpc('jfw_chat_poll',{p_group_id:g.id,p_member_token:g.token,p_since:s});
   if(G!==g)return;
+  const nsig=JSON.stringify([d.unread,(d.members||[]).map(m=>m.id+m.nickname),d.deleted]),changed=nsig!==sig||(d.messages||[]).some(m=>!seen.has(m.id)||m.deleted);sig=nsig;
   const first=!ME;ME=d.me;MEMBERS=d.members||[];UNREAD=d.unread||{};DELETED=!!d.deleted;since=d.now;
   let fresh=null;
   (d.messages||[]).forEach(m=>{const k=tkey(threadOf(m)),t=thr(k);
@@ -185,7 +187,7 @@ async function poll(){
   if(first&&!view)paintFab();
   if(fresh&&document.visibilityState=='visible')showToast(fresh);
   if(view&&(d.messages||[]).length)markRead();
-  paintFab();paint('stay');
+  paintFab();if(changed)paint('stay');
   if(first)pushSync();
  }catch(e){if(e.message=='not_member'){G=null;fab.hidden=true;if(!panel.hidden)closePanel()}}
  finally{polling=false;if(G===g)schedule()}
