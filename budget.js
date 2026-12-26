@@ -239,7 +239,7 @@ function toast(msg,undo){
  t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button type="button">復原</button>':'');
  document.body.appendChild(t);
  if(undo)t.querySelector('button').onclick=()=>{undo();t.remove();toast('已復原')};
- tt=setTimeout(()=>t.remove(),undo?6000:2500);
+ tt=setTimeout(()=>t.remove(),undo?10000:2500);
 }
 
 // ---------- 畫面 ----------
