@@ -151,11 +151,12 @@ const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+'
 const left=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 async function loadTimers(){const g=cur();if(!g)return;try{const d=await rpc('jfw_timers',{p_group_id:ST.cur,p_member_token:g.token});SKEW=new Date(d.now).getTime()-Date.now();TIMERS=d.timers||[]}catch(e){}paintTimers()}
 const FKEY='jfw-tm-fired';
+const KEEP=600000;// 時間到之後，提醒框和上方倒數列再留 10 分鐘就自動收起
 const fired=()=>{try{return JSON.parse(localStorage.getItem(FKEY)||'{}')}catch(e){return {}}};
 const setFired=f=>{try{const k=Object.keys(f);if(k.length>50)k.slice(0,k.length-50).forEach(i=>delete f[i]);localStorage.setItem(FKEY,JSON.stringify(f))}catch(e){}};
 const bar=document.createElement('div');bar.id='tmBar';bar.hidden=true;document.body.appendChild(bar);
 function paintTimers(){
- const g=cur(),ts=g?TIMERS:[];
+ const g=cur(),ts=g?TIMERS.filter(t=>new Date(t.ends_at).getTime()-nowS()>-KEEP):[];
  if(!ts.length){bar.hidden=true;bar.innerHTML='';document.body.style.paddingTop='';return}
  bar.hidden=false;
  bar.innerHTML=ts.map(t=>{const ms=new Date(t.ends_at).getTime()-nowS(),done=ms<=0;
@@ -163,22 +164,24 @@ function paintTimers(){
   (done?'':'<button type="button" data-tmx="'+esc(t.id)+'" aria-label="取消 '+esc(t.label)+' 的集合倒數">×</button>')+'</div>'}).join('');
  document.body.style.paddingTop=bar.offsetHeight+'px';
 }
-function tmAlert(text){
+function tmAlert(text,until){
  $('tmAlert')?.remove();
- const d=document.createElement('div');d.id='tmAlert';d.setAttribute('role','alertdialog');
+ const d=document.createElement('div');d.id='tmAlert';d.setAttribute('role','alertdialog');if(until)d.dataset.until=until;
  d.innerHTML='<div class="box"><b>'+esc(text)+'</b><button type="button" class="pri" data-tmok>知道了</button></div>';
  document.body.appendChild(d);
  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,600])}catch(e){}
  try{const A=window.AudioContext||window.webkitAudioContext;if(A){const a=new A(),o=a.createOscillator(),v=a.createGain();o.frequency.value=880;o.connect(v);v.connect(a.destination);v.gain.value=.15;o.start();o.stop(a.currentTime+.6)}}catch(e){}
 }
 setInterval(()=>{
+ const al=$('tmAlert');if(al&&al.dataset.until&&nowS()>=+al.dataset.until)al.remove();
  if(!cur()||!TIMERS.length)return;
  const f=fired();let ch=false,redo=false;
  TIMERS.forEach(t=>{
   const ms=new Date(t.ends_at).getTime()-nowS(),r=f[t.id]=f[t.id]||{};
   const el=bar.querySelector('[data-tmn="'+t.id+'"]');if(el)el.textContent=ms<=0?'到了':left(ms);
   if(ms<=600000&&!r.w){r.w=1;ch=true;redo=true;if(ms>540000&&t.minutes>10)tmAlert('再 10 分鐘集合：'+t.label)}
-  if(ms<=0&&!r.e){r.e=1;ch=true;redo=true;if(ms>-120000)tmAlert('集合時間到了：'+t.label)}
+  if(ms<=0&&!r.e){r.e=1;ch=true;redo=true;if(ms>-120000)tmAlert('集合時間到了：'+t.label,new Date(t.ends_at).getTime()+KEEP)}
+  if(ms<=-KEEP&&!r.x){r.x=1;ch=true;redo=true}
  });
  if(ch)setFired(f);if(redo)paintTimers();
 },1000);
