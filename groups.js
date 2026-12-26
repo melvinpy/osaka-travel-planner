@@ -95,10 +95,7 @@ function groupView(){
  (g.join?'<p class="note" style="margin:0 0 6px">加入碼 <b>'+esc(fmtCode(g.join))+'</b>。如果管理者換過加入碼，這組就不能用了。</p>':'<p class="note" style="margin:0 0 6px">這支手機沒有記到加入碼，請管理者分享。</p>')+
  (g.join?'<div class="acts"><button class="pri" id="gLine" style="background:#06c755;border-color:#06c755">分享到 LINE</button>'+(navigator.share?'<button id="gShare">用其他 App 分享</button>':'')+'<button id="gCopy">複製邀請連結</button></div>'+(MOBILE?'':'<p class="note" style="margin:6px 0 0">在電腦上按「分享到 LINE」，LINE 會顯示 QR 碼，用手機 LINE 掃描再選朋友。用 LINE 電腦版的話，按「複製邀請連結」貼上最簡單。</p>'):'')+
  '</div>'+
- '<div class="air"><h3>加一個自訂地點</h3><p class="note" style="margin:0 0 6px">網站清單裡沒有的店也可以加。先把地圖移到那個地方，地點會放在地圖正中間。網站清單裡的地方，直接在上面清單按「群組」就好。</p>'+
- '<label for="gPin">名稱</label><input id="gPin" maxlength="60" placeholder="例如 朋友推的拉麵店">'+
- '<label for="gPinNote" style="margin-top:8px">備註（可不填）</label><input id="gPinNote" maxlength="200">'+
- '<div class="acts"><button id="gPinBtn">加到群組</button></div></div>'+
+ '<div class="air"><h3>加一個自訂地點</h3><p class="note" style="margin:0">網站清單裡沒有的店也可以加：在地圖上<b>長按</b>那個位置（電腦按<b>右鍵</b>），會出現 📍，填名稱按「加到群組」。📍 可以拖動調整位置。網站清單裡的地方，直接在上面清單按「群組」就好。</p></div>'+
  '<details class="air"><summary style="cursor:pointer;font-weight:600">管理和離開</summary>'+
  '<label for="gAdmin" style="margin-top:8px">管理碼（只有建立的人有）</label><input id="gAdmin" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(fmtCode(g.admin||''))+'">'+
  '<div class="acts"><button id="gRotate">換一組加入碼</button><button id="gDel" style="color:var(--red)">刪除群組</button></div>'+
@@ -162,6 +159,65 @@ function drawMap(){
 function paint(){body();decorateList();drawMap()}
 J.onRender.push(()=>{decorateList();if(cur()){body();drawMap()}});
 
+// ---------- 📍 大頭針：長按地圖（電腦按右鍵）放一個，填名稱加到群組 ----------
+let pin=null;
+const nearCity=ll=>Object.keys(CITIES).sort((a,b)=>Math.hypot(ll.lat-CITIES[a].center[0],ll.lng-CITIES[a].center[1])-Math.hypot(ll.lat-CITIES[b].center[0],ll.lng-CITIES[b].center[1]))[0];
+function removePin(){if(pin){try{pin.remove()}catch(e){}pin=null}}
+function pinForm(){
+ const d=document.createElement('div');d.className='pinform';
+ d.innerHTML='<b>📍 加到群組「'+esc(cur()?.name||'')+'」</b>'+
+  '<input class="pfName" maxlength="60" placeholder="地點名稱，例如 朋友推的拉麵店" enterkeyhint="done">'+
+  '<input class="pfNote" maxlength="200" placeholder="備註（可不填）">'+
+  '<p class="pfErr"></p>'+
+  '<div class="acts"><button class="pri pfAdd">加到群組</button><button class="pfCancel">取消</button></div>'+
+  '<p class="note" style="margin:4px 0 0">可以拖動 📍 調整位置。</p>';
+ const err=t=>{d.querySelector('.pfErr').textContent=t||''};
+ d.querySelector('.pfCancel').onclick=()=>removePin();
+ const add=d.querySelector('.pfAdd');
+ add.onclick=async()=>{
+  const g=cur(),name=d.querySelector('.pfName').value.trim(),note=d.querySelector('.pfNote').value.trim();
+  if(!g||!pin)return;
+  if(!name){err('請打地點名稱。');d.querySelector('.pfName').focus();return}
+  const ll=pin.getLatLng();
+  if(ll.lat<20||ll.lat>50||ll.lng<120||ll.lng>155){err('📍 要放在日本境內。');return}
+  add.disabled=true;err('');
+  try{
+   await rpc('jfw_add_spot',{p_group_id:ST.cur,p_member_token:g.token,p_city:nearCity(ll),p_place_id:null,p_name:name,p_lat:ll.lat,p_lng:ll.lng,p_note:note||null});
+   removePin();msg('已加入「'+name+'」，地圖上紫色實心的點就是。');await load(1);
+  }catch(e){err(errMsg(e))}finally{add.disabled=false}
+ };
+ d.querySelector('.pfName').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();add.click()}});
+ L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);
+ return d;
+}
+function placePin(ll){
+ const m=J.map;if(!m)return;
+ if(!cur()||!DATA||DATA.deleted_at){removePin();L.popup({className:'pinhint'}).setLatLng(ll).setContent('先在下面「群組」建立或加入一個群組，就能長按地圖放 📍 加自訂地點。').openOn(m);return}
+ if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+ if(pin)pin.setLatLng(ll);
+ else{
+  pin=L.marker(ll,{icon:L.divIcon({className:'jfw-pin',html:'<span>📍</span>',iconSize:[40,40],iconAnchor:[20,38],popupAnchor:[0,-34]}),draggable:true,autoPan:true,zIndexOffset:3000,keyboard:false}).addTo(m);
+  pin.on('dragend',()=>pin&&pin.openPopup());
+ }
+ const keep=pin.getPopup&&pin.getPopup()?.getElement()?.querySelector('.pfName')?.value||'';
+ pin.unbindPopup();pin.bindPopup(pinForm(),{minWidth:230,maxWidth:280,autoPanPadding:[20,20],closeButton:true});
+ pin.openPopup();
+ const inp=pin.getPopup().getElement()?.querySelector('.pfName');if(inp&&keep)inp.value=keep;
+}
+function installPin(){
+ const m=J.map;if(!m||installPin.done||typeof L=='undefined')return;installPin.done=true;
+ let last=0;const fire=ll=>{const t=Date.now();if(t-last<800)return;last=t;placePin(ll)};
+ m.on('contextmenu',e=>fire(e.latlng)); // 電腦右鍵；Android 長按；iPhone 由 Leaflet 模擬
+ const el=m.getContainer();let tm=null,sx=0,sy=0;
+ const skip=t=>t&&t.closest&&t.closest('.leaflet-marker-icon,.leaflet-popup,.leaflet-control');
+ // 自己再偵測一次手機長按（iPhone Safari 不會送 contextmenu）
+ el.addEventListener('touchstart',e=>{clearTimeout(tm);if(e.touches.length!==1||skip(e.target))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;
+  tm=setTimeout(()=>{const r=el.getBoundingClientRect();fire(m.containerPointToLatLng(L.point(sx-r.left,sy-r.top)))},550)},{passive:true});
+ el.addEventListener('touchmove',e=>{const t=e.touches[0];if(e.touches.length!==1||!t||Math.hypot(t.clientX-sx,t.clientY-sy)>10)clearTimeout(tm)},{passive:true});
+ ['touchend','touchcancel'].forEach(n=>el.addEventListener(n,()=>clearTimeout(tm),{passive:true}));
+ el.addEventListener('contextmenu',e=>{if(!skip(e.target)||e.target.closest('.leaflet-marker-icon'))e.preventDefault()});
+}
+
 // ---------- data ----------
 async function load(quiet){
  const g=cur();if(!g||busy)return;
@@ -175,7 +231,7 @@ async function load(quiet){
  }finally{busy=false}
  paint();
 }
-function select(id){ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
+function select(id){removePin();ST.cur=id&&ST.list[id]?id:null;saveST();DATA=null;newInfo=null;shell();paint();if(ST.cur)load()}
 window.JFW_groupSelect=select; // chat.js 從通知打開別的群組時用
 const adminCode=()=>($('gAdmin')?.value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
 const need=(v,t)=>{if(!v){msg(t,1);return false}return true};
@@ -212,12 +268,6 @@ document.addEventListener('click',e=>{
    if(b.id=='gLine'){const u=lineShareUrl(text,url,MOBILE);if(MOBILE)location.href=u;else window.open(u,'_blank','noopener');return}
    if(b.id=='gShare'){navigator.share({title:'JAPAN FREE Walking 群組',text:text,url}).catch(()=>{});return}
    (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>msg('邀請連結已複製。'),()=>{prompt('複製這個連結：',url)});return}
-  case 'gPinBtn':{const name=$('gPin').value.trim(),note=$('gPinNote').value.trim();
-   if(!need(name,'請打地點名稱。'))return;
-   const m=J.map;if(!need(m,'地圖沒載入，沒辦法放自訂地點。'))return;
-   const c=m.getCenter();
-   act(b,async()=>{await rpc('jfw_add_spot',{p_group_id:ST.cur,p_member_token:g.token,p_city:J.city,p_place_id:null,p_name:name,p_lat:c.lat,p_lng:c.lng,p_note:note||null});
-    $('gPin').value='';$('gPinNote').value='';msg('已加入「'+name+'」，地圖上紫色實心的點就是。');await load(1)});return}
   case 'gRotate':{const ac=adminCode();if(!need(ac,'請先輸入管理碼。'))return;
    if(!confirm('換一組新的加入碼？舊的邀請連結會失效。'))return;
    act(b,async()=>{const d=await rpc('jfw_new_join_code',{p_group_id:ST.cur,p_admin_code:ac});g.join=d.join_code;g.admin=ac;saveST();shell();paint();msg('新的加入碼是 '+fmtCode(d.join_code)+'，舊的已經失效。');load(1)});return}
@@ -233,6 +283,7 @@ document.addEventListener('click',e=>{
 });
 
 // ---------- start ----------
+installPin();
 // 邀請連結：新的是 ?join=CODE，舊的是 #join=CODE，兩種都收
 const QS=new URLSearchParams(location.search),qj=QS.get('join')||'';
 const jm=/(?:^#|&)join=([A-Za-z0-9-]{6,20})/.exec(location.hash)||(/^[A-Za-z0-9-]{6,20}$/.test(qj)?[0,qj]:null);
