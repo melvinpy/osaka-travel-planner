@@ -39,14 +39,14 @@ css.textContent=`
 .ch-head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);flex:none}
 .ch-head b{flex:1;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch-head button{min-width:44px;min-height:44px;padding:0 10px}
-.ch-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px}
+.ch-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:10px 12px}
 .ch-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:56px;padding:8px 12px;margin-bottom:6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
 .ch-row .t{flex:1;min-width:0}.ch-row .t b{display:block}.ch-row .t small{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ch-sub{font-size:14px;color:var(--mute);margin:14px 2px 6px}
 .ch-msgs{display:flex;flex-direction:column;gap:6px}
-.ch-m{max-width:80%;align-self:flex-start}.ch-m.me{align-self:flex-end;text-align:right}
+.ch-m{display:flex;flex-direction:column;align-items:flex-start;width:100%}.ch-m.me{align-items:flex-end}
 .ch-m .who{font-size:12px;color:var(--mute);margin:0 4px 2px}
-.ch-m .bub{display:inline-block;text-align:left;padding:8px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.4}
+.ch-m .bub{display:block;max-width:80%;text-align:left;padding:8px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.4}
 .ch-m.me .bub{background:var(--purple);border-color:var(--purple);color:#fff;cursor:pointer}
 .ch-m.gone .bub{background:none;color:var(--mute);font-style:italic;cursor:default}
 .ch-m .tm{font-size:11px;color:var(--mute);margin:2px 6px 0}
