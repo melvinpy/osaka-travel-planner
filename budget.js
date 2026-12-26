@@ -154,6 +154,8 @@ body.bd-pad{padding-bottom:84px}
 #bdDlg .acts{margin-top:14px}
 #bdDlg .acts .pri{flex:1;min-height:50px;font-size:17px}
 .danger{color:var(--red);border-color:var(--red)}
+#budget .bl{margin-top:10px}#budget .bl .bh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}#budget .bl .bh span{font-weight:400;color:var(--mute);font-size:13px}#budget .bl .bar{margin:5px 0 3px;height:8px}#budget .bl.cash .bar i{background:#00a05a}#budget .bl.card .bar i{background:#0a5cff}#budget .bl .bar i.over{background:var(--red)}
+#bdBud{border:0;padding:0;margin:auto;width:calc(100% - 32px);max-width:420px;border-radius:16px;background:var(--bg);color:var(--ink)}#bdBud::backdrop{background:#0008}#bdBud form{padding:16px}#bdBud .f{margin-bottom:12px}#bdBud input{font-size:20px;font-weight:700;min-height:50px}#bdBud .tot{font-size:16px;margin:4px 0 12px}#bdBud .tot b{font-size:22px}
 #bdToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));z-index:1101;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 14px #0004}
 #bdToast button{min-height:36px;background:none;color:var(--bg);border-color:var(--bg)}
 `;
@@ -194,6 +196,13 @@ dlg.innerHTML='<form method="dialog" id="bdForm" novalidate>'+
  '<div class="acts"><button type="button" class="danger" id="bdDel" hidden>刪除</button><button type="submit" class="pri" id="bdSave">儲存</button></div>'+
  '</form>';
 document.body.appendChild(dlg);
+const bud=document.createElement('dialog');bud.id='bdBud';
+bud.innerHTML='<form method="dialog" id="bdBudF" novalidate><h2 style="margin-top:0">設定預算（台幣）</h2>'+
+ '<div class="f"><label for="bdBc">現金預算</label><input id="bdBc" inputmode="numeric" autocomplete="off" placeholder="0"></div>'+
+ '<div class="f"><label for="bdBk">信用卡預算</label><input id="bdBk" inputmode="numeric" autocomplete="off" placeholder="0"></div>'+
+ '<div class="tot">總預算 <b id="bdBt">NT$ 0</b></div><p class="note" id="bdBn"></p><p class="msg" id="bdBe" role="alert" style="color:var(--red)"></p>'+
+ '<div class="acts"><button type="button" id="bdBx">取消</button><button type="button" class="danger" id="bdB0">不設預算</button><button type="submit" class="pri">儲存</button></div></form>';
+document.body.appendChild(bud);
 
 // ---------- 表單 ----------
 let F=null;// 編輯中的資料
@@ -403,7 +412,15 @@ function paint(){
  let h='<div class="note">目前總花費（'+it.length+' 筆）</div><div class="big">'+ntd(tot)+'</div>';
  if(D.budget>0){
   const left=D.budget-tot,p=Math.min(100,tot/D.budget*100);
-  h+='<div class="bar"><i class="'+(left<0?'over':'')+'" style="width:'+p.toFixed(1)+'%"></i></div><div class="note">預算 '+ntd(D.budget)+'，'+(left>=0?'還剩 <b style="color:var(--green)">'+ntd(left)+'</b>':'<b style="color:var(--red)">超過 '+ntd(-left)+'</b>')+'</div>';
+  const lt=(l)=>l>=0?'還剩 <b style="color:var(--green)">'+ntd(l)+'</b>':'<b style="color:var(--red)">超過 '+ntd(-l)+'</b>';
+  h+='<div class="bar"><i class="'+(left<0?'over':'')+'" style="width:'+p.toFixed(1)+'%"></i></div><div class="note">總預算 '+ntd(D.budget)+'，'+lt(left)+'</div>';
+  if(splitOn()){
+   // 現金、信用卡各一條：用了多少／預算／還剩
+   [['cash','現金',D.bc],['card','信用卡',D.bk]].forEach(([k,n,b])=>{
+    const used=it.filter(x=>x.pay==k).reduce((s,x)=>s+x.twd,0),l=b-used,pp=b>0?Math.min(100,used/b*100):(used>0?100:0);
+    h+='<div class="bl '+k+'"><div class="bh">'+n+'<span>用了 '+ntd(used)+' / 預算 '+ntd(b)+'</span></div><div class="bar"><i class="'+(l<0?'over':'')+'" style="width:'+pp.toFixed(1)+'%"></i></div><div class="note">'+lt(l)+'</div></div>';
+   });
+  }else h+='<p class="note" style="margin:6px 0 0">想分開看現金和信用卡，到下面「匯率、預算和備份」按「設定預算」。</p>';
  }
  $('bdSum').innerHTML=h;
  report();
@@ -426,11 +443,28 @@ sec.addEventListener('click',e=>{const b=e.target.closest('[data-bq]');if(!b)ret
  if(b.dataset.bq=='all'){$('bdFrom').value='';$('bdTo').value=''}else{$('bdFrom').value=today();$('bdTo').value=today()}setSum()});
 fab.onclick=()=>open(null);
 $('bdRefresh').onclick=()=>loadRates(true);
+// 預算分現金、信用卡；總預算 = 兩個相加。舊版只有一個總預算的，打開時先放在現金，自己再分
+function splitOn(){return typeof D.bc=='number'&&typeof D.bk=='number'}
+function budTot(){const c=num($('bdBc').value||0),k=num($('bdBk').value||0);$('bdBt').textContent=ntd((c>0?c:0)+(k>0?k:0))}
+$('bdBc').addEventListener('input',budTot);$('bdBk').addEventListener('input',budTot);
 $('bdSetB').onclick=()=>{
- const v=prompt('整趟旅程的預算是多少台幣？（填 0 取消預算）',D.budget||'');
- if(v==null)return;const n=num(v);if(!(n>=0)){alert('請填數字。');return}
- D.budget=Math.round(n);save();paint();
+ const sp=splitOn();
+ $('bdBc').value=sp?(D.bc||''):(D.budget||'');$('bdBk').value=sp?(D.bk||''):'';
+ $('bdBn').textContent=!sp&&D.budget>0?'原本的總預算 '+ntd(D.budget)+' 先放在現金，請改成實際的分配。':'';
+ $('bdBe').textContent='';budTot();
+ try{bud.showModal()}catch(e){bud.setAttribute('open','')}
 };
+const budClose=()=>{try{bud.close()}catch(e){bud.removeAttribute('open')}};
+$('bdBx').onclick=budClose;
+$('bdB0').onclick=()=>{D.budget=0;delete D.bc;delete D.bk;save();paint();budClose()};
+$('bdBudF').addEventListener('submit',e=>{
+ e.preventDefault();
+ const c=$('bdBc').value.trim()?num($('bdBc').value):0,k=$('bdBk').value.trim()?num($('bdBk').value):0;
+ if(!(c>=0)||!(k>=0)){$('bdBe').textContent='請填數字（沒有就留空）。';return}
+ D.bc=Math.round(c);D.bk=Math.round(k);D.budget=D.bc+D.bk;
+ if(!D.budget){delete D.bc;delete D.bk}
+ save();paint();budClose();
+});
 
 // ---------- 匯出與備份 ----------
 function dl(name,text,type){
@@ -453,7 +487,7 @@ $('bdFile').onchange=async e=>{
   const ok=d.items.filter(x=>x&&x.id&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&CUR[x.cur]&&x.amt>0&&x.rate>0&&CAT[x.cat]&&PAY[x.pay]).map(x=>({id:String(x.id),date:x.date,cur:x.cur,amt:+x.amt,rate:+x.rate,twd:Math.round(x.amt*x.rate),pay:x.pay,cat:x.cat,note:String(x.note||'').slice(0,80),n:sp(x),city:String(x.city||''),at:+x.at||Date.now(),created:+x.created||+x.at||Date.now()}));
   const have=new Set(D.items.map(x=>x.id)),add=ok.filter(x=>!have.has(x.id));
   if(!confirm('備份檔裡有 '+ok.length+' 筆，其中 '+add.length+' 筆是這支手機沒有的。要加進來嗎？（不會刪掉現有的記錄）'))return;
-  const old=D.items.slice();D.items=D.items.concat(add);if(!D.budget&&d.budget>0)D.budget=Math.round(d.budget);
+  const old=D.items.slice();D.items=D.items.concat(add);if(!D.budget&&d.budget>0){D.budget=Math.round(d.budget);if(typeof d.bc=='number'&&typeof d.bk=='number'){D.bc=Math.round(d.bc);D.bk=Math.round(d.bk)}}
   if(!save()){D.items=old;return}
   paint();toast('已還原 '+add.length+' 筆');
  }catch(err){alert('這個檔案不是旅費記帳的備份檔。')}
