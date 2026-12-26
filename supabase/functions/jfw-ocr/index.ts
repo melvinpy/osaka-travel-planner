@@ -1,6 +1,6 @@
 // jfw-ocr：點餐用的拍菜單轉文字。
 // * POST {group_id, token, image}：image 是 JPEG 的 base64（網頁先縮到長邊 1600px）。
-// * 先用資料庫直連呼叫 jfw.ocr_claim 驗成員憑證、扣次數（每群組 24 小時 30 張、全站每月 900 張），
+// * 先用資料庫直連呼叫 jfw.ocr_claim 驗成員憑證、群組要能用（用開群組碼建的，010）、扣次數（每群組 24 小時 30 張、全站每月 900 張），
 //   通過才呼叫 Google Cloud Vision DOCUMENT_TEXT_DETECTION（日文優先），回傳一行一行的文字。
 // * Vision 金鑰在 Supabase 的 Edge Function secret GOOGLE_VISION_API_KEY，不在 repo 裡，也不會回傳給網頁。
 // * 照片不存檔，轉完就丟。
@@ -9,7 +9,7 @@ import postgres from "npm:postgres@3.4.5";
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false });
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (d: unknown, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
-const KNOWN = new Set(["not_member", "group_deleted", "too_fast", "ocr_group_limit", "ocr_month_limit"]);
+const KNOWN = new Set(["not_member", "group_deleted", "group_not_allowed", "too_fast", "ocr_group_limit", "ocr_month_limit"]);
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });

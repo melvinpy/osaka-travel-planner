@@ -23,6 +23,8 @@ const ERR={
  bad_code:'加入碼不對，或這個群組已經刪除。請跟朋友再確認一次。',
  too_many_attempts:'加入碼錯太多次，請 15 分鐘後再試。',
  too_many_groups:'這支手機（或這個網路）1 小時內建了太多群組，請晚點再試。',
+ bad_create_code:'開群組碼不對，請跟網站主人確認。',too_many_create_code:'開群組碼錯太多次，請 15 分鐘後再試。',
+ need_create_code:'開新群組要開群組碼，請重新整理網頁再試。',
  bad_name:'名稱要 1 到 40 個字。',bad_nickname:'暱稱要 1 到 20 個字。',
  group_full:'這個群組已經 50 人，滿了。',not_member:'你已經不在這個群組裡（可能已離開，或群組已永久刪除）。',
  group_deleted:'這個群組已刪除，不能再加地點。',too_many_spots:'這個群組已經有 300 個點，先刪掉一些。',
@@ -86,6 +88,8 @@ function joinView(){
  '<div class="air"><h3>建立新群組</h3>'+
  '<label for="gName">群組名稱</label><input id="gName" maxlength="40" placeholder="例如 大阪五人行">'+
  '<label for="gNick2" style="margin-top:8px">你的暱稱</label><input id="gNick2" maxlength="20" value="'+esc(nick)+'">'+
+ '<label for="gCC" style="margin-top:8px">開群組碼</label><input id="gCC" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="網站主人給的碼" value="'+esc(ST.cc||'')+'">'+
+ '<p class="note" style="margin:6px 0 0">開新群組要有開群組碼。只是要加入朋友的群組，用上面的加入碼就好。</p>'+
  '<div class="acts"><button id="gCreateBtn">建立</button></div></div>';
 }
 function groupView(){
@@ -370,9 +374,9 @@ document.addEventListener('click',e=>{
    if(!need(code.length>=6,'請輸入朋友給你的加入碼。')||!need(nick,'請打一個暱稱，朋友才知道是誰加的。'))return;
    act(b,async()=>{msg('加入中…');const d=await rpc('jfw_join_group',{p_join_code:code,p_nickname:nick});
     ST.list[d.group_id]={name:d.name,token:d.member_token,nick,join:code};saveST();select(d.group_id);msg('已加入「'+d.name+'」。')});return}
-  case 'gCreateBtn':{const name=$('gName').value.trim(),nick=$('gNick2').value.trim();
-   if(!need(name,'請取一個群組名稱。')||!need(nick,'請打一個暱稱。'))return;
-   act(b,async()=>{msg('建立中…');const d=await rpc('jfw_create_group',{p_name:name,p_nickname:nick});
+  case 'gCreateBtn':{const name=$('gName').value.trim(),nick=$('gNick2').value.trim(),cc=$('gCC').value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+   if(!need(name,'請取一個群組名稱。')||!need(nick,'請打一個暱稱。')||!need(cc.length>=6,'請輸入開群組碼。'))return;
+   act(b,async()=>{msg('建立中…');const d=await rpc('jfw_create_group',{p_name:name,p_nickname:nick,p_create_code:cc});ST.cc=cc;
     ST.list[d.group_id]={name:d.name,token:d.member_token,nick,join:d.join_code,admin:d.admin_code};saveST();
     select(d.group_id);newInfo={join:d.join_code,admin:d.admin_code};shell();paint();$('gNew')?.scrollIntoView({behavior:'smooth',block:'center'})});return}
   case 'gNewOk':newInfo=null;$('gNew')?.remove();return;

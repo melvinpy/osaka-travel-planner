@@ -444,7 +444,7 @@ async function delVisNote(btn){
 // ---------- 點餐：拍菜單轉文字，勾選後出日文點餐畫面 ----------
 const OCR_FN=URL_+'/functions/v1/jfw-ocr';
 const OERR={not_member:'你已經不在這個群組裡。',group_deleted:'這個群組已經刪除。',too_fast:'拍太快了，等一下再試。',
- ocr_group_limit:'這個群組今天已經轉了 30 張，明天再試，或直接手打要點的餐。',ocr_month_limit:'這個月的免費轉文字次數用完了，可以先手打要點的餐。',
+ group_not_allowed:'這個群組不能用拍照轉文字，可以直接手打要點的餐。',ocr_group_limit:'這個群組今天已經轉了 30 張，明天再試，或直接手打要點的餐。',ocr_month_limit:'這個月的免費轉文字次數用完了，可以先手打要點的餐。',
  bad_image:'照片讀不出來，換一張試試。',ocr_failed:'轉文字失敗，換一張清楚一點的照片再試。',no_key:'轉文字的服務還沒設定好。'};
 const okey=()=>'jfw-order-'+(G&&G.id);
 let OD=null;
@@ -514,6 +514,7 @@ async function sayOrder(force){
   if(tok!==sayTok)return;
   const m=e&&(e.name=='NotAllowedError'?'NotAllowedError':e.message);
   if(m=='tts_not_enabled'||m=='no_key'){ttsDown=true;paintStaff();err('Google 語音還沒開好，先用手機內建的聲音。')}
+  else if(m=='group_not_allowed'){ttsDown=true;paintStaff();err('這個群組不能用 Google 語音，先用手機內建的聲音。')}
   else if(m=='tts_group_limit')err('這個群組今天已經唸了 100 次，先用手機內建的聲音。');
   else if(m=='tts_month_limit')err('這個月的 Google 語音額度用完了，先用手機內建的聲音。');
   else if(m=='too_fast')err('按太快了，等一下再試。');

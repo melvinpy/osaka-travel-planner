@@ -1,6 +1,6 @@
 // jfw-tts：點餐畫面「🔊 唸出來」用的 Google 日文語音。
 // * POST {group_id, token, text}：text 是要唸的日文（最多 500 字）。
-// * 先用資料庫直連呼叫 jfw.tts_claim 驗成員憑證、扣次數（每人每分 10 次、每群組 24 小時 100 次、全站每月 90 萬字），
+// * 先用資料庫直連呼叫 jfw.tts_claim 驗成員憑證、群組要能用（用開群組碼建的，010）、扣次數（每人每分 10 次、每群組 24 小時 100 次、全站每月 90 萬字），
 //   通過才呼叫 Google Cloud Text-to-Speech（ja-JP Neural2），回傳 MP3 的 base64。
 // * 金鑰：Edge Function secret GOOGLE_TTS_API_KEY，沒有就用 GOOGLE_VISION_API_KEY。不在 repo 裡，也不會回傳給網頁。
 import postgres from "npm:postgres@3.4.5";
@@ -8,7 +8,7 @@ import postgres from "npm:postgres@3.4.5";
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { max: 1, prepare: false });
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (d: unknown, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
-const KNOWN = new Set(["not_member", "group_deleted", "too_fast", "bad_text", "tts_group_limit", "tts_month_limit"]);
+const KNOWN = new Set(["not_member", "group_deleted", "group_not_allowed", "too_fast", "bad_text", "tts_group_limit", "tts_month_limit"]);
 const VOICES = new Set(["ja-JP-Neural2-B", "ja-JP-Neural2-C", "ja-JP-Neural2-D"]);
 
 Deno.serve(async (req) => {

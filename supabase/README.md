@@ -86,3 +86,10 @@
 - 點餐「給店員看」畫面的「🔊 唸出來」先找 `jfw-tts`，它用 Google Cloud Text-to-Speech 的 Neural2 日文聲音（女聲／男聲可選）唸整張點餐單，價格不唸。Google 還沒開好或失敗時，網頁改用手機內建語音。
 - 金鑰：Edge Function secret `GOOGLE_TTS_API_KEY`，沒有就用 `GOOGLE_VISION_API_KEY`（那把金鑰要在 Google Cloud 另外允許 Cloud Text-to-Speech API，專案也要開這個 API）。
 - `jfw.tts_claim` 驗成員憑證並限制次數：每人每分鐘 10 次、每群組 24 小時 100 次、全站每月 90 萬字（Neural2 每月免費 100 萬字）。同一張點餐單在同一支手機上重唸不會再算一次。
+
+## 010_create_code.sql：開群組碼（v2026.12.26-17）
+
+- 開新群組要輸入「開群組碼」，由 `jfw_create_group(p_name, p_nickname, p_create_code)` 在伺服器驗。舊的兩個參數版本只會回 `need_create_code`，不再建群組。錯 8 次／15 分鐘（同一個網路）就暫停。
+- 碼在套用時隨機產生，不在 repo 裡。存在 `jfw.create_code`（只有一列），公開金鑰讀不到。網站主人在 Supabase 後台 Table Editor，上方 schema 選 `jfw`，打開 `create_code` 表就看得到，也可以直接改 `code` 那一格換碼（英文和數字 6 到 20 個字）。也可以用 SQL 換：`update jfw.create_code set code = jfw.code(8), updated_at = now() where id = 1;`
+- `jfw.groups.paid_features`：只有這種群組能用拍照轉文字（jfw-ocr）和 Google 語音（jfw-tts），兩個 claim 函式都會驗，不符合回 `group_not_allowed`（網頁改手打或手機內建語音）。010 套用時既有群組都標成可用；之後用開群組碼建的群組自動可用。
+- 沒有開群組碼的人照樣能用地圖、行程、記帳，也能用加入碼加入別人的群組。
