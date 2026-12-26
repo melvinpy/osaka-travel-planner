@@ -175,7 +175,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.26-31';
+const VERSION='v2026.12.26-32';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -370,7 +370,7 @@ $('locBtn').onclick=()=>{
   const c=e&&e.code;
   const SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   // 主畫面圖示打開的版本，iPhone 把定位權限跟 Safari 分開記；被拒過一次，網頁本身沒辦法重問
-  if(c==1&&SA)m.innerHTML='主畫面版的定位被 iPhone 擋住了。主畫面版的定位權限跟 Safari 是分開記的，被擋過一次之後，網站沒辦法自己重新問。<br><b>先試：</b>設定 > 隱私權與安全性 > 定位服務 > Safari 網站，選「使用 App 期間」並打開「精確位置」，再把這個 App 從多工畫面滑掉重開，按一次「顯示我的位置」。<br><b>還是不行：</b>刪掉主畫面圖示，用 Safari 打開網站 > 分享 > 加入主畫面，從新圖示打開再按「顯示我的位置」，跳出詢問時按「允許」。刪圖示會清掉主畫面版存的行程和記帳，記帳先到「旅費記帳」按「下載備份檔」，群組之後用加入碼再加入一次。<br>急著用的話，可以先在下面「你在哪個車站附近」直接選車站。';
+  if(c==1&&SA)m.innerHTML='主畫面版的定位被 iPhone 擋住了。主畫面版的定位權限跟 Safari 是分開記的，被擋過一次之後，網站沒辦法自己重新問。<br><b>先試：</b>設定 > 隱私權與安全性 > 定位服務 > Safari 網站，選「使用 App 期間」並打開「精確位置」，再把這個 App 從多工畫面滑掉重開，按一次「顯示我的位置」。<br><b>還是不行：</b>刪掉主畫面圖示，用 Safari 打開網站 > 分享 > 加入主畫面，從新圖示打開再按「顯示我的位置」，跳出詢問時按「允許」。刪圖示會清掉主畫面版存的行程和記帳，記帳先到「旅費記帳」按「下載備份檔」，群組之後用加入碼再加入一次。<br><b>最穩的做法（iOS 26）：</b>刪掉主畫面圖示，在 Safari 打開網站 > 分享 > 加入主畫面，把「以網頁 App 打開」關掉再加入。之後圖示會用 Safari 打開，定位跟 Safari 一樣能用，行程和記帳也跟 Safari 共用；只是群組聊天的通知只有網頁 App 版收得到。<br>急著用的話，可以先在下面「你在哪個車站附近」直接選車站。';
   else if(c==1)m.innerHTML='位置權限被擋住了（錯誤：拒絕）。iPhone 有兩個地方要開：<br>1. 設定 > 隱私權與安全性 > 定位服務 > Safari 網站：使用 App 期間。<br>2. 在 Safari 打開這個網址，按網址左邊的「≡」按鈕（舊版 iOS 是「aA」）> 網站設定 > 位置，改成「允許」或「詢問」（也可以在 設定 > App > Safari > 位置 改）。<br>從主畫面圖示打開的話，改完要把它完全關掉（從多工畫面滑掉）再開；還是不行就刪掉主畫面圖示，在 Safari 重新「加入主畫面」。';
   else if(c==3)m.textContent='定位逾時（GPS 太久沒回應）。到窗邊或室外再按一次。';
   else if(c==2)m.textContent='手機暫時算不出位置（錯誤：無法取得）。確認定位服務有開，稍後再試。';
