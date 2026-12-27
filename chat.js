@@ -488,7 +488,7 @@ function paintOrder(){
   '<p class="ch-note">拍菜單（可以拍好幾張），轉出來的每一行下面有中文翻譯，勾選要點的，字不對可以直接改，再設數量。最後按「點餐」，給店員看的畫面只有日文。</p>'+
   '<div class="od-cam"><label class="pri'+(busyOcr?' dis':'')+'">📷 拍菜單<input type="file" accept="image/*" capture="environment" data-ocr hidden'+(busyOcr?' disabled':'')+'></label>'+
   '<label class="'+(busyOcr?' dis':'')+'">從相簿選<input type="file" accept="image/*" data-ocr hidden'+(busyOcr?' disabled':'')+'></label></div>'+
-  (busyOcr?'<p class="ch-note">轉文字中…</p>':'')+
+  (busyOcr?'<p class="ch-note">轉文字和翻譯中，菜很多的菜單要 10 秒左右…</p>':'')+
   (OD.items.length?'<div class="od-list">'+OD.items.map((x,i)=>'<div class="od-it'+(x.on?' on':'')+'"><input type="checkbox" aria-label="點這道" data-oi="'+i+'"'+(x.on?' checked':'')+'><span class="od-w"><input type="text" class="od-t" maxlength="80" value="'+esc(x.t)+'" data-ot="'+i+'" aria-label="餐點名稱">'+(x.zh?'<small class="od-zh">'+esc(x.zh)+'</small>':'')+'</span>'+
    '<span class="od-q"><button type="button" data-c="o:dec" data-i="'+i+'" aria-label="減少">−</button><b>'+x.q+'</b><button type="button" data-c="o:inc" data-i="'+i+'" aria-label="增加">＋</button></span></div>').join('')+'</div>':
    '<p class="ch-note">還沒有餐點。拍一張菜單，或按下面「自己加一道」。</p>')+
