@@ -5,7 +5,8 @@ import { askGemini, dishText } from "./gemini.ts";
 type Sql = any;
 // 把有日文（假名或漢字）的行翻成繁體中文。價格、稅之類先拿掉，省字數也比較好翻。
 const JA = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
-const clean = (t: string) => t.replace(/[（(]\s*税[^）)]*[）)]/g, "").replace(/\s*[¥￥]?\s*\d[\d,，]*\s*(円|えん|yen)?\s*[~〜～]?\s*$/i, "").trim();
+// 菜名前的編號（①②③、1.、No.3）和價格先拿掉
+const clean = (t: string) => t.replace(/^\s*([\u2460-\u2473\u2776-\u277f\u24ea]|No\.?\s*\d+|\d{1,2}[.．、)）])\s*/i, "").replace(/[（(]\s*税[^）)]*[）)]/g, "").replace(/\s*[¥￥]?\s*\d[\d,，]*\s*(円|えん|yen)?\s*[~〜～]?\s*$/i, "").trim();
 const ckey = (t: string) => kata(t.replace(/[\s・･]/g, "")).slice(0, 80);
 export async function translate(sql: Sql, groupId: string, lines: string[]): Promise<{ zh?: string[]; tr_error?: string; via?: Record<string, number> }> {
   const src = lines.map((t) => (JA.test(t) ? clean(t) : ""));
@@ -28,7 +29,7 @@ export async function translate(sql: Sql, groupId: string, lines: string[]): Pro
   const gkey = Deno.env.get("GEMINI_API_KEY");
   if (rest.length && gkey) {
     const menu = all.slice(0, 150);
-    const ask = rest.map((t) => menu.indexOf(t)).filter((i) => i >= 0).slice(0, 80);
+    const ask = rest.map((t) => menu.indexOf(t)).filter((i) => i >= 0).slice(0, 100);
     try {
       const got = await askGemini(gkey, menu, ask);
       const put: { ja: string; zh: string; food: string; sure: boolean }[] = [];
