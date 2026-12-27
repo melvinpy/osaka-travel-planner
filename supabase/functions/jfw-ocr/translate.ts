@@ -18,7 +18,7 @@ export async function translate(sql: Sql, groupId: string, lines: string[]): Pro
   // 1. 菜名快取
   if (rest.length) {
     try {
-      const rows = await sql`select * from jfw.dish_get(array(select jsonb_array_elements_text(${JSON.stringify(rest.map(ckey))}::jsonb)))`;
+      const rows = await sql`select * from jfw.dish_get(array(select jsonb_array_elements_text(${sql.json(rest.map(ckey))}::jsonb)))`;
       const byKey = new Map(rows.map((r) => [r.ja as string, r]));
       for (const t of rest) { const r = byKey.get(ckey(t)); if (r) { known.set(t, dishText({ zh: r.zh, food: r.food, sure: r.sure })); via.cache++; } }
     } catch (e) { console.log("dish_get error", String(e)); }
@@ -38,7 +38,7 @@ export async function translate(sql: Sql, groupId: string, lines: string[]): Pro
         const k = ckey(menu[i]);
         if (!seen.has(k)) { seen.add(k); put.push({ ja: k, zh: d.zh.slice(0, 60), food: d.food.slice(0, 80), sure: d.sure }); }
       }
-      if (put.length) await sql`select jfw.dish_put(${JSON.stringify(put)}::jsonb)`.catch((e) => console.log("dish_put error", String(e)));
+      if (put.length) await sql`select jfw.dish_put(${sql.json(put)}::jsonb)`.catch((e) => console.log("dish_put error", String(e)));
     } catch (e) { console.log("gemini fallback", (e as Error).message); }
     rest = rest.filter((t) => !known.has(t));
   }
