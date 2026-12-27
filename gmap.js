@@ -99,8 +99,8 @@ dlg.addEventListener('click',async e=>{
   setTimeout(()=>{if(!J.groupPin(ll,name))alert('群組現在不能加自建點。')},350);
  }
  else if(b.hasAttribute('data-gfake')){
-  const ll=hit.ll;close();
-  if(J.fakeHere(ll)){if(window.JFW_MAP)window.JFW_MAP.open()}
+  const ll=hit.ll,lab='假裝你在「'+nm()+'」。';close();
+  if(J.fakeHere(ll,lab)){if(window.JFW_MAP)window.JFW_MAP.open()}
  }
 });
 dlg.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target&&e.target.id=='gmTxt'&&!e.shiftKey){e.preventDefault();find()}});

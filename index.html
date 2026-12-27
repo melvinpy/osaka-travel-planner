@@ -418,7 +418,7 @@ $('locBtn').onclick=()=>{
 $('seeMeBtn').onclick=()=>{if(realMe&&map){flyTo(realMe,10);if(!MQ.matches)$('mapwrap').scrollIntoView({behavior:'smooth'})}};
 // 長按地圖選「假裝我在這裡」：把那個點當成目前位置（行前看「從飯店出發」的行程）
 JFW.switchCity=ck=>switchCity(ck);JFW.flyTo=(ll,z)=>flyTo(ll,z);JFW.cityKm=(ll,ck)=>{let m=Infinity;CITIES[ck].areas.forEach(a=>(a.st||[]).forEach(t=>{const d=dist(ll,[t[3],t[4]]);if(d<m)m=d}));return m/1000};JFW.nearCity=ll=>{const ck=nearestCity(ll);return dist(ll,CITIES[ck].center)<=(CITIES[ck].r||50000)?ck:null};
-JFW.fakeHere=ll=>{const ck=nearestCity(ll);if(dist(ll,CITIES[ck].center)>(CITIES[ck].r||50000))return false;setMe(ll,'假裝你在地圖上長按的位置。',true);return true};
+JFW.fakeHere=(ll,lab)=>{const ck=nearestCity(ll);if(dist(ll,CITIES[ck].center)>(CITIES[ck].r||50000))return false;setMe(ll,lab||'假裝你在地圖上長按的位置。',true);return true};
 
 // ---- save (this phone only) ----
 function save(){if(!booted)return;S.at=Date.now();if(G.mine){const used=new Set(Object.values(G.c).flatMap(c=>c.items||[]));for(const k of Object.keys(G.mine))if(!used.has(k))delete G.mine[k]}const o=JSON.parse(JSON.stringify(G));for(const k in o.c)if(o.c[k].start=='me')o.c[k].start=CITIES[k].home;try{localStorage.setItem('jfw-plan',JSON.stringify(o))}catch(e){}}
@@ -451,7 +451,7 @@ window.JFW_MAP={open:openMap,close:closeMap};
 <script src="chat.js?v=17"></script>
 <script src="budget.js?v=13"></script>
 <script src="nav.js?v=4"></script>
-<script src="gmap.js?v=2"></script>
+<script src="gmap.js?v=3"></script>
 <script src="feedback.js?v=1"></script>
 <script src="update.js?v=1"></script>
 </body>
