@@ -121,3 +121,8 @@
 - 回程日 +6 天起 `jfw.member()` 回 `group_expired`，每天 00:05（台灣）排程 `jfw-trip-purge` 執行 `jfw.purge()` 真的刪掉。
 - 開群組碼：`jfw.create_code` 加 `uses`。每開一團 +1，滿 2 團自動換一組新碼、`uses` 歸 0。新碼在後台 Table Editor → schema `jfw` → `create_code` 的 `code` 那一格。
 - 沒有起訖日的舊群組（`trip_end` 是 null）不受影響。
+
+
+## Edge Function jfw-gmap（貼 Google 地圖連結）
+
+地圖裡「貼 Google 地圖連結」用。網頁送 Google 地圖分享連結過來，函式只接受 Google 的網域（maps.app.goo.gl、goo.gl、google.*），跟著轉址最多 6 次，從網址或頁面找出座標和名稱回傳。不需要登入、不碰資料庫、不存任何東西、不用金鑰。部署時 verify_jwt 關掉（跟其他 jfw 函式一樣，網頁用 publishable 金鑰呼叫）。

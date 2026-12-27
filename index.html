@@ -149,10 +149,11 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
     <div class="maptools">
       <button id="locBtn">顯示我的位置</button>
       <button id="fitBtn">看整條行程</button>
+      <button id="gmBtn" type="button">貼 Google 地圖連結</button>
       <button id="seeMeBtn" hidden>看我現在在哪</button>
       <a class="btn" id="gmMe" href="https://www.google.com/maps/search/?api=1&query=%E9%A7%85" target="_blank" rel="noopener">用 Google 地圖找附近車站</a>
     </div>
-    <p class="legend" aria-label="地圖上的顏色"><span><i style="background:var(--red)"></i>購物</span><span><i style="background:var(--green)"></i>景點</span><span><i style="background:var(--orange)"></i>美食</span><span><i style="background:var(--blue)"></i>車站</span><span><i style="background:var(--purple)"></i>群組自訂</span></p>
+    <p class="legend" aria-label="地圖上的顏色"><span><i style="background:var(--red)"></i>購物</span><span><i style="background:var(--green)"></i>景點</span><span><i style="background:var(--orange)"></i>美食</span><span><i style="background:var(--blue)"></i>車站</span><span><i style="background:var(--purple)"></i>自訂地點</span></p>
     <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，在地圖上長按想假裝的位置（例如飯店），選「假裝我在這裡」）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
   </div>
   <div>
@@ -193,8 +194,8 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script src="config.js?v=14"></script>
 <script>
 {
-const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.27-6';
+const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'自訂地點',c:'var(--purple)',h:'#7a3cff'}};
+const VERSION='v2026.12.27-7';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -416,6 +417,7 @@ $('locBtn').onclick=()=>{
 };
 $('seeMeBtn').onclick=()=>{if(realMe&&map){flyTo(realMe,10);if(!MQ.matches)$('mapwrap').scrollIntoView({behavior:'smooth'})}};
 // 長按地圖選「假裝我在這裡」：把那個點當成目前位置（行前看「從飯店出發」的行程）
+JFW.switchCity=ck=>switchCity(ck);JFW.flyTo=(ll,z)=>flyTo(ll,z);JFW.nearCity=ll=>{const ck=nearestCity(ll);return dist(ll,CITIES[ck].center)<=(CITIES[ck].r||50000)?ck:null};
 JFW.fakeHere=ll=>{const ck=nearestCity(ll);if(dist(ll,CITIES[ck].center)>(CITIES[ck].r||50000))return false;setMe(ll,'假裝你在地圖上長按的位置。',true);return true};
 
 // ---- save (this phone only) ----
@@ -445,10 +447,11 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.conta
 window.JFW_MAP={open:openMap,close:closeMap};
 }
 </script>
-<script src="groups.js?v=25"></script>
+<script src="groups.js?v=26"></script>
 <script src="chat.js?v=17"></script>
 <script src="budget.js?v=13"></script>
 <script src="nav.js?v=4"></script>
+<script src="gmap.js?v=1"></script>
 <script src="feedback.js?v=1"></script>
 <script src="update.js?v=1"></script>
 </body>
