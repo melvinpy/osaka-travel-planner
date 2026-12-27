@@ -360,13 +360,13 @@ function placePin(ll){
  pin.openPopup();
  const inp=pin.getPopup().getElement()?.querySelector('.pfName');if(inp&&keep)inp.value=keep;
 }
-// 長按地圖跳出選單：假裝我在這裡／加自建點到群組
+// 長按地圖跳出選單：使用這個位置／加自建點到群組
 function pressMenu(ll){
  const m=J.map;if(!m)return;
  if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
  const canPin=!!(cur()&&DATA&&!DATA.deleted_at&&(DATA.state||'open')=='open');
  const d=document.createElement('div');d.className='pressmenu';
- d.innerHTML='<button type="button" class="pri pmFake">假裝我在這裡</button>'+
+ d.innerHTML='<button type="button" class="pri pmFake">使用這個位置</button>'+
   (canPin?'<button type="button" class="pmPin">📍 加自建點到群組</button>':'<p class="note" style="margin:6px 0 0">加入或建立群組後，這裡還可以加自建點。</p>')+
   '<p class="pmErr" style="margin:6px 0 0;color:var(--red)"></p>';
  const pop=L.popup({className:'pinhint',minWidth:200,closeButton:true}).setLatLng(ll).setContent(d).openOn(m);

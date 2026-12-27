@@ -97,7 +97,7 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;gap:18px;gr
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
 .leaflet-popup-content{margin:10px 12px;font-size:14px}
 .maptools{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:8px;padding-bottom:2px}.maptools::-webkit-scrollbar{display:none}.maptools>button,.maptools>a.btn{flex:none;white-space:nowrap;border-radius:999px;min-height:36px;font-size:14px;padding:0 13px;display:inline-flex;align-items:center}.maptools>[hidden]{display:none}.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font-size:13px;color:var(--mute)}.legend span{white-space:nowrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.msg{font-size:14px;color:var(--mute);margin:6px 0 0}
+.msg{font-size:14px;color:var(--mute);margin:6px 0 0}#locMsg .ln{display:flex;gap:8px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 12px;color:var(--ink)}#locMsg .lt{flex:1;min-width:0}#locMsg .lx{flex:none;min-width:36px;min-height:36px;padding:0;border-radius:10px}#locMsg .la{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#locMsg .la button{min-height:40px;padding:0 12px;border-radius:999px}#locMsg .lhow{display:block;margin-top:8px;font-size:13px;color:var(--mute)}#locMsg .lhow[hidden]{display:none}
 section{border-top:4px solid var(--ink);padding-top:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
 #group input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;text-align:left;line-height:42px}
@@ -168,7 +168,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
   <div><h1><span>JAPAN FREE Walking</span></h1><p>先選都市，再選車站和想去的地方，排成一天的路線。</p><div class="jp-sky" aria-hidden="true"><svg class="jp-cloud c1" viewBox="0 0 40 20" focusable="false"><path d="M9 19h23a6 6 0 0 0 .6-12A8.5 8.5 0 0 0 16.4 5 6 6 0 0 0 7.2 11 4 4 0 0 0 9 19z"/></svg><svg class="jp-cloud c2" viewBox="0 0 40 20" focusable="false"><path d="M9 19h23a6 6 0 0 0 .6-12A8.5 8.5 0 0 0 16.4 5 6 6 0 0 0 7.2 11 4 4 0 0 0 9 19z"/></svg><svg class="jp-cloud c3" viewBox="0 0 40 20" focusable="false"><path d="M9 19h23a6 6 0 0 0 .6-12A8.5 8.5 0 0 0 16.4 5 6 6 0 0 0 7.2 11 4 4 0 0 0 9 19z"/></svg><svg class="jp-moon" viewBox="0 0 24 24" focusable="false"><path d="M15.5 2.5A9.5 9.5 0 1 0 21.5 17 7.6 7.6 0 0 1 15.5 2.5Z"/></svg><i class="jp-star t1"></i><i class="jp-star t2"></i><i class="jp-star t3"></i><i class="jp-star t4"></i><i class="jp-star t5"></i><i class="jp-star t6"></i><i class="jp-star t7"></i><i class="jp-meteor"></i><svg class="jp-ufo" viewBox="0 0 40 24" focusable="false"><g class="jp-ufo-b"><path d="M13 11Q13 3 20 3Q27 3 27 11Z" fill="#bfe3ff" stroke="#2a1d16" stroke-width=".7"/><circle cx="20" cy="8" r="2.2" fill="#9be38a" stroke="#2a1d16" stroke-width=".5"/><circle cx="19.3" cy="7.6" r=".5" fill="#2a1d16"/><circle cx="20.9" cy="7.6" r=".5" fill="#2a1d16"/><ellipse cx="20" cy="13.5" rx="17" ry="4.6" fill="#9aa4b2" stroke="#2a1d16" stroke-width=".7"/><ellipse cx="20" cy="12.2" rx="10" ry="1.6" fill="#c9d1db"/><circle class="jp-ufo-l" cx="9" cy="14.2" r="1.2" fill="#ffb400"/><circle class="jp-ufo-l" cx="20" cy="15.6" r="1.2" fill="#ff5a5a"/><circle class="jp-ufo-l" cx="31" cy="14.2" r="1.2" fill="#ffb400"/></g></svg><span class="jp-pilot"><svg viewBox="0 0 64 40" focusable="false"><g fill="none" stroke-linecap="round"><path class="jp-trail" d="M1 24H13M5 29H14" stroke="#9aa4b2" stroke-width="1.6" stroke-dasharray="3 3"/></g><g class="jp-fly"><path d="M14 24 11 13Q11 11 13 12L22 22Z" fill="#e6261f" stroke="#2a1d16" stroke-width=".6" stroke-linejoin="round"/><path class="jp-scarf" d="M30.5 18Q25 15.5 21 17.8Q24 19.4 21.4 21.2Q26 21.4 30.8 19.6Z" fill="#ffb400" stroke="#2a1d16" stroke-width=".5" stroke-linejoin="round"/><path d="M29.4 8.4 29.8 1.6 35.2 5.6ZM36.8 5.6 42.2 1.6 42.6 8.4Z" fill="#fff" stroke="#2a1d16" stroke-width=".7" stroke-linejoin="round"/><path d="M30.6 6.6 30.8 3.6 33.2 5.4Z" fill="#f7a8b8"/><path d="M38.2 5.2 41.6 2.6 41.8 6.4Z" fill="#f08300"/><ellipse cx="36" cy="21" rx="7" ry="5" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><ellipse cx="36" cy="12" rx="8" ry="7" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><path d="M39.6 5.8Q42.8 6.4 43.4 9.4Q41.2 8.4 39.4 8.6Z" fill="#f08300"/><path d="M28.4 8.6Q36 5.2 43.6 8.6" stroke="#0a5cff" stroke-width="1.6" fill="none"/><circle cx="33.4" cy="7.1" r="1.7" fill="#bfe3ff" stroke="#0a5cff" stroke-width=".8"/><circle cx="38.6" cy="7.1" r="1.7" fill="#bfe3ff" stroke="#0a5cff" stroke-width=".8"/><g fill="none" stroke="#2a1d16" stroke-linecap="round"><path d="M32 11.6q1.3-1.4 2.6 0M37.4 11.6q1.3-1.4 2.6 0" stroke-width=".9"/><path d="M34.6 14.4q.7.9 1.4 0q.7.9 1.4 0" stroke-width=".6"/><path d="M30.2 13.4 26.6 12.8M30.2 14.6 26.8 15.2M41.8 13.4 45.4 12.8M41.8 14.6 45.2 15.2" stroke-width=".45"/></g><path d="M35.2 12.9h1.6l-.8.9z" fill="#f7a8b8"/><circle cx="31.6" cy="14.2" r="1" fill="#f7a8b8" opacity=".7"/><circle cx="40.4" cy="14.2" r="1" fill="#f7a8b8" opacity=".7"/><path d="M30.4 17.6Q36 19.8 41.6 17.6" stroke="#e6261f" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="36" cy="19" r="1.4" fill="#ffb400" stroke="#2a1d16" stroke-width=".5"/><path d="M13 23Q14 20 22 20H48Q57 20 58 25Q57 31 48 31H22Q15 31 13 27Z" fill="#e6261f" stroke="#2a1d16" stroke-width=".6"/><path d="M16 25.6H55" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M44 20 41.6 14.6H45.4L48.4 20Z" fill="#bfe3ff" opacity=".85" stroke="#2a1d16" stroke-width=".5" stroke-linejoin="round"/><path d="M25 27.5H40L35 36.4Q34 37.8 31.8 37.2Z" fill="#b51d17" stroke="#2a1d16" stroke-width=".6" stroke-linejoin="round"/><circle cx="58.2" cy="25" r="2" fill="#ffb400" stroke="#2a1d16" stroke-width=".5"/><ellipse class="jp-prop" cx="60.4" cy="25" rx="1.3" ry="8" fill="#5b6470" opacity=".65"/><g class="jp-paw"><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#2a1d16" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="44" cy="9.4" r="2.4" fill="#fff" stroke="#2a1d16" stroke-width=".7"/><circle cx="44" cy="9.6" r=".95" fill="#f7a8b8"/></g></g></svg></span></div></div>
   <p class="note" id="saveNote">行程會自動存在這支手機</p>
 </header>
-<div class="mq" id="iosMq" hidden><div class="mq-box" role="status"><span>📍 iPhone 請用 Safari 打開網站（網頁版）：iOS 26 的問題，從主畫面「網頁 App」打開會沒辦法定位。加入主畫面時請把「以網頁 App 打開」關掉，圖示就會用 Safari 打開。</span></div></div>
+<div class="mq" id="iosMq" hidden><div class="mq-box" role="status"><span>📍 iPhone 從主畫面「網頁 App」打開沒辦法定位（iOS 26 的問題），兩個做法選一個：<br>① 用 Safari 打開網站（加入主畫面時把「以網頁 App 打開」關掉，圖示就會用 Safari 打開）。<br>② 在 Google 地圖點自己的藍點 > 分享 > 拷貝，回來在地圖按「貼 Google 地圖連結」，選「使用這個位置」。</span></div></div>
 <script>(function(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);if(ios)document.getElementById("iosMq").hidden=false})();</script>
 <button type="button" id="mapFab" aria-label="打開地圖" aria-expanded="false"><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z'/><path d='M9 4v13.5M15 6.5V20'/></svg>地圖</button>
 <div class="pickers" id="pickers">
@@ -187,7 +187,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
       <a class="btn" id="gmMe" href="https://www.google.com/maps/search/?api=1&query=%E9%A7%85" target="_blank" rel="noopener">用 Google 地圖找附近車站</a>
     </div>
     <p class="legend" aria-label="地圖上的顏色"><span><i style="background:var(--red)"></i>購物</span><span><i style="background:var(--green)"></i>景點</span><span><i style="background:var(--orange)"></i>美食</span><span><i style="background:var(--blue)"></i>車站</span><span><i style="background:var(--purple)"></i>自訂地點</span><span><i class="lsel"></i>你選的車站</span></p>
-    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，在地圖上長按想假裝的位置（例如飯店），選「假裝我在這裡」）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
+    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地或沒辦法定位時，在地圖上長按一個位置，或貼 Google 地圖連結，選「使用這個位置」）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
   </div>
   <div>
     <section id="pick">
@@ -228,7 +228,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'自訂地點',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.27-28';
+const VERSION='v2026.12.27-29';
 // 標題下方動畫：手機時間晚上 6 點到早上 6 點用夜晚版。網址加 ?night=1 可先看夜晚版，?night=0 看白天版，?ufo=1 讓 UFO 一直飛（預覽用）
 (function(){const sky=document.querySelector('.jp-sky');if(!sky)return;const f=new URLSearchParams(location.search).get('night');
  if(new URLSearchParams(location.search).get('ufo')==='1')sky.classList.add('ufo-demo');
@@ -357,10 +357,10 @@ function renderPick(){
 }
 function renderPlan(){
  $('planH').textContent='我的'+CITY.n+'行程';
- $('startSel').innerHTML=(me?'<option value="me"'+(S.start=='me'?' selected':'')+'>'+(meFake?'假裝的位置':'我目前的位置')+'</option>':'')+stationOpts(S.start);
+ $('startSel').innerHTML=(me?'<option value="me"'+(S.start=='me'?' selected':'')+'>'+(meFake?'選的位置':'我目前的位置')+'</option>':'')+stationOpts(S.start);
  if(!S.items.length){$('itin').innerHTML='<p class="empty">還沒有'+CITY.n+'的行程。在上面的清單按「＋」把地方加進來，順序可以再調整。每個都市的行程分開存。</p>';$('optBtn').disabled=true;return}
  $('optBtn').disabled=S.items.length<2;
- const st=S.start=='me'&&me?{n:meFake?'假裝的位置':'我目前的位置',ll:me}:(P[S.start]||P[CITY.home]);
+ const st=S.start=='me'&&me?{n:meFake?'選的位置':'我目前的位置',ll:me}:(P[S.start]||P[CITY.home]);
  let h='<div class="stop"><div class="num" style="background:var(--blue)">起</div><div class="t"><b>'+esc(st.n)+'</b></div></div>';
  let prev=st,tot=0;
  S.items.forEach((id,i)=>{
@@ -385,7 +385,7 @@ function switchCity(ck){
  G.city=ck;S=G.c[ck];CITY=CITIES[ck];undo=null;$('undoBtn').hidden=true;
  if(me&&dist(me,CITY.center)>50000){me=null;if(meMk){meMk.remove();meMk=null}}
  if(S.start=='me'&&!me)S.start=CITY.home;
- $('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，在地圖上長按想假裝的位置（例如飯店），選「假裝我在這裡」）。';
+ $('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地或沒辦法定位時，在地圖上長按一個位置，或貼 Google 地圖連結，選「使用這個位置」）。';
  drawLines();renderAir();render(1);
 }
 
@@ -429,21 +429,33 @@ function setMe(ll,label,fake){
  if(map){meMk&&meMk.remove();meMk=L.marker(me,{icon:meIcon(),zIndexOffset:2000}).addTo(map)}
  render(0);flyTo(me,16);
 }
+// 定位的提示：可以按 ✕ 關掉，20 秒後也會自己收回短的說明，地圖按鈕不會一直被長字擋住
+const LOCDEF='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地或沒辦法定位時，在地圖上長按一個位置，或貼 Google 地圖連結，選「使用這個位置」）。';let locT=0;
+function locReset(){clearTimeout(locT);$('locMsg').textContent=LOCDEF}
+function locNote(html,keep){const m=$('locMsg');clearTimeout(locT);
+ m.innerHTML='<span class="ln"><span class="lt">'+html+'</span><button type="button" class="lx" aria-label="關掉這個提示">✕</button></span>';
+ m.querySelector('.lx').onclick=locReset;
+ const g=m.querySelector('[data-lgm]');if(g)g.onclick=()=>{locReset();if(window.JFW&&JFW.openGmap)JFW.openGmap();else $('gmBtn').click()};
+ const h=m.querySelector('[data-lhow]');if(h)h.onclick=()=>{clearTimeout(locT);h.hidden=true;const d=m.querySelector('.lhow');if(d)d.hidden=false};
+ if(!keep)locT=setTimeout(()=>{if(!m.querySelector('.lhow:not([hidden])'))locReset()},20000);
+}
 $('locBtn').onclick=()=>{
  const m=$('locMsg');
  const fail=e=>{
   const c=e&&e.code;
   const SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   // 主畫面圖示打開的版本，iPhone 把定位權限跟 Safari 分開記；被拒過一次，網頁本身沒辦法重問
-  if(c==1&&SA)m.innerHTML='主畫面版的定位被 iPhone 擋住了。主畫面版的定位權限跟 Safari 是分開記的，被擋過一次之後，網站沒辦法自己重新問。<br><b>先試：</b>設定 > 隱私權與安全性 > 定位服務 > Safari 網站，選「使用 App 期間」並打開「精確位置」，再把這個 App 從多工畫面滑掉重開，按一次「顯示我的位置」。<br><b>還是不行：</b>刪掉主畫面圖示，用 Safari 打開網站 > 分享 > 加入主畫面，從新圖示打開再按「顯示我的位置」，跳出詢問時按「允許」。刪圖示會清掉主畫面版存的行程和記帳，記帳先到「旅費記帳」按「下載備份檔」，群組之後用加入碼再加入一次。<br><b>最穩的做法（iOS 26）：</b>刪掉主畫面圖示，在 Safari 打開網站 > 分享 > 加入主畫面，把「以網頁 App 打開」關掉再加入。之後圖示會用 Safari 打開，定位跟 Safari 一樣能用，行程和記帳也跟 Safari 共用；只是群組聊天的通知只有網頁 App 版收得到。<br>急著用的話，可以先在下面「你在哪個車站附近」直接選車站。';
-  else if(c==1)m.innerHTML='位置權限被擋住了（錯誤：拒絕）。iPhone 有兩個地方要開：<br>1. 設定 > 隱私權與安全性 > 定位服務 > Safari 網站：使用 App 期間。<br>2. 在 Safari 打開這個網址，按網址左邊的「≡」按鈕（舊版 iOS 是「aA」）> 網站設定 > 位置，改成「允許」或「詢問」（也可以在 設定 > App > Safari > 位置 改）。<br>從主畫面圖示打開的話，改完要把它完全關掉（從多工畫面滑掉）再開；還是不行就刪掉主畫面圖示，在 Safari 重新「加入主畫面」。';
-  else if(c==3)m.textContent='定位逾時（GPS 太久沒回應）。到窗邊或室外再按一次。';
-  else if(c==2)m.textContent='手機暫時算不出位置（錯誤：無法取得）。確認定位服務有開，稍後再試。';
-  else m.textContent='這個瀏覽器不支援定位。';
+  const GMB='<span class="la"><button type="button" class="pri" data-lgm>貼 Google 地圖連結</button><button type="button" data-lhow>怎麼打開定位</button></span>';
+  const ALT='<br>可以改用 Google 地圖：在 Google 地圖點自己的藍點 > 分享 > 拷貝，回來按「貼 Google 地圖連結」，選「使用這個位置」。';
+  if(c==1&&SA)locNote('主畫面版的定位被 iPhone 擋住了（iOS 26 的問題）。'+ALT+GMB+'<span class="lhow" hidden>主畫面版的定位被 iPhone 擋住了。主畫面版的定位權限跟 Safari 是分開記的，被擋過一次之後，網站沒辦法自己重新問。<br><b>先試：</b>設定 > 隱私權與安全性 > 定位服務 > Safari 網站，選「使用 App 期間」並打開「精確位置」，再把這個 App 從多工畫面滑掉重開，按一次「顯示我的位置」。<br><b>還是不行：</b>刪掉主畫面圖示，用 Safari 打開網站 > 分享 > 加入主畫面，從新圖示打開再按「顯示我的位置」，跳出詢問時按「允許」。刪圖示會清掉主畫面版存的行程和記帳，記帳先到「旅費記帳」按「下載備份檔」，群組之後用加入碼再加入一次。<br><b>最穩的做法（iOS 26）：</b>刪掉主畫面圖示，在 Safari 打開網站 > 分享 > 加入主畫面，把「以網頁 App 打開」關掉再加入。之後圖示會用 Safari 打開，定位跟 Safari 一樣能用，行程和記帳也跟 Safari 共用；只是群組聊天的通知只有網頁 App 版收得到。<br>急著用的話，可以先在下面「你在哪個車站附近」直接選車站。</span>');
+  else if(c==1)locNote('位置權限被擋住了。'+ALT+GMB+'<span class="lhow" hidden>位置權限被擋住了（錯誤：拒絕）。iPhone 有兩個地方要開：<br>1. 設定 > 隱私權與安全性 > 定位服務 > Safari 網站：使用 App 期間。<br>2. 在 Safari 打開這個網址，按網址左邊的「≡」按鈕（舊版 iOS 是「aA」）> 網站設定 > 位置，改成「允許」或「詢問」（也可以在 設定 > App > Safari > 位置 改）。<br>從主畫面圖示打開的話，改完要把它完全關掉（從多工畫面滑掉）再開；還是不行就刪掉主畫面圖示，在 Safari 重新「加入主畫面」。</span>');
+  else if(c==3)locNote('定位逾時（GPS 太久沒回應）。到窗邊或室外再按一次。'+ALT+GMB.replace(/<button type="button" data-lhow>.*?<\/button>/,''));
+  else if(c==2)locNote('手機暫時算不出位置（錯誤：無法取得）。確認定位服務有開，稍後再試。'+ALT+GMB.replace(/<button type="button" data-lhow>.*?<\/button>/,''));
+  else locNote('這個瀏覽器不支援定位。'+ALT+GMB.replace(/<button type="button" data-lhow>.*?<\/button>/,''));
  };
  if(window.JFW_INAPP){closeMap();m.textContent='LINE 內建的瀏覽器沒辦法定位。請按最上面黃色框的「用 Safari／Chrome 打開」，在手機瀏覽器裡再按一次「顯示我的位置」。';$('inapp').scrollIntoView({behavior:'smooth'});return}
  if(!navigator.geolocation){fail();return}
- m.textContent='正在取得位置…（第一次會跳出詢問，請按「允許」）';
+ clearTimeout(locT);m.textContent='正在取得位置…（第一次會跳出詢問，請按「允許」）';
  try{navigator.geolocation.getCurrentPosition(pos=>{
   const ll=[pos.coords.latitude,pos.coords.longitude],acc=Math.round(pos.coords.accuracy||0);
   const ck=nearestCity(ll),d=dist(ll,CITIES[ck].center);
@@ -458,14 +470,14 @@ $('locBtn').onclick=()=>{
  },fail,{enableHighAccuracy:true,timeout:15000,maximumAge:0})}catch(e){fail()}
 };
 $('seeMeBtn').onclick=()=>{if(realMe&&map){flyTo(realMe,10);if(!MQ.matches)$('mapwrap').scrollIntoView({behavior:'smooth'})}};
-// 長按地圖選「假裝我在這裡」：把那個點當成目前位置（行前看「從飯店出發」的行程）
+// 長按地圖或貼 Google 地圖連結選「使用這個位置」：把那個點當成目前位置（行前看「從飯店出發」的行程，或主畫面 App 不能定位時用）
 JFW.switchCity=ck=>switchCity(ck);JFW.flyTo=(ll,z)=>flyTo(ll,z);JFW.cityKm=(ll,ck)=>{let m=Infinity;CITIES[ck].areas.forEach(a=>(a.st||[]).forEach(t=>{const d=dist(ll,[t[3],t[4]]);if(d<m)m=d}));return m/1000};JFW.nearCity=ll=>{const ck=nearestCity(ll);return dist(ll,CITIES[ck].center)<=(CITIES[ck].r||50000)?ck:null};
-JFW.fakeHere=(ll,lab)=>{const ck=nearestCity(ll);if(dist(ll,CITIES[ck].center)>(CITIES[ck].r||50000))return false;setMe(ll,lab||'假裝你在地圖上長按的位置。',true);return true};
+JFW.fakeHere=(ll,lab)=>{const ck=nearestCity(ll);if(dist(ll,CITIES[ck].center)>(CITIES[ck].r||50000))return false;setMe(ll,lab||'使用你在地圖上長按的位置。',true);return true};
 
 // ---- save (this phone only) ----
 function save(){if(!booted)return;S.at=Date.now();if(G.mine){const used=new Set(Object.values(G.c).flatMap(c=>c.items||[]));for(const k of Object.keys(G.mine))if(!used.has(k))delete G.mine[k]}const o=JSON.parse(JSON.stringify(G));for(const k in o.c)if(o.c[k].start=='me')o.c[k].start=CITIES[k].home;try{localStorage.setItem('jfw-plan',JSON.stringify(o))}catch(e){}}
 $('ver').textContent=VERSION;
-$('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，在地圖上長按想假裝的位置（例如飯店），選「假裝我在這裡」）。';
+$('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地或沒辦法定位時，在地圖上長按一個位置，或貼 Google 地圖連結，選「使用這個位置」）。';
 drawLines();renderAir();render(1);booted=true;save();
 addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow',()=>setTimeout(fitArea,300));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!map)return;map.invalidateSize();if(mapShown()&&PV){const v=PV;PV=null;v[0]?flyTo(v[1],v[2]):fitPts(v[1],v[2])}},200)});
@@ -489,11 +501,11 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.conta
 window.JFW_MAP={open:openMap,close:closeMap};
 }
 </script>
-<script src="groups.js?v=26"></script>
+<script src="groups.js?v=27"></script>
 <script src="chat.js?v=28"></script>
 <script src="budget.js?v=13"></script>
 <script src="nav.js?v=4"></script>
-<script src="gmap.js?v=3"></script>
+<script src="gmap.js?v=4"></script>
 <script src="feedback.js?v=1"></script>
 <script src="update.js?v=2"></script>
 </body>

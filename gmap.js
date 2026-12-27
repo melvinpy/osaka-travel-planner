@@ -1,6 +1,6 @@
 // JAPAN FREE Walking：「貼 Google 地圖連結」。
 // 在 Google 地圖按「分享」→「複製連結」，貼到這裡，就變成網站地圖上的一個點，一次一個。
-// 可以：加到我的行程（存在這支手機）、加自建點到群組（有群組時）、假裝我在這裡（例如飯店）。
+// 可以：加到我的行程（存在這支手機）、加自建點到群組（有群組時）、使用這個位置（例如飯店，或主畫面 App 不能定位時用自己的位置）。
 // 短網址（maps.app.goo.gl）由 Supabase Edge Function jfw-gmap 解開，只接受 Google 地圖的網址，不存任何東西。
 (function(){
 'use strict';
@@ -74,7 +74,7 @@ function showGot(){
   '<p class="note">'+(hit.km>10?'找到了，不過離網站裡'+esc(CITIES[hit.ck].n)+'最近的車站也有約 '+Math.round(hit.km)+' 公里，會放在'+esc(CITIES[hit.ck].n)+'的行程裡':'找到了，在'+esc(CITIES[hit.ck].n))+(hit.exact?'。':'，這是 Google 地圖畫面中心的大概位置，加進去後可以在地圖上確認。')+'</p></div>'+
   '<div class="col"><button type="button" class="pri" data-gadd>加到我的行程</button>'+
   (g?'<button type="button" data-ggroup>📍 加自建點到群組</button>':'')+
-  '<button type="button" data-gfake>假裝我在這裡（例如飯店）</button></div>';
+  '<button type="button" data-gfake>使用這個位置</button></div>';
 }
 const nm=()=>{const v=(($('gmName')||{}).value||'').trim();return v||hit.name||'Google 地圖的地點'};
 // 先記下要看的位置再打開地圖（手機上地圖平常收起來，打開時才移過去）
@@ -99,7 +99,7 @@ dlg.addEventListener('click',async e=>{
   setTimeout(()=>{if(!J.groupPin(ll,name))alert('群組現在不能加自建點。')},350);
  }
  else if(b.hasAttribute('data-gfake')){
-  const ll=hit.ll,lab='假裝你在「'+nm()+'」。';close();
+  const ll=hit.ll,lab='使用「'+nm()+'」當作你的位置。';close();
   if(J.fakeHere(ll,lab)){if(window.JFW_MAP)window.JFW_MAP.open()}
  }
 });
