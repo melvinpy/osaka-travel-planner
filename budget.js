@@ -411,7 +411,7 @@ function report(){
 }
 function paint(){
  const it=D.items,tot=it.reduce((s,x)=>s+x.twd,0);
- fab.innerHTML='＋ 記帳'+(it.length?'<small>'+ntd(tot)+'</small>':'');
+ fab.textContent='＋ 記帳';
  fab.setAttribute('aria-label','記一筆花費，目前共 '+ntd(tot));
  let h='<div class="note">目前總花費（'+it.length+' 筆）</div><div class="big">'+ntd(tot)+'</div>';
  if(D.budget>0){
