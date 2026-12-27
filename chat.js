@@ -474,6 +474,17 @@ const OERR={not_member:'你已經不在這個群組裡。',group_deleted:'這個
  group_not_allowed:'這個群組不能用拍照轉文字，可以直接手打要點的餐。',ocr_group_limit:'這個群組今天已經轉了 30 張，明天再試，或直接手打要點的餐。',ocr_month_limit:'這個月的免費轉文字次數用完了，可以先手打要點的餐。',
  bad_image:'照片讀不出來，換一張試試。',ocr_failed:'轉文字失敗，換一張清楚一點的照片再試。',no_key:'轉文字的服務還沒設定好。'};
 const TRERR={tr_not_enabled:'中文翻譯還沒開好，這次只有日文。',tr_group_limit:'這個群組今天的翻譯字數用完了，這次只有日文。',tr_month_limit:'這個月的免費翻譯字數用完了，這次只有日文。',group_not_allowed:'這個群組不能用翻譯，這次只有日文。'};
+// 菜名去掉 OCR 帶進來的雜訊：圈圈數字、@◎★※ 之類的符號、價格、（税込…円）、開頭的 1. 或 No.3。
+// 〆（〆サバ）是菜名的一部分，不拿掉。整行只剩價格或符號就回空字串（不加進清單）。
+function dishClean(t){
+ let s=String(t||'');
+ s=s.replace(/[（(\[［【]\s*(税込|税抜|税別|込|tax)[^）)\]］】]*[）)\]］】]/gi,' ');
+ s=s.replace(/[¥￥]\s*\d[\d,，.]*|\d[\d,，.]*\s*(円|えん|yen)(\s*[~〜～]|\s*[（(]?\s*(税込|税抜|税別)\s*[）)]?)?/gi,' ');
+ s=s.replace(/[\u2460-\u24ff\u2776-\u2793\u3251-\u325f\u32b1-\u32bf@＠◎○●◯◉◆◇■□▲△▼▽★☆※♪♫♬✿❀✓✔→⇒▶►＊*#＃|｜]/g,' ');
+ s=s.replace(/^\s*(No\.?\s*\d+|\d{1,2}[.．、)）])\s*/i,'');
+ s=s.replace(/^[\s・･•·\-－_~〜～:：]+|[\s・･•·\-－_~〜～:：/]+$/g,'').replace(/\s{2,}/g,' ').trim();
+ return /[\u3040-\u30ff\u3400-\u9fffA-Za-z\uff21-\uff5a\uff66-\uff9f]/.test(s)?s.slice(0,80):'';
+}
 const okey=()=>'jfw-order-'+(G&&G.id);
 let OD=null;
 function oload(){try{OD=JSON.parse(localStorage.getItem(okey())||'null')}catch(e){OD=null}if(!OD||!Array.isArray(OD.items))OD={items:[]};if(!GM)OD.items.forEach(x=>delete x.wait)}
@@ -491,8 +502,8 @@ function paintOrder(){
   (busyOcr?'<p class="ch-note">轉文字中…</p>':'')+'<p class="ch-note" id="odGm"'+(GM?'':' hidden')+'>'+gmNote()+'</p>'+
   (OD.items.length?'<div class="od-list">'+OD.items.map((x,i)=>'<div class="od-it'+(x.on?' on':'')+'"><input type="checkbox" aria-label="點這道" data-oi="'+i+'"'+(x.on?' checked':'')+'><span class="od-w"><input type="text" class="od-t" maxlength="80" value="'+esc(x.t)+'" data-ot="'+i+'" aria-label="餐點名稱">'+zhHtml(x)+'</span>'+
    '<span class="od-q"><button type="button" data-c="o:dec" data-i="'+i+'" aria-label="減少">−</button><b>'+x.q+'</b><button type="button" data-c="o:inc" data-i="'+i+'" aria-label="增加">＋</button></span></div>').join('')+'</div>':
-   '<p class="ch-note">還沒有餐點。拍一張菜單，或按下面「自己加一道」。</p>')+
-  '<div class="acts"><button type="button" data-c="o:add">＋ 自己加一道</button>'+(OD.items.length?'<button type="button" data-c="o:clean">刪掉沒勾的</button><button type="button" data-c="o:clear">全部清空</button>':'')+'</div>'+
+   '<p class="ch-note">還沒有餐點。拍一張菜單，或從相簿選一張。</p>')+
+  (OD.items.length?'<div class="acts"><button type="button" data-c="o:none">取消全選</button><button type="button" data-c="o:clean">刪掉沒勾的</button><button type="button" data-c="o:clear">全部清空</button></div>':'')+
   '</div><p class="ch-msg" id="chErr" role="status"></p>'+
   '<div class="ch-foot"><button type="button" class="pri" style="flex:1" data-c="o:go"'+(n?'':' disabled')+'>點餐（'+n+' 道）</button></div>';
  const st=$('chOd')?$('chOd').scrollTop:0;panel.innerHTML=h;const b=$('chOd');if(b)b.scrollTop=st;
@@ -519,7 +530,7 @@ function gmQueue(lines,ask){
    if(!job.stop){try{const r=await fetch(OCR_FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({group_id:gid,token:tok,action:'dish',lines:lines.slice(0,150),ask:p})});d=await r.json().catch(()=>({}));ok=r.ok&&d.ok;
      if(!ok&&(r.status==403))job.stop=d.error||'stop'}catch(e){}}
    GM&&GM.done++;
-   apply(texts=>p.forEach(k=>{const t=lines[k],x=OD.items.find(y=>y.t===t&&(y.wait||y.tmp));if(!x)return;texts.add(t);
+   apply(texts=>p.forEach(k=>{const t=dishClean(lines[k]),x=OD.items.find(y=>y.t===t&&(y.wait||y.tmp));if(!x)return;texts.add(t);
     const v=ok&&d.zh&&d.zh[k];if(v){x.zh=String(v).slice(0,120);delete x.tmp}else if(x.zh&&x.wait)x.tmp=1;delete x.wait}));
   }
  };
@@ -588,16 +599,15 @@ async function sayOrder(force){
  }
 }
 if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(ttsDown&&view&&view.order&&view.staff&&!panel.querySelector('[data-ovoice]')&&jaVoices().length>1)paintStaff()}}catch(e){}}
-// 給店員看的畫面：暖色、圓角卡片、數量圓標，右上一隻小貓（喵機長）
+// 給店員看的畫面：暖色、圓角卡片、數量圓標
 const OKC=['#ff6f4e','#f59e0b','#16a34a','#0ea5e9','#e0559b'];
-const CATFACE='<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M14 30 L12 8 L30 20 Z M58 30 L60 8 L42 20 Z" fill="#fff" stroke="#7a3d1a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="36" cy="40" rx="25" ry="22" fill="#fff" stroke="#7a3d1a" stroke-width="3"/><path d="M17 14 L21 22 M55 14 L51 22" stroke="#ffb3a7" stroke-width="4" stroke-linecap="round"/><path d="M25 38 q3-4 6 0 M41 38 q3-4 6 0" fill="none" stroke="#7a3d1a" stroke-width="3" stroke-linecap="round"/><path d="M33 45 l3 3 l3-3 Z" fill="#ff8a7a"/><path d="M36 48 q-3 4-7 2 M36 48 q3 4 7 2" fill="none" stroke="#7a3d1a" stroke-width="2.5" stroke-linecap="round"/><path d="M14 44 l-8-2 M14 48 l-8 2 M58 44 l8-2 M58 48 l8 2" stroke="#7a3d1a" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="47" r="3.5" fill="#ffb3a7"/><circle cx="50" cy="47" r="3.5" fill="#ffb3a7"/></svg>';
 function paintStaff(){
  const it=picked();
  panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回去修改">‹ 修改</button><b>給店員看</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
-  '<div class="ch-body od-staff"><div class="od-hero"><p>すみません！<small>注文をお願いします。</small></p>'+CATFACE+'</div>'+
-  '<ul>'+it.map((x,i)=>'<li style="--k:'+OKC[i%OKC.length]+'"><span>'+esc(x.t.replace(/^[・･•\s]+/,'')||x.t)+'</span><b>×'+x.q+'</b></li>').join('')+'</ul>'+
+  '<div class="ch-body od-staff"><div class="od-hero"><p>すみません！<small>注文をお願いします。</small></p></div>'+
+  '<ul>'+it.map((x,i)=>'<li style="--k:'+OKC[i%OKC.length]+'"><span>'+esc(dishClean(x.t)||x.t)+'</span><b>×'+x.q+'</b></li>').join('')+'</ul>'+
   '<p class="od-tot">全 '+it.length+' 品・'+it.reduce((n,x)=>n+x.q,0)+' 点</p>'+
-  '<p class="od-end">以上でお願いします 🙏</p>'+
+  '<p class="od-end">以上でお願いします。</p>'+
   '<p class="ch-note">（不好意思，我要點餐。……以上，麻煩了。）</p>'+voicePick()+'</div>'+
   '<p class="ch-msg" id="chErr" role="status"></p>'+
   '<div class="ch-foot">'+'<button type="button" class="pri" data-c="o:say" id="odSay" style="flex:1.4">🔊 唸出來</button>'+'<button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
@@ -628,7 +638,7 @@ async function ocrFile(f){
   const have=new Set(OD.items.map(x=>x.t));
   const zh=Array.isArray(d.zh)?d.zh:[];
   const lines=d.lines||[],ask=new Set(Array.isArray(d.ask)?d.ask:[]);
-  const add=lines.map((t,k)=>({t,q:1,on:false,zh:String(zh[k]||'').slice(0,120),k})).filter(x=>!have.has(x.t)&&have.add(x.t));
+  const add=lines.map((t,k)=>({t:dishClean(t),q:1,on:false,zh:String(zh[k]||'').slice(0,120),k})).filter(x=>x.t&&!have.has(x.t)&&have.add(x.t));
   const mine=[];
   add.forEach(x=>{if(!x.zh||x.zh==x.t)delete x.zh;if(ask.has(x.k)){x.wait=1;if(x.zh)x.tmp=1;mine.push(x.k)}delete x.k});
   OD.items=OD.items.concat(add);osave();
@@ -643,12 +653,13 @@ async function orderAct(a,b){
  if(a=='inc'&&x){x.q=Math.min(20,x.q+1);x.on=true}
  else if(a=='dec'&&x){x.q=Math.max(1,x.q-1)}
  else if(a=='add'){OD.items.push({t:'',q:1,on:true});osave();paintOrder();const ins=panel.querySelectorAll('.od-t');ins.length&&ins[ins.length-1].focus();return}
+ else if(a=='none'){OD.items.forEach(y=>y.on=false)}
  else if(a=='clean'){OD.items=OD.items.filter(y=>y.on&&y.t.trim())}
  else if(a=='clear'){if(!confirm('清空這次點餐的所有餐點？'))return;OD.items=[]}
  else if(a=='go'){view.staff=true;paintOrder();return}
  else if(a=='say'){sayOrder();return}
  else if(a=='share'){const it=picked();if(!it.length)return;b.disabled=true;
-  const text='🍽 我要點：\n'+it.map(y=>'・'+y.t+' ×'+y.q+(y.zh?'（'+y.zh+'）':'')).join('\n');
+  const text='🍽 我要點：\n'+it.map(y=>'・'+(dishClean(y.t)||y.t)+' ×'+y.q+(y.zh?'（'+y.zh+'）':'')).join('\n');
   try{await rpc('jfw_chat_send',{p_group_id:G.id,p_member_token:G.token,p_to:null,p_body:text.slice(0,1000)});err('已傳到群組聊天。',1)}catch(e){err(errMsg(e));b.disabled=false}
   return}
  osave();paintOrder();
