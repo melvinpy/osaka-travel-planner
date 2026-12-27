@@ -151,7 +151,7 @@ body.bd-pad{padding-bottom:84px}
 #bdAmt{font-size:28px;font-weight:800;min-height:58px}
 #bdConv{font-size:15px;margin-top:6px;min-height:22px}
 #bdConv b{font-size:20px}
-#bdDlg .acts{margin-top:14px}
+#bdDlg .acts{margin-top:14px;position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:2;box-shadow:0 -8px 12px -10px #0004}
 #bdDlg .acts .pri{flex:1;min-height:50px;font-size:17px}
 .danger{color:var(--red);border-color:var(--red)}
 #budget .bl{margin-top:10px}#budget .bl .bh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}#budget .bl .bh span{font-weight:400;color:var(--mute);font-size:13px}#budget .bl .bar{margin:5px 0 3px;height:8px}#budget .bl.cash .bar i{background:#00a05a}#budget .bl.card .bar i{background:#0a5cff}#budget .bl .bar i.over{background:var(--red)}
@@ -436,11 +436,11 @@ function paint(){
  // 依日期（新到舊），同一天內依記錄時間（新到舊）
  const days={};it.forEach(x=>(days[x.date]=days[x.date]||[]).push(x));
  const ks=Object.keys(days).sort().reverse();
- $('bdList').innerHTML=ks.length?ks.map(k=>{
+ $('bdList').innerHTML=(ks.length?'<p class="note" style="margin:14px 0 0">點任一筆可以修改或刪除。</p>':'')+(ks.length?ks.map(k=>{
   const l=days[k].sort((a,b)=>(b.created||b.at)-(a.created||a.at)),st=l.reduce((s,x)=>s+x.twd,0);
   return '<div class="day"><span>'+dayLbl(k)+'</span><span>'+ntd(st)+'</span></div>'+l.map(x=>{const c=CAT[x.cat]||['其他','#888'];
    return '<button type="button" class="ent" data-be="'+x.id+'" aria-label="修改 '+esc(c[0]+' '+money(x.cur,x.amt))+'"><span class="dot" style="background:'+c[1]+'"></span><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+c[0]+' · '+(PAY[x.pay]||'')+(sp(x)>1?' · '+sp(x)+' 人分，每人 '+ntd(x.twd/sp(x)):'')+(x.g?' · 群組：'+esc(gName(x.g)||'已離開')+(x.p&&x.pn&&!(memCache(x.g)&&memCache(x.g).me==x.p)?'，'+esc(x.pn)+' 付':'')+(x.shn&&x.shn.length?'，'+esc(x.shn.join('、'))+' 分':'')+(x.gs=='ok'?'':x.gs=='gone'?'（沒分享）':'（等待上傳）'):'')+'</small></span><span class="a"><b>'+money(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></button>'}).join('');
- }).join(''):'<p class="empty" style="margin-top:12px">還沒有記錄。按「＋ 記一筆花費」或畫面下方的「＋ 記帳」，選貨幣、打金額，會自動換算台幣。</p>';
+ }).join(''):'<p class="empty" style="margin-top:12px">還沒有記錄。按「＋ 記一筆花費」或畫面下方的「＋ 記帳」，選貨幣、打金額，會自動換算台幣。</p>');
  const r=$('bdRate');
  if(r)r.textContent=rateBusy?'正在抓匯率…':R?'匯率來源 '+R.src+'，資料日期 '+R.day+'（'+Object.keys(R.r).filter(c=>c!='TWD').slice(0,3).map(c=>rateTxt(c,1/R.r[c])).join('；')+'）。刷卡實際金額以銀行帳單為準，通常還有約 1.5% 海外手續費。'+(rateErr?' 剛剛更新失敗，用的是上次存的匯率。':''):(rateErr?'抓不到匯率（可能沒網路）。外幣要自己在記帳時填匯率。':'還沒抓到匯率。');
 }
@@ -505,5 +505,15 @@ $('bdFile').onchange=async e=>{
 paint();
 loadRates(false);
 setTimeout(gSync,1500);window.addEventListener('online',gSync);
-window.JFW_BUDGET={get data(){return D},get rates(){return R},open,cats:CAT,pays:PAY};
+// 群組費用裡自己記的那筆，手機沒有存（例如換過手機）時，用群組那份補回手機，才能修改或刪除
+function adopt(x,gid){
+ if(!x||!okId(String(x.client_id||''))||!CUR[x.cur]||!CAT[x.cat]||!PAY[x.pay])return null;
+ let it=D.items.find(y=>y.id==x.client_id);if(it)return it.id;
+ const now=Date.now();
+ it={id:x.client_id,date:x.date,cur:x.cur,amt:+x.amt,rate:+x.rate,twd:Math.round(+x.amt*+x.rate),pay:x.pay,cat:x.cat,note:String(x.note||'').slice(0,80),n:Math.max(1,+x.n||1),city:'',at:now,created:x.created_at?new Date(x.created_at).getTime():now,g:gid,gs:'ok'};
+ if(x.payer){it.p=x.payer;it.pn=x.payer_name||''}
+ if(Array.isArray(x.share)&&x.share.length){it.sh=x.share.slice();it.shn=(x.share_names||[]).slice()}
+ D.items.push(it);if(!save()){D.items=D.items.filter(y=>y!==it);return null}paint();return it.id;
+}
+window.JFW_BUDGET={get data(){return D},get rates(){return R},open,adopt,cats:CAT,pays:PAY,dialog:dlg};
 })();

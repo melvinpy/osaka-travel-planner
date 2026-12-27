@@ -67,7 +67,7 @@ css.textContent=`
 .ch-ex th:first-child,.ch-ex td:first-child{text-align:left}
 .ch-ex th{font-size:13px;color:var(--mute);font-weight:600}
 .ch-ex .day{display:flex;justify-content:space-between;margin:14px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--ink);font-weight:800}
-.ch-ex .it{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.ch-ex .it{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}.ch-ex .ex-it{cursor:pointer}.ch-ex .ex-it:active{background:var(--line)}
 .ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-od .od-cam{display:flex;gap:8px;margin:8px 0}.ch-od .od-cam label{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);font-weight:700;cursor:pointer;background:var(--panel)}.ch-od .od-cam label.pri{background:var(--red);border-color:var(--red);color:#fff}.ch-od .od-cam label.dis{opacity:.5;pointer-events:none}.ch-foot button[disabled]{opacity:.45}.od-voice{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:#666}.od-voice select{flex:1;min-height:40px;font:inherit;font-size:15px}.od-list{margin:8px 0}.od-it{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.od-it input[type=checkbox]{width:24px;height:24px;flex:none}.od-it .od-t{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid transparent;border-radius:8px;padding:6px;background:transparent;color:var(--mute)}.od-it.on .od-t{color:var(--ink);border-color:var(--line);background:var(--panel)}.od-q{display:flex;align-items:center;gap:4px;flex:none}.od-q button{min-width:36px;min-height:36px;padding:0;border-radius:999px}.od-q b{min-width:20px;text-align:center}.od-it:not(.on) .od-q{opacity:.4}.od-staff{background:#fff;color:#111}.od-staff .od-hi{font-size:30px;font-weight:800;line-height:1.35;margin:8px 0 16px}.od-staff ul{list-style:none;padding:0;margin:0}.od-staff li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:28px;font-weight:700;padding:12px 0;border-bottom:2px solid #ddd}.od-staff li b{white-space:nowrap}.od-staff .ch-note{color:#666}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
 .ch-ex .dk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .ch-ex .card{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -241,6 +241,15 @@ panel.addEventListener('click',async e=>{
  else if(c.slice(0,2)=='o:')orderAct(c.slice(2),b);
  else if(c=='vnote')sendVisNote(b);
  else if(c=='vdel')delVisNote(b);
+ else if(c=='expedit'){
+  const er=$('chErr');if(er)er.textContent='';
+  if(b.dataset.own!='1'){if(er)er.textContent='這筆是 '+b.dataset.who+' 記的，只有記的人能修改或刪除。';return}
+  const B=window.JFW_BUDGET;if(!B||!B.open)return;
+  let id=b.dataset.cid;if(!(B.data.items||[]).some(y=>y.id==id)){const x=EXD&&EXD.items.find(y=>y.id==b.dataset.id);id=B.adopt?B.adopt(x,G.id):null}
+  if(!id){if(er)er.textContent='這筆沒辦法在這支手機修改。';return}
+  const gid=G.id;B.open(id);
+  if(B.dialog)B.dialog.addEventListener('close',()=>{setTimeout(async()=>{if(view&&view.exp&&G&&G.id==gid){try{const d=await rpc('jfw_exp_list',{p_group_id:G.id,p_member_token:G.token});if(view&&view.exp)paintExp(d)}catch(x){}}},1500)},{once:true});
+ }
  else if(c=='expadd'){const gid=G.id;closePanel();if(window.JFW_BUDGET&&window.JFW_BUDGET.open)window.JFW_BUDGET.open(null,{g:gid});else{const s=document.getElementById('budget');s&&s.scrollIntoView({behavior:'smooth'})}}
  else if(c=='play')playVoice(b);
  else if(c=='open')openThread(b.dataset.p||null);
@@ -373,8 +382,9 @@ async function openExp(){
  try{const d=await rpc('jfw_exp_list',{p_group_id:G.id,p_member_token:G.token});if(view&&view.exp)paintExp(d)}
  catch(e){const b=$('chEx');if(b)b.innerHTML='<p class="ch-msg">'+esc(errMsg(e))+'</p>'}
 }
+let EXD=null;
 function paintExp(d){
- const b=$('chEx');if(!b)return;
+ EXD=d;const b=$('chEx');if(!b)return;
  const items=d.items||[],mem=d.members||[],n=Math.max(1,mem.length);
  const addBtn='<div class="acts" style="margin-top:12px"><button type="button" class="pri" data-c="expadd">＋ 記一筆到這個群組</button></div>';
  if(!items.length){b.innerHTML='<p class="ch-note">還沒有人把花費記到這個群組。在「旅費記帳」記一筆時，「群組」選「'+esc(G.name)+'」，就會出現在這裡，群組每個人都看得到。</p>'+addBtn;return}
@@ -403,8 +413,9 @@ const tot=items.reduce((s,x)=>s+(+x.twd),0);
  h+='<div class="card"><b>依項目</b><table><tr><th>項目</th><th>合計</th></tr>'+Object.keys(bc).sort((a,b2)=>bc[b2]-bc[a]).map(k=>{const c=ECAT[k]||[k,'#888'];return '<tr><td><i class="dk" style="background:'+c[1]+'"></i>'+c[0]+'</td><td>'+ntd(bc[k])+'</td></tr>'}).join('')+'</table></div>';
  const days={};items.forEach(x=>(days[x.date]=days[x.date]||[]).push(x));
  h+=Object.keys(days).sort().reverse().map(k=>{const l=days[k];return '<div class="day"><span>'+edays(k)+'</span><span>'+ntd(l.reduce((s,x)=>s+(+x.twd),0))+'</span></div>'+l.map(x=>{const c=ECAT[x.cat]||[x.cat,'#888'];
-  return '<div class="it"><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+esc(pnm(x))+(pid(x)==d.me?'（你）':'')+' 付'+(pid(x)!=x.member?'（'+esc(x.nickname)+(x.member==d.me?'（你）':'')+' 記）':'')+' · '+(shr(x)?esc(shr(x).map(o=>o.name).join('、'))+' 分':'全員分')+' · '+c[0]+' · '+(EPAY[x.pay]||'')+'</small></span><span class="a"><b>'+emoney(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></div>'}).join('')}).join('');
- h+='<p class="ch-note">每筆由記帳時勾的人平分；選「全員均分」或以前記的，就由群組現在的 '+n+' 人平分。再照每筆「誰付的」算多付少付，外幣用記帳當時的匯率換成台幣，四捨五入到元。只有記的人能改或刪那一筆：到自己的「旅費記帳」修改，這裡會跟著更新。</p>'+addBtn;
+  const own=x.member==d.me&&x.client_id;
+  return '<div class="it ex-it" role="button" tabindex="0" data-c="expedit" data-own="'+(own?1:0)+'" data-cid="'+esc(x.client_id||'')+'" data-id="'+esc(x.id)+'" data-who="'+esc(x.nickname)+'"><span class="t"><b>'+esc(x.note||c[0])+'</b><small>'+esc(pnm(x))+(pid(x)==d.me?'（你）':'')+' 付'+(pid(x)!=x.member?'（'+esc(x.nickname)+(x.member==d.me?'（你）':'')+' 記）':'')+' · '+(shr(x)?esc(shr(x).map(o=>o.name).join('、'))+' 分':'全員分')+' · '+c[0]+' · '+(EPAY[x.pay]||'')+'</small></span><span class="a"><b>'+emoney(x.cur,x.amt)+'</b>'+(x.cur!='TWD'?'<small>≈ '+ntd(x.twd)+'</small>':'')+'</span></div>'}).join('')}).join('');
+ h+='<p class="ch-note">每筆由記帳時勾的人平分；選「全員均分」或以前記的，就由群組現在的 '+n+' 人平分。再照每筆「誰付的」算多付少付，外幣用記帳當時的匯率換成台幣，四捨五入到元。點自己記的那筆可以修改或刪除；別人記的只有記的人能改。</p>'+addBtn;
  b.innerHTML=h;
 }
 
