@@ -70,7 +70,7 @@ css.textContent=`
 .ch-ex .it{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}.ch-ex .ex-it{cursor:pointer}.ch-ex .ex-it:active{background:var(--line)}
 .ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-od .od-cam{display:flex;gap:8px;margin:8px 0}.ch-od .od-cam label{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);font-weight:700;cursor:pointer;background:var(--panel)}.ch-od .od-cam label.dis{opacity:.5;pointer-events:none}.ch-foot button[disabled]{opacity:.45}.od-voice{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:#666}.od-voice select{flex:1;min-height:40px;font:inherit;font-size:15px}.od-list{margin:8px 0}.od-it{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.od-it input[type=checkbox]{width:24px;height:24px;flex:none}.od-it .od-t{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid transparent;border-radius:8px;padding:6px;background:transparent;color:var(--mute)}.od-it.on .od-t{color:var(--ink);border-color:var(--line);background:var(--panel)}.od-q{display:flex;align-items:center;gap:4px;flex:none}.od-q button{min-width:36px;min-height:36px;padding:0;border-radius:999px}.od-q b{min-width:20px;text-align:center}.od-it:not(.on) .od-q{opacity:.4}
 .od-w{flex:1;min-width:0;display:flex;flex-direction:column}.od-w .od-t{flex:none;width:100%;box-sizing:border-box}
-.od-zh{font-size:13px;line-height:1.3;color:var(--mute);padding:2px 7px 0}.od-it.on .od-zh{color:var(--blue)}.od-zh.tmp{opacity:.55;font-style:italic}.od-staff{background:#fff6e6;color:#2b1d0e;color-scheme:light}.od-hero{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffb23f,#ff6f4e);color:#fff;border-radius:20px;padding:16px 14px 16px 18px;margin:4px 0 14px;box-shadow:0 4px 14px rgba(255,111,78,.3)}.od-hero p{flex:1;margin:0;font-size:28px;font-weight:800;line-height:1.3}.od-hero p small{display:block;font-size:22px;font-weight:700;opacity:.95}.od-hero svg{flex:none;width:72px;height:72px}.od-staff ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}.od-staff li{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:28px;font-weight:800;line-height:1.3;padding:14px 14px 14px 16px;background:#fff;border-radius:16px;border-left:8px solid var(--k,#ff6f4e);box-shadow:0 2px 8px rgba(120,70,20,.1)}.od-staff li span{min-width:0;overflow-wrap:anywhere}.od-staff li b{flex:none;white-space:nowrap;background:var(--k,#ff6f4e);color:#fff;border-radius:999px;padding:2px 14px;font-size:26px}.od-tot{text-align:right;font-size:20px;font-weight:700;color:#9a6a2f;margin:10px 4px 0}.od-end{margin:16px 0 8px;padding:14px;border:3px dashed #ffb23f;border-radius:18px;text-align:center;font-size:26px;font-weight:800;color:#c2410c;background:#fffaf0}.od-staff .ch-note{color:#8a6a45}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
+.od-zh{font-size:13px;line-height:1.3;color:var(--mute);padding:2px 7px 0}.od-it.on .od-zh{color:var(--blue)}.od-zh.tmp{opacity:.55;font-style:italic}.od-staff{background:#fff6e6;color:#2b1d0e;color-scheme:light}.od-hero{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffb23f,#ff6f4e);color:#fff;border-radius:16px;padding:10px 14px;margin:2px 0 10px;box-shadow:0 4px 14px rgba(255,111,78,.3)}.od-hero p{flex:1;margin:0;font-size:22px;font-weight:800;line-height:1.3}.od-hero p small{display:block;font-size:18px;font-weight:700;opacity:.95}.od-hero svg{flex:none;width:72px;height:72px}.od-staff ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}.od-staff li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:22px;font-weight:800;line-height:1.3;padding:9px 10px 9px 12px;background:#fff;border-radius:12px;border-left:6px solid var(--k,#ff6f4e);box-shadow:0 2px 8px rgba(120,70,20,.1)}.od-staff li span{min-width:0;overflow-wrap:anywhere}.od-staff li b{flex:none;white-space:nowrap;background:var(--k,#ff6f4e);color:#fff;border-radius:999px;padding:1px 11px;font-size:20px}.od-tot{text-align:right;font-size:16px;font-weight:700;color:#9a6a2f;margin:8px 4px 0}.od-end{margin:10px 0 6px;padding:10px;border:3px dashed #ffb23f;border-radius:14px;text-align:center;font-size:20px;font-weight:800;color:#c2410c;background:#fffaf0}.od-staff .ch-note{color:#8a6a45}.od-staff{padding-top:8px}.od-sh{gap:6px}.od-sh .sp{flex:1}.od-sh .od-hb{border-radius:22px;padding:0 12px;font-size:15px;white-space:nowrap}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
 .ch-ex .dk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .ch-ex .card{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
 .ch-msg{font-size:14px;color:var(--red);margin:6px 12px}
@@ -558,23 +558,23 @@ const TTS_FN=URL_+'/functions/v1/jfw-tts';
 const GVOICES=[['ja-JP-Neural2-B','女聲'],['ja-JP-Neural2-C','男聲'],['ja-JP-Neural2-D','男聲（低）']];
 let oAud=null,ttsDown=false,sayTok=0;const AUDC=new Map();
 function sayLabel(t){const b=$('odSay');if(b)b.textContent=t}
-function sayStop(){sayTok++;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(oAud){try{oAud.pause()}catch(e){}}sayLabel('🔊 唸出來')}
+function sayStop(){sayTok++;try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}if(oAud){try{oAud.pause()}catch(e){}}sayLabel('唸出來')}
 function orderText(){return 'すみません、注文をお願いします。'+picked().map(x=>spokenName(x.t)+'を'+count(x.q)).join('、')+'。以上でお願いします。'}
 function sayLocal(txt){
- const ss=window.speechSynthesis;if(!ss){sayLabel('🔊 唸出來');return}
+ const ss=window.speechSynthesis;if(!ss){sayLabel('唸出來');return}
  const u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=.95;
  const v=jaVoices();if(v.length)u.voice=v.find(x=>x.voiceURI==localStorage.getItem('jfw-voice'))||v[0];
- u.onend=u.onerror=()=>sayLabel('🔊 唸出來');ss.cancel();ss.speak(u);sayLabel('■ 停止');
+ u.onend=u.onerror=()=>sayLabel('唸出來');ss.cancel();ss.speak(u);sayLabel('停止');
 }
 async function sayOrder(force){
  const playing=(oAud&&!oAud.paused&&oAud.src!==SILENT)||(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending));
- if(!force&&(playing||$('odSay')&&$('odSay').textContent!='🔊 唸出來')){sayStop();return}
+ if(!force&&(playing||$('odSay')&&$('odSay').textContent!='唸出來')){sayStop();return}
  sayStop();const tok=++sayTok,txt=orderText();
  if(ttsDown){sayLocal(txt);return}
  // iPhone 只准在按下的那一刻開始放聲音：先用同一個 audio 放一段無聲，等語音回來再換成真的
  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
- if(!oAud){oAud=new Audio();oAud.onended=()=>{if(oAud.src!==SILENT)sayLabel('🔊 唸出來')}}
- oAud.src=SILENT;oAud.play().catch(()=>{});sayLabel('… 準備語音');
+ if(!oAud){oAud=new Audio();oAud.onended=()=>{if(oAud.src!==SILENT)sayLabel('唸出來')}}
+ oAud.src=SILENT;oAud.play().catch(()=>{});sayLabel('準備中…');
  const gv=localStorage.getItem('jfw-gvoice')||GVOICES[0][0],ck=gv+'|'+txt;
  try{
   let b64=AUDC.get(ck);
@@ -584,7 +584,7 @@ async function sayOrder(force){
    b64=d.audio;AUDC.set(ck,b64);
   }
   if(tok!==sayTok)return;
-  oAud.src='data:audio/mpeg;base64,'+b64;await oAud.play();sayLabel('■ 停止');
+  oAud.src='data:audio/mpeg;base64,'+b64;await oAud.play();sayLabel('停止');
  }catch(e){
   if(tok!==sayTok)return;
   const m=e&&(e.name=='NotAllowedError'?'NotAllowedError':e.message);
@@ -594,7 +594,7 @@ async function sayOrder(force){
   else if(m=='tts_month_limit')err('這個月的 Google 語音額度用完了，先用手機內建的聲音。');
   else if(m=='too_fast')err('按太快了，等一下再試。');
   else if(m=='NotAllowedError')err('手機擋住了自動播放，請再按一次 🔊。');
-  if(m=='too_fast'||m=='NotAllowedError'){sayLabel('🔊 唸出來');return}
+  if(m=='too_fast'||m=='NotAllowedError'){sayLabel('唸出來');return}
   sayLocal(txt);
  }
 }
@@ -603,14 +603,13 @@ if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoi
 const OKC=['#ff6f4e','#f59e0b','#16a34a','#0ea5e9','#e0559b'];
 function paintStaff(){
  const it=picked();
- panel.innerHTML='<div class="ch-head"><button type="button" data-c="back" aria-label="回去修改">‹ 修改</button><b>給店員看</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
+ panel.innerHTML='<div class="ch-head od-sh"><button type="button" data-c="back" aria-label="回去修改">‹ 修改</button><span class="sp"></span><button type="button" class="od-hb" data-c="o:say" id="odSay">唸出來</button><button type="button" class="od-hb" data-c="o:share">傳到群組聊天</button><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
   '<div class="ch-body od-staff"><div class="od-hero"><p>すみません！<small>注文をお願いします。</small></p></div>'+
   '<ul>'+it.map((x,i)=>'<li style="--k:'+OKC[i%OKC.length]+'"><span>'+esc(dishClean(x.t)||x.t)+'</span><b>×'+x.q+'</b></li>').join('')+'</ul>'+
   '<p class="od-tot">全 '+it.length+' 品・'+it.reduce((n,x)=>n+x.q,0)+' 点</p>'+
   '<p class="od-end">以上でお願いします。</p>'+
   voicePick()+'</div>'+
-  '<p class="ch-msg" id="chErr" role="status"></p>'+
-  '<div class="ch-foot">'+'<button type="button" class="pri" data-c="o:say" id="odSay" style="flex:1.4">🔊 唸出來</button>'+'<button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
+  '<p class="ch-msg" id="chErr" role="status"></p>';
 }
 panel.addEventListener('change',async e=>{
  const t=e.target;if(!view||!view.order)return;
