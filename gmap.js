@@ -106,4 +106,8 @@ dlg.addEventListener('click',async e=>{
 dlg.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target&&e.target.id=='gmTxt'&&!e.shiftKey){e.preventDefault();find()}});
 const btn=$('gmBtn');if(btn)btn.addEventListener('click',open);
 J.openGmap=open;
+// 給旅行日記用：貼上的文字 → {ll:[lat,lng],name}，失敗丟出含中文說明的 Error
+J.gmResolve=async txt=>{const s=split(String(txt||'').trim());if(!s.url&&!s.coords)throw new Error('先貼上 Google 地圖的分享連結。');
+ if(s.coords)return {ll:s.coords,name:s.name};let r;try{r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({url:s.url})})}catch(e){throw new Error(ERR.network||ERR.server)}
+ const d=await r.json().catch(()=>({error:'server'}));if(d.error)throw new Error(ERR[d.error]||ERR.server);return {ll:[+d.lat,+d.lng],name:(s.name||d.name||'').slice(0,60)}};
 })();

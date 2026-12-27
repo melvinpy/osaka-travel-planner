@@ -63,7 +63,7 @@ css.textContent=
 '#diary .dpe{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#diary .dpe span{position:relative}#diary .dpe img{width:72px;height:72px;object-fit:cover;border-radius:8px;display:block}'+
 '#diary .dpe button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;font-size:13px;line-height:1}'+
 '#diary .dmsg{font-size:14px;color:var(--mute);min-height:1.2em;margin:6px 0 0}#diary .dmsg.bad{color:var(--red)}'+
-'#diary form input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;min-height:44px}'+'#diary .dlock{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px}#diary .dlock[hidden]{display:none}#diary .dlock b{flex:1;font-size:16px}#diary .dlock button{min-height:36px;padding:0 10px;font-size:13px}'+'.dgx{display:flex;gap:6px}.ckb.dyb{color:var(--orange);border-color:var(--orange)}'+'#diary .dshelf{margin:10px 0 6px}#diary .dlab{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 6px;font-size:14px}#diary .dlab span{color:var(--mute);font-size:13px}'+'#diary .drow{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 10px 0;min-height:132px;background:linear-gradient(rgba(122,75,42,.10),rgba(122,75,42,.18));border-radius:10px 10px 0 0;border-bottom:12px solid #8a5a35;box-shadow:0 8px 10px -6px rgba(0,0,0,.45)}'+'#diary .drow.dempty{align-items:center;justify-content:center;color:var(--mute);font-size:14px}'+'#diary .dbook{position:relative;flex:none;width:78px;height:118px;min-height:0;padding:0;border:0;border-radius:3px 9px 9px 3px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:3px 3px 6px rgba(0,0,0,.35),inset -3px 0 0 rgba(255,255,255,.18);overflow:hidden;cursor:pointer;transform-origin:bottom;transition:transform .15s}'+'#diary .dbook:active{transform:translateY(-6px)}#diary .dbook.ph{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55)),var(--img) center/cover}'+'#diary .dbook .dsp{position:absolute;left:0;top:0;bottom:0;width:9px;background:rgba(0,0,0,.28);border-right:1px solid rgba(255,255,255,.25)}'+'#diary .dbook .dtt{position:absolute;left:14px;right:6px;top:8px;bottom:24px;font-size:14px;font-weight:800;line-height:1.25;text-align:left;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;text-shadow:0 1px 2px rgba(0,0,0,.5);word-break:break-all}'+'#diary .dbook .dtm{position:absolute;left:14px;bottom:6px;font-size:12px;font-weight:700;opacity:.92}'+'#diary .dbook .dct{position:absolute;right:5px;bottom:5px;min-width:18px;height:18px;border-radius:9px;background:#fff;color:#222;font-size:11px;font-weight:800;line-height:18px;text-align:center;padding:0 4px}'+'#diary .dback{min-height:40px;padding:0 12px;margin:6px 0 8px}#diary .dcov{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:6px 14px 14px 6px;padding:14px 14px 14px 22px;margin-bottom:10px;position:relative;box-shadow:3px 3px 8px rgba(0,0,0,.3)}'+'#diary .dcov:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:rgba(0,0,0,.25);border-radius:6px 0 0 6px}#diary .dcov b{display:block;font-size:19px}#diary .dcov small{font-size:13px;opacity:.95}#diary .dcov a{color:#fff}'+'#diary .dcov+.dnew{margin-bottom:10px}'+'#dPhoto{position:fixed;inset:0;z-index:1360;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px}#dPhoto[hidden]{display:none}#dPhoto img{max-width:100%;max-height:100%;border-radius:6px}'+
+'#diary form input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;min-height:44px}'+'#diary .dlock{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px}#diary .dlock[hidden]{display:none}#diary .dlock b{flex:1;font-size:16px}#diary .dlock button{min-height:36px;padding:0 10px;font-size:13px}'+'.dgx{display:flex;gap:6px}.ckb.dyb{color:var(--orange);border-color:var(--orange)}'+'#diary .dshelf{margin:10px 0 6px}#diary .dlab{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 6px;font-size:14px}#diary .dlab span{color:var(--mute);font-size:13px}'+'#diary .drow{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 10px 0;min-height:132px;background:linear-gradient(rgba(122,75,42,.10),rgba(122,75,42,.18));border-radius:10px 10px 0 0;border-bottom:12px solid #8a5a35;box-shadow:0 8px 10px -6px rgba(0,0,0,.45)}'+'#diary .drow.dempty{align-items:center;justify-content:center;color:var(--mute);font-size:14px}'+'#diary .dbook{position:relative;flex:none;width:78px;height:118px;min-height:0;padding:0;border:0;border-radius:3px 9px 9px 3px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:3px 3px 6px rgba(0,0,0,.35),inset -3px 0 0 rgba(255,255,255,.18);overflow:hidden;cursor:pointer;transform-origin:bottom;transition:transform .15s}'+'#diary .dbook:active{transform:translateY(-6px)}#diary .dbook.ph{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55)),var(--img) center/cover}'+'#diary .dbook .dsp{position:absolute;left:0;top:0;bottom:0;width:9px;background:rgba(0,0,0,.28);border-right:1px solid rgba(255,255,255,.25)}'+'#diary .dbook .dtt{position:absolute;left:14px;right:6px;top:8px;bottom:24px;font-size:14px;font-weight:800;line-height:1.25;text-align:left;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;text-shadow:0 1px 2px rgba(0,0,0,.5);word-break:break-all}'+'#diary .dbook .dtm{position:absolute;left:14px;bottom:6px;font-size:12px;font-weight:700;opacity:.92}'+'#diary .dbook .dct{position:absolute;right:5px;bottom:5px;min-width:18px;height:18px;border-radius:9px;background:#fff;color:#222;font-size:11px;font-weight:800;line-height:18px;text-align:center;padding:0 4px}'+'#diary .dback{min-height:40px;padding:0 12px;margin:6px 0 8px}#diary .dcov{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:6px 14px 14px 6px;padding:14px 14px 14px 22px;margin-bottom:10px;position:relative;box-shadow:3px 3px 8px rgba(0,0,0,.3)}'+'#diary .dcov:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:rgba(0,0,0,.25);border-radius:6px 0 0 6px}#diary .dcov b{display:block;font-size:19px}#diary .dcov small{font-size:13px;opacity:.95}#diary .dcov a{color:#fff}'+'#diary .dcov+.dnew{margin-bottom:10px}'+'#diary .dlock b.none{color:var(--mute);font-weight:600}'+'#dPk{position:fixed;inset:0;z-index:1340;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#dPk[hidden]{display:none}'+'#dPk .pb{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:94dvh;overflow-y:auto;border-radius:16px 16px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box}'+'#dPk .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#dPk .ph b{font-size:18px}#dPk .ph button{min-height:40px;padding:0 12px}'+'#dPkMap{height:min(46dvh,380px);border-radius:12px;overflow:hidden;border:1px solid var(--line)}#dPk .pn{font-size:13px;color:var(--mute);margin:6px 2px 4px}'+'#dPk label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}#dPk input{width:100%;box-sizing:border-box;font-size:16px;min-height:44px}'+'#dPk .pr{display:flex;gap:6px}#dPk .pr input{flex:1;min-width:0}#dPk .pr button{flex:none;min-height:44px;padding:0 12px}'+'#dPk .pe{color:var(--red);font-size:14px;min-height:1.2em;margin:6px 0}#dPk .dnew{width:100%;min-height:50px;font-size:17px;font-weight:700;background:var(--blue);color:#fff;border-color:var(--blue)}'+'#dPhoto{position:fixed;inset:0;z-index:1360;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px}#dPhoto[hidden]{display:none}#dPhoto img{max-width:100%;max-height:100%;border-radius:6px}'+
 '#dPhoto button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;min-width:44px;min-height:44px;border-radius:12px;font-size:18px}';
 document.head.appendChild(css);
 
@@ -147,19 +147,14 @@ function openForm(e,preset){
  msg('');const isNew=!e;
  EDIT={id:e?e.id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:e?e.created:Date.now(),photos:e?(e.photos||[]).slice():[],place:e&&e.place?Object.assign({},e.place):null};
  const opts=locOpts();if(isNew&&preset)EDIT.place={n:preset.n,ll:preset.ll};else if(isNew&&opts.length)EDIT.place={n:opts[0].n,ll:opts[0].ll};
- const lock=!!(EDIT.place&&(preset||!isNew));
  $('dForm').innerHTML='<form id="dF" novalidate><label for="dAt">時間</label><input type="datetime-local" id="dAt" value="'+(e?e.at:localStr(new Date()))+'">'+
-  '<label for="dPl">地點</label><div class="dlock" id="dLock"'+(lock?'':' hidden')+'><b>📍 '+esc(EDIT.place?EDIT.place.n:'')+'</b><button type="button" id="dUnlock">換地點</button></div>'+
-  '<div id="dPick2"'+(lock?' hidden':'')+'><div class="dloc"><input id="dPl" maxlength="80" placeholder="例如：太宰府天滿宮" value="'+esc(EDIT.place?EDIT.place.n:'')+'" autocomplete="off">'+
-  (opts.length?'<select id="dPs" aria-label="從清單選地點" style="flex:none;width:auto;max-width:44%"><option value="">選…</option>'+opts.map((x,i)=>'<option value="'+i+'">'+esc(x.n)+'</option>').join('')+'</select>':'')+'</div>'+
-  '<p class="note" style="margin:4px 0 0;font-size:12px">清單有「目前／選的位置」、地圖選的車站和行程裡的點。想用地圖上別的地方：在地圖長按，選「使用這個位置」，再回來寫。</p>'+'</div>'+
+  '<label>地點</label><div class="dlock"><b id="dPlN"></b><button type="button" id="dUnlock"></button></div>'+
   '<label for="dTx">寫點什麼</label><textarea id="dTx" maxlength="'+MAXTXT+'" placeholder="今天去了哪、吃了什麼、看到什麼…">'+esc(e?e.text:'')+'</textarea>'+
   '<label>照片（最多 '+MAXPH+' 張，會自動縮小）</label><div class="dpe" id="dPe"></div>'+
   '<div class="dact"><button type="button" id="dPick">＋ 加照片</button><input type="file" id="dImg" accept="image/*" multiple hidden></div>'+
   '<div class="dact"><button type="submit" class="dnew" style="flex:2">儲存</button><button type="button" id="dCancel" style="flex:1">取消</button></div></form>';
- $('dNew').hidden=true;paintPe();opts.length&&($('dPs').onchange=ev=>{const x=opts[+ev.target.value];if(x){EDIT.place={n:x.n,ll:x.ll};$('dPl').value=x.n}ev.target.value=''});
- $('dUnlock').onclick=()=>{$('dLock').hidden=true;$('dPick2').hidden=false;$('dPl').focus()};
- $('dPl').oninput=()=>{const v=$('dPl').value.trim();if(!EDIT.place||EDIT.place.n!==v)EDIT.place=v?{n:v}:null};
+ $('dNew').hidden=true;paintPe();paintPl();
+ $('dUnlock').onclick=()=>openPicker();
  $('dPick').onclick=()=>$('dImg').click();
  $('dImg').onchange=async ev=>{const fs=[...ev.target.files];ev.target.value='';if(!fs.length)return;
   const room=MAXPH-EDIT.photos.length;if(room<=0){msg('每篇最多 '+MAXPH+' 張照片。',1);return}
@@ -173,13 +168,60 @@ function openForm(e,preset){
   if(!tx&&!EDIT.photos.length){msg('寫點字或加張照片再存。',1);$('dTx').focus();return}
   const en={id:EDIT.id,at:at.slice(0,16),place:EDIT.place,text:tx,photos:EDIT.photos,created:EDIT.created,updated:Date.now()};
   try{await put(en);askKeep();VIEW=bkKey(en);closeForm();await load();msg('已存在這支手機。');sec.scrollIntoView&&$('dList').scrollIntoView({block:'start'})}catch(x){msg('存不進去，手機空間可能不夠，或這個瀏覽器不能存（無痕模式）。',1)}};
- $('dForm').scrollIntoView({block:'nearest'});(lock?$('dTx'):$('dPl')).focus();
+ $('dForm').scrollIntoView({block:'nearest'});$('dTx').focus();
 }
+function paintPl(){const n=$('dPlN'),b=$('dUnlock');if(!n)return;n.textContent=EDIT.place&&EDIT.place.n?'📍 '+EDIT.place.n:'還沒選地點';n.classList.toggle('none',!(EDIT.place&&EDIT.place.n));b.textContent=EDIT.place&&EDIT.place.n?'換地點':'選地點'}
+
+// ---------- 換地點：直接出地圖，點一下放大頭針；也可以貼 Google 地圖連結或自己打名稱 ----------
+const pk=document.createElement('div');pk.id='dPk';pk.hidden=true;pk.setAttribute('role','dialog');pk.setAttribute('aria-modal','true');pk.setAttribute('aria-label','選地點');
+pk.innerHTML='<div class="pb"><div class="ph"><b>選地點</b><button type="button" data-pkx>取消</button></div>'+
+ '<div id="dPkMap"></div><p class="pn">在地圖上點一下，放大頭針。</p>'+
+ '<label for="dPkG">貼 Google 地圖連結</label><div class="pr"><input id="dPkG" placeholder="https://maps.app.goo.gl/…" autocomplete="off" autocapitalize="off" spellcheck="false">'+
+ (navigator.clipboard&&navigator.clipboard.readText?'<button type="button" data-pkpaste>貼上</button>':'')+'<button type="button" data-pkfind>找</button></div>'+
+ '<label for="dPkN">地點名稱（可以自己打）</label><input id="dPkN" maxlength="80" placeholder="例如：太宰府天滿宮" autocomplete="off">'+
+ '<p class="pe" id="dPkE" role="status"></p><button type="button" class="dnew" data-pkok>用這個地點</button></div>';
+document.body.appendChild(pk);
+let PM=null,PMK=null,PLL=null;
+const pkErr=t=>{$('dPkE').textContent=t||''};
+function setPin(ll,fly){PLL=ll;if(!PM)return;if(PMK)PMK.setLatLng(ll);else PMK=L.marker(ll).addTo(PM);if(fly)PM.setView(ll,Math.max(PM.getZoom(),16))}
+function openPicker(){
+ if(!EDIT)return;pkErr('');PLL=EDIT.place&&EDIT.place.ll?EDIT.place.ll.slice():null;
+ $('dPkN').value=EDIT.place&&EDIT.place.n||'';$('dPkG').value='';pk.hidden=false;
+ const S=J.S,P=J.P||{},h=J.here,c=PLL||(h&&h.ll)||(S&&P[S.st]&&P[S.st].ll)||[35.68,139.76];
+ if(window.L){
+  if(!PM){PM=L.map('dPkMap',{zoomControl:true,maxZoom:19}).setView(c,15);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(PM);
+   PM.on('click',e=>{setPin([+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)]);if(!$('dPkN').value.trim())$('dPkN').value='地圖上選的位置';pkErr('')})}
+  setTimeout(()=>{PM.invalidateSize();PM.setView(c,PLL?17:15);if(PMK){PMK.remove();PMK=null}if(PLL)setPin(PLL)},60);
+ }else $('dPkMap').innerHTML='<p class="pn" style="padding:20px">地圖還沒載入，可以貼連結或自己打名稱。</p>';
+}
+function closePicker(){pk.hidden=true}
+async function pkFind(){
+ const t=$('dPkG').value.trim();if(!t){pkErr('先貼上 Google 地圖的分享連結。');return}
+ if(!J.gmResolve){pkErr('現在沒辦法讀連結，請重新整理頁面再試。');return}
+ const b=pk.querySelector('[data-pkfind]');b.disabled=true;b.textContent='找中…';pkErr('');
+ try{const r=await J.gmResolve(t);setPin(r.ll,1);if(r.name)$('dPkN').value=r.name;else if(!$('dPkN').value.trim())$('dPkN').value='Google 地圖的地點'}
+ catch(x){pkErr(x&&x.message||'找不到這個地點。')}finally{b.disabled=false;b.textContent='找'}
+}
+pk.addEventListener('click',async ev=>{
+ const t=ev.target;
+ if(t===pk||t.closest('[data-pkx]')){closePicker();return}
+ if(t.closest('[data-pkpaste]')){try{const x=await navigator.clipboard.readText();if(x){$('dPkG').value=x;pkFind()}}catch(e){pkErr('沒辦法讀剪貼簿，請長按輸入框選「貼上」。')}return}
+ if(t.closest('[data-pkfind]')){pkFind();return}
+ if(t.closest('[data-pkok]')){
+  const n=$('dPkN').value.trim();
+  if(!n&&!PLL){pkErr('在地圖上點一下、貼連結，或打個名稱。');return}
+  EDIT.place={n:n||'地圖上選的位置'};if(PLL)EDIT.place.ll=PLL;
+  closePicker();paintPl();$('dTx')&&$('dTx').focus();
+ }
+});
+$('dPkG').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();pkFind()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!pk.hidden)closePicker()});
+
 let peUrls=[];
 function paintPe(){peUrls.forEach(u=>URL.revokeObjectURL(u));peUrls=[];
  $('dPe').innerHTML=EDIT.photos.map((b,i)=>{const u=URL.createObjectURL(b);peUrls.push(u);return '<span><img src="'+u+'" alt="照片 '+(i+1)+'"><button type="button" data-dpx="'+i+'" aria-label="移除照片 '+(i+1)+'">✕</button></span>'}).join('');
  $('dPick').disabled=EDIT.photos.length>=MAXPH}
-function closeForm(){EDIT=null;peUrls.forEach(u=>URL.revokeObjectURL(u));peUrls=[];$('dForm').innerHTML='';$('dNew').hidden=!!VIEW}
+function closeForm(){closePicker();EDIT=null;peUrls.forEach(u=>URL.revokeObjectURL(u));peUrls=[];$('dForm').innerHTML='';$('dNew').hidden=!!VIEW}
 
 // ---------- 下載和還原 ----------
 async function download(btn){
