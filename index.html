@@ -194,7 +194,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.27-4';
+const VERSION='v2026.12.27-5';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -432,7 +432,8 @@ function openMap(){
  $('mapTitle').textContent=$('areaTitle').textContent||'地圖';
  document.body.classList.add('mapon');$('mapFab').setAttribute('aria-expanded','true');$('mapwrap').scrollTop=0;
  try{history.pushState({jfwMap:1},'')}catch(e){}
- requestAnimationFrame(()=>{if(!map)return;map.invalidateSize(false);const v=PV;PV=null;if(v)v[0]?flyTo(v[1],v[2]):fitPts(v[1],v[2])});
+ // 每次打開都對準現在選的區域（收起時有換車站、定位等動作，就照那個動作）
+ requestAnimationFrame(()=>{if(!map)return;map.invalidateSize(false);const v=PV;PV=null;if(v)v[0]?flyTo(v[1],v[2]):fitPts(v[1],v[2]);else fitArea()});
  $('mapClose').focus();
 }
 function closeMap(fromPop){
