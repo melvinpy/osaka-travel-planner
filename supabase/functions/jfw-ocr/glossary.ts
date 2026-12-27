@@ -75,7 +75,7 @@ export const GLOSSARY: Record<string, string> = {
 };
 const SUFFIX: [RegExp, string][] = [[/(塩|しお|シオ)$/, "（鹽味）"], [/(タレ|たれ)$/, "（醬汁）"], [/串$/, "串"]];
 // 平假名、片假名當同一個字比對（ハツもと＝ハツモト）
-const kata = (t: string) => t.replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+export const kata = (t: string) => t.replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 const G = new Map<string, string>();
 for (const [k, v] of Object.entries(GLOSSARY)) if (!G.has(kata(k))) G.set(kata(k), v);
 const strip = (t: string) => kata(t.replace(/[\s・･]/g, "").replace(/[（(][^）)]*[）)]/g, ""));
