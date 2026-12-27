@@ -50,7 +50,7 @@ css.textContent=
 '#diary .dwarn{background:rgba(255,180,0,.14);border:1px solid rgba(255,180,0,.55);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;margin:4px 0 10px}#diary .dwarn b{display:block;margin-bottom:2px}'+
 '#diary .dwarn.due{border-color:var(--red);background:rgba(230,38,31,.10)}'+
 '#diary .dact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}#diary .dact button{flex:1 1 auto;min-height:44px}'+
-'#diary .dnew{width:100%;min-height:50px;font-size:17px;font-weight:700;background:var(--blue);color:#fff;border-color:var(--blue)}'+
+'#diary .dphr{display:flex;align-items:center;gap:10px;margin:2px 0 6px}#diary .dphr button{flex:none;min-height:44px;padding:0 16px}#diary .dphr span{font-size:13px;color:var(--mute);line-height:1.35}'+'#diary .dsv{margin-top:12px}#diary .dsv button{flex:1 1 0;min-height:48px;font-size:16px;font-weight:700}'+'#diary .dnew{width:100%;min-height:50px;font-size:17px;font-weight:700;background:var(--blue);color:#fff;border-color:var(--blue)}'+
 '#diary .dday{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:18px 2px 6px;border-bottom:1px solid var(--line);padding-bottom:4px}'+
 '#diary .dent{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}'+
 '#diary .dent .dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#diary .dent .dh b{font-size:16px}#diary .dent .dh small{color:var(--mute);font-size:13px}'+
@@ -153,9 +153,8 @@ function openForm(e,preset){
  $('dForm').innerHTML='<form id="dF" novalidate><label for="dAt">時間</label><input type="datetime-local" id="dAt" value="'+(e?e.at:localStr(new Date()))+'">'+
   '<label>地點</label><div class="dlock"><b id="dPlN"></b><button type="button" id="dUnlock"></button></div>'+
   '<label for="dTx">寫點什麼</label><textarea id="dTx" maxlength="'+MAXTXT+'" placeholder="今天去了哪、吃了什麼、看到什麼…">'+esc(e?e.text:'')+'</textarea>'+
-  '<label>照片（最多 '+MAXPH+' 張，會自動縮小）</label><div class="dpe" id="dPe"></div>'+
-  '<div class="dact"><button type="button" id="dPick">＋ 加照片</button><input type="file" id="dImg" accept="image/*" multiple hidden></div>'+
-  '<div class="dact"><button type="submit" class="dnew" style="flex:2">儲存</button><button type="button" id="dCancel" style="flex:1">取消</button></div></form>';
+  '<label>照片</label><div class="dphr"><button type="button" id="dPick">＋ 加照片</button><span>最多 '+MAXPH+' 張，會自動縮小</span><input type="file" id="dImg" accept="image/*" multiple hidden></div><div class="dpe" id="dPe"></div>'+
+  '<div class="dact dsv"><button type="submit">儲存</button><button type="button" id="dCancel">取消</button></div></form>';
  $('dNew').hidden=true;paintPe();paintPl();
  $('dUnlock').onclick=()=>openPicker();
  $('dPick').onclick=()=>$('dImg').click();
