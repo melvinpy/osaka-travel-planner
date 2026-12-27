@@ -63,7 +63,7 @@ async function find(){
   }
   const ll=[+d.lat,+d.lng],ck=J.nearCity(ll);
   if(!ck){err('這個地點不在大阪、東京、福岡、沖繩附近。網站目前只有這四個城市。');return}
-  hit={ll,ck,exact:d.exact!==false,name:(s.name||d.name||'').slice(0,60)};
+  hit={ll,ck,km:J.cityKm?J.cityKm(ll,ck):0,exact:d.exact!==false,name:(s.name||d.name||'').slice(0,60)};
   showGot();
  }catch(e){err(ERR[e.message]||ERR.server)}
  finally{b.disabled=false;b.textContent='找位置'}
@@ -71,7 +71,7 @@ async function find(){
 function showGot(){
  const g=J.canGroupPin&&J.canGroupPin();
  $('gmGot').innerHTML='<div class="got"><label for="gmName">名稱（可以改）</label><input id="gmName" maxlength="60" value="'+esc(hit.name)+'" placeholder="例如 飯店、朋友推的店">'+
-  '<p class="note">找到了，在'+esc(CITIES[hit.ck].n)+(hit.exact?'。':'，這是 Google 地圖畫面中心的大概位置，加進去後可以在地圖上確認。')+'</p></div>'+
+  '<p class="note">'+(hit.km>10?'找到了，不過離網站裡'+esc(CITIES[hit.ck].n)+'最近的車站也有約 '+Math.round(hit.km)+' 公里，會放在'+esc(CITIES[hit.ck].n)+'的行程裡':'找到了，在'+esc(CITIES[hit.ck].n))+(hit.exact?'。':'，這是 Google 地圖畫面中心的大概位置，加進去後可以在地圖上確認。')+'</p></div>'+
   '<div class="col"><button type="button" class="pri" data-gadd>加到我的行程</button>'+
   (g?'<button type="button" data-ggroup>📍 加自建點到群組</button>':'')+
   '<button type="button" data-gfake>假裝我在這裡（例如飯店）</button></div>';
