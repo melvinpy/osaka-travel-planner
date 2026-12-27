@@ -181,16 +181,17 @@ pk.innerHTML='<div class="pb"><div class="ph"><b>選地點</b><button type="butt
  '<label for="dPkN">地點名稱（可以自己打）</label><input id="dPkN" maxlength="80" placeholder="例如：太宰府天滿宮" autocomplete="off">'+
  '<p class="pe" id="dPkE" role="status"></p><button type="button" class="dnew" data-pkok>用這個地點</button></div>';
 document.body.appendChild(pk);
-let PM=null,PMK=null,PLL=null;
+let PM=null,PMK=null,PLL=null,PN0='';
+const nameAuto=t=>{const v=$('dPkN').value.trim();if(!v||v==PN0){$('dPkN').value=t;PN0=t}};
 const pkErr=t=>{$('dPkE').textContent=t||''};
 function setPin(ll,fly){PLL=ll;if(!PM)return;if(PMK)PMK.setLatLng(ll);else PMK=L.marker(ll).addTo(PM);if(fly)PM.setView(ll,Math.max(PM.getZoom(),16))}
 function openPicker(){
  if(!EDIT)return;pkErr('');PLL=EDIT.place&&EDIT.place.ll?EDIT.place.ll.slice():null;
- $('dPkN').value=EDIT.place&&EDIT.place.n||'';$('dPkG').value='';pk.hidden=false;
+ $('dPkN').value=EDIT.place&&EDIT.place.n||'';PN0=$('dPkN').value.trim();$('dPkG').value='';pk.hidden=false;
  const S=J.S,P=J.P||{},h=J.here,c=PLL||(h&&h.ll)||(S&&P[S.st]&&P[S.st].ll)||[35.68,139.76];
  if(window.L){
   if(!PM){PM=L.map('dPkMap',{zoomControl:true,maxZoom:19}).setView(c,15);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(PM);
-   PM.on('click',e=>{setPin([+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)]);if(!$('dPkN').value.trim())$('dPkN').value='地圖上選的位置';pkErr('')})}
+   PM.on('click',e=>{setPin([+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)]);nameAuto('地圖上選的位置');pkErr('')})}
   setTimeout(()=>{PM.invalidateSize();PM.setView(c,PLL?17:15);if(PMK){PMK.remove();PMK=null}if(PLL)setPin(PLL)},60);
  }else $('dPkMap').innerHTML='<p class="pn" style="padding:20px">地圖還沒載入，可以貼連結或自己打名稱。</p>';
 }
@@ -199,7 +200,7 @@ async function pkFind(){
  const t=$('dPkG').value.trim();if(!t){pkErr('先貼上 Google 地圖的分享連結。');return}
  if(!J.gmResolve){pkErr('現在沒辦法讀連結，請重新整理頁面再試。');return}
  const b=pk.querySelector('[data-pkfind]');b.disabled=true;b.textContent='找中…';pkErr('');
- try{const r=await J.gmResolve(t);setPin(r.ll,1);if(r.name)$('dPkN').value=r.name;else if(!$('dPkN').value.trim())$('dPkN').value='Google 地圖的地點'}
+ try{const r=await J.gmResolve(t);setPin(r.ll,1);if(r.name){$('dPkN').value=r.name;PN0=r.name}else nameAuto('Google 地圖的地點')}
  catch(x){pkErr(x&&x.message||'找不到這個地點。')}finally{b.disabled=false;b.textContent='找'}
 }
 pk.addEventListener('click',async ev=>{
