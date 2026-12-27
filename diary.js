@@ -63,7 +63,7 @@ css.textContent=
 '#diary .dpe{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#diary .dpe span{position:relative}#diary .dpe img{width:72px;height:72px;object-fit:cover;border-radius:8px;display:block}'+
 '#diary .dpe button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;font-size:13px;line-height:1}'+
 '#diary .dmsg{font-size:14px;color:var(--mute);min-height:1.2em;margin:6px 0 0}#diary .dmsg.bad{color:var(--red)}'+
-'#dPhoto{position:fixed;inset:0;z-index:1360;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px}#dPhoto[hidden]{display:none}#dPhoto img{max-width:100%;max-height:100%;border-radius:6px}'+
+'#diary form input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;min-height:44px}'+'#diary .dlock{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px}#diary .dlock[hidden]{display:none}#diary .dlock b{flex:1;font-size:16px}#diary .dlock button{min-height:36px;padding:0 10px;font-size:13px}'+'.dgx{display:flex;gap:6px}.ckb.dyb{color:var(--orange);border-color:var(--orange)}'+'#diary .dshelf{margin:10px 0 6px}#diary .dlab{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 6px;font-size:14px}#diary .dlab span{color:var(--mute);font-size:13px}'+'#diary .drow{display:flex;gap:10px;align-items:flex-end;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 10px 0;min-height:132px;background:linear-gradient(rgba(122,75,42,.10),rgba(122,75,42,.18));border-radius:10px 10px 0 0;border-bottom:12px solid #8a5a35;box-shadow:0 8px 10px -6px rgba(0,0,0,.45)}'+'#diary .drow.dempty{align-items:center;justify-content:center;color:var(--mute);font-size:14px}'+'#diary .dbook{position:relative;flex:none;width:78px;height:118px;min-height:0;padding:0;border:0;border-radius:3px 9px 9px 3px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:3px 3px 6px rgba(0,0,0,.35),inset -3px 0 0 rgba(255,255,255,.18);overflow:hidden;cursor:pointer;transform-origin:bottom;transition:transform .15s}'+'#diary .dbook:active{transform:translateY(-6px)}#diary .dbook.ph{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55)),var(--img) center/cover}'+'#diary .dbook .dsp{position:absolute;left:0;top:0;bottom:0;width:9px;background:rgba(0,0,0,.28);border-right:1px solid rgba(255,255,255,.25)}'+'#diary .dbook .dtt{position:absolute;left:14px;right:6px;top:8px;bottom:24px;font-size:14px;font-weight:800;line-height:1.25;text-align:left;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;text-shadow:0 1px 2px rgba(0,0,0,.5);word-break:break-all}'+'#diary .dbook .dtm{position:absolute;left:14px;bottom:6px;font-size:12px;font-weight:700;opacity:.92}'+'#diary .dbook .dct{position:absolute;right:5px;bottom:5px;min-width:18px;height:18px;border-radius:9px;background:#fff;color:#222;font-size:11px;font-weight:800;line-height:18px;text-align:center;padding:0 4px}'+'#diary .dback{min-height:40px;padding:0 12px;margin:6px 0 8px}#diary .dcov{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:6px 14px 14px 6px;padding:14px 14px 14px 22px;margin-bottom:10px;position:relative;box-shadow:3px 3px 8px rgba(0,0,0,.3)}'+'#diary .dcov:before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:rgba(0,0,0,.25);border-radius:6px 0 0 6px}#diary .dcov b{display:block;font-size:19px}#diary .dcov small{font-size:13px;opacity:.95}#diary .dcov a{color:#fff}'+'#diary .dcov+.dnew{margin-bottom:10px}'+'#dPhoto{position:fixed;inset:0;z-index:1360;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px}#dPhoto[hidden]{display:none}#dPhoto img{max-width:100%;max-height:100%;border-radius:6px}'+
 '#dPhoto button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;min-width:44px;min-height:44px;border-radius:12px;font-size:18px}';
 document.head.appendChild(css);
 
@@ -77,7 +77,7 @@ const anchor=$('airport');if(anchor)anchor.parentNode.insertBefore(sec,anchor.ne
 const ph=document.createElement('div');ph.id='dPhoto';ph.hidden=true;ph.innerHTML='<img alt=""><button type="button" aria-label="關閉照片">✕</button>';document.body.appendChild(ph);
 ph.addEventListener('click',()=>{ph.hidden=true;ph.querySelector('img').src=''});
 
-let ENT=[],URLS=[],EDIT=null;
+let ENT=[],URLS=[],EDIT=null,VIEW=null;
 function msg(t,bad){const m=$('dMsg');if(m){m.textContent=t||'';m.classList.toggle('bad',!!bad)}}
 function lastBak(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
 function paintWarn(){
@@ -90,21 +90,45 @@ async function load(){
  try{ENT=await getAll()}catch(e){$('dList').innerHTML='<p class="dmsg bad">這個瀏覽器不能存日記（可能是無痕模式）。</p>';return}
  ENT.sort((a,b)=>a.at<b.at?1:-1);paint();
 }
+const PAL=[['#c0392b','#e74c3c'],['#1f5fa8','#3a86d6'],['#1e8449','#2ecc71'],['#8e44ad','#b26ad6'],['#d35400','#f39c12'],['#117a8b','#1fb5c9'],['#7b4b2a','#a8714a'],['#b03a78','#df6aa6']];
+const hsh=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const bkKey=e=>e.at.slice(0,10)+'|'+(e.place&&e.place.n?e.place.n:'');
+function books(){
+ const m={};ENT.forEach(e=>{const k=bkKey(e);(m[k]=m[k]||{key:k,day:e.at.slice(0,10),n:e.place&&e.place.n?e.place.n:'',ll:e.place&&e.place.ll,es:[]}).es.push(e)});
+ Object.values(m).forEach(b=>{b.es.sort((x,y)=>x.at<y.at?-1:1);b.first=b.es[0].at;if(!b.ll){const w=b.es.find(x=>x.place&&x.place.ll);if(w)b.ll=w.place.ll}b.cover=(b.es.find(x=>x.photos&&x.photos.length)||{}).photos});
+ return m;
+}
+const burl=b=>{const u=URL.createObjectURL(b);URLS.push(u);return u};
 function paint(){
  URLS.forEach(u=>URL.revokeObjectURL(u));URLS=[];paintWarn();
- if(!ENT.length){$('dList').innerHTML='<p class="note">還沒有日記。按「＋ 寫一篇」記下今天去了哪、吃了什麼、看到什麼，可以加照片。</p>';return}
- const days={};ENT.forEach(e=>{(days[e.at.slice(0,10)]=days[e.at.slice(0,10)]||[]).push(e)});
- let h='';
+ const bk=books();
+ if(VIEW&&!bk[VIEW])VIEW=null;
+ $('dNew').hidden=!!VIEW||!!EDIT;
+ if(VIEW){paintBook(bk[VIEW]);return}
+ if(!ENT.length){$('dList').innerHTML='<div class="dshelf"><div class="drow dempty"><span>書架還是空的</span></div></div><p class="note">在「我的行程」每一站按「📔 日記」，就會直接用那個點寫一篇；每個去過的點會變成書架上的一本書。不在行程裡的地方，按上面的「＋ 寫一篇」。</p>';return}
+ const days={};Object.values(bk).forEach(b=>{(days[b.day]=days[b.day]||[]).push(b)});
+ let h='<div class="dshelf">';
  Object.keys(days).sort().reverse().forEach(k=>{
-  const a=days[k].slice().sort((x,y)=>x.at<y.at?-1:1);
-  h+='<div class="dday"><span>'+dayLabel(k)+'</span><span>'+a.length+' 篇</span></div>';
-  a.forEach(e=>{
-   const imgs=(e.photos||[]).map(b=>{const u=URL.createObjectURL(b);URLS.push(u);return '<img src="'+u+'" alt="照片" data-dz>'}).join('');
-   const gm=e.place&&e.place.ll?'https://www.google.com/maps/search/?api=1&query='+e.place.ll.join(','):'';
-   h+='<div class="dent"><div class="dh"><b>🕒 '+e.at.slice(11,16)+'</b>'+(e.place&&e.place.n?'<small>📍 '+esc(e.place.n)+(gm?' · <a href="'+gm+'" target="_blank" rel="noopener">地圖</a>':'')+'</small>':'')+'</div>'+
-    (e.text?'<p class="dt">'+esc(e.text)+'</p>':'')+(imgs?'<div class="dph">'+imgs+'</div>':'')+
-    '<div class="dbtn"><button type="button" data-dedit="'+esc(e.id)+'">修改</button><button type="button" data-ddel="'+esc(e.id)+'">刪除</button></div></div>';
+  const a=days[k].sort((x,y)=>x.first<y.first?-1:1);
+  h+='<div class="dlab"><b>'+dayLabel(k)+'</b><span>'+a.length+' 本 · '+a.reduce((n,b)=>n+b.es.length,0)+' 篇</span></div><div class="drow">';
+  a.forEach(b=>{
+   const c=PAL[hsh(b.n||'?')%PAL.length],cv=b.cover&&b.cover[0]?burl(b.cover[0]):'';
+   h+='<button type="button" class="dbook'+(cv?' ph':'')+'" data-dbook="'+esc(b.key)+'" style="--c1:'+c[0]+';--c2:'+c[1]+(cv?';--img:url('+cv+')':'')+'" aria-label="打開 '+esc(b.n||'沒寫地點')+' 這本，'+b.es.length+' 篇">'+
+    '<i class="dsp"></i><span class="dtt">'+esc(b.n||'沒寫地點')+'</span><span class="dtm">'+b.first.slice(11,16)+'</span>'+(b.es.length>1?'<span class="dct">'+b.es.length+'</span>':'')+'</button>';
   });
+  h+='</div>';
+ });
+ $('dList').innerHTML=h+'</div><p class="note">一個點一本書，點書打開看那天在那裡寫的日記。</p>';
+}
+function paintBook(b){
+ const c=PAL[hsh(b.n||'?')%PAL.length],gm=b.ll?'https://www.google.com/maps/search/?api=1&query='+b.ll.join(','):'';
+ let h='<button type="button" class="dback" data-dshelf>‹ 回書架</button>'+
+  '<div class="dcov" style="--c1:'+c[0]+';--c2:'+c[1]+'"><b>📍 '+esc(b.n||'沒寫地點')+'</b><small>'+dayLabel(b.day)+' · '+b.es.length+' 篇'+(gm?' · <a href="'+gm+'" target="_blank" rel="noopener">地圖</a>':'')+'</small></div>'+
+  '<button type="button" class="dnew" data-dhere>＋ 在這本寫一篇</button>';
+ b.es.forEach(e=>{
+  const imgs=(e.photos||[]).map(x=>'<img src="'+burl(x)+'" alt="照片" data-dz>').join('');
+  h+='<div class="dent"><div class="dh"><b>🕒 '+e.at.slice(11,16)+'</b></div>'+(e.text?'<p class="dt">'+esc(e.text)+'</p>':'')+(imgs?'<div class="dph">'+imgs+'</div>':'')+
+   '<div class="dbtn"><button type="button" data-dedit="'+esc(e.id)+'">修改</button><button type="button" data-ddel="'+esc(e.id)+'">刪除</button></div></div>';
  });
  $('dList').innerHTML=h;
 }
@@ -119,19 +143,22 @@ function locOpts(){
 }
 
 // ---------- 編輯 ----------
-function openForm(e){
+function openForm(e,preset){
  msg('');const isNew=!e;
  EDIT={id:e?e.id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:e?e.created:Date.now(),photos:e?(e.photos||[]).slice():[],place:e&&e.place?Object.assign({},e.place):null};
- const opts=locOpts();if(isNew&&opts.length)EDIT.place={n:opts[0].n,ll:opts[0].ll};
+ const opts=locOpts();if(isNew&&preset)EDIT.place={n:preset.n,ll:preset.ll};else if(isNew&&opts.length)EDIT.place={n:opts[0].n,ll:opts[0].ll};
+ const lock=!!(EDIT.place&&(preset||!isNew));
  $('dForm').innerHTML='<form id="dF" novalidate><label for="dAt">時間</label><input type="datetime-local" id="dAt" value="'+(e?e.at:localStr(new Date()))+'">'+
-  '<label for="dPl">地點</label><div class="dloc"><input id="dPl" maxlength="80" placeholder="例如：太宰府天滿宮" value="'+esc(EDIT.place?EDIT.place.n:'')+'" autocomplete="off">'+
+  '<label for="dPl">地點</label><div class="dlock" id="dLock"'+(lock?'':' hidden')+'><b>📍 '+esc(EDIT.place?EDIT.place.n:'')+'</b><button type="button" id="dUnlock">換地點</button></div>'+
+  '<div id="dPick2"'+(lock?' hidden':'')+'><div class="dloc"><input id="dPl" maxlength="80" placeholder="例如：太宰府天滿宮" value="'+esc(EDIT.place?EDIT.place.n:'')+'" autocomplete="off">'+
   (opts.length?'<select id="dPs" aria-label="從清單選地點" style="flex:none;width:auto;max-width:44%"><option value="">選…</option>'+opts.map((x,i)=>'<option value="'+i+'">'+esc(x.n)+'</option>').join('')+'</select>':'')+'</div>'+
-  '<p class="note" style="margin:4px 0 0;font-size:12px">清單有「目前／選的位置」、地圖選的車站和行程裡的點。想用地圖上別的地方：在地圖長按，選「使用這個位置」，再回來寫。</p>'+
+  '<p class="note" style="margin:4px 0 0;font-size:12px">清單有「目前／選的位置」、地圖選的車站和行程裡的點。想用地圖上別的地方：在地圖長按，選「使用這個位置」，再回來寫。</p>'+'</div>'+
   '<label for="dTx">寫點什麼</label><textarea id="dTx" maxlength="'+MAXTXT+'" placeholder="今天去了哪、吃了什麼、看到什麼…">'+esc(e?e.text:'')+'</textarea>'+
   '<label>照片（最多 '+MAXPH+' 張，會自動縮小）</label><div class="dpe" id="dPe"></div>'+
   '<div class="dact"><button type="button" id="dPick">＋ 加照片</button><input type="file" id="dImg" accept="image/*" multiple hidden></div>'+
   '<div class="dact"><button type="submit" class="dnew" style="flex:2">儲存</button><button type="button" id="dCancel" style="flex:1">取消</button></div></form>';
  $('dNew').hidden=true;paintPe();opts.length&&($('dPs').onchange=ev=>{const x=opts[+ev.target.value];if(x){EDIT.place={n:x.n,ll:x.ll};$('dPl').value=x.n}ev.target.value=''});
+ $('dUnlock').onclick=()=>{$('dLock').hidden=true;$('dPick2').hidden=false;$('dPl').focus()};
  $('dPl').oninput=()=>{const v=$('dPl').value.trim();if(!EDIT.place||EDIT.place.n!==v)EDIT.place=v?{n:v}:null};
  $('dPick').onclick=()=>$('dImg').click();
  $('dImg').onchange=async ev=>{const fs=[...ev.target.files];ev.target.value='';if(!fs.length)return;
@@ -145,14 +172,14 @@ function openForm(e){
   if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(at)){msg('請填時間。',1);return}
   if(!tx&&!EDIT.photos.length){msg('寫點字或加張照片再存。',1);$('dTx').focus();return}
   const en={id:EDIT.id,at:at.slice(0,16),place:EDIT.place,text:tx,photos:EDIT.photos,created:EDIT.created,updated:Date.now()};
-  try{await put(en);askKeep();closeForm();await load();msg('已存在這支手機。')}catch(x){msg('存不進去，手機空間可能不夠，或這個瀏覽器不能存（無痕模式）。',1)}};
- $('dForm').scrollIntoView({block:'nearest'});(e?$('dTx'):$('dPl')).focus();
+  try{await put(en);askKeep();VIEW=bkKey(en);closeForm();await load();msg('已存在這支手機。');sec.scrollIntoView&&$('dList').scrollIntoView({block:'start'})}catch(x){msg('存不進去，手機空間可能不夠，或這個瀏覽器不能存（無痕模式）。',1)}};
+ $('dForm').scrollIntoView({block:'nearest'});(lock?$('dTx'):$('dPl')).focus();
 }
 let peUrls=[];
 function paintPe(){peUrls.forEach(u=>URL.revokeObjectURL(u));peUrls=[];
  $('dPe').innerHTML=EDIT.photos.map((b,i)=>{const u=URL.createObjectURL(b);peUrls.push(u);return '<span><img src="'+u+'" alt="照片 '+(i+1)+'"><button type="button" data-dpx="'+i+'" aria-label="移除照片 '+(i+1)+'">✕</button></span>'}).join('');
  $('dPick').disabled=EDIT.photos.length>=MAXPH}
-function closeForm(){EDIT=null;peUrls.forEach(u=>URL.revokeObjectURL(u));peUrls=[];$('dForm').innerHTML='';$('dNew').hidden=false}
+function closeForm(){EDIT=null;peUrls.forEach(u=>URL.revokeObjectURL(u));peUrls=[];$('dForm').innerHTML='';$('dNew').hidden=!!VIEW}
 
 // ---------- 下載和還原 ----------
 async function download(btn){
@@ -208,6 +235,9 @@ sec.addEventListener('click',async ev=>{
  if(t.closest('#dNew')){if(!EDIT)openForm(null);return}
  if(t.closest('#dDown')){download(t.closest('#dDown'));return}
  if(t.closest('#dRes')){$('dFile').click();return}
+ const bo=t.closest('[data-dbook]');if(bo){if(EDIT)closeForm();VIEW=bo.dataset.dbook;paint();sec.parentNode&&sec.closest('.navsec')&&(sec.closest('.navsec').scrollTop=0);return}
+ if(t.closest('[data-dshelf]')){if(EDIT)closeForm();VIEW=null;paint();return}
+ if(t.closest('[data-dhere]')){const b=books()[VIEW];if(b&&!EDIT)openForm(null,{n:b.n,ll:b.ll});return}
  const z=t.closest('[data-dz]');if(z){ph.querySelector('img').src=z.src;ph.hidden=false;return}
  const px=t.closest('[data-dpx]');if(px&&EDIT){EDIT.photos.splice(+px.dataset.dpx,1);paintPe();return}
  const ed=t.closest('[data-dedit]');if(ed){const e=ENT.find(x=>x.id==ed.dataset.dedit);if(e){if(EDIT)closeForm();openForm(e)}return}
@@ -217,5 +247,26 @@ sec.addEventListener('click',async ev=>{
 });
 $('dFile').addEventListener('change',ev=>{const f=ev.target.files[0];ev.target.value='';if(f)restore(f)});
 document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!ph.hidden){ph.hidden=true}});
-load();
+
+// ---------- 「我的行程」每一站的「📔 日記」：點了直接用那個點寫 ----------
+function countAt(n){return ENT.filter(e=>e.place&&e.place.n==n).length}
+function decorate(){
+ const S=J.S,P=J.P||{};if(!S)return;
+ document.querySelectorAll('#itin .stop').forEach(st=>{
+  const rm=st.querySelector('button[data-rm]'),t=st.querySelector('.t'),old=st.querySelector('.dgx');
+  const id=rm&&S.items[+rm.dataset.rm],p=id&&P[id];
+  if(!p||!t){old&&old.remove();return}
+  const n=countAt(p.n),html='<button type="button" class="ckb dyb" data-ditin="'+esc(id)+'" aria-label="在 '+esc(p.n)+' 寫旅行日記">📔 日記'+(n?' '+n:'')+'</button>';
+  if(old){if(old.innerHTML!==html)old.innerHTML=html}else{const w=document.createElement('span');w.className='dgx';w.innerHTML=html;t.appendChild(w)}
+ });
+}
+(J.onRender||[]).push(decorate);
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-ditin]');if(!b)return;
+ const p=(J.P||{})[b.dataset.ditin];if(!p)return;
+ if(window.JFW_NAV)window.JFW_NAV.show('diary');
+ if(EDIT)closeForm();VIEW=null;paint();openForm(null,{n:p.n,ll:p.ll});
+});
+const _load=load;load=async function(){await _load();decorate()};
+load();setTimeout(decorate,0);
 })();
