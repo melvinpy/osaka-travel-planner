@@ -37,9 +37,9 @@ const pick = s => s[(R() * s.length) | 0];
 
 // timeline (seconds)
 const T = {run0: 2.7, bye: 12.2, d0: 12.8, byeOff: 13.8, a0: 14.6, done: 18.4, hny: 18.7, cap: 20.5, hint: 22.1};
-// the words the galloping horse charges through: each comes head-on, holds, then shatters
-const WORDS = ['困難', '焦慮', '疲憊', '悲傷'], W0 = 3.3, WGAP = 2.3, WA = 1.3, WH = 0.5;
-const WFONT = '"PingFang TC","Noto Sans TC","Heiti TC","Microsoft JhengHei","WenQuanYi Zen Hei",sans-serif';
+// a 10-to-1 countdown the galloping horse charges through: each number comes head-on, holds, then shatters
+const WORDS = ['10', '9', '8', '7', '6', '5', '4', '3', '2', '1'], W0 = 3.0, WGAP = 0.92, WA = 0.6, WH = 0.22;
+const WFONT = '"Helvetica Neue",Arial,sans-serif';
 const NOISE = '0123456789018#%7';
 const NF = 8, HC = 0.55, GC = 1.25; // animation frames per stride, stride length (s) for horse and goat
 const DUST = '.:*+·\'';
@@ -239,13 +239,13 @@ function build() {
   for (const c of b.cells) if (!a.map.has(c.r * 4096 + c.q)) {
     digits.push(mk(vis('digit', c), {sx: cx + (R() - 0.5) * W, sy: -20 - R() * H * 0.25, sw: (R() - 0.5) * 50, ta: 16.0 + R() * 0.8, dur: 1.2 + R() * 0.3}));
   }
-  // words, sampled on a finer grid so their strokes stay readable
-  const em = SW * 0.45, bw = Math.ceil(em * 2 + 4), bh = Math.ceil(em * 1.12);
+  // countdown numbers, sampled on a finer grid so their shapes stay crisp
+  const em = SW * 0.62, bw = Math.ceil(em * 1.3), bh = Math.ceil(em * 1.0);
   const cols = Math.floor(bw / cww), rows = Math.floor(bh / lhw);
   words = WORDS.map((wd, i) => {
     const c = document.createElement('canvas'); c.width = bw; c.height = bh;
     const g = c.getContext('2d');
-    g.font = '600 ' + Math.round(em) + 'px ' + WFONT; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
+    g.font = '800 ' + Math.round(em) + 'px ' + WFONT; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
     g.fillText(wd, bw / 2, bh / 2);
     const d = g.getImageData(0, 0, bw, bh).data;
     const on = (q, r) => q >= 0 && r >= 0 && q < cols && r < rows && d[(Math.min(bh - 1, ((r + 0.5) * lhw) | 0) * bw + Math.min(bw - 1, ((q + 0.5) * cww) | 0)) * 4 + 3] > 110;
@@ -253,9 +253,9 @@ function build() {
     for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) if (on(q, r)) {
       const edge = !(on(q - 1, r) && on(q + 1, r) && on(q, r - 1) && on(q, r + 1));
       cells.push({dx: (q + 0.5) * cww - bw / 2, dy: (r + 0.5) * lhw - bh / 2, xn: q / cols, c: edge ? pick('.:+*' + NOISE) : pick(NOISE),
-        h: 205 + R() * 25, l: edge ? 60 + R() * 12 : 74 + R() * 16, z: R(), vx: 90 + R() * 260, vy: (R() - 0.5) * 280, ph: R() * TAU});
+        h: 38 + R() * 16, l: edge ? 62 + R() * 12 : 72 + R() * 16, z: R(), vx: 90 + R() * 260, vy: (R() - 0.5) * 280, ph: R() * TAU});
     }
-    return {cells, ws: W0 + i * WGAP};
+    return {cells, ws: W0 + i * WGAP, bw, bh};
   });
   // HAPPY NEW YEAR
   const str = 'HAPPY NEW YEAR', step = hfs * 0.7;
@@ -394,22 +394,22 @@ function frame(now) {
   const xA = cx - SW * 0.3, xB = cx + SW * 0.01, yA = aniBox[1] + aniBox[3] * 0.2, yB = aniBox[1] + aniBox[3] * 0.4;
   if (!reduce) for (const w of words) {
     const u = t - w.ws, B0 = WA + WH;
-    if (u < 0 || u > B0 + 1.3) continue;
+    if (u < 0 || u > B0 + 1.15) continue;
     let s, x, y, a = 1;
     if (u < WA) { const p = u / WA, e = p * p; s = 0.16 + 0.84 * e; x = xA + (xB - xA) * e; y = yA + (yB - yA) * e; a = clamp(p * 3); }
     else { const h = Math.min(u, B0) - WA; s = 1 + 0.05 * h / WH; x = xB + SW * 0.025 * h / WH; y = yB; }
     if (u > B0) { const f = Math.exp(-(u - B0) * 4); flash = Math.max(flash, f); if (u < B0 + 0.6) glows.push('fire', x - SW * 0.2, y, 0.55 * f, 16); }
-    else if (s > 0.6) { occ = occ || new Set(); dimB = [x - SW * 0.47 * s, y - SW * 0.27 * s, x + SW * 0.47 * s, y + SW * 0.27 * s]; }
+    else if (s > 0.6) { occ = occ || new Set(); dimB = [x - w.bw * 0.5 * s, y - w.bh * 0.5 * s, x + w.bw * 0.5 * s, y + w.bh * 0.5 * s]; }
     for (const c of w.cells) {
       if (c.z > s * 1.25) continue;
-      const bt = B0 + c.xn * 0.3;
-      let px = x + c.dx * s, py = y + c.dy * s, ch = c.c, h = c.h, sat = 30, l = c.l + 4 * Math.sin(t * 3 + c.ph), al = a;
+      const bt = B0 + c.xn * 0.15;
+      let px = x + c.dx * s, py = y + c.dy * s, ch = c.c, h = c.h, sat = 75, l = c.l + 4 * Math.sin(t * 3 + c.ph), al = a;
       if (u > bt) {
         const d = u - bt;
         if (d > 0.95) continue;
         px += c.vx * d * sc; py += c.vy * d * sc + 90 * d * d * sc; al = 1 - d / 0.95;
         const f = Math.exp(-d * 6);
-        h += (32 - h) * (1 - f); sat = 30 + 60 * (1 - f); l += (97 - l) * f;
+        h += (30 - h) * (1 - f); sat = 75 + 20 * (1 - f); l += (97 - l) * f;
         if (d > 0.18) ch = pick(DUST);
         if (c.z < 0.06 && d < 0.6) glows.push('ember', px, py, 0.4 * al, 2.2);
       } else if (occ && s > 0.6) occ.add(Math.round((px - cx) / cw) * 8192 + Math.round(py / lh - 0.5));
