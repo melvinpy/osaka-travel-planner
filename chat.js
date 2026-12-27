@@ -449,7 +449,7 @@ function paintVis(keep){
   pl.forEach(p=>{
    const P=J.P[p.place_id],gm=P&&J.gmPlace?J.gmPlace(P):(p.lat!=null?'https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng:'');
    const nl=ns.filter(n=>n.key==p.key&&n.date==k),dk=k+'|'+p.key;
-   h+='<div class="vis"><b>📍 '+esc(p.name)+'</b><small>'+p.who.map(c=>esc(c.nickname)+(c.member==VD.me?'（你）':'')+' '+hm(c.at)).join('、')+' 打卡'+(gm?' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a>':'')+'</small>'+
+   h+='<div class="vis"><b>📍 '+esc(p.name)+'</b><small>'+p.who.slice().sort((x,y)=>x.at<y.at?-1:1).map(c=>'🕒 '+hm(c.at)+' '+esc(c.nickname)+(c.member==VD.me?'（你）':'')).join('、')+' 打卡'+(gm?' · <a href="'+gm+'" target="_blank" rel="noopener">Google 地圖</a>':'')+'</small>'+
    nl.map(n=>'<div class="vn"><span class="t"><b>'+esc(n.nickname)+(n.member==VD.me?'（你）':'')+'</b> '+esc(n.body)+'<small>'+hm(n.at)+'</small></span>'+(n.member==VD.me?'<button type="button" data-c="vdel" data-id="'+esc(n.id)+'" aria-label="刪除這則留言">×</button>':'')+'</div>').join('')+
    '<div class="vin"><textarea rows="1" maxlength="500" placeholder="留下想法…" aria-label="在 '+esc(p.name)+' 留言" data-k="'+esc(dk)+'">'+esc(drafts[dk]||'')+'</textarea><button type="button" data-c="vnote" data-k="'+esc(p.key)+'" data-d="'+esc(k)+'">留言</button></div></div>';
   });

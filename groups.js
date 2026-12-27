@@ -136,8 +136,8 @@ function exportHtml(d){
  h+='<h2>去過的點和留言</h2>';
  const days=Object.keys(byDay).sort();
  if(!days.length)h+='<p>沒有打卡。</p>';
- days.forEach(k=>{h+='<h3>'+e(k)+'</h3><ul>';const seen={};byDay[k].forEach(c=>{(seen[c.key]=seen[c.key]||{name:c.name,who:[]}).who.push(c.nickname)});
-  Object.keys(seen).forEach(key=>{const notes=(d.notes||[]).filter(n=>n.key==key&&n.date==k);h+='<li><b>'+e(seen[key].name)+'</b>：'+seen[key].who.map(e).join('、')+' 去過'+(notes.length?'<ul>'+notes.map(n=>'<li>'+e(n.nickname)+'：'+e(n.body)+'</li>').join('')+'</ul>':'')+'</li>'});h+='</ul>'});
+ days.forEach(k=>{h+='<h3>'+e(k)+'</h3><ul>';const seen={};byDay[k].forEach(c=>{(seen[c.key]=seen[c.key]||{name:c.name,who:[]}).who.push(c.nickname+' '+tm(c.at).split(' ')[1])});
+  Object.keys(seen).forEach(key=>{const notes=(d.notes||[]).filter(n=>n.key==key&&n.date==k);h+='<li><b>'+e(seen[key].name)+'</b>：'+seen[key].who.map(e).join('、')+' 打卡'+(notes.length?'<ul>'+notes.map(n=>'<li><small>'+e(tm(n.at).split(' ')[1])+'</small> '+e(n.nickname)+'：'+e(n.body)+'</li>').join('')+'</ul>':'')+'</li>'});h+='</ul>'});
  const ex=d.expenses||[],tot=ex.reduce((s,x)=>s+(+x.twd||0),0);
  h+='<h2>群組費用（'+ex.length+' 筆，共 '+ntd(tot)+'）</h2>'+(ex.length?'<table><tr><th>日期</th><th>項目</th><th>誰付</th><th>誰分</th><th>金額</th><th>台幣</th></tr>'+ex.map(x=>'<tr><td>'+e(x.date)+'</td><td>'+e(x.note||ECAT[x.cat]||x.cat)+'<br><small>'+e(ECAT[x.cat]||x.cat)+' · '+e(EPAY[x.pay]||x.pay)+'</small></td><td>'+e(x.payer_name)+'</td><td>'+(x.share_names&&x.share_names.length?x.share_names.map(e).join('、'):'全員')+'</td><td>'+e(x.cur)+' '+e((+x.amt).toLocaleString('en-US'))+'</td><td>'+ntd(x.twd)+'</td></tr>').join('')+'</table>':'<p>沒有。</p>');
  const ms=d.messages||[];
@@ -169,7 +169,7 @@ const pkey=p=>p.mine?'c:'+String(p.n).trim().toLowerCase():p.id;
 async function loadVis(){const g=cur();if(!g)return;try{VIS=await rpc('jfw_visits',{p_group_id:ST.cur,p_member_token:g.token})}catch(e){}}
 function myCheck(p){if(!VIS||!p)return null;const k=pkey(p),t=today();return (VIS.checkins||[]).find(c=>c.member==VIS.me&&c.key==k&&c.date==t)||null}
 function ckBtn(id){const p=J.P[id];if(!p)return '';const c=myCheck(p);
- return '<button class="ckb'+(c?' on':'')+'" data-gck="'+esc(id)+'" aria-label="'+(c?'取消今天在 '+esc(p.n)+' 的打卡':'在 '+esc(p.n)+' 打卡，傳到群組')+'">'+(c?'✓ 已打卡':'📍 打卡')+'</button>'}
+ return '<button class="ckb'+(c?' on':'')+'" data-gck="'+esc(id)+'" aria-label="'+(c?'取消今天在 '+esc(p.n)+' 的打卡':'在 '+esc(p.n)+' 打卡，傳到群組')+'">'+(c?'✓ 已打卡 '+hhmm(c.at):'📍 打卡')+'</button>'}
 function decoratePlan(){
  const ok=cur()&&DATA&&!DATA.deleted_at&&VIS;
  document.querySelectorAll('#itin .stop').forEach(st=>{

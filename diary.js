@@ -1,0 +1,221 @@
+// JAPAN FREE Walking：個人旅行日記 📔
+// 每篇：時間（預設現在，可改）、地點、文字、照片（壓縮過）。只存在這支手機這個瀏覽器的 IndexedDB，不上傳、不用登入。
+// 「下載日記」存成一個 HTML 檔（照片放在檔案裡），換手機後可以用「從檔案還原」放回來。
+(function(){
+'use strict';
+const $=i=>document.getElementById(i);
+const J=window.JFW||{};
+const esc=J.esc||(s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+const MAXPH=6,MAXTXT=2000,LS='jfw-diary-backup';
+const MOBILE=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+
+// ---------- 儲存（IndexedDB） ----------
+let dbp=null;
+function db(){
+ if(!dbp)dbp=new Promise((ok,no)=>{
+  if(!window.indexedDB){no(new Error('no_idb'));return}
+  const r=indexedDB.open('jfw-diary',1);
+  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('entries'))d.createObjectStore('entries',{keyPath:'id'})};
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);
+ });
+ return dbp;
+}
+function tx(mode,fn){return db().then(d=>new Promise((ok,no)=>{const t=d.transaction('entries',mode),s=t.objectStore('entries');let out;const r=fn(s);if(r)r.onsuccess=()=>{out=r.result};t.oncomplete=()=>ok(out);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)}))}
+const getAll=()=>tx('readonly',s=>s.getAll()).then(a=>a||[]);
+const put=e=>tx('readwrite',s=>s.put(e));
+const del=id=>tx('readwrite',s=>s.delete(id));
+function askKeep(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+
+// ---------- 時間 ----------
+const p2=n=>String(n).padStart(2,'0');
+const localStr=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes());
+const WK='日一二三四五六';
+function dayLabel(k){const d=new Date(k+'T00:00');return (d.getMonth()+1)+'/'+d.getDate()+'（'+WK[d.getDay()]+'）'}
+const fmtShort=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+
+// ---------- 照片壓縮 ----------
+function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{ok(im);setTimeout(()=>URL.revokeObjectURL(u),1000)};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('bad_image'))};im.src=u})}
+async function shrink(file){
+ const im=await loadImg(file),M=1280,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));
+ const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);
+ c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('bad_image')),'image/jpeg',.78));
+}
+const blobToData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+async function dataToBlob(u){const r=await fetch(u);return await r.blob()}
+
+// ---------- 樣式 ----------
+const css=document.createElement('style');
+css.textContent=
+'#diary .dwarn{background:rgba(255,180,0,.14);border:1px solid rgba(255,180,0,.55);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;margin:4px 0 10px}#diary .dwarn b{display:block;margin-bottom:2px}'+
+'#diary .dwarn.due{border-color:var(--red);background:rgba(230,38,31,.10)}'+
+'#diary .dact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}#diary .dact button{flex:1 1 auto;min-height:44px}'+
+'#diary .dnew{width:100%;min-height:50px;font-size:17px;font-weight:700;background:var(--blue);color:#fff;border-color:var(--blue)}'+
+'#diary .dday{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin:18px 2px 6px;border-bottom:1px solid var(--line);padding-bottom:4px}'+
+'#diary .dent{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}'+
+'#diary .dent .dh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}#diary .dent .dh b{font-size:16px}#diary .dent .dh small{color:var(--mute);font-size:13px}'+
+'#diary .dent .dt{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;line-height:1.55}'+
+'#diary .dph{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#diary .dph img{width:84px;height:84px;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block}'+
+'#diary .dent .dbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}#diary .dent .dbtn button{min-height:36px;padding:0 12px;font-size:14px}'+
+'#diary form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}#diary form label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}#diary form label:first-child{margin-top:0}'+
+'#diary form input,#diary form select,#diary form textarea{width:100%;box-sizing:border-box;font-size:16px}#diary form textarea{min-height:110px;resize:vertical}'+
+'#diary .dloc{display:flex;gap:6px}#diary .dloc input{flex:1;min-width:0}#diary .dloc button{flex:none;min-height:44px;padding:0 10px;font-size:14px}'+
+'#diary .dpe{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#diary .dpe span{position:relative}#diary .dpe img{width:72px;height:72px;object-fit:cover;border-radius:8px;display:block}'+
+'#diary .dpe button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;font-size:13px;line-height:1}'+
+'#diary .dmsg{font-size:14px;color:var(--mute);min-height:1.2em;margin:6px 0 0}#diary .dmsg.bad{color:var(--red)}'+
+'#dPhoto{position:fixed;inset:0;z-index:1360;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:12px}#dPhoto[hidden]{display:none}#dPhoto img{max-width:100%;max-height:100%;border-radius:6px}'+
+'#dPhoto button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;min-width:44px;min-height:44px;border-radius:12px;font-size:18px}';
+document.head.appendChild(css);
+
+// ---------- 區塊 ----------
+const sec=document.createElement('section');sec.id='diary';sec.style.marginTop='22px';
+sec.innerHTML='<h2>旅行日記 📔</h2><div id="dWarn"></div>'+
+ '<button type="button" class="dnew" id="dNew">＋ 寫一篇</button><div id="dForm"></div>'+
+ '<div class="dact"><button type="button" id="dDown">下載日記</button><button type="button" id="dRes">從檔案還原</button><input type="file" id="dFile" accept=".html,text/html" hidden></div>'+
+ '<p class="dmsg" id="dMsg" role="status"></p><div id="dList"><p class="note">讀取中…</p></div>';
+const anchor=$('airport');if(anchor)anchor.parentNode.insertBefore(sec,anchor.nextSibling);else document.body.appendChild(sec);
+const ph=document.createElement('div');ph.id='dPhoto';ph.hidden=true;ph.innerHTML='<img alt=""><button type="button" aria-label="關閉照片">✕</button>';document.body.appendChild(ph);
+ph.addEventListener('click',()=>{ph.hidden=true;ph.querySelector('img').src=''});
+
+let ENT=[],URLS=[],EDIT=null;
+function msg(t,bad){const m=$('dMsg');if(m){m.textContent=t||'';m.classList.toggle('bad',!!bad)}}
+function lastBak(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
+function paintWarn(){
+ const b=lastBak(),newer=ENT.filter(e=>!b||(e.updated||e.created||0)>b.at).length;
+ const due=ENT.length&&newer>0;
+ $('dWarn').innerHTML='<div class="dwarn'+(due?' due':'')+'"><b>日記只存在這支手機</b>沒有上傳到網路。換手機、清除網站資料、用無痕模式，或刪掉主畫面圖示之前，請先按「下載日記」存到手機（例如存到「檔案」或傳給自己）。'+
+  '<br>'+(b?'上次下載：'+fmtShort(b.at)+(newer?'，之後有 '+newer+' 篇新的或改過，還沒下載。':'，之後沒有新的。'):(ENT.length?'還沒下載過。':''))+'</div>';
+}
+async function load(){
+ try{ENT=await getAll()}catch(e){$('dList').innerHTML='<p class="dmsg bad">這個瀏覽器不能存日記（可能是無痕模式）。</p>';return}
+ ENT.sort((a,b)=>a.at<b.at?1:-1);paint();
+}
+function paint(){
+ URLS.forEach(u=>URL.revokeObjectURL(u));URLS=[];paintWarn();
+ if(!ENT.length){$('dList').innerHTML='<p class="note">還沒有日記。按「＋ 寫一篇」記下今天去了哪、吃了什麼、看到什麼，可以加照片。</p>';return}
+ const days={};ENT.forEach(e=>{(days[e.at.slice(0,10)]=days[e.at.slice(0,10)]||[]).push(e)});
+ let h='';
+ Object.keys(days).sort().reverse().forEach(k=>{
+  const a=days[k].slice().sort((x,y)=>x.at<y.at?-1:1);
+  h+='<div class="dday"><span>'+dayLabel(k)+'</span><span>'+a.length+' 篇</span></div>';
+  a.forEach(e=>{
+   const imgs=(e.photos||[]).map(b=>{const u=URL.createObjectURL(b);URLS.push(u);return '<img src="'+u+'" alt="照片" data-dz>'}).join('');
+   const gm=e.place&&e.place.ll?'https://www.google.com/maps/search/?api=1&query='+e.place.ll.join(','):'';
+   h+='<div class="dent"><div class="dh"><b>🕒 '+e.at.slice(11,16)+'</b>'+(e.place&&e.place.n?'<small>📍 '+esc(e.place.n)+(gm?' · <a href="'+gm+'" target="_blank" rel="noopener">地圖</a>':'')+'</small>':'')+'</div>'+
+    (e.text?'<p class="dt">'+esc(e.text)+'</p>':'')+(imgs?'<div class="dph">'+imgs+'</div>':'')+
+    '<div class="dbtn"><button type="button" data-dedit="'+esc(e.id)+'">修改</button><button type="button" data-ddel="'+esc(e.id)+'">刪除</button></div></div>';
+  });
+ });
+ $('dList').innerHTML=h;
+}
+
+// ---------- 地點選項 ----------
+function locOpts(){
+ const o=[],S=J.S,P=J.P||{},here=J.here;
+ if(here)o.push({k:'here',n:here.fake?'選的位置':'我目前的位置',ll:here.ll});
+ if(S&&S.st&&P[S.st])o.push({k:'st',n:P[S.st].n,ll:P[S.st].ll});
+ ((S&&S.items)||[]).forEach(id=>{const p=P[id];if(p)o.push({k:'p:'+id,n:p.n,ll:p.ll})});
+ const seen={};return o.filter(x=>!seen[x.n]&&(seen[x.n]=1));
+}
+
+// ---------- 編輯 ----------
+function openForm(e){
+ msg('');const isNew=!e;
+ EDIT={id:e?e.id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:e?e.created:Date.now(),photos:e?(e.photos||[]).slice():[],place:e&&e.place?Object.assign({},e.place):null};
+ const opts=locOpts();if(isNew&&opts.length)EDIT.place={n:opts[0].n,ll:opts[0].ll};
+ $('dForm').innerHTML='<form id="dF" novalidate><label for="dAt">時間</label><input type="datetime-local" id="dAt" value="'+(e?e.at:localStr(new Date()))+'">'+
+  '<label for="dPl">地點</label><div class="dloc"><input id="dPl" maxlength="80" placeholder="例如：太宰府天滿宮" value="'+esc(EDIT.place?EDIT.place.n:'')+'" autocomplete="off">'+
+  (opts.length?'<select id="dPs" aria-label="從清單選地點" style="flex:none;width:auto;max-width:44%"><option value="">選…</option>'+opts.map((x,i)=>'<option value="'+i+'">'+esc(x.n)+'</option>').join('')+'</select>':'')+'</div>'+
+  '<p class="note" style="margin:4px 0 0;font-size:12px">清單有「目前／選的位置」、地圖選的車站和行程裡的點。想用地圖上別的地方：在地圖長按，選「使用這個位置」，再回來寫。</p>'+
+  '<label for="dTx">寫點什麼</label><textarea id="dTx" maxlength="'+MAXTXT+'" placeholder="今天去了哪、吃了什麼、看到什麼…">'+esc(e?e.text:'')+'</textarea>'+
+  '<label>照片（最多 '+MAXPH+' 張，會自動縮小）</label><div class="dpe" id="dPe"></div>'+
+  '<div class="dact"><button type="button" id="dPick">＋ 加照片</button><input type="file" id="dImg" accept="image/*" multiple hidden></div>'+
+  '<div class="dact"><button type="submit" class="dnew" style="flex:2">儲存</button><button type="button" id="dCancel" style="flex:1">取消</button></div></form>';
+ $('dNew').hidden=true;paintPe();opts.length&&($('dPs').onchange=ev=>{const x=opts[+ev.target.value];if(x){EDIT.place={n:x.n,ll:x.ll};$('dPl').value=x.n}ev.target.value=''});
+ $('dPl').oninput=()=>{const v=$('dPl').value.trim();if(!EDIT.place||EDIT.place.n!==v)EDIT.place=v?{n:v}:null};
+ $('dPick').onclick=()=>$('dImg').click();
+ $('dImg').onchange=async ev=>{const fs=[...ev.target.files];ev.target.value='';if(!fs.length)return;
+  const room=MAXPH-EDIT.photos.length;if(room<=0){msg('每篇最多 '+MAXPH+' 張照片。',1);return}
+  msg('照片處理中…');let bad=0;
+  for(const f of fs.slice(0,room)){try{EDIT.photos.push(await shrink(f))}catch(x){bad++}}
+  paintPe();msg((fs.length>room?'每篇最多 '+MAXPH+' 張，多的沒有加。':'')+(bad?bad+' 張讀不出來。':''),fs.length>room||bad)};
+ $('dCancel').onclick=closeForm;
+ $('dF').onsubmit=async ev=>{ev.preventDefault();
+  const at=$('dAt').value,tx=$('dTx').value.trim();
+  if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(at)){msg('請填時間。',1);return}
+  if(!tx&&!EDIT.photos.length){msg('寫點字或加張照片再存。',1);$('dTx').focus();return}
+  const en={id:EDIT.id,at:at.slice(0,16),place:EDIT.place,text:tx,photos:EDIT.photos,created:EDIT.created,updated:Date.now()};
+  try{await put(en);askKeep();closeForm();await load();msg('已存在這支手機。')}catch(x){msg('存不進去，手機空間可能不夠，或這個瀏覽器不能存（無痕模式）。',1)}};
+ $('dForm').scrollIntoView({block:'nearest'});(e?$('dTx'):$('dPl')).focus();
+}
+let peUrls=[];
+function paintPe(){peUrls.forEach(u=>URL.revokeObjectURL(u));peUrls=[];
+ $('dPe').innerHTML=EDIT.photos.map((b,i)=>{const u=URL.createObjectURL(b);peUrls.push(u);return '<span><img src="'+u+'" alt="照片 '+(i+1)+'"><button type="button" data-dpx="'+i+'" aria-label="移除照片 '+(i+1)+'">✕</button></span>'}).join('');
+ $('dPick').disabled=EDIT.photos.length>=MAXPH}
+function closeForm(){EDIT=null;peUrls.forEach(u=>URL.revokeObjectURL(u));peUrls=[];$('dForm').innerHTML='';$('dNew').hidden=false}
+
+// ---------- 下載和還原 ----------
+async function download(btn){
+ if(!ENT.length){msg('還沒有日記可以下載。');return}
+ btn.disabled=true;msg('整理中…');
+ try{
+  let body='',data=[],pid=0;
+  const days={};ENT.forEach(e=>{(days[e.at.slice(0,10)]=days[e.at.slice(0,10)]||[]).push(e)});
+  for(const k of Object.keys(days).sort()){
+   body+='<h2>'+dayLabel(k)+'</h2>';
+   for(const e of days[k].sort((x,y)=>x.at<y.at?-1:1)){
+    const ids=[];let im='';
+    for(const b of e.photos||[]){const id='p'+(pid++);ids.push(id);im+='<img data-pid="'+id+'" src="'+await blobToData(b)+'" alt="照片">'}
+    data.push({id:e.id,at:e.at,place:e.place||null,text:e.text||'',photos:ids,created:e.created||null,updated:e.updated||null});
+    body+='<div class="e"><p class="h"><b>'+e.at.slice(11,16)+'</b>'+(e.place&&e.place.n?' · 📍 '+esc(e.place.n):'')+'</p>'+(e.text?'<p class="t">'+esc(e.text)+'</p>':'')+(im?'<div class="ph">'+im+'</div>':'')+'</div>';
+   }
+  }
+  const now=new Date(),name='旅行日記-'+now.getFullYear()+p2(now.getMonth()+1)+p2(now.getDate())+'.html';
+  const st='body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;max-width:760px;margin:0 auto;padding:16px;line-height:1.6;color:#111}h1{font-size:24px}h2{font-size:18px;margin-top:26px;border-bottom:2px solid #111}.e{margin:12px 0;padding-bottom:10px;border-bottom:1px solid #ddd}.h{margin:0;color:#444}.t{white-space:pre-wrap;margin:4px 0}.ph{display:flex;flex-wrap:wrap;gap:6px}.ph img{width:calc(50% - 3px);border-radius:6px}small{color:#666}';
+  const html='<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旅行日記</title><style>'+st+'</style></head><body><h1>旅行日記 📔</h1><p><small>JAPAN FREE Walking 的日記備份，'+ENT.length+' 篇，下載時間 '+fmtShort(now)+'。換手機後在 JAPAN FREE Walking 的「旅行日記」按「從檔案還原」選這個檔，就能放回來。</small></p>'+body+
+   '<script type="application/json" id="jfw-diary">'+JSON.stringify({v:1,entries:data}).replace(/</g,'\\u003c')+'</script></body></html>';
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'}),file=typeof File=='function'?new File([blob],name,{type:'text/html'}):null;
+  const done=()=>{try{localStorage.setItem(LS,JSON.stringify({at:Date.now()}))}catch(x){}paintWarn()};
+  if(MOBILE&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:name});done();msg('已整理好「'+name+'」。存到「檔案」或傳給自己，換手機時就能還原。');return}
+   catch(x){if(x&&x.name=='AbortError'){msg('沒有存。');return}}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);
+  done();msg('已下載「'+name+'」，用瀏覽器打開就能看。');
+ }catch(x){msg('整理失敗，再試一次。',1)}
+ finally{btn.disabled=false}
+}
+async function restore(file){
+ msg('讀取中…');
+ try{
+  const txt=await file.text(),doc=new DOMParser().parseFromString(txt,'text/html'),s=doc.getElementById('jfw-diary');
+  if(!s)throw new Error('not_diary');
+  const d=JSON.parse(s.textContent),src={};doc.querySelectorAll('img[data-pid]').forEach(i=>{src[i.dataset.pid]=i.getAttribute('src')});
+  const have={};ENT.forEach(e=>{have[e.id]=1});let add=0,skip=0;
+  for(const e of d.entries||[]){
+   if(!e||!e.id||!/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(e.at||'')){continue}
+   if(have[e.id]){skip++;continue}
+   const photos=[];for(const id of e.photos||[]){const u=src[id];if(u&&/^data:image\//.test(u))photos.push(await dataToBlob(u))}
+   await put({id:String(e.id),at:String(e.at).slice(0,16),place:e.place&&e.place.n?{n:String(e.place.n).slice(0,80),ll:Array.isArray(e.place.ll)&&e.place.ll.length==2?e.place.ll.map(Number):undefined}:null,text:String(e.text||'').slice(0,MAXTXT),photos:photos.slice(0,MAXPH),created:e.created||Date.now(),updated:e.updated||Date.now()});add++;
+  }
+  askKeep();await load();msg('還原了 '+add+' 篇'+(skip?'，'+skip+' 篇手機裡已經有了，沒有重複加':'')+'。');
+ }catch(x){msg(x&&x.message=='not_diary'?'這個檔不是「下載日記」存的檔。':'讀不出這個檔，確認選的是「旅行日記-日期.html」。',1)}
+}
+
+// ---------- 事件 ----------
+sec.addEventListener('click',async ev=>{
+ const t=ev.target;
+ if(t.closest('#dNew')){if(!EDIT)openForm(null);return}
+ if(t.closest('#dDown')){download(t.closest('#dDown'));return}
+ if(t.closest('#dRes')){$('dFile').click();return}
+ const z=t.closest('[data-dz]');if(z){ph.querySelector('img').src=z.src;ph.hidden=false;return}
+ const px=t.closest('[data-dpx]');if(px&&EDIT){EDIT.photos.splice(+px.dataset.dpx,1);paintPe();return}
+ const ed=t.closest('[data-dedit]');if(ed){const e=ENT.find(x=>x.id==ed.dataset.dedit);if(e){if(EDIT)closeForm();openForm(e)}return}
+ const dl=t.closest('[data-ddel]');if(dl){const e=ENT.find(x=>x.id==dl.dataset.ddel);if(!e)return;
+  if(!confirm('刪除 '+fmtShort(e.at)+(e.place&&e.place.n?'「'+e.place.n+'」':'')+' 這篇日記？刪了就沒辦法復原。'))return;
+  try{await del(e.id);if(EDIT&&EDIT.id==e.id)closeForm();await load();msg('已刪除。')}catch(x){msg('刪不掉，再試一次。',1)}return}
+});
+$('dFile').addEventListener('change',ev=>{const f=ev.target.files[0];ev.target.value='';if(f)restore(f)});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&!ph.hidden){ph.hidden=true}});
+load();
+})();
