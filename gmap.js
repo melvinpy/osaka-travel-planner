@@ -29,7 +29,7 @@ let hit=null;
 function shell(){
  const canPaste=!!(navigator.clipboard&&navigator.clipboard.readText);
  dlg.innerHTML='<div class="in"><h2><span>貼 Google 地圖連結</span><button type="button" data-gx>取消</button></h2>'+
-  '<p class="note" style="margin-top:0">在 Google 地圖打開那個地點，按「分享」→「複製連結」，再貼到下面。一次一個地點。</p>'+
+  '<p class="note" style="margin-top:0">在 Google 地圖打開那個地點，按「分享」→「複製連結」，再貼到下面。一次一個地點。<br>要用自己現在的位置：在 Google 地圖點自己的藍點 → 分享 → 拷貝，貼上後選「使用這個位置」。</p>'+
   '<textarea id="gmTxt" placeholder="例如 https://maps.app.goo.gl/…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'+
   '<div class="row">'+(canPaste?'<button type="button" data-gpaste>從剪貼簿貼上</button>':'')+'<button type="button" class="pri" data-gfind>找位置</button></div>'+
   '<p class="err" id="gmErr" role="status"></p><div id="gmGot"></div></div>';
