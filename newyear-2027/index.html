@@ -36,9 +36,9 @@ const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const pick = s => s[(R() * s.length) | 0];
 
 // timeline (seconds)
-const T = {run0: 2.7, bye: 12.2, d0: 12.8, byeOff: 13.8, a0: 14.6, done: 18.4, hny: 18.7, cap: 20.5, hint: 22.1};
+const T = {run0: 2.7, bye: 13.0, d0: 13.6, byeOff: 14.6, a0: 15.4, done: 19.2, hny: 19.5, cap: 21.3, hint: 22.9};
 // a 10-to-1 countdown the galloping horse charges through: each number comes head-on, holds, then shatters
-const WORDS = ['10', '9', '8', '7', '6', '5', '4', '3', '2', '1'], W0 = 3.0, WGAP = 0.92, WA = 0.6, WH = 0.22;
+const WORDS = ['10', '9', '8', '7', '6', '5', '4', '3', '2', '1'], W0 = 3.0, WGAP = 1.0, WA = 0.5, WH = 0.35;
 const WFONT = '"Helvetica Neue",Arial,sans-serif';
 const NOISE = '0123456789018#%7';
 const NF = 8, HC = 0.55, GC = 1.25; // animation frames per stride, stride length (s) for horse and goat
@@ -234,10 +234,10 @@ function build() {
   for (const c of a.cells) {
     const both = b.map.has(c.r * 4096 + c.q);
     digits.push(mk(vis('digit', c), {sx: R() * W, sy: R() * H * 0.6, sw: (R() - 0.5) * 60, ta: 0.3 + R() * 0.9, dur: 1.1 + R() * 0.4,
-      td: both ? Infinity : 13.0 + R() * 0.9}));
+      td: both ? Infinity : 13.8 + R() * 0.9}));
   }
   for (const c of b.cells) if (!a.map.has(c.r * 4096 + c.q)) {
-    digits.push(mk(vis('digit', c), {sx: cx + (R() - 0.5) * W, sy: -20 - R() * H * 0.25, sw: (R() - 0.5) * 50, ta: 16.0 + R() * 0.8, dur: 1.2 + R() * 0.3}));
+    digits.push(mk(vis('digit', c), {sx: cx + (R() - 0.5) * W, sy: -20 - R() * H * 0.25, sw: (R() - 0.5) * 50, ta: 16.8 + R() * 0.8, dur: 1.2 + R() * 0.3}));
   }
   // countdown numbers, sampled on a finer grid so their shapes stay crisp
   const em = SW * 0.62, bw = Math.ceil(em * 1.3), bh = Math.ceil(em * 1.0);
