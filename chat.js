@@ -68,7 +68,9 @@ css.textContent=`
 .ch-ex th{font-size:13px;color:var(--mute);font-weight:600}
 .ch-ex .day{display:flex;justify-content:space-between;margin:14px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--ink);font-weight:800}
 .ch-ex .it{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid var(--line)}.ch-ex .ex-it{cursor:pointer}.ch-ex .ex-it:active{background:var(--line)}
-.ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-od .od-cam{display:flex;gap:8px;margin:8px 0}.ch-od .od-cam label{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);font-weight:700;cursor:pointer;background:var(--panel)}.ch-od .od-cam label.pri{background:var(--red);border-color:var(--red);color:#fff}.ch-od .od-cam label.dis{opacity:.5;pointer-events:none}.ch-foot button[disabled]{opacity:.45}.od-voice{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:#666}.od-voice select{flex:1;min-height:40px;font:inherit;font-size:15px}.od-list{margin:8px 0}.od-it{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.od-it input[type=checkbox]{width:24px;height:24px;flex:none}.od-it .od-t{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid transparent;border-radius:8px;padding:6px;background:transparent;color:var(--mute)}.od-it.on .od-t{color:var(--ink);border-color:var(--line);background:var(--panel)}.od-q{display:flex;align-items:center;gap:4px;flex:none}.od-q button{min-width:36px;min-height:36px;padding:0;border-radius:999px}.od-q b{min-width:20px;text-align:center}.od-it:not(.on) .od-q{opacity:.4}.od-staff{background:#fff;color:#111}.od-staff .od-hi{font-size:30px;font-weight:800;line-height:1.35;margin:8px 0 16px}.od-staff ul{list-style:none;padding:0;margin:0}.od-staff li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:28px;font-weight:700;padding:12px 0;border-bottom:2px solid #ddd}.od-staff li b{white-space:nowrap}.od-staff .ch-note{color:#666}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
+.ch-ex .vis{padding:10px 2px;border-bottom:1px solid var(--line)}.ch-ex .vis>b{display:block}.ch-ex .vis>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}.ch-ex .vn{display:flex;gap:6px;align-items:flex-start;padding:4px 0 4px 10px;border-left:3px solid var(--line);margin:4px 0}.ch-ex .vn .t{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}.ch-ex .vn small{display:block;color:var(--mute);font-size:12px}.ch-ex .vn button{min-width:36px;min-height:36px;padding:0}.ch-ex .vin{display:flex;gap:6px;margin-top:6px}.ch-ex .vin textarea{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px;resize:none;background:var(--bg);color:var(--ink)}.ch-od .od-cam{display:flex;gap:8px;margin:8px 0}.ch-od .od-cam label{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);font-weight:700;cursor:pointer;background:var(--panel)}.ch-od .od-cam label.pri{background:var(--red);border-color:var(--red);color:#fff}.ch-od .od-cam label.dis{opacity:.5;pointer-events:none}.ch-foot button[disabled]{opacity:.45}.od-voice{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:#666}.od-voice select{flex:1;min-height:40px;font:inherit;font-size:15px}.od-list{margin:8px 0}.od-it{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.od-it input[type=checkbox]{width:24px;height:24px;flex:none}.od-it .od-t{flex:1;min-width:0;font:inherit;font-size:16px;border:1px solid transparent;border-radius:8px;padding:6px;background:transparent;color:var(--mute)}.od-it.on .od-t{color:var(--ink);border-color:var(--line);background:var(--panel)}.od-q{display:flex;align-items:center;gap:4px;flex:none}.od-q button{min-width:36px;min-height:36px;padding:0;border-radius:999px}.od-q b{min-width:20px;text-align:center}.od-it:not(.on) .od-q{opacity:.4}
+.od-w{flex:1;min-width:0;display:flex;flex-direction:column}.od-w .od-t{flex:none;width:100%;box-sizing:border-box}
+.od-zh{font-size:13px;line-height:1.3;color:var(--mute);padding:2px 7px 0}.od-it.on .od-zh{color:var(--blue)}.od-staff{background:#fff;color:#111}.od-staff .od-hi{font-size:30px;font-weight:800;line-height:1.35;margin:8px 0 16px}.od-staff ul{list-style:none;padding:0;margin:0}.od-staff li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:28px;font-weight:700;padding:12px 0;border-bottom:2px solid #ddd}.od-staff li b{white-space:nowrap}.od-staff .ch-note{color:#666}.ch-ex .it .t{flex:1;min-width:0}.ch-ex .it small{display:block;color:var(--mute);font-size:13px}.ch-ex .it .a{text-align:right}
 .ch-ex .dk{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
 .ch-ex .card{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:12px}
 .ch-msg{font-size:14px;color:var(--red);margin:6px 12px}
@@ -471,6 +473,7 @@ const OCR_FN=URL_+'/functions/v1/jfw-ocr';
 const OERR={not_member:'你已經不在這個群組裡。',group_deleted:'這個群組已經刪除。',group_readonly:'旅程已經結束，群組只能看、不能改。',group_expired:'旅程結束超過 5 天，群組資料已經刪除。',too_fast:'拍太快了，等一下再試。',
  group_not_allowed:'這個群組不能用拍照轉文字，可以直接手打要點的餐。',ocr_group_limit:'這個群組今天已經轉了 30 張，明天再試，或直接手打要點的餐。',ocr_month_limit:'這個月的免費轉文字次數用完了，可以先手打要點的餐。',
  bad_image:'照片讀不出來，換一張試試。',ocr_failed:'轉文字失敗，換一張清楚一點的照片再試。',no_key:'轉文字的服務還沒設定好。'};
+const TRERR={tr_not_enabled:'中文翻譯還沒開好，這次只有日文。',tr_group_limit:'這個群組今天的翻譯字數用完了，這次只有日文。',tr_month_limit:'這個月的免費翻譯字數用完了，這次只有日文。',group_not_allowed:'這個群組不能用翻譯，這次只有日文。'};
 const okey=()=>'jfw-order-'+(G&&G.id);
 let OD=null;
 function oload(){try{OD=JSON.parse(localStorage.getItem(okey())||'null')}catch(e){OD=null}if(!OD||!Array.isArray(OD.items))OD={items:[]}}
@@ -482,11 +485,11 @@ function paintOrder(){
  const n=picked().length,busyOcr=!!view.busy;
  let h='<div class="ch-head"><button type="button" data-c="back" aria-label="返回">‹ 返回</button><b>點餐</b><button type="button" data-c="close" aria-label="關閉聊天">✕</button></div>'+
   '<div class="ch-body ch-ex ch-od" id="chOd">'+
-  '<p class="ch-note">拍菜單（可以拍好幾張），轉出來的每一行勾選要點的，字不對可以直接改，再設數量。最後按「點餐」給店員看。</p>'+
+  '<p class="ch-note">拍菜單（可以拍好幾張），轉出來的每一行下面有中文翻譯，勾選要點的，字不對可以直接改，再設數量。最後按「點餐」，給店員看的畫面只有日文。</p>'+
   '<div class="od-cam"><label class="pri'+(busyOcr?' dis':'')+'">📷 拍菜單<input type="file" accept="image/*" capture="environment" data-ocr hidden'+(busyOcr?' disabled':'')+'></label>'+
   '<label class="'+(busyOcr?' dis':'')+'">從相簿選<input type="file" accept="image/*" data-ocr hidden'+(busyOcr?' disabled':'')+'></label></div>'+
   (busyOcr?'<p class="ch-note">轉文字中…</p>':'')+
-  (OD.items.length?'<div class="od-list">'+OD.items.map((x,i)=>'<div class="od-it'+(x.on?' on':'')+'"><input type="checkbox" aria-label="點這道" data-oi="'+i+'"'+(x.on?' checked':'')+'><input type="text" class="od-t" maxlength="80" value="'+esc(x.t)+'" data-ot="'+i+'" aria-label="餐點名稱">'+
+  (OD.items.length?'<div class="od-list">'+OD.items.map((x,i)=>'<div class="od-it'+(x.on?' on':'')+'"><input type="checkbox" aria-label="點這道" data-oi="'+i+'"'+(x.on?' checked':'')+'><span class="od-w"><input type="text" class="od-t" maxlength="80" value="'+esc(x.t)+'" data-ot="'+i+'" aria-label="餐點名稱">'+(x.zh?'<small class="od-zh">'+esc(x.zh)+'</small>':'')+'</span>'+
    '<span class="od-q"><button type="button" data-c="o:dec" data-i="'+i+'" aria-label="減少">−</button><b>'+x.q+'</b><button type="button" data-c="o:inc" data-i="'+i+'" aria-label="增加">＋</button></span></div>').join('')+'</div>':
    '<p class="ch-note">還沒有餐點。拍一張菜單，或按下面「自己加一道」。</p>')+
   '<div class="acts"><button type="button" data-c="o:add">＋ 自己加一道</button>'+(OD.items.length?'<button type="button" data-c="o:clean">刪掉沒勾的</button><button type="button" data-c="o:clear">全部清空</button>':'')+'</div>'+
@@ -562,7 +565,7 @@ function paintStaff(){
 panel.addEventListener('change',async e=>{
  const t=e.target;if(!view||!view.order)return;
  if(t.dataset.oi!=null){const x=OD.items[+t.dataset.oi];if(x){x.on=t.checked;osave();paintOrder()}return}
- if(t.dataset.ot!=null){const x=OD.items[+t.dataset.ot];if(x){x.t=t.value.slice(0,80);if(x.t.trim())x.on=true;osave();paintOrder()}return}
+ if(t.dataset.ot!=null){const x=OD.items[+t.dataset.ot];if(x){const nt=t.value.slice(0,80);if(nt!==x.t)delete x.zh;x.t=nt;if(x.t.trim())x.on=true;osave();paintOrder()}return}
  if(t.dataset.ogvoice!=null){try{localStorage.setItem('jfw-gvoice',t.value)}catch(e){}sayOrder(true);return}
  if(t.dataset.ovoice!=null){try{localStorage.setItem('jfw-voice',t.value)}catch(e){}sayOrder(true);return}
  if(t.dataset.ocr!=null&&t.files&&t.files[0]){const f=t.files[0];t.value='';ocrFile(f)}
@@ -583,9 +586,12 @@ async function ocrFile(f){
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.ok)throw new Error(d.error||'network');
   const have=new Set(OD.items.map(x=>x.t));
-  const add=(d.lines||[]).filter(t=>!have.has(t)).map(t=>({t,q:1,on:false}));
+  const zh=Array.isArray(d.zh)?d.zh:[];
+  const add=(d.lines||[]).map((t,k)=>({t,q:1,on:false,zh:String(zh[k]||'').slice(0,120)})).filter(x=>!have.has(x.t)&&have.add(x.t));
+  add.forEach(x=>{if(!x.zh||x.zh==x.t)delete x.zh});
   OD.items=OD.items.concat(add);osave();
   msg=add.length?'轉出 '+add.length+' 行，勾選要點的。':'這張照片沒轉出新的文字，換個角度再拍一次。';ok=true;
+  if(add.length&&d.tr_error)msg+=TRERR[d.tr_error]||'這次沒翻成中文。';
  }catch(e){msg=OERR[e.message]||'連不上，可能是網路不穩，再試一次。'}
  view.busy=false;paintOrder();err(msg,ok);
 }
@@ -599,7 +605,7 @@ async function orderAct(a,b){
  else if(a=='go'){view.staff=true;paintOrder();return}
  else if(a=='say'){sayOrder();return}
  else if(a=='share'){const it=picked();if(!it.length)return;b.disabled=true;
-  const text='🍽 我要點：\n'+it.map(y=>'・'+y.t+' ×'+y.q).join('\n');
+  const text='🍽 我要點：\n'+it.map(y=>'・'+y.t+' ×'+y.q+(y.zh?'（'+y.zh+'）':'')).join('\n');
   try{await rpc('jfw_chat_send',{p_group_id:G.id,p_member_token:G.token,p_to:null,p_body:text.slice(0,1000)});err('已傳到群組聊天。',1)}catch(e){err(errMsg(e));b.disabled=false}
   return}
  osave();paintOrder();
