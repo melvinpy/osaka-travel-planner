@@ -213,9 +213,11 @@ pk.addEventListener('click',async ev=>{
  const t=ev.target;
  if(t===pk||t.closest('[data-pkx]')){closePicker();return}
  if(t.closest('[data-pkpaste]')){
-  let x='';try{if(navigator.clipboard&&navigator.clipboard.readText)x=await navigator.clipboard.readText()}catch(e){}
-  if(x&&hasLink(x)){$('dPkG').value=x;$('dPkG').hidden=true;pkFind()}
-  else{$('dPkG').hidden=false;$('dPkG').focus();pkErr(x?'剪貼簿裡不是 Google 地圖連結。在 Google 地圖按「分享」→「複製連結」再按一次。':'沒辦法直接讀剪貼簿，請長按下面這格，選「貼上」。')}
+  const g=$('dPkG'),late=v=>{if(v&&hasLink(v)&&!g.value.trim()){g.value=v;pkFind()}};
+  let x='',p=null;try{if(navigator.clipboard&&navigator.clipboard.readText){p=navigator.clipboard.readText();p.then(late,()=>{})}}catch(e){}
+  if(p)x=await Promise.race([p.catch(()=>''),new Promise(r=>setTimeout(()=>r(null),4000))]);
+  if(x&&hasLink(x)){if(!g.value.trim()){g.value=x;g.hidden=true;pkFind()}}
+  else{g.hidden=false;g.focus();pkErr(x?'剪貼簿裡不是 Google 地圖連結。在 Google 地圖按「分享」→「複製連結」再按一次。':'沒辦法直接讀剪貼簿，請長按下面這格，選「貼上」。')}
   return}
  if(t.closest('[data-pkok]')){
   const n=$('dPkN').value.trim();

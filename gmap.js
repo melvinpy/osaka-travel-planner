@@ -88,8 +88,10 @@ dlg.addEventListener('click',async e=>{
  if(b.hasAttribute('data-gx'))close();
  else if(b.hasAttribute('data-gpaste')){
   const tx=$('gmTxt');if(tx&&!tx.hidden&&hasLink(tx.value)){find();return}
-  let t='';try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(x){}
-  if(t&&hasLink(t)){tx.value=t;tx.hidden=true;find()}
+  const late=v=>{if(v&&hasLink(v)&&!tx.value.trim()){tx.value=v;find()}};
+  let t='',p=null;try{if(navigator.clipboard&&navigator.clipboard.readText){p=navigator.clipboard.readText();p.then(late,()=>{})}}catch(x){}
+  if(p)t=await Promise.race([p.catch(()=>''),new Promise(r=>setTimeout(()=>r(null),4000))]);
+  if(t&&hasLink(t)){if(!tx.value.trim()){tx.value=t;tx.hidden=true;find()}}
   else{tx.hidden=false;tx.focus();err(t?'剪貼簿裡不是 Google 地圖連結。在 Google 地圖按「分享」→「複製連結」再按一次。':'沒辦法直接讀剪貼簿，請長按下面這格，選「貼上」。')}
  }
  else if(!hit)return;
