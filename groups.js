@@ -108,7 +108,7 @@ function groupView(){
  (g.join?'<p class="note" style="margin:0 0 6px">加入碼 <b>'+esc(fmtCode(g.join))+'</b>。如果管理者換過加入碼，這組就不能用了。</p>':'<p class="note" style="margin:0 0 6px">這支手機沒有記到加入碼，請管理者分享。</p>')+
  (g.join?'<div class="acts"><button class="pri" id="gLine" style="background:#06c755;border-color:#06c755">分享到 LINE</button>'+(navigator.share?'<button id="gShare">用其他 App 分享</button>':'')+'<button id="gCopy">複製邀請連結</button></div>'+(MOBILE?'':'<p class="note" style="margin:6px 0 0">在電腦上按「分享到 LINE」，LINE 會顯示 QR 碼，用手機 LINE 掃描再選朋友。用 LINE 電腦版的話，按「複製邀請連結」貼上最簡單。</p>'):'')+
  '</div>'+
- '<div class="air"><h3>加一個自訂地點</h3><p class="note" style="margin:0">網站清單裡沒有的店也可以加：在地圖上<b>長按</b>那個位置（電腦按<b>右鍵</b>），會出現 📍，填名稱按「加到群組」。📍 可以拖動調整位置。網站清單裡的地方，直接在上面清單按「群組」就好。</p></div>'+
+ '<div class="air"><h3>加一個自訂地點</h3><p class="note" style="margin:0">網站清單裡沒有的店也可以加：手機先按右上角「地圖」打開，在地圖上<b>長按</b>那個位置（電腦按<b>右鍵</b>），會出現 📍，填名稱按「加到群組」。📍 可以拖動調整位置。網站清單裡的地方，直接在上面清單按「群組」就好。</p></div>'+
  '<details class="air"><summary style="cursor:pointer;font-weight:600">管理和離開</summary>'+
  '<label for="gAdmin" style="margin-top:8px">管理碼（只有建立的人有）</label><input id="gAdmin" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(fmtCode(g.admin||''))+'">'+
  '<div class="acts"><button id="gRotate">換一組加入碼</button><button id="gDel" style="color:var(--red)">刪除群組</button></div>'+
