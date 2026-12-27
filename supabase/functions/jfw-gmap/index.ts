@@ -1,6 +1,7 @@
 // jfw-gmap：把 Google 地圖的分享連結變成座標和名稱（地圖裡「貼 Google 地圖連結」用）。
 // * POST {url}：只接受 Google 地圖的網址（maps.app.goo.gl、goo.gl/maps、google.*/maps、maps.google.*）。
-// * 短網址一層一層跟轉址（最多 6 次，只跟 Google 的網域），從最後的網址找座標；網址裡沒有，再看頁面裡的座標。
+// * 短網址一層一層跟轉址（最多 6 次，只跟 Google 的網域），從最後的網址找座標；網址裡沒有，再看頁面裡的座標（不用頁面的地圖中心，那是 Google 依伺服器位置猜的）。
+// * iPhone 分享的短網址只帶「店名、地址」(q) 和店家編號 (ftid)，沒有座標：這時用 q 問 Google 地圖搜尋（tbm=map），取同一個 ftid 的座標和日文店名。
 // * 不用登入、不碰資料庫、不存任何東西；回傳 {lat, lng, name, exact}，exact=true 表示是那個店家的位置，false 是地圖中心。
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const json = (d: unknown, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
@@ -29,7 +30,7 @@ function fromUrl(u: URL): Hit {
     if (!v) continue;
     const c = v.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);
     if (c && okLL(num(c[1]), num(c[2]))) return { ...out, lat: num(c[1]), lng: num(c[2]), exact: true };
-    if ((k === "q" || k === "query") && !out.name) out.name = clean(v);
+    if ((k === "q" || k === "query") && !out.name) out.name = clean(v.split(",")[0]);
   }
   const a = href.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
   if (a && okLL(num(a[1]), num(a[2]))) return { ...out, lat: num(a[1]), lng: num(a[2]), exact: !!out.name };
@@ -41,11 +42,29 @@ function fromHtml(h: string): Hit {
   if (t) out.name = clean(t[1].replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').split(" · ")[0]);
   const p = h.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
   if (p && okLL(num(p[1]), num(p[2]))) return { ...out, lat: num(p[1]), lng: num(p[2]), exact: true };
-  const s = h.match(/center=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/);
-  if (s && okLL(num(s[1]), num(s[2]))) return { ...out, lat: num(s[1]), lng: num(s[2]), exact: true };
-  const i = h.match(/APP_INITIALIZATION_STATE=\[\[\[[-\d.e]+,(-?\d+\.\d+),(-?\d+\.\d+)\]/);
-  if (i && okLL(num(i[2]), num(i[1]))) return { ...out, lat: num(i[2]), lng: num(i[1]), exact: false };
   return out;
+}
+
+const DESK = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
+// 用店名＋地址問 Google 地圖搜尋；回應裡每個地點長這樣：[null,null,緯度,經度],"0x…:0x…","店名"
+async function search(q: string, ftid: string | null): Promise<Hit> {
+  const r = await fetch("https://www.google.com/search?tbm=map&authuser=0&hl=ja&gl=jp&q=" + encodeURIComponent(q), { signal: AbortSignal.timeout(8000), headers: { "User-Agent": DESK, "Accept-Language": "ja" } });
+  if (!r.ok) { await r.body?.cancel(); return {}; }
+  const t = (await r.text()).slice(0, 3_000_000);
+  const re = /\[null,null,(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)\],"(0x[0-9a-f]+:0x[0-9a-f]+)","((?:[^"\\]|\\.){1,120})"/g;
+  let m: RegExpExecArray | null, first: Hit | null = null;
+  while ((m = re.exec(t))) {
+    const lat = num(m[1]), lng = num(m[2]);
+    if (!okLL(lat, lng)) continue;
+    let nm = m[4]; try { nm = JSON.parse('"' + nm + '"'); } catch { /* keep */ }
+    const h: Hit = { lat, lng, name: clean(nm), exact: true };
+    if (ftid && m[3] === ftid) return h;
+    if (!first) first = h;
+  }
+  if (first) return ftid ? { ...first, exact: false } : first;
+  const a = t.match(/\[null,null,(-?\d{1,2}\.\d{4,}),(-?\d{1,3}\.\d{4,})\]/);
+  if (a && okLL(num(a[1]), num(a[2]))) return { lat: num(a[1]), lng: num(a[2]), exact: false };
+  return {};
 }
 
 Deno.serve(async (req) => {
@@ -87,6 +106,15 @@ Deno.serve(async (req) => {
         await r.body?.cancel();
       }
       break;
+    }
+    if (hit.lat === undefined) {
+      const q = u.searchParams.get("q") || u.searchParams.get("query");
+      if (q && q.trim()) {
+        const ftid = u.searchParams.get("ftid");
+        const s2 = await search(q.trim(), ftid && /^0x[0-9a-f]+:0x[0-9a-f]+$/.test(ftid) ? ftid : null);
+        console.log("gmap search", s2.lat !== undefined, !!ftid);
+        if (s2.lat !== undefined) { hit = s2; name = s2.name || name; }
+      }
     }
     if (hit.lat === undefined || hit.lng === undefined) return json({ error: "no_location", name: name || null });
     return json({ lat: hit.lat, lng: hit.lng, name: name || null, exact: !!hit.exact });
