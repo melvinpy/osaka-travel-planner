@@ -17,6 +17,7 @@ css.textContent=
 '#gmDlg textarea{width:100%;box-sizing:border-box;min-height:86px;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);resize:vertical}'+
 '#gmDlg input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}'+
 '#gmDlg .note{font-size:13px;color:var(--mute);margin:6px 0 0}#gmDlg .err{color:var(--red);margin:8px 0 0}#gmDlg .err:empty{display:none}'+
+'#gmDlg .gpb{width:100%;min-height:50px;font-size:16px;margin-top:6px}#gmDlg textarea{margin-top:8px}#gmDlg textarea[hidden]{display:none}'+
 '#gmDlg .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}#gmDlg .row button{flex:1 1 auto;min-height:44px}'+
 '#gmDlg .col{display:flex;flex-direction:column;gap:8px;margin-top:12px}#gmDlg .col button{min-height:46px;font-size:16px}'+
 '#gmDlg .got{margin-top:12px;padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}#gmDlg .got label{font-size:13px;color:var(--mute)}';
@@ -24,17 +25,18 @@ document.head.appendChild(css);
 
 const dlg=document.createElement('dialog');dlg.id='gmDlg';dlg.setAttribute('aria-label','貼 Google 地圖連結');
 document.body.appendChild(dlg);
-let hit=null;
+let hit=null,busy=false;
+const hasLink=t=>/https?:\/\/|-?\d{1,2}\.\d{3,}\s*,\s*-?\d{2,3}\.\d{3,}/.test(t);
 
 function shell(){
  const canPaste=!!(navigator.clipboard&&navigator.clipboard.readText);
  dlg.innerHTML='<div class="in"><h2><span>貼 Google 地圖連結</span><button type="button" data-gx>取消</button></h2>'+
-  '<p class="note" style="margin-top:0">在 Google 地圖打開那個地點，按「分享」→「複製連結」，再貼到下面。一次一個地點。<br>要用自己現在的位置：在 Google 地圖點自己的藍點 → 分享 → 拷貝，貼上後選「使用這個位置」。</p>'+
-  '<textarea id="gmTxt" placeholder="例如 https://maps.app.goo.gl/…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'+
-  '<div class="row">'+(canPaste?'<button type="button" data-gpaste>從剪貼簿貼上</button>':'')+'<button type="button" class="pri" data-gfind>找位置</button></div>'+
+  '<p class="note" style="margin-top:0">在 Google 地圖打開那個地點，按「分享」→「複製連結」，再按下面的按鈕。一次一個地點。<br>要用自己現在的位置：在 Google 地圖點自己的藍點 → 分享 → 拷貝，貼上後選「使用這個位置」。</p>'+
+  '<button type="button" class="pri gpb" data-gpaste>📋 貼上 Google 地圖連結</button>'+
+  '<textarea id="gmTxt"'+(canPaste?' hidden':'')+' placeholder="長按這格，選「貼上」" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'+
   '<p class="err" id="gmErr" role="status"></p><div id="gmGot"></div></div>';
 }
-function open(){hit=null;shell();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}setTimeout(()=>{const t=$('gmTxt');t&&t.focus()},50)}
+function open(){hit=null;shell();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}setTimeout(()=>{const t=$('gmTxt');(t&&!t.hidden?t:dlg.querySelector('[data-gpaste]')).focus()},50)}
 function close(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
 const err=t=>{const e=$('gmErr');if(e)e.textContent=t||''};
 
@@ -52,7 +54,7 @@ async function find(){
  const t=($('gmTxt')||{}).value||'';err('');$('gmGot').innerHTML='';
  const s=split(t.trim());
  if(!s.url&&!s.coords){err('先貼上 Google 地圖的分享連結。');return}
- const b=dlg.querySelector('[data-gfind]');b.disabled=true;b.textContent='找位置中…';
+ if(busy)return;busy=true;const b=dlg.querySelector('[data-gpaste]');b.disabled=true;b.textContent='找位置中…';
  try{
   let d;
   if(s.coords)d={lat:s.coords[0],lng:s.coords[1],name:null,exact:true};
@@ -66,7 +68,7 @@ async function find(){
   hit={ll,ck,km:J.cityKm?J.cityKm(ll,ck):0,exact:d.exact!==false,name:(s.name||d.name||'').slice(0,60)};
   showGot();
  }catch(e){err(ERR[e.message]||ERR.server)}
- finally{b.disabled=false;b.textContent='找位置'}
+ finally{busy=false;b.disabled=false;b.textContent='📋 貼上 Google 地圖連結'}
 }
 function showGot(){
  const g=J.canGroupPin&&J.canGroupPin();
@@ -84,8 +86,12 @@ dlg.addEventListener('click',async e=>{
  if(e.target===dlg){close();return}
  const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-gx'))close();
- else if(b.hasAttribute('data-gpaste')){try{const t=await navigator.clipboard.readText();if(t){$('gmTxt').value=t;find()}}catch(x){err('沒辦法讀剪貼簿，請長按輸入框，選「貼上」。')}}
- else if(b.hasAttribute('data-gfind'))find();
+ else if(b.hasAttribute('data-gpaste')){
+  const tx=$('gmTxt');if(tx&&!tx.hidden&&hasLink(tx.value)){find();return}
+  let t='';try{if(navigator.clipboard&&navigator.clipboard.readText)t=await navigator.clipboard.readText()}catch(x){}
+  if(t&&hasLink(t)){tx.value=t;tx.hidden=true;find()}
+  else{tx.hidden=false;tx.focus();err(t?'剪貼簿裡不是 Google 地圖連結。在 Google 地圖按「分享」→「複製連結」再按一次。':'沒辦法直接讀剪貼簿，請長按下面這格，選「貼上」。')}
+ }
  else if(!hit)return;
  else if(b.hasAttribute('data-gadd')){
   if(hit.ck!=J.city)J.switchCity(hit.ck);
@@ -103,6 +109,7 @@ dlg.addEventListener('click',async e=>{
   if(J.fakeHere(ll,lab)){if(window.JFW_MAP)window.JFW_MAP.open()}
  }
 });
+dlg.addEventListener('input',e=>{if(e.target&&e.target.id=='gmTxt'&&hasLink(e.target.value))setTimeout(find,50)});
 dlg.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target&&e.target.id=='gmTxt'&&!e.shiftKey){e.preventDefault();find()}});
 const btn=$('gmBtn');if(btn)btn.addEventListener('click',open);
 J.openGmap=open;
