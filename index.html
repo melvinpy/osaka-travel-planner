@@ -228,7 +228,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'自訂地點',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.27-13';
+const VERSION='v2026.12.27-14';
 // 標題下方動畫：手機時間晚上 6 點到早上 6 點用夜晚版。網址加 ?night=1 可先看夜晚版，?night=0 看白天版，?ufo=1 讓 UFO 一直飛（預覽用）
 (function(){const sky=document.querySelector('.jp-sky');if(!sky)return;const f=new URLSearchParams(location.search).get('night');
  if(new URLSearchParams(location.search).get('ufo')==='1')sky.classList.add('ufo-demo');
@@ -284,6 +284,7 @@ const MQ=window.matchMedia?matchMedia('(max-width:899px)'):{matches:false};let P
 function mapShown(){return !MQ.matches||document.body.classList.contains('mapon')}
 try{if(typeof L=='undefined')throw 0;
  map=L.map('map',{zoomControl:true,minZoom:5,maxZoom:19}).setView(CITY.center,13);
+ map.createPane('selPane').style.zIndex=690; // 你選的車站：蓋在其他店名上面
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  lineLayer=L.layerGroup().addTo(map);layer=L.layerGroup().addTo(map);route=L.layerGroup().addTo(map);
 }catch(e){map=null;$('map').innerHTML='<p class="empty" style="margin:16px">地圖載入失敗，其他功能仍可使用。</p>'}
@@ -303,7 +304,7 @@ function drawMap(fit){
   if(!inA&&isSt&&p.a!='air'&&z<14&&!on)return;
   const pop=()=>'<b>'+esc(p.n)+'</b><br><span style="opacity:.7">'+esc(p.j)+'</span><br>'+esc(p.d)+'<br><a href="#" data-add="'+p.id+'">'+(S.items.includes(p.id)?'從行程移除':'加入行程')+'</a> · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">Google 地圖</a>';
   // 你選的車站：畫在最上層，大藍點＋外圈＋藍底站名，不會被附近的店蓋住
-  if(isSt&&p.id==S.st){L.marker(p.ll,{icon:L.divIcon({className:'selst',html:'<i class="ring"></i><i class="dot"></i><b class="tag">🚉 '+esc(p.n.replace(/（.*）/,''))+'</b>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:900,keyboard:false}).bindPopup(pop).addTo(layer);return}
+  if(isSt&&p.id==S.st){L.marker(p.ll,{icon:L.divIcon({className:'selst',html:'<i class="ring"></i><i class="dot"></i><b class="tag">🚉 '+esc(p.n.replace(/（.*）/,''))+'</b>',iconSize:[20,20],iconAnchor:[10,10]}),pane:'selPane',zIndexOffset:900,keyboard:false}).bindPopup(pop).addTo(layer);return}
   const mk=L.circleMarker(p.ll,{radius:isSt?6:7,color:'#fff',weight:2,fillColor:C[p.t].h,fillOpacity:inA||p.a=='air'?1:.5}).addTo(layer);
   mk.bindPopup(()=>'<b>'+esc(p.n)+'</b><br><span style="opacity:.7">'+esc(p.j)+'</span><br>'+esc(p.d)+'<br><a href="#" data-add="'+p.id+'">'+(S.items.includes(p.id)?'從行程移除':'加入行程')+'</a> · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">Google 地圖</a>');
   if(inA||p.a=='air')mk.bindTooltip(p.n.replace(/（.*）/,''),{permanent:inA&&(isSt||z>=15),direction:'right',offset:[6,0],className:'lbl'});
