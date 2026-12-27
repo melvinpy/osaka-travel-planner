@@ -153,7 +153,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
       <a class="btn" id="gmMe" href="https://www.google.com/maps/search/?api=1&query=%E9%A7%85" target="_blank" rel="noopener">用 Google 地圖找附近車站</a>
     </div>
     <p class="legend" aria-label="地圖上的顏色"><span><i style="background:var(--red)"></i>購物</span><span><i style="background:var(--green)"></i>景點</span><span><i style="background:var(--orange)"></i>美食</span><span><i style="background:var(--blue)"></i>車站</span><span><i style="background:var(--purple)"></i>群組自訂</span></p>
-    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，打開地圖、長按想假裝的位置（例如飯店），選「假裝我在這裡」）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
+    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，在地圖上長按想假裝的位置（例如飯店），選「假裝我在這裡」）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
   </div>
   <div>
     <section id="pick">
@@ -342,7 +342,7 @@ function switchCity(ck){
  G.city=ck;S=G.c[ck];CITY=CITIES[ck];undo=null;$('undoBtn').hidden=true;
  if(me&&dist(me,CITY.center)>50000){me=null;if(meMk){meMk.remove();meMk=null}}
  if(S.start=='me'&&!me)S.start=CITY.home;
- $('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，打開地圖、長按想假裝的位置（例如飯店），選「假裝我在這裡」）。';
+ $('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，在地圖上長按想假裝的位置（例如飯店），選「假裝我在這裡」）。';
  drawLines();renderAir();render(1);
 }
 
@@ -421,7 +421,7 @@ JFW.fakeHere=ll=>{const ck=nearestCity(ll);if(dist(ll,CITIES[ck].center)>(CITIES
 // ---- save (this phone only) ----
 function save(){if(!booted)return;S.at=Date.now();if(G.mine){const used=new Set(Object.values(G.c).flatMap(c=>c.items||[]));for(const k of Object.keys(G.mine))if(!used.has(k))delete G.mine[k]}const o=JSON.parse(JSON.stringify(G));for(const k in o.c)if(o.c[k].start=='me')o.c[k].start=CITIES[k].home;try{localStorage.setItem('jfw-plan',JSON.stringify(o))}catch(e){}}
 $('ver').textContent=VERSION;
-$('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，打開地圖、長按想假裝的位置（例如飯店），選「假裝我在這裡」）。';
+$('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，在地圖上長按想假裝的位置（例如飯店），選「假裝我在這裡」）。';
 drawLines();renderAir();render(1);booted=true;save();
 addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow',()=>setTimeout(fitArea,300));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!map)return;map.invalidateSize();if(mapShown()&&PV){const v=PV;PV=null;v[0]?flyTo(v[1],v[2]):fitPts(v[1],v[2])}},200)});
