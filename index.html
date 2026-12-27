@@ -32,6 +32,8 @@ h1{font-size:min(clamp(30px,7vw,46px),calc((100vw - 96px) / 10.2));font-weight:8
 .jp-ufo-b{animation:jpUfoBob .7s ease-in-out infinite alternate}.jp-ufo-l{animation:jpUfoBlink .5s steps(2) infinite}
 .jp-sky.night .jp-ufo{display:none}
 @keyframes jpUfo{0%,82%{left:100%;opacity:0}83%,95%{opacity:1}96%,100%{left:-2.6em;opacity:0}}
+.jp-sky.ufo-demo .jp-ufo{animation:jpUfoDemo 4s linear infinite}
+@keyframes jpUfoDemo{from{left:100%;opacity:1}to{left:-2.6em;opacity:1}}
 @keyframes jpUfoBob{from{transform:translateY(-1.5px)}to{transform:translateY(2px)}}
 @keyframes jpUfoBlink{50%{opacity:.25}}
 /* 夜晚版（晚上 6 點到早上 6 點，依手機時間）：月亮、星星、偶爾一顆流星 */
@@ -220,8 +222,9 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'自訂地點',c:'var(--purple)',h:'#7a3cff'}};
 const VERSION='v2026.12.27-12';
-// 標題下方動畫：手機時間晚上 6 點到早上 6 點用夜晚版。網址加 ?night=1 可先看夜晚版，?night=0 看白天版
+// 標題下方動畫：手機時間晚上 6 點到早上 6 點用夜晚版。網址加 ?night=1 可先看夜晚版，?night=0 看白天版，?ufo=1 讓 UFO 一直飛（預覽用）
 (function(){const sky=document.querySelector('.jp-sky');if(!sky)return;const f=new URLSearchParams(location.search).get('night');
+ if(new URLSearchParams(location.search).get('ufo')==='1')sky.classList.add('ufo-demo');
  const set=()=>{const h=new Date().getHours();sky.classList.toggle('night',f==='1'?true:f==='0'?false:(h>=18||h<6))};set();setInterval(set,60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)set()})})();
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
