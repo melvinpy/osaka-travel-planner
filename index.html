@@ -34,6 +34,7 @@ h1{font-size:min(clamp(30px,7vw,46px),calc((100vw - 96px) / 10.2));font-weight:8
 @keyframes jpProp{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.2)}}
 @keyframes jpTrail{to{stroke-dashoffset:6}}
 @keyframes jpScarf{from{transform:rotate(-7deg)}to{transform:rotate(5deg) scaleX(.92)}}
+.pressmenu{display:flex;flex-direction:column;gap:8px;min-width:190px}.pressmenu button{min-height:44px;font-size:16px;width:100%}
 #map{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#map .leaflet-popup input{-webkit-user-select:text;user-select:text;width:100%;margin-top:6px;font-size:16px}.jfw-pin{background:none;border:0}.jfw-pin span{display:block;font-size:34px;line-height:40px;text-align:center;filter:drop-shadow(0 2px 2px #0007)}.pinform .acts{margin-top:8px}.pinform .pfErr{color:var(--red);margin:4px 0 0;font-size:13px}.pinform .pfErr:empty{display:none}
 @media(prefers-reduced-motion:reduce){.jp-pilot,.jp-pilot *{animation:none!important}}
 h2{font-size:22px;font-weight:800;margin-bottom:10px}
@@ -149,11 +150,10 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
       <button id="locBtn">顯示我的位置</button>
       <button id="fitBtn">看整條行程</button>
       <button id="seeMeBtn" hidden>看我現在在哪</button>
-      <button id="fakeBtn">假裝我在大阪（測試）</button>
       <a class="btn" id="gmMe" href="https://www.google.com/maps/search/?api=1&query=%E9%A7%85" target="_blank" rel="noopener">用 Google 地圖找附近車站</a>
     </div>
     <p class="legend" aria-label="地圖上的顏色"><span><i style="background:var(--red)"></i>購物</span><span><i style="background:var(--green)"></i>景點</span><span><i style="background:var(--orange)"></i>美食</span><span><i style="background:var(--blue)"></i>車站</span><span><i style="background:var(--purple)"></i>群組自訂</span></p>
-    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在大阪時，按「假裝我在大阪（測試）」試）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
+    <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，打開地圖、長按想假裝的位置（例如飯店），選「假裝我在這裡」）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
   </div>
   <div>
     <section id="pick">
@@ -194,7 +194,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'群組自訂',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.27-5';
+const VERSION='v2026.12.27-6';
 // 推薦標籤：t 台灣 j 日本在地 e 英文圈
 const REC=(g,m)=>!g?'':m?['必去','#b35c00']:g==='tj'?['台灣人最愛','var(--red)']:g==='te'?['國際旅客推','#0b7a45']:g==='je'?['在地人推','var(--blue)']:'';
 const RECSRC=g=>[['t','台'],['j','日'],['e','英']].filter(x=>g.includes(x[0])).map(x=>x[1]).join('・');
@@ -236,7 +236,7 @@ for(const ck of Object.keys(CITIES)){
 if(!CITIES[G.city])G.city='osaka';
 let S=G.c[G.city],CITY=CITIES[G.city];
 const areaOf=id=>CITY.areas.find(a=>a.id==id);
-let undo=null,me=null,realMe=null,booted=false;
+let undo=null,me=null,meFake=false,realMe=null,booted=false;
 
 // ---- map ----
 let map=null,layer=null,route=null,lineLayer=null,meMk=null;
@@ -281,7 +281,6 @@ if(map){map.on('zoomend',()=>drawMap(0));map.on('popupopen',e=>{const a=e.popup.
 // ---- UI ----
 function renderCities(){
  $('citySel').innerHTML=Object.entries(CITIES).map(([k,c])=>'<option value="'+k+'"'+(k==G.city?' selected':'')+'>'+c.n+' '+c.en+'</option>').join('');
- $('fakeBtn').textContent='假裝我在'+CITY.n+'（測試）';
  $('airH').textContent='從機場進'+CITY.n+'市區';$('airNote').textContent='班次和營運時間會變動，出發前請到各交通公司網站確認。'+CITY.airNote;
  $('map').setAttribute('aria-label',CITY.n+'地圖');
 }
@@ -315,10 +314,10 @@ function renderPick(){
 }
 function renderPlan(){
  $('planH').textContent='我的'+CITY.n+'行程';
- $('startSel').innerHTML=(me?'<option value="me"'+(S.start=='me'?' selected':'')+'>我目前的位置</option>':'')+stationOpts(S.start);
+ $('startSel').innerHTML=(me?'<option value="me"'+(S.start=='me'?' selected':'')+'>'+(meFake?'假裝的位置':'我目前的位置')+'</option>':'')+stationOpts(S.start);
  if(!S.items.length){$('itin').innerHTML='<p class="empty">還沒有'+CITY.n+'的行程。在上面的清單按「＋」把地方加進來，順序可以再調整。每個都市的行程分開存。</p>';$('optBtn').disabled=true;return}
  $('optBtn').disabled=S.items.length<2;
- const st=S.start=='me'&&me?{n:'我目前的位置',ll:me}:(P[S.start]||P[CITY.home]);
+ const st=S.start=='me'&&me?{n:meFake?'假裝的位置':'我目前的位置',ll:me}:(P[S.start]||P[CITY.home]);
  let h='<div class="stop"><div class="num" style="background:var(--blue)">起</div><div class="t"><b>'+esc(st.n)+'</b></div></div>';
  let prev=st,tot=0;
  S.items.forEach((id,i)=>{
@@ -343,7 +342,7 @@ function switchCity(ck){
  G.city=ck;S=G.c[ck];CITY=CITIES[ck];undo=null;$('undoBtn').hidden=true;
  if(me&&dist(me,CITY.center)>50000){me=null;if(meMk){meMk.remove();meMk=null}}
  if(S.start=='me'&&!me)S.start=CITY.home;
- $('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在'+CITY.n+'時，按「假裝我在'+CITY.n+'（測試）」試）。';
+ $('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，打開地圖、長按想假裝的位置（例如飯店），選「假裝我在這裡」）。';
  drawLines();renderAir();render(1);
 }
 
@@ -376,13 +375,14 @@ $('fitBtn').onclick=()=>{if(!map)return;const pts=[startLL()].concat(S.items.map
 // ---- location ----
 const meIcon=()=>L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18],iconAnchor:[9,9]});
 function nearestCity(ll){return Object.keys(CITIES).sort((a,b)=>dist(ll,CITIES[a].center)-dist(ll,CITIES[b].center))[0]}
-function setMe(ll,label){
+function setMe(ll,label,fake){
+ meFake=!!fake;
  const ck=nearestCity(ll);if(ck!=G.city){G.city=ck;S=G.c[ck];CITY=CITIES[ck];drawLines();renderAir()}
  me=ll;
  const near=Object.values(P).filter(p=>p.city==G.city&&p.t=='station'&&p.a!='air').sort((x,y)=>dist(me,x.ll)-dist(me,y.ll))[0];
  const far=dist(me,near.ll);
  S.start='me';S.area=near.a;S.st=near.id;
- $('locMsg').textContent=label+'你在'+CITY.n+'，最近的車站是'+near.n+'，約 '+fmt(far)+'（'+how(far)+'）。起點已改成目前位置，清單也換成這一區。';
+ $('locMsg').textContent=label+'你在'+CITY.n+'，最近的車站是'+near.n+'，約 '+fmt(far)+'（'+how(far)+'）。起點已改成'+(meFake?'這個位置':'目前位置')+'，清單也換成這一區。';
  if(map){meMk&&meMk.remove();meMk=L.marker(me,{icon:meIcon(),zIndexOffset:2000}).addTo(map)}
  render(0);flyTo(me,16);
 }
@@ -415,15 +415,13 @@ $('locBtn').onclick=()=>{
  },fail,{enableHighAccuracy:true,timeout:15000,maximumAge:0})}catch(e){fail()}
 };
 $('seeMeBtn').onclick=()=>{if(realMe&&map){flyTo(realMe,10);if(!MQ.matches)$('mapwrap').scrollIntoView({behavior:'smooth'})}};
-$('fakeBtn').onclick=()=>{
- const pts=CITY.fake,ll=pts[Math.floor(Math.random()*pts.length)].map(v=>v+(Math.random()-.5)*0.003);
- setMe(ll,'測試模式：假裝你在'+CITY.n+'某處。');
-};
+// 長按地圖選「假裝我在這裡」：把那個點當成目前位置（行前看「從飯店出發」的行程）
+JFW.fakeHere=ll=>{const ck=nearestCity(ll);if(dist(ll,CITIES[ck].center)>(CITIES[ck].r||50000))return false;setMe(ll,'假裝你在地圖上長按的位置。',true);return true};
 
 // ---- save (this phone only) ----
 function save(){if(!booted)return;S.at=Date.now();if(G.mine){const used=new Set(Object.values(G.c).flatMap(c=>c.items||[]));for(const k of Object.keys(G.mine))if(!used.has(k))delete G.mine[k]}const o=JSON.parse(JSON.stringify(G));for(const k in o.c)if(o.c[k].start=='me')o.c[k].start=CITIES[k].home;try{localStorage.setItem('jfw-plan',JSON.stringify(o))}catch(e){}}
 $('ver').textContent=VERSION;
-$('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，按「假裝我在'+CITY.n+'（測試）」試）。';
+$('locMsg').textContent='按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地時，打開地圖、長按想假裝的位置（例如飯店），選「假裝我在這裡」）。';
 drawLines();renderAir();render(1);booted=true;save();
 addEventListener('load',()=>setTimeout(fitArea,300));addEventListener('pageshow',()=>setTimeout(fitArea,300));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!map)return;map.invalidateSize();if(mapShown()&&PV){const v=PV;PV=null;v[0]?flyTo(v[1],v[2]):fitPts(v[1],v[2])}},200)});
@@ -447,7 +445,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.conta
 window.JFW_MAP={open:openMap,close:closeMap};
 }
 </script>
-<script src="groups.js?v=24"></script>
+<script src="groups.js?v=25"></script>
 <script src="chat.js?v=17"></script>
 <script src="budget.js?v=13"></script>
 <script src="nav.js?v=4"></script>

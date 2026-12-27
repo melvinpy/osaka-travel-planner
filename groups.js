@@ -108,7 +108,7 @@ function groupView(){
  (g.join?'<p class="note" style="margin:0 0 6px">加入碼 <b>'+esc(fmtCode(g.join))+'</b>。如果管理者換過加入碼，這組就不能用了。</p>':'<p class="note" style="margin:0 0 6px">這支手機沒有記到加入碼，請管理者分享。</p>')+
  (g.join?'<div class="acts"><button class="pri" id="gLine" style="background:#06c755;border-color:#06c755">分享到 LINE</button>'+(navigator.share?'<button id="gShare">用其他 App 分享</button>':'')+'<button id="gCopy">複製邀請連結</button></div>'+(MOBILE?'':'<p class="note" style="margin:6px 0 0">在電腦上按「分享到 LINE」，LINE 會顯示 QR 碼，用手機 LINE 掃描再選朋友。用 LINE 電腦版的話，按「複製邀請連結」貼上最簡單。</p>'):'')+
  '</div>'+
- '<div class="air"><h3>加一個自訂地點</h3><p class="note" style="margin:0">網站清單裡沒有的店也可以加：手機先按左下角「地圖」打開，在地圖上<b>長按</b>那個位置（電腦按<b>右鍵</b>），會出現 📍，填名稱按「加到群組」。📍 可以拖動調整位置。網站清單裡的地方，直接在上面清單按「群組」就好。</p></div>'+
+ '<div class="air"><h3>加一個自訂地點</h3><p class="note" style="margin:0">網站清單裡沒有的店也可以加：手機先按左下角「地圖」打開，在地圖上<b>長按</b>那個位置（電腦按<b>右鍵</b>），選「加自建點到群組」，會出現 📍，填名稱按「加到群組」。📍 可以拖動調整位置。網站清單裡的地方，直接在上面清單按「群組」就好。</p></div>'+
  '<details class="air"><summary style="cursor:pointer;font-weight:600">管理和離開</summary>'+
  '<label for="gAdmin" style="margin-top:8px">管理碼（只有建立的人有）</label><input id="gAdmin" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(fmtCode(g.admin||''))+'">'+
  '<div class="acts"><button id="gRotate">換一組加入碼</button><button id="gDel" style="color:var(--red)">刪除群組</button></div>'+
@@ -360,9 +360,26 @@ function placePin(ll){
  pin.openPopup();
  const inp=pin.getPopup().getElement()?.querySelector('.pfName');if(inp&&keep)inp.value=keep;
 }
+// 長按地圖跳出選單：假裝我在這裡／加自建點到群組
+function pressMenu(ll){
+ const m=J.map;if(!m)return;
+ if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}
+ const canPin=!!(cur()&&DATA&&!DATA.deleted_at&&(DATA.state||'open')=='open');
+ const d=document.createElement('div');d.className='pressmenu';
+ d.innerHTML='<button type="button" class="pri pmFake">假裝我在這裡</button>'+
+  (canPin?'<button type="button" class="pmPin">📍 加自建點到群組</button>':'<p class="note" style="margin:6px 0 0">加入或建立群組後，這裡還可以加自建點。</p>')+
+  '<p class="pmErr" style="margin:6px 0 0;color:var(--red)"></p>';
+ const pop=L.popup({className:'pinhint',minWidth:200,closeButton:true}).setLatLng(ll).setContent(d).openOn(m);
+ d.querySelector('.pmFake').onclick=()=>{
+  if(J.fakeHere&&J.fakeHere([ll.lat,ll.lng])){m.closePopup(pop);removePin()}
+  else d.querySelector('.pmErr').textContent='這裡離大阪、東京、福岡、沖繩都太遠，選這四個城市裡的位置。';
+ };
+ const b=d.querySelector('.pmPin');if(b)b.onclick=()=>{m.closePopup(pop);placePin(ll)};
+ L.DomEvent.disableClickPropagation(d);
+}
 function installPin(){
  const m=J.map;if(!m||installPin.done||typeof L=='undefined')return;installPin.done=true;
- let last=0;const fire=ll=>{const t=Date.now();if(t-last<800)return;last=t;placePin(ll)};
+ let last=0;const fire=ll=>{const t=Date.now();if(t-last<800)return;last=t;pressMenu(ll)};
  m.on('contextmenu',e=>fire(e.latlng)); // 電腦右鍵；Android 長按；iPhone 由 Leaflet 模擬
  const el=m.getContainer();let tm=null,sx=0,sy=0;
  const skip=t=>t&&t.closest&&t.closest('.leaflet-marker-icon,.leaflet-popup,.leaflet-control');
