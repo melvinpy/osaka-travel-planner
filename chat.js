@@ -608,7 +608,7 @@ function paintStaff(){
   '<ul>'+it.map((x,i)=>'<li style="--k:'+OKC[i%OKC.length]+'"><span>'+esc(dishClean(x.t)||x.t)+'</span><b>×'+x.q+'</b></li>').join('')+'</ul>'+
   '<p class="od-tot">全 '+it.length+' 品・'+it.reduce((n,x)=>n+x.q,0)+' 点</p>'+
   '<p class="od-end">以上でお願いします。</p>'+
-  '<p class="ch-note">（不好意思，我要點餐。……以上，麻煩了。）</p>'+voicePick()+'</div>'+
+  voicePick()+'</div>'+
   '<p class="ch-msg" id="chErr" role="status"></p>'+
   '<div class="ch-foot">'+'<button type="button" class="pri" data-c="o:say" id="odSay" style="flex:1.4">🔊 唸出來</button>'+'<button type="button" data-c="o:share" style="flex:1">傳到群組聊天</button></div>';
 }
