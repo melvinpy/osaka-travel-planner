@@ -1,8 +1,8 @@
 // 用 Gemini（免費方案）把對照表查不到的菜名翻成台灣中文＋主要食材。一張菜單只叫一次。
 // 金鑰：Supabase Edge Function secret GEMINI_API_KEY（Google AI Studio 免費專案，不在 repo 裡）。
 export type Dish = { zh: string; food: string; sure: boolean };
-// 先用 3.1 Flash-Lite；一批卡住或出錯就改問 2.5 Flash-Lite 一次
-const MODELS = ["gemini-3.1-flash-lite", "gemini-2.5-flash-lite"];
+// 先用 3.1 Flash-Lite；一批卡住或出錯就改問最新的 Flash-Lite 一次（12/27 測到 2.5 系列已經 404）
+const MODELS = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest"];
 const PROMPT = `你是幫台灣旅客看懂日本餐廳菜單的翻譯。下面是同一張菜單用 OCR 讀出來的行（menu），以及要你翻的行號（ask）。
 請把每個 ask 的行翻成台灣人看得懂的繁體中文：
 - zh：台灣常用的菜名，簡短（不超過 16 個字）。是燒鳥、燒肉、居酒屋、拉麵等的部位或菜，就寫出實際是什麼（例如 レバー＝雞肝、ハツ＝雞心）。用整張菜單判斷是哪種店。
