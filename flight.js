@@ -102,11 +102,13 @@ function view(w,h){
  pts.forEach(p=>{const f=rad(p[0]),l=rad(p[1]);X+=Math.cos(f)*Math.cos(l);Y+=Math.cos(f)*Math.sin(l);Z+=Math.sin(f)});
  const f1=Math.atan2(Z,Math.hypot(X,Y)),l0=Math.atan2(Y,X);
  let cm=0;pts.forEach(p=>{cm=Math.max(cm,hav([deg(f1),deg(l0)],p)/R)});
- // 越飛越高看下去，直到地球邊緣（地平線）在畫面兩側看得到
- let v,s;for(let cmax=Math.max(.25,cm*1.5+.05);cmax<1.3;cmax+=.05){const P=1/Math.cos(cmax);
-  v={f1,l0,P,sf:Math.sin(f1),cf:Math.cos(f1),rl:Math.sqrt((P-1)/(P+1)),w,h};
-  const pp=pts.map(p=>pj(v,p[0],p[1]));var x0=Math.min(...pp.map(q=>q[0])),x1=Math.max(...pp.map(q=>q[0])),y0=Math.min(...pp.map(q=>q[1])),y1=Math.max(...pp.map(q=>q[1]));
-  s=Math.min((w-70)/Math.max(x1-x0,1e-6),(h-70)/Math.max(y1-y0,1e-6));if(v.rl*s<=Math.max(w*.47,h*.55))break}
+ // 選一個高度：地球的圓邊剛好落在畫面兩側，看得出弧度
+ let v,s,x0,x1,y0,y1,first=1;const lim=Math.max(w*.5,h*.6);
+ for(let cmax=cm*1.3+.01;cmax<1.3;cmax+=.01){const P=1/Math.cos(cmax);
+  const u={f1,l0,P,sf:Math.sin(f1),cf:Math.cos(f1),rl:Math.sqrt((P-1)/(P+1)),w,h};
+  const pp=pts.map(p=>pj(u,p[0],p[1])),a0=Math.min(...pp.map(q=>q[0])),a1=Math.max(...pp.map(q=>q[0])),b0=Math.min(...pp.map(q=>q[1])),b1=Math.max(...pp.map(q=>q[1]));
+  const ss=Math.min((w-70)/Math.max(a1-a0,1e-6),(h-70)/Math.max(b1-b0,1e-6));
+  if(!first&&u.rl*ss>lim)break;v=u;s=ss;x0=a0;x1=a1;y0=b0;y1=b1;first=0;if(u.rl*ss>lim)break}
  v.s=s;v.cx=w/2-s*(x0+x1)/2;v.cy=h/2+s*(y0+y1)/2;return v;
 }
 function pj(v,la,lo){
