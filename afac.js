@@ -1,0 +1,294 @@
+// JAPAN FREE Walking：機場設施導航（試作：福岡機場國際線航廈 1F–4F）
+// 第一次從 ☰ 選單打開時才載入。資料都在這支檔案裡，不用網路，飛航模式也能用。
+// 航廈外框參考 OpenStreetMap（© OpenStreetMap contributors，ODbL）；設施位置是看官網樓層圖人工判讀、換算成公尺的約略位置，
+// 只取「哪裡有什麼」的位置，圖示和畫法都是自己的，沒有使用官網的圖。
+(function(){
+'use strict';
+if(window.JFW_AFAC)return;
+const $=i=>document.getElementById(i);
+const D={"origin":{"lon":130.444,"lat":33.585,"nx":-127.532,"ny":383.093,"ang":-60.44057,"lat0":33.585},"floors":[{"id":"1F","outline":[[53.7,1.3],[204.0,1.3],[204.0,-54.9],[523.4,-54.9],[523.4,-163.5],[337.3,-163.5],[337.3,-132.8],[173.0,-132.8],[173.0,-95.5],[138.4,-95.5],[138.4,-83.6],[97.8,-83.6],[97.8,-54.9],[53.7,-54.9]],"pts":[["gate",77.8,-10.4,"巴士登機口 505"],["gate",100.5,-10.4,"504"],["gate",123.5,-10.4,"503"],["gate",146.7,-10.4,"502"],["gate",167.9,-10.4,"501"],["toilet",100.8,-34.4],["toilet",266.9,-90.4],["toilet",383.1,-104.9],["toilet",490.9,-79.1],["toilet",495.0,-102.0],["smoking",91.3,-34.0],["escalator",174.8,-28.4],["escalator",272.9,-76.6],["escalator",364.5,-115.2],["escalator",416.4,-120.1],["escalator",467.2,-115.2],["elevator",181.6,-28.4],["elevator",272.9,-81.1],["elevator",420.7,-129.1],["elevator",439.1,-129.1],["shop",308.7,-88.1],["shop",387.8,-155.3],["shop",464.7,-102.0],["shop",456.7,-144.7],["shop",376.5,-110.2],["departure",427.3,-89.7,"入境出口"],["info",432.0,-142.2],["luggage",392.1,-107.0],["luggage",506.4,-117.4],["luggage",394.5,-163.1],["luggage",456.5,-163.5],["money",414.0,-96.9],["money",406.0,-125.8],["money",415.0,-154.3],["money",413.2,-163.1],["money",448.5,-150.2],["restaurant",428.9,-157.4],["restaurant",465.7,-159.4]]},{"id":"2F","outline":[[19.1,9.1],[677.6,9.1],[677.6,-7.7],[523.0,-7.7],[523.0,-120.9],[212.3,-120.9],[212.3,-69.2],[165.8,-69.2],[165.8,-7.7],[19.1,-7.7]],"pts":[["escalator",29.2,9.1],["escalator",45.6,9.1],["escalator",74.9,9.1],["escalator",111.2,9.1],["escalator",137.2,9.1],["escalator",192.1,-0.6],["escalator",235.0,-11.2],["escalator",267.2,-0.6],["escalator",335.8,-0.6],["escalator",381.0,-0.6],["escalator",526.3,-0.8],["escalator",557.2,-0.8],["escalator",272.9,-65.1],["escalator",364.3,-103.7],["escalator",413.4,-103.7],["elevator",29.2,4.4],["elevator",45.6,4.4],["elevator",74.9,4.4],["elevator",111.2,4.4],["elevator",137.2,4.4],["elevator",207.9,-0.6],["elevator",300.0,-0.6],["elevator",357.3,-0.6],["elevator",542.0,-0.8],["elevator",272.9,-69.4],["toilet",133.6,-7.1],["toilet",225.4,-16.6],["toilet",390.0,-9.8],["toilet",463.9,-10.8],["departure",279.7,-48.9,"入境審查"]]},{"id":"3F","outline":[[-1.2,-0.4],[407.8,-5.9],[410.9,16.9],[453.9,16.9],[456.9,-6.5],[558.2,-7.7],[558.2,-56.9],[524.4,-56.9],[524.4,-132.0],[195.6,-132.0],[141.9,-93.8],[141.9,-29.3],[-1.2,-29.3]],"pts":[["toilet",34.4,-25.4],["toilet",82.7,-25.4],["toilet",149.5,-30.7],["toilet",299.4,-26.6],["toilet",323.0,-27.4],["toilet",397.8,-32.3],["toilet",392.1,-57.3],["toilet",464.5,-59.0],["toilet",510.3,-60.6],["elevator",29.6,-9.4],["elevator",45.3,-9.4],["elevator",75.2,-7.2],["elevator",110.9,-7.3],["elevator",137.2,-7.3],["elevator",208.2,-11.8],["elevator",220.7,-28.2],["elevator",329.2,-11.8],["elevator",356.9,-11.8],["elevator",438.6,-3.6],["elevator",541.8,-12.2],["elevator",420.7,-129.5],["elevator",439.1,-129.5],["escalator",29.2,-5.1],["escalator",45.7,-5.1],["escalator",110.9,-2.8],["escalator",137.2,-2.8],["escalator",192.1,-12.2],["escalator",235.0,-28.2],["escalator",297.0,-12.2],["escalator",335.6,-11.8],["escalator",380.6,-12.2],["escalator",526.3,-12.2],["escalator",557.2,-12.2],["escalator",437.5,-73.3],["escalator",442.0,-73.3],["escalator",413.4,-119.7],["escalator",413.4,-124.2],["escalator",447.7,-119.3],["restaurant",89.2,-2.8],["restaurant",165.8,-47.9],["restaurant",148.9,-53.5],["restaurant",158.4,-62.7],["restaurant",187.0,-66.0],["restaurant",147.7,-74.0],["restaurant",163.4,-75.6],["restaurant",175.1,-80.6],["restaurant",185.8,-81.5],["restaurant",371.5,-70.1],["restaurant",395.0,-68.8],["restaurant",519.7,-34.0],["shop",116.7,-24.1],["shop",37.0,-23.3],["shop",230.2,-36.4],["shop",263.4,-72.4],["shop",223.1,-106.1],["shop",429.7,9.1],["shop",401.9,-11.0],["shop",351.8,-32.3],["shop",361.4,-32.3],["shop",372.3,-32.3],["shop",415.7,-32.3],["shop",422.4,-32.3],["shop",428.9,-32.3],["shop",442.7,-32.3],["shop",457.5,-10.9],["shop",457.5,-32.3],["shop",463.3,-32.3],["shop",469.0,-32.3],["shop",474.7,-32.3],["shop",500.9,-32.3],["shop",469.0,-70.1],["shop",479.6,-70.1],["shop",491.9,-70.1],["smoking",138.4,-24.1],["smoking",523.0,-124.2],["info",395.4,-124.6],["luggage",424.7,-77.0],["money",217.1,-15.9],["money",472.9,-15.9],["money",511.1,-68.8],["money",518.1,-68.8],["departure",331.4,-87.7],["checkin",355.7,-98.8,"A/B"],["checkin",377.8,-98.8,"C/D"],["checkin",399.5,-98.8,"E/F"],["checkin",458.0,-98.8,"G/H"],["checkin",477.2,-98.8,"J/K"],["checkin",499.3,-98.8,"L/M"],["checkin",430.4,-97.9,"自助托運"],["gate",22.1,-10.2,"50A"],["gate",52.5,-10.2,"50B"],["gate",66.8,-10.2,"51A"],["gate",116.9,-10.2,"51B"],["gate",130.0,-10.2,"52A"],["gate",199.8,-10.2,"52B"],["gate",314.9,-10.2,"53"],["gate",346.3,-10.2,"54"],["gate",367.5,-10.2,"55"],["gate",532.8,-10.2,"56"],["gate",549.8,-10.2,"57"]]},{"id":"4F","outline":[[313.7,-3.0],[402.2,-3.0],[399.7,23.4],[446.0,23.4],[442.9,-3.0],[520.6,-3.0],[520.6,-32.5],[436.5,-32.5],[430.2,-83.7],[415.3,-83.7],[406.4,-32.5],[313.7,-32.5]],"pts":[["toilet",330.4,-26.5],["toilet",356.6,-26.5],["toilet",484.1,-26.5],["toilet",502.8,-26.5],["elevator",431.1,2.4],["elevator",417.2,-71.3],["escalator",430.2,-71.3],["escalator",434.9,-71.3],["shop",376.6,-18.2],["shop",429.8,-27.4]]}]};
+const CAT=[['toilet','廁所','#db2777'],['elevator','電梯','#2563eb'],['escalator','手扶梯','#0891b2'],['restaurant','餐廳','#ea580c'],['shop','商店','#9333ea'],['smoking','吸菸區','#64748b'],['info','詢問處','#16a34a'],['luggage','置物櫃／行李寄放','#a16207'],['money','ATM／換錢','#ca8a04'],['departure','出入境閘口','#dc2626'],['checkin','報到櫃台','#0f766e'],['gate','登機口','#1d4ed8']];
+const CC={};CAT.forEach(c=>CC[c[0]]={n:c[1],c:c[2]});
+const FL=D.floors,LV={};FL.forEach((f,i)=>LV[f.id]=i);
+const GAP=95;                       // 立體圖裡每層之間畫多高（公尺，故意拉開才看得清楚）
+const O=D.origin,A=O.ang*Math.PI/180,UX=Math.cos(A),UY=Math.sin(A),KX=111320*Math.cos(O.lat0*Math.PI/180),KY=110540;
+function ll2uv(lat,lon){const dx=(lon-O.lon)*KX-O.nx,dy=(lat-O.lat)*KY-O.ny;return [dx*UX+dy*UY,-dx*UY+dy*UX]}
+// u,v 方向換成方位角（0=北，90=東）
+function brg(du,dv){const e=du*UX-dv*UY,n=du*UY+dv*UX;return (Math.atan2(e,n)*180/Math.PI+360)%360}
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const P=p=>[p[1],p[2]];
+let BU0=1e9,BU1=-1e9,BV0=1e9,BV1=-1e9;
+FL.forEach(f=>{f.outline.forEach(p=>{BU0=Math.min(BU0,p[0]);BU1=Math.max(BU1,p[0]);BV0=Math.min(BV0,p[1]);BV1=Math.max(BV1,p[1])});
+ let su=0,sv=0;f.outline.forEach(p=>{su+=p[0];sv+=p[1]});f.c=[su/f.outline.length,sv/f.outline.length]});
+const CU=(BU0+BU1)/2,CV=(BV0+BV1)/2;
+
+const st={myF:null,me:null,cat:null,view:'3d',flatF:'3F',yaw:0,pitch:.95,zoom:1,fz:1,fpx:0,fpy:0,head:null,watch:null,acc:null,far:null};
+
+// ---------- 樣式 ----------
+const css=document.createElement('style');
+css.textContent=
+'body[data-view=afac] #bdFab,body[data-view=afac] #chatFab{display:none!important}'+
+'#afac .ahd{display:flex;align-items:center;gap:8px;margin:2px 0 8px}#afac .ahd b{font-size:17px}#afac .atry{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(255,180,0,.18);border:1px solid rgba(255,180,0,.6)}'+
+'#afac .arow{display:flex;align-items:center;gap:8px;margin:6px 0}#afac .alab{font-size:14px;color:var(--mute);flex:none;width:3.2em}'+
+'#afac .seg{display:flex;gap:6px;flex-wrap:wrap}#afac .seg button{min-height:40px;min-width:52px;padding:0 10px;border-radius:10px;font-weight:700}'+
+'#afac .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}'+
+'#afac .acat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#afac .acat button{min-height:38px;padding:0 10px;border-radius:999px;font-size:14px;display:inline-flex;align-items:center;gap:6px}'+
+'#afac .acat button i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}#afac .acat button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}'+
+'#afac .acv{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--map,var(--panel));overflow:hidden}#afac canvas{display:block;width:100%;touch-action:none}'+
+'#afac .ahint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mute);pointer-events:none}#afac .areset{position:absolute;right:6px;top:6px;min-height:34px;padding:0 10px;font-size:13px;border-radius:999px;opacity:.92}'+
+'#afac .amsg{font-size:15px;margin:8px 2px;min-height:1.5em;line-height:1.5}#afac .amsg b{font-weight:700}'+
+'#afac .anav{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}#afac .anav[hidden]{display:none}'+
+'#afac .anav svg{width:64px;height:64px;flex:none;transition:transform .25s}#afac .anav b{font-size:22px;display:block}#afac .anav span{font-size:13px;color:var(--mute)}'+
+'#afac .aact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#afac .aact button{flex:1;min-width:140px}#afac .aact button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}'+
+'#afac .anote{font-size:12px;color:var(--mute);line-height:1.5;margin:10px 2px 0}';
+document.head.appendChild(css);
+
+// ---------- 畫面 ----------
+let sec=$('afac');if(!sec){sec=document.createElement('section');sec.id='afac';(document.querySelector('main')||document.body).appendChild(sec)}
+sec.classList.add('navsec');
+const fbtn=(attr,cur)=>FL.map(f=>'<button type="button" '+attr+'="'+f.id+'" aria-pressed="'+(cur===f.id)+'">'+f.id+'</button>').join('');
+sec.innerHTML=
+ '<div class="ahd"><b>福岡機場・國際線航廈</b><span class="atry">試作</span></div>'+
+ '<div class="arow"><span class="alab">我在</span><div class="seg" id="aMy">'+fbtn('data-my',null)+'</div></div>'+
+ '<div class="arow"><span class="alab">看</span><div class="seg" id="aView"><button type="button" data-view3d aria-pressed="true">立體</button>'+fbtn('data-flat',null)+'</div></div>'+
+ '<div class="acat" id="aCat" role="group" aria-label="要找的設施">'+CAT.map(c=>'<button type="button" data-cat="'+c[0]+'" aria-pressed="false"><i style="background:'+c[2]+'"></i>'+c[1]+'</button>').join('')+'</div>'+
+ '<div class="acv"><canvas id="aCv" aria-label="航廈樓層圖"></canvas><button type="button" class="areset" id="aReset">重設</button><span class="ahint" id="aHint"></span></div>'+
+ '<div class="amsg" id="aMsg" aria-live="polite"></div>'+
+ '<div class="anav" id="aNav" hidden><svg viewBox="0 0 64 64" id="aArr" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M32 6 L48 44 L32 36 L16 44 Z" fill="#2563eb"/></svg><div><b id="aDist"></b><span id="aTo"></span></div></div>'+
+ '<div class="aact"><button type="button" id="aGps" aria-pressed="false">📍 用 GPS 定位</button><button type="button" id="aCmp" aria-pressed="false">🧭 開指南針</button></div>'+
+ '<p class="anote">用法：先點「我在」幾樓，再點要找的設施。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。<br>'+
+ '機場室內 GPS 常常偏差幾十公尺，位置和距離只供參考，請以現場指標為準。設施位置是依福岡機場官網樓層圖判讀的約略位置（2026 年 12 月），店家會變動。航廈外框參考 © OpenStreetMap contributors（ODbL）。</p>';
+
+const cv=$('aCv'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
+function size(){
+ const w=cv.parentElement.clientWidth;if(!w)return false;
+ const vh=window.innerHeight||700;
+ const h=Math.round(st.view=='3d'?Math.min(vh*.52,460):Math.min(vh*.62,620));
+ DPR=Math.min(window.devicePixelRatio||1,3);
+ if(W!==w||H!==h){W=w;H=h;cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);cv.style.height=h+'px'}
+ return true;
+}
+
+// ---------- 找最近的設施（同層直接去；不在這層就先找電梯或手扶梯） ----------
+function catPts(f){return FL[LV[f]].pts.filter(p=>p[0]===st.cat)}
+function nearest(arr,ref){let b=null,bd=1e9;arr.forEach(p=>{const d=dist(P(p),ref);if(d<bd){bd=d;b=p}});return b}
+function plan(){
+ if(!st.cat||!st.myF)return null;
+ const me=st.me&&st.me.f===st.myF?[st.me.u,st.me.v]:null,ref=me||FL[LV[st.myF]].c;
+ const here=catPts(st.myF);
+ if(here.length){const t=nearest(here,ref);return {k:'same',f:st.myF,t,me,goal:P(t)}}
+ const conns=FL[LV[st.myF]].pts.filter(p=>p[0]==='elevator'||p[0]==='escalator');
+ let best=null;
+ FL.forEach(fl=>{if(fl.id===st.myF)return;const ts=fl.pts.filter(p=>p[0]===st.cat);if(!ts.length)return;
+  const dl=Math.abs(LV[fl.id]-LV[st.myF]);
+  const up=fl.pts.filter(p=>p[0]==='elevator'||p[0]==='escalator');
+  conns.forEach(c=>{const cp=P(c),t=nearest(ts,cp);
+   const m=up.length?Math.min(...up.map(q=>dist(P(q),cp))):999;   // 樓上／樓下同一個位置也要有電梯或手扶梯
+   const cost=dist(ref,cp)+dist(cp,P(t))+dl*60+(m>35?250:0)+(c[0]==='escalator'&&dl>1?40:0);
+   if(!best||cost<best.cost)best={k:'other',f:fl.id,t,c,cost,dl,me,goal:cp}});
+ });
+ return best||{k:'none'};
+}
+
+// ---------- 立體圖 ----------
+function fit3d(){
+ const cp=Math.cos(st.pitch),sp=Math.sin(st.pitch),cy=Math.cos(st.yaw),sy=Math.sin(st.yaw);
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ FL.forEach((f,i)=>{const z=(i-1.5)*GAP;f.outline.forEach(p=>{const x=p[0]-CU,y=p[1]-CV,a=x*cy-y*sy,b=x*sy+y*cy,Y=-(b*cp+z*sp);x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,Y);y1=Math.max(y1,Y)})});
+ const s=Math.min((W-24)/(x1-x0),(H-40)/(y1-y0));
+ return {s,ox:W/2-(x0+x1)/2*s,oy:H/2-(y0+y1)/2*s+6};
+}
+let T3=null;
+function pr3(u,v,i){const z=(i-1.5)*GAP,x=u-CU,y=v-CV,cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),a=x*cy-y*sy,b=x*sy+y*cy;
+ const s=T3.s,X=T3.ox+a*s,Y=T3.oy-(b*Math.cos(st.pitch)+z*Math.sin(st.pitch))*s;
+ return [W/2+(X-W/2)*st.zoom,H/2+(Y-H/2)*st.zoom]}
+function draw3d(){
+ T3=fit3d();const ink=col('--ink'),mute=col('--mute'),pl=plan();
+ cx.lineJoin='round';
+ FL.forEach((f,i)=>{
+  const mine=f.id===st.myF,poly=f.outline.map(p=>pr3(p[0],p[1],i));
+  cx.beginPath();poly.forEach((p,k)=>k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();
+  cx.fillStyle=mine?'rgba(37,99,235,.30)':(pl&&pl.f===f.id?'rgba(234,88,12,.16)':'rgba(140,150,165,.20)');cx.fill();
+  cx.lineWidth=mine?2.4:1.2;cx.strokeStyle=mine?'#2563eb':mute;cx.stroke();
+  // 樓層名字放在最左邊的角
+  let L=poly[0];poly.forEach(p=>{if(p[0]<L[0])L=p});
+  cx.font='700 14px system-ui,sans-serif';cx.fillStyle=mine?'#2563eb':ink;cx.textAlign='right';cx.textBaseline='middle';cx.fillText(f.id+(mine?' 我在這':''),L[0]-4,L[1]);
+  // 設施點
+  f.pts.forEach(p=>{
+   if(st.cat&&p[0]!==st.cat)return;
+   const q=pr3(p[1],p[2],i),on=!!st.cat;
+   cx.beginPath();cx.arc(q[0],q[1],on?4.5:1.8,0,7);cx.fillStyle=CC[p[0]].c;cx.globalAlpha=on?1:.55;cx.fill();cx.globalAlpha=1;
+   if(on){cx.lineWidth=1;cx.strokeStyle='#fff';cx.stroke()}
+  });
+  if(pl&&pl.t&&pl.f===f.id){const q=pr3(pl.t[1],pl.t[2],i);ring(q,10,'#ea580c')}
+  if(pl&&pl.k==='other'&&mine){const q=pr3(pl.c[1],pl.c[2],i);ring(q,10,'#ea580c');
+   const q2=pr3(pl.c[1],pl.c[2],LV[pl.f]);cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(q2[0],q2[1]);cx.strokeStyle='#ea580c';cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
+  if(st.me&&st.me.f===f.id)dot(pr3(st.me.u,st.me.v,i));
+ });
+ $('aHint').textContent='手指拖曳轉動・兩指放大・點一層看平面';
+}
+function ring(q,r,c){cx.beginPath();cx.arc(q[0],q[1],r,0,7);cx.lineWidth=2.5;cx.strokeStyle=c;cx.stroke()}
+function dot(q){cx.beginPath();cx.arc(q[0],q[1],11,0,7);cx.fillStyle='rgba(37,99,235,.22)';cx.fill();cx.beginPath();cx.arc(q[0],q[1],6,0,7);cx.fillStyle='#2563eb';cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke()}
+
+// ---------- 平面圖 ----------
+// 直的手機：航廈長邊直放（北在上面附近）；橫的：長邊橫放
+function flatT(){
+ const port=H>W*1.05,pad=20,f=FL[LV[st.flatF]];
+ let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;f.outline.forEach(p=>{u0=Math.min(u0,p[0]);u1=Math.max(u1,p[0]);v0=Math.min(v0,p[1]);v1=Math.max(v1,p[1])});
+ const su=u1-u0+16,sv=v1-v0+30;
+ const s=(port?Math.min((W-2*pad)/sv,(H-2*pad)/su):Math.min((W-2*pad)/su,(H-2*pad)/sv))*st.fz;
+ return {port,s,cu:(u0+u1)/2,cv:(v0+v1)/2+6,v1};
+}
+let TF=null;
+function pf(u,v){const s=TF.s;let x,y;if(TF.port){x=(v-TF.cv)*s;y=(u-TF.cu)*s}else{x=(u-TF.cu)*s;y=-(v-TF.cv)*s}return [W/2+x+st.fpx,H/2+y+st.fpy]}
+function fp(X,Y){const s=TF.s,x=X-W/2-st.fpx,y=Y-H/2-st.fpy;return TF.port?[y/s+TF.cu,x/s+TF.cv]:[x/s+TF.cu,-y/s+TF.cv]}
+// 平面圖螢幕「上方」是哪個方位（沒開指南針時，箭頭照地圖方向）
+function upBrg(){return TF&&TF.port?brg(-1,0):brg(0,1)}
+function drawFlat(){
+ TF=flatT();const f=FL[LV[st.flatF]],ink=col('--ink'),mute=col('--mute'),pl=plan();
+ cx.beginPath();f.outline.forEach((p,k)=>{const q=pf(p[0],p[1]);k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath();
+ cx.fillStyle=f.id===st.myF?'rgba(37,99,235,.12)':'rgba(140,150,165,.16)';cx.fill();cx.lineWidth=1.6;cx.strokeStyle=f.id===st.myF?'#2563eb':mute;cx.stroke();
+ // 指北（螢幕上哪邊是北）
+ const nb=upBrg()*Math.PI/180,NX=W-30,NY=36;
+ cx.save();cx.translate(NX,NY);cx.rotate(-nb);cx.beginPath();cx.moveTo(0,-13);cx.lineTo(6,7);cx.lineTo(0,3);cx.lineTo(-6,7);cx.closePath();cx.fillStyle='#dc2626';cx.fill();cx.restore();
+ cx.font='700 11px system-ui,sans-serif';cx.fillStyle=ink;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('北',NX-22*Math.sin(nb),NY-22*Math.cos(nb));
+ // 航廈哪邊是停機坪
+ const ap=pf(TF.cu,TF.v1+9);cx.font='12px system-ui,sans-serif';cx.fillStyle=mute;cx.textAlign='center';cx.textBaseline='middle';
+ cx.save();cx.translate(ap[0],ap[1]);if(TF.port)cx.rotate(Math.PI/2);cx.fillText('停機坪這一側',0,0);cx.restore();
+ if(pl&&pl.k==='other'&&f.id===st.myF){const a=pf(pl.c[1],pl.c[2]);ring(a,13,'#ea580c')}
+ if(pl&&pl.t&&pl.f===f.id){const a=pf(pl.t[1],pl.t[2]);ring(a,13,'#ea580c')}
+ f.pts.forEach(p=>{
+  const on=!st.cat||p[0]===st.cat;if(!on&&st.cat)return;
+  const q=pf(p[1],p[2]),r=st.cat?6.5:4;
+  cx.beginPath();cx.arc(q[0],q[1],r,0,7);cx.fillStyle=CC[p[0]].c;cx.fill();cx.lineWidth=1.2;cx.strokeStyle='#fff';cx.stroke();
+  if(p[3]&&(st.cat||p[0]==='gate'||p[0]==='checkin')){cx.font='600 11px system-ui,sans-serif';cx.fillStyle=ink;cx.textAlign='left';cx.textBaseline='middle';cx.fillText(p[3],q[0]+r+3,q[1])}
+ });
+ if(st.me&&st.me.f===f.id){const q=pf(st.me.u,st.me.v);
+  if(pl&&pl.me&&pl.goal&&(pl.f===f.id||pl.k==='other')){const g=pf(pl.goal[0],pl.goal[1]);cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(g[0],g[1]);cx.strokeStyle='#2563eb';cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
+  if(st.me.src==='gps'&&st.acc){cx.beginPath();cx.arc(q[0],q[1],Math.max(12,st.acc*TF.s),0,7);cx.fillStyle='rgba(37,99,235,.10)';cx.fill()}
+  dot(q)}
+ $('aHint').textContent=f.id+' 平面・點一下把自己放這裡・兩指放大';
+}
+
+// ---------- 文字和箭頭 ----------
+function say(){
+ const m=$('aMsg'),pl=plan(),n=st.cat?CC[st.cat].n:'';
+ if(!st.myF){m.innerHTML='先點上面「我在」幾樓。'+(st.cat?'<br>'+n+'：'+FL.map(f=>f.id+' '+catPts(f.id).length+' 個').join('、'):'');return}
+ if(!st.cat){m.textContent='你在 '+st.myF+'。再點要找的設施。';return}
+ if(pl.k==='none'){m.textContent='這個航廈的圖上沒有找到「'+n+'」。';return}
+ const nm=pl.t&&pl.t[3]?'（'+pl.t[3]+'）':'';
+ if(pl.k==='same'){m.innerHTML='你在 <b>'+st.myF+'</b>，最近的'+n+nm+'就在同一層'+(pl.me?'，直線約 <b>'+Math.round(dist(pl.me,pl.goal))+' 公尺</b>。':'。還沒有你的位置：開 GPS，或在平面圖上點一下你在哪。');return}
+ const way=LV[pl.f]>LV[st.myF]?'上':'下',cn=pl.c[0]==='elevator'?'電梯':'手扶梯';
+ m.innerHTML=st.myF+' 沒有'+n+'，最近的在 <b>'+pl.f+'</b>'+nm+'。先到圈起來的<b>'+cn+'</b>'+(pl.me?'（直線約 '+Math.round(dist(pl.me,pl.goal))+' 公尺）':'')+'，'+way+' '+pl.dl+' 層。到了 '+pl.f+' 之後，在「我在」點 '+pl.f+'。';
+}
+function arrow(){
+ const nav=$('aNav'),pl=plan();
+ if(!pl||!pl.me||!pl.goal||(pl.k!=='same'&&pl.k!=='other')){nav.hidden=true;return}
+ const b=brg(pl.goal[0]-pl.me[0],pl.goal[1]-pl.me[1]);
+ let base,how;
+ if(st.head!=null){base=st.head;how='箭頭跟著手機方向'}else{if(!TF)TF=flatT();base=upBrg();how='箭頭照平面圖方向（開指南針會跟著手機轉）'}
+ $('aArr').style.transform='rotate('+Math.round(b-base)+'deg)';
+ const d=Math.round(dist(pl.me,pl.goal));
+ $('aDist').textContent='約 '+d+' 公尺';
+ $('aTo').textContent=(pl.k==='same'?CC[st.cat].n+(pl.t[3]?' '+pl.t[3]:''):(pl.c[0]==='elevator'?'電梯':'手扶梯')+'（再到 '+pl.f+'）')+'・'+how;
+ nav.hidden=false;
+}
+function draw(){
+ if(!size())return;
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+ if(st.view=='3d')draw3d();else drawFlat();
+ say();arrow();
+ document.querySelectorAll('#aMy [data-my]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.my===st.myF));
+ document.querySelectorAll('#aView [data-flat]').forEach(b=>b.setAttribute('aria-pressed',st.view==='flat'&&b.dataset.flat===st.flatF));
+ document.querySelector('#aView [data-view3d]').setAttribute('aria-pressed',st.view==='3d');
+ document.querySelectorAll('#aCat [data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===st.cat));
+}
+
+// ---------- 手指操作 ----------
+const pts=new Map();let g0=null,moved=false,t0=0,d0=null;
+function inPoly(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function tap(x,y){
+ if(st.view=='3d'){
+  for(let i=FL.length-1;i>=0;i--){const poly=FL[i].outline.map(p=>pr3(p[0],p[1],i));if(inPoly(x,y,poly)){openFlat(FL[i].id);return}}
+ }else{
+  const [u,v]=fp(x,y);st.me={f:st.flatF,u,v,src:'tap'};st.myF=st.flatF;st.acc=null;
+  if(st.watch!=null)stopGps();draw();
+ }
+}
+function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}const p=xy(e);pts.set(e.pointerId,p);if(pts.size===1){moved=false;t0=Date.now();d0=p}g0=null});
+cv.addEventListener('pointermove',e=>{
+ if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),p=xy(e),dx=p[0]-o[0],dy=p[1]-o[1];
+ if(d0&&Math.hypot(p[0]-d0[0],p[1]-d0[1])>7)moved=true;
+ pts.set(e.pointerId,p);
+ if(pts.size===1){if(!moved)return;
+  if(st.view=='3d'){st.yaw+=dx*.008;st.pitch=Math.max(.2,Math.min(1.4,st.pitch-dy*.006))}else{st.fpx+=dx;st.fpy+=dy}
+  draw();return}
+ const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);moved=true;
+ if(g0){const k=d/g0;if(st.view=='3d')st.zoom=Math.max(.6,Math.min(5,st.zoom*k));else{const z=Math.max(.8,Math.min(8,st.fz*k)),r=z/st.fz;st.fpx*=r;st.fpy*=r;st.fz=z}draw()}
+ g0=d;
+});
+function up(e){
+ if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);pts.delete(e.pointerId);g0=null;
+ if(!moved&&Date.now()-t0<600&&pts.size===0)tap(p[0],p[1]);
+}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);g0=null;moved=true});
+cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?1.12:1/1.12;if(st.view=='3d')st.zoom=Math.max(.6,Math.min(5,st.zoom*k));else{const z=Math.max(.8,Math.min(8,st.fz*k)),r=z/st.fz;st.fpx*=r;st.fpy*=r;st.fz=z}draw()},{passive:false});
+
+function openFlat(id){st.view='flat';st.flatF=id;st.fz=1;st.fpx=0;st.fpy=0;draw();if(st.me&&st.me.f===id)center()}
+function center(){if(!st.me||st.view!=='flat')return;TF=flatT();const q=pf(st.me.u,st.me.v);st.fpx+=W/2-q[0];st.fpy+=H/2-q[1];
+ // 拉回來別讓整層跑出畫面太多
+ if(st.fz<=1.01){st.fpx=0;st.fpy=0}draw()}
+
+sec.addEventListener('click',e=>{
+ const my=e.target.closest('[data-my]');if(my){st.myF=st.myF===my.dataset.my?null:my.dataset.my;if(st.me&&st.myF)st.me.f=st.myF;if(st.view==='flat'&&st.myF)st.flatF=st.myF;draw();return}
+ const fl=e.target.closest('[data-flat]');if(fl){openFlat(fl.dataset.flat);return}
+ if(e.target.closest('[data-view3d]')){st.view='3d';draw();return}
+ const c=e.target.closest('[data-cat]');if(c){st.cat=st.cat===c.dataset.cat?null:c.dataset.cat;
+  // 目標在別層時，平面圖先看「我在」的那層（要去搭的電梯在這層）
+  draw();return}
+ if(e.target.closest('#aReset')){st.yaw=0;st.pitch=.95;st.zoom=1;st.fz=1;st.fpx=0;st.fpy=0;draw();return}
+ if(e.target.closest('#aGps')){st.watch!=null?stopGps():startGps();return}
+ if(e.target.closest('#aCmp')){compass();return}
+});
+
+// ---------- GPS ----------
+function stopGps(){if(st.watch!=null)navigator.geolocation.clearWatch(st.watch);st.watch=null;$('aGps').setAttribute('aria-pressed','false');$('aGps').textContent='📍 用 GPS 定位'}
+function startGps(){
+ if(!navigator.geolocation){$('aMsg').textContent='這支手機的瀏覽器不能定位。可以在平面圖上點一下，把自己放上去。';return}
+ $('aGps').setAttribute('aria-pressed','true');$('aGps').textContent='📍 定位中（再按停止）';
+ st.watch=navigator.geolocation.watchPosition(p=>{
+  if(document.body.dataset.view!=='afac'){stopGps();return}
+  const [u,v]=ll2uv(p.coords.latitude,p.coords.longitude),far=dist([u,v],[CU,CV]);
+  if(far>1500){stopGps();$('aMsg').textContent='你現在不在福岡機場附近（離航廈約 '+(far>=10000?Math.round(far/1000):(far/1000).toFixed(1))+' 公里）。要試用的話，在平面圖上點一下，把自己放上去。';return}
+  st.acc=p.coords.accuracy;st.me={f:st.myF||st.flatF,u,v,src:'gps'};if(!st.myF)st.myF=st.me.f;draw();
+ },err=>{stopGps();$('aMsg').textContent=err.code===1?'沒有拿到定位權限。可以在平面圖上點一下，把自己放上去。':'定位沒成功（室內常常收不到）。可以在平面圖上點一下，把自己放上去。'},{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+}
+
+// ---------- 指南針 ----------
+function onOri(e){
+ let h=null;
+ if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;
+ else if(e.absolute&&typeof e.alpha==='number')h=360-e.alpha;
+ if(h==null)return;
+ const so=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0);
+ st.head=((h+so)%360+360)%360;arrow();
+}
+async function compass(){
+ if(st.cmp){window.removeEventListener('deviceorientationabsolute',onOri);window.removeEventListener('deviceorientation',onOri);st.cmp=false;st.head=null;$('aCmp').setAttribute('aria-pressed','false');$('aCmp').textContent='🧭 開指南針';arrow();return}
+ try{
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+   const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){$('aMsg').textContent='沒有拿到指南針權限，箭頭會照平面圖方向。';return}}
+  if(!window.DeviceOrientationEvent){$('aMsg').textContent='這支手機的瀏覽器沒有指南針，箭頭會照平面圖方向。';return}
+  window.addEventListener('deviceorientationabsolute',onOri);window.addEventListener('deviceorientation',onOri);
+  st.cmp=true;$('aCmp').setAttribute('aria-pressed','true');$('aCmp').textContent='🧭 指南針開著（再按關掉）';
+ }catch(e){$('aMsg').textContent='指南針沒打開，箭頭會照平面圖方向。'}
+}
+
+window.addEventListener('resize',()=>{if(document.body.dataset.view==='afac')draw()});
+function open(){if(window.JFW_NAV)window.JFW_NAV.show('afac');setTimeout(draw,40)}
+window.JFW_AFAC={open,draw};
+open();
+})();
