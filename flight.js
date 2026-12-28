@@ -106,7 +106,7 @@ function view(w,h){
  let v,s;for(let cmax=Math.max(.25,cm*1.5+.05);cmax<1.3;cmax+=.05){const P=1/Math.cos(cmax);
   v={f1,l0,P,sf:Math.sin(f1),cf:Math.cos(f1),rl:Math.sqrt((P-1)/(P+1)),w,h};
   const pp=pts.map(p=>pj(v,p[0],p[1]));var x0=Math.min(...pp.map(q=>q[0])),x1=Math.max(...pp.map(q=>q[0])),y0=Math.min(...pp.map(q=>q[1])),y1=Math.max(...pp.map(q=>q[1]));
-  s=Math.min((w-70)/Math.max(x1-x0,1e-6),(h-70)/Math.max(y1-y0,1e-6));if(v.rl*s<=Math.max(w*.56,h*.62))break}
+  s=Math.min((w-70)/Math.max(x1-x0,1e-6),(h-70)/Math.max(y1-y0,1e-6));if(v.rl*s<=Math.max(w*.47,h*.55))break}
  v.s=s;v.cx=w/2-s*(x0+x1)/2;v.cy=h/2+s*(y0+y1)/2;return v;
 }
 function pj(v,la,lo){
