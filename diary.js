@@ -69,7 +69,7 @@ document.head.appendChild(css);
 
 // ---------- 區塊 ----------
 const sec=document.createElement('section');sec.id='diary';sec.style.marginTop='22px';
-sec.innerHTML='<div class="dhead"><h2>旅行日記 📔</h2><button type="button" class="dadd" id="dNew">＋ 寫一篇</button></div><div id="dWarn"></div>'+
+sec.innerHTML='<div class="dhead"><h2>旅行日記</h2><button type="button" class="dadd" id="dNew">＋ 寫一篇</button></div><div id="dWarn"></div>'+
  '<div id="dForm"></div><input type="file" id="dFile" accept=".html,text/html" hidden>'+
  '<p class="dmsg" id="dMsg" role="status"></p><div id="dList"><p class="note">讀取中…</p></div>';
 const anchor=$('airport');if(anchor)anchor.parentNode.insertBefore(sec,anchor.nextSibling);else document.body.appendChild(sec);
