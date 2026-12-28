@@ -25,6 +25,7 @@ const RINGS=LAND.map(f=>{const r=[];let x=f[0],y=f[1];r.push([y/100,x/100]);for(
 // ---------- 樣式 ----------
 const css=document.createElement('style');
 css.textContent=
+'body[data-view=flight] #bdFab{display:none!important}'+
 '#flight .fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
 '#flight .fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fbig div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}'+
 '#flight .fbig small{display:block;font-size:13px;color:var(--mute)}#flight .fbig b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}#flight .fbig em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}'+
