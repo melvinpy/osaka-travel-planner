@@ -30,7 +30,8 @@ css.textContent=
 '#flight .fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fbig div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}'+
 '#flight .fbig small{display:block;font-size:13px;color:var(--mute)}#flight .fbig b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}#flight .fbig em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}'+
 '#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:manipulation}'+
-'#flight .fact{display:flex;gap:8px;margin:10px 0}#flight .fact button{flex:1 1 0;min-height:48px;font-size:16px;font-weight:700}'+
+'#flight .fact{display:flex;gap:8px;margin:10px 0}#flight .fact button{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px;font-weight:700}'+
+'#flight .ftest{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}#flight .ftest[hidden]{display:none}#flight .ftest b{font-size:16px}#flight .ftest table{border-collapse:collapse;margin-top:6px;width:100%}#flight .ftest td{padding:3px 0;vertical-align:top}#flight .ftest td:first-child{color:var(--mute);width:6em}#flight .ftest .ok{color:#047857}#flight .ftest .ng{color:#c2410c}'+
 '#flight .fmsg{font-size:14px;color:var(--mute);margin:6px 0;min-height:1.4em}#flight .fmsg.warn{color:#c2410c}'+
 '#flight .fdemo{background:#fff4d6;color:#7a4b00;border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}#flight .fdemo[hidden]{display:none}'+
 '#flight .foff{font-size:13px;color:var(--mute);margin:8px 0 0}#flight .foff.ok{color:#047857}'+
@@ -47,7 +48,8 @@ sec.innerHTML='<h2>飛行中</h2>'+
  '<div><small>離目的地</small><b id="fRem">—</b><em id="fEta">&nbsp;</em></div><div><small>已飛</small><b id="fPct">—</b><em id="fAcc">&nbsp;</em></div></div>'+
  '<canvas id="fMap" aria-label="航線地圖"></canvas>'+
  '<p class="fmsg" id="fMsg" role="status"></p>'+
- '<div class="fact"><button type="button" id="fGo">開始定位</button><button type="button" id="fDemo">示範</button></div>'+
+ '<div class="fact"><button type="button" id="fGo">開始定位</button><button type="button" id="fDemo">示範</button><button type="button" id="fTestB">測試 GPS</button></div>'+
+ '<div class="ftest" id="fTest" hidden></div>'+
  '<p class="foff" id="fOff"></p>'+
  '<details><summary>怎麼用</summary><ul>'+
  '<li>起飛前一天內，用 <b>Safari</b> 打開這頁一次，網頁就會存進手機。</li>'+
@@ -76,6 +78,22 @@ function show(){
  draw();
 }
 
+// ---------- 招財貓機長的飛機（從上往下看，機頭朝上） ----------
+const PLANE='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+
+ '<g stroke="#2a1d16" stroke-width="1.2" stroke-linejoin="round">'+
+ '<path d="M3 37 32 27 61 37 61 42 32 36 3 42Z" fill="#e6261f"/>'+
+ '<path d="M19 58 32 52 45 58 45 61.5 32 57.5 19 61.5Z" fill="#e6261f"/>'+
+ '<path d="M32 6C38 6 39.5 14 39.5 30 39.5 46 37 58 32 60 27 58 24.5 46 24.5 30 24.5 14 26 6 32 6Z" fill="#ff4a3d"/>'+
+ '<path d="M29 41Q24 46 26 52Q28 47 32 45Q30 50 33 54Q34 47 35 42Z" fill="#ffb400" stroke-width=".9"/>'+
+ '<path d="M25.6 21 24 13.4 30 17.4ZM38.4 21 40 13.4 34 17.4Z" fill="#fff"/>'+
+ '<path d="M38.6 19.6 39.4 15.2 35.6 17.8Z" fill="#f08300" stroke="none"/>'+
+ '<circle cx="32" cy="25" r="8.4" fill="#fff"/>'+
+ '<path d="M36.4 18.6Q40.4 21 40.2 25.6Q37.6 23 35.4 22.6Z" fill="#f08300" stroke="none"/>'+
+ '<path d="M23.8 22.4Q32 18.6 40.2 22.4" fill="none" stroke="#0a5cff" stroke-width="2"/>'+
+ '<circle cx="28.6" cy="20.8" r="2.2" fill="#bfe3ff" stroke="#0a5cff" stroke-width="1"/><circle cx="35.4" cy="20.8" r="2.2" fill="#bfe3ff" stroke="#0a5cff" stroke-width="1"/>'+
+ '</g><rect x="22" y="3.6" width="20" height="2.4" rx="1.2" fill="#555"/><circle cx="32" cy="5" r="1.8" fill="#2a1d16"/></svg>';
+const PIMG=new Image();PIMG.onload=()=>draw();PIMG.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PLANE);
+
 // ---------- 地圖（canvas，不用網路） ----------
 const cv=$('fMap');
 function draw(){
@@ -102,7 +120,9 @@ function draw(){
  ap(O(),ORG[ST.o][0]);ap(D(),DST[ST.d][0]);
  // 飛機
  if(pos){const x=X(pos[1]),y=Y(pos[0]),a=rad(hdg==null?brg(pos,D()):hdg);g.save();g.translate(x,y);g.rotate(a);
-  g.fillStyle='#e6261f';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-12);g.lineTo(8,9);g.lineTo(0,5);g.lineTo(-8,9);g.closePath();g.stroke();g.fill();g.restore()}
+  if(PIMG.complete&&PIMG.naturalWidth){g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=4;g.shadowOffsetY=2;g.drawImage(PIMG,-22,-22,44,44)}
+  else{g.fillStyle='#e6261f';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(0,-12);g.lineTo(8,9);g.lineTo(0,5);g.lineTo(-8,9);g.closePath();g.stroke();g.fill()}
+  g.restore()}
 }
 window.addEventListener('resize',()=>{if(document.body.dataset.view=='flight')draw()});
 
@@ -135,6 +155,29 @@ function start(){
 }
 function stop(){if(watch!=null){try{navigator.geolocation.clearWatch(watch)}catch(e){}}watch=null;clearTimeout(hintT);dropAwake();$('fGo').textContent='開始定位'}
 $('fGo').onclick=()=>{if(watch!=null){stop();msg('已停止定位。')}else start()};
+
+// ---------- 測試 GPS（在地面先確認收不收得到訊號） ----------
+let testing=null;
+$('fTestB').onclick=()=>{
+ const box=$('fTest');box.hidden=false;
+ if(!('geolocation' in navigator)){box.innerHTML='<b class="ng">✕ 這個瀏覽器沒辦法定位</b>';return}
+ if(testing)return;
+ const t0=Date.now();box.innerHTML='<b>測試中…</b> <span id="fTsec">0</span> 秒（最多等 60 秒）';
+ const tick=setInterval(()=>{const s=$('fTsec');if(s)s.textContent=Math.round((Date.now()-t0)/1000)},1000);
+ testing=true;$('fTestB').disabled=true;
+ const done=()=>{clearInterval(tick);testing=null;$('fTestB').disabled=false};
+ navigator.geolocation.getCurrentPosition(p=>{done();const c=p.coords,sec=Math.round((Date.now()-t0)/1000);
+  const good=c.accuracy<=50;
+  box.innerHTML='<b class="'+(good?'ok':'ng')+'">'+(good?'✓ 收到衛星訊號':'△ 有收到位置，但不太準')+'</b>'+
+   '<table><tr><td>花了</td><td>'+sec+' 秒</td></tr>'+
+   '<tr><td>位置誤差</td><td>±'+fmt(c.accuracy)+' 公尺'+(good?'':'（可能是用 Wi-Fi 或基地台估的，到戶外再試）')+'</td></tr>'+
+   '<tr><td>高度</td><td>'+(c.altitude==null||isNaN(c.altitude)?'這次沒給高度（室內常這樣，到戶外再試）':fmt(c.altitude)+' 公尺'+(c.altitudeAccuracy?' ±'+fmt(c.altitudeAccuracy)+' 公尺':''))+'</td></tr>'+
+   '<tr><td>座標</td><td>'+c.latitude.toFixed(5)+', '+c.longitude.toFixed(5)+'</td></tr>'+
+   '<tr><td>時間</td><td>'+new Date(p.timestamp||Date.now()).toLocaleTimeString('zh-TW',{hour12:false})+'</td></tr></table>';
+ },e=>{done();
+  box.innerHTML='<b class="ng">✕ '+(e.code==1?(navigator.standalone?'主畫面的網頁 App 目前 iPhone 不給定位，請改用 Safari。':'沒有定位權限。到「設定 > 隱私權與安全性 > 定位服務 > Safari 網站」改成「使用 App 期間」。'):e.code==3?'60 秒內沒收到衛星訊號。到戶外或窗邊再試一次。':'沒拿到位置，再試一次。')+'</b>';
+ },{enableHighAccuracy:true,maximumAge:0,timeout:60000});
+};
 
 // ---------- 示範 ----------
 function stopDemo(){if(demo){clearInterval(demo.iv);demo=null}$('fDemoTag').hidden=true;$('fDemo').textContent='示範';dropAwake()}
