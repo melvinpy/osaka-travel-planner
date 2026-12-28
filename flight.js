@@ -27,8 +27,8 @@ const css=document.createElement('style');
 css.textContent=
 'body[data-view=flight] #bdFab,body[data-view=flight] #chatFab{display:none!important}'+
 '#flight .fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
-'#flight .fdash{margin:10px 0;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px #0002;border:1px solid #d6e6f5;line-height:0}#flight .fdash svg{width:100%;height:auto;display:block;font-family:system-ui,-apple-system,sans-serif}#flight .fdash text{font-variant-numeric:tabular-nums}#flight .fdash .lb{fill:#6b7a88;font-size:10px}#flight .fdash .bg{fill:#1f2d3a;font-size:16px;font-weight:800}#flight .fdash .sm{fill:#6b7a88;font-size:9.5px}#flight .fdash .slb{fill:#8a7a66;font-size:11px}#flight .fdash .sbg{fill:#2b2118;font-size:20px;font-weight:800}#flight .fdash .ssm{fill:#8a7a66;font-size:10.5px}#flight .fdash .fcl{animation:fcl 46s linear infinite}#flight .fdash.fly .fcl{animation-duration:8s}#flight .fdash .fcl2{animation-delay:-15s}#flight .fdash .fcl3{animation-delay:-31s}#flight .fdash.fly .fcl2{animation-delay:-3s}#flight .fdash.fly .fcl3{animation-delay:-5.5s}@keyframes fcl{from{transform:translateX(400px)}to{transform:translateX(-60px)}}#flight .fdash .fsl{opacity:0;transition:opacity .6s}#flight .fdash.fly .fsl{opacity:.85}#flight .fdash .fsl line{stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:14 22;animation:fsl .5s linear infinite}@keyframes fsl{to{stroke-dashoffset:36}}#flight .fdash .fpp{transform-box:fill-box;transform-origin:center}#flight .fdash.fly .fpp{animation:fpp .12s linear infinite}@keyframes fpp{50%{transform:scaleY(.12)}}#flight .fdash .fpd{opacity:0;transition:opacity .4s}#flight .fdash.fly .fpd{opacity:.45}#flight .fdash #fGear{transition:opacity .8s}#flight .fdash #fGear.up{opacity:0}'+
-'#navTop .fbelt{display:none}body[data-view=flight] #navTop b{flex:0 1 auto}body[data-view=flight] #navTop .fbelt{display:inline-flex;margin-right:auto}'+'.fbelt{align-items:center;justify-content:center;width:40px;height:28px;border-radius:7px;background:#1b1f24;border:1px solid #3a4047;transition:.3s}.fbelt svg{width:26px;height:22px}.fbelt path,.fbelt circle{fill:#4a525b}.fbelt .bl{stroke:#4a525b}'+'.fbelt.on{background:#3a2a05;border-color:#f5b301;box-shadow:0 0 10px #f5b301aa,inset 0 0 8px #f5b30155}.fbelt.on path,.fbelt.on circle{fill:#ffd24a}.fbelt.on .bl{stroke:#ffd24a}'+'#flight .fact .fgo{display:flex;align-items:center;justify-content:center;gap:6px}#flight .fgo svg{width:54px;height:47px;flex:0 0 auto}#flight .fact .fgo{min-height:56px}#flight .fgo .pr{transform-origin:32px 40px;transform-box:view-box}#flight .fgo.on .pr{animation:fspin .18s linear infinite}#flight .fgo.on{border-color:#e6261f;color:#e6261f}'+'@keyframes fspin{to{transform:rotate(360deg)}}#flight .fbore svg{width:22px;height:22px;flex:0 0 auto}#flight .fbore{display:flex;align-items:center;justify-content:center;gap:6px}'+
+'#flight .fdash{margin:10px 0 14px;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px #0002;border:1px solid #d6e6f5;line-height:0}#flight .fdash>svg{width:100%;height:auto;aspect-ratio:360/208;display:block;font-family:system-ui,-apple-system,sans-serif}#flight .fdash text{font-variant-numeric:tabular-nums}#flight .fdash .lb{fill:#6b7a88;font-size:10px}#flight .fdash .bg{fill:#1f2d3a;font-size:16px;font-weight:800}#flight .fdash .sm{fill:#6b7a88;font-size:9.5px}#flight .fdash .slb{fill:#8a7a66;font-size:11px}#flight .fdash .sbg{fill:#2b2118;font-size:20px;font-weight:800}#flight .fdash .ssm{fill:#8a7a66;font-size:10.5px}#flight .fdash .fcl{animation:fcl 46s linear infinite}#flight .fdash.fly .fcl{animation-duration:8s}#flight .fdash .fcl2{animation-delay:-15s}#flight .fdash .fcl3{animation-delay:-31s}#flight .fdash.fly .fcl2{animation-delay:-3s}#flight .fdash.fly .fcl3{animation-delay:-5.5s}@keyframes fcl{from{transform:translateX(400px)}to{transform:translateX(-60px)}}'+
+'#navTop .fbelt{display:none}body[data-view=flight] #navTop b{flex:0 1 auto}body[data-view=flight] #navTop .fbelt{display:inline-flex;margin-right:auto}'+'.fbelt{align-items:center;justify-content:center;width:40px;height:28px;border-radius:7px;background:#1b1f24;border:1px solid #3a4047;transition:.3s}.fbelt svg{width:26px;height:22px}.fbelt path,.fbelt circle{fill:#4a525b}.fbelt .bl{stroke:#4a525b}'+'.fbelt.on{background:#3a2a05;border-color:#f5b301;box-shadow:0 0 10px #f5b301aa,inset 0 0 8px #f5b30155}.fbelt.on path,.fbelt.on circle{fill:#ffd24a}.fbelt.on .bl{stroke:#ffd24a}'+'#flight .fact .fgo{display:flex;align-items:center;justify-content:center;gap:6px}#flight .fgo svg{width:70px;height:44px;flex:0 0 auto;overflow:visible}#flight .fact .fgo{min-height:56px}#flight .fgo:not(.on) .jp-prop,#flight .fdash:not(.fly) .jp-prop{animation-play-state:paused}#flight .fgo:not(.on) .jp-trail,#flight .fdash:not(.fly) .jp-trail{opacity:0}#flight .fdash .jp-trail{animation-duration:.35s}#flight .fgo.on{border-color:#e6261f;color:#e6261f}'+'@keyframes fspin{to{transform:rotate(360deg)}}#flight .fbore svg{width:22px;height:22px;flex:0 0 auto}#flight .fbore{display:flex;align-items:center;justify-content:center;gap:6px}'+
 '#flight .fmap{position:relative}#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:grab}'+'#flight .fmap.chat canvas{height:440px}#flight .fback{position:absolute;left:8px;bottom:8px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:700;background:rgba(255,255,255,.92);color:#0b1730;border:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}#flight .fback[hidden]{display:none}#flight .fmap.chat .fback{bottom:136px}'+'#flight .fhint{position:absolute;left:10px;top:8px;font-size:12px;color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+'#flight .fchat{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(11,23,48,.86);border-radius:12px;padding:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#flight .fchat[hidden]{display:none}'+'#flight .femo{display:flex;gap:6px;margin-bottom:6px}#flight .femo button{flex:1 1 0;min-width:0;min-height:40px;font-size:22px;padding:0;line-height:1;background:rgba(255,255,255,.14);border:0;border-radius:10px}'+'#flight .fsay{display:flex;gap:6px}#flight .fsay input{flex:1;min-width:0;min-height:40px;font-size:16px}#flight .fsay button{min-height:40px;padding:0 14px;font-weight:700}'+'#flight .fcn{font-size:12px;color:rgba(255,255,255,.75);margin:4px 2px 0;line-height:1.3}#flight .fcn.warn{color:#fdba74}'+'#flight .fhow{font-size:14px}#flight .fhow[hidden]{display:none}#flight .fhow ul{padding-left:20px;margin:4px 0 8px;line-height:1.6}'+
 '#flight .fact{display:flex;gap:8px;margin:10px 0}#flight .fact button{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px;font-weight:700}'+
 '#flight .ftest{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}#flight .ftest[hidden]{display:none}#flight .ftest b{font-size:16px}#flight .ftest table{border-collapse:collapse;margin-top:6px;width:100%}#flight .ftest td{padding:3px 0;vertical-align:top}#flight .ftest td:first-child{color:var(--mute);width:6em}#flight .ftest .ok{color:#047857}#flight .ftest .ng{color:#c2410c}'+
@@ -39,56 +39,29 @@ css.textContent=
 document.head.appendChild(css);
 
 
-// ---------- 儀表板：招財貓機長的飛機 ----------
+// ---------- 儀表板：首頁那隻原版招財貓機長和飛機（直接拿首頁同一份 SVG） ----------
+const PIL=(()=>{const e=document.querySelector('.jp-pilot svg');return e?e.innerHTML:''})();
 const CLOUD='<path d="M-22 6Q-25-4-12-4Q-8-14 4-10Q14-16 20-4Q30-2 26 6Z" fill="#fff" opacity=".92"/>';
-const DASH='<svg viewBox="0 0 360 232" role="img" aria-label="飛行儀表板"><defs><linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#e6f5ff"/></linearGradient><clipPath id="fClip"><rect width="360" height="160"/></clipPath></defs>'+
- '<rect width="360" height="160" fill="url(#fSky)"/><g clip-path="url(#fClip)">'+
- '<g class="fcl"><g transform="translate(0 30) scale(1.1)">'+CLOUD+'</g></g><g class="fcl fcl2"><g transform="translate(0 76) scale(.8)">'+CLOUD+'</g></g><g class="fcl fcl3"><g transform="translate(0 128) scale(1.3)">'+CLOUD+'</g></g>'+
- '<g id="fGnd"><path d="M0 150Q60 128 120 146Q190 126 260 144Q320 132 360 146V170H0Z" fill="#a7d98f"/><path d="M0 160Q90 141 180 156Q270 143 360 158V170H0Z" fill="#86c96f"/></g>'+
- '<g id="fPl" transform="translate(196 120)">'+
-  '<g class="fsl"><line x1="-150" y1="-8" x2="-92" y2="-8"/><line x1="-170" y1="4" x2="-96" y2="4"/><line x1="-140" y1="15" x2="-90" y2="15"/></g>'+
-  '<g id="fPt"><g stroke="#2a1d16" stroke-width="1.3" stroke-linejoin="round">'+
-  '<path d="M-64-10L-80-40Q-80-45-74-44L-46-12Z" fill="#e6261f"/><text x="-71" y="-23" fill="#fff" stroke="none" font-size="8.5" font-weight="800">JP</text>'+
-  '<path d="M-80-6H-56L-50 0H-82Q-86-3-80-6Z" fill="#b71c17"/>'+
-  '<g id="fGear" stroke-width="2"><line x1="-8" y1="10" x2="-11" y2="24"/><line x1="38" y1="8" x2="38" y2="22"/><circle cx="-11" cy="25" r="5" fill="#2a1d16"/><circle cx="38" cy="23" r="5" fill="#2a1d16"/></g>'+
-  '<path d="M19-32L18-46L28-37ZM41-32L42-46L32-37Z" fill="#fff"/><path d="M40.6-43L35.5-37.6L40.2-35.5Z" fill="#f59e0b" stroke="none"/>'+
-  '<circle cx="30" cy="-24" r="13" fill="#fff"/><path d="M36-35Q43.5-32 43-24Q39-28 35-29Z" fill="#f08300" stroke="none"/>'+
-  '<path d="M17-27Q30-33 43-27" fill="none" stroke="#0a5cff" stroke-width="2.2"/><circle cx="25" cy="-27" r="4.2" fill="#bfe3ff" stroke="#0a5cff" stroke-width="1.6"/><circle cx="35" cy="-27" r="4.2" fill="#bfe3ff" stroke="#0a5cff" stroke-width="1.6"/>'+
-  '<circle cx="25.6" cy="-26.4" r="1.4" fill="#2a1d16" stroke="none"/><circle cx="35.6" cy="-26.4" r="1.4" fill="#2a1d16" stroke="none"/>'+
-  '<circle cx="21" cy="-19.5" r="2" fill="#ffb3b3" stroke="none"/><circle cx="39" cy="-19.5" r="2" fill="#ffb3b3" stroke="none"/><path d="M27.5-18.5Q30-16.5 32.5-18.5" fill="none"/>'+
-  '<path d="M-78-4C-72-14-44-18 0-18C34-18 60-16 70-4C62 10 36 14 0 14C-40 14-70 8-78-4Z" fill="#ff4a3d"/>'+
-  '<path d="M-50-12C-20-15 20-15 50-12" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/><path d="M-66 4C-30 10 30 11 64 2" fill="none" stroke="#fff1d0" stroke-width="4"/>'+
-  '<circle cx="-36" cy="-4" r="3.6" fill="#bfe3ff" stroke-width="1"/><circle cx="-22" cy="-4" r="3.6" fill="#bfe3ff" stroke-width="1"/><circle cx="-8" cy="-4" r="3.6" fill="#bfe3ff" stroke-width="1"/>'+
-  '<path d="M44-17Q49-30 41-36L39-33Q44-27 40-17Z" fill="#bfe3ff" fill-opacity=".85" stroke-width="1"/>'+
-  '<path fill="#facc15" d="M24-14C14-16 4-12-10-18L-12-12C2-6 14-9 24-9Z"><animate attributeName="d" dur=".7s" repeatCount="indefinite" values="M24-14C14-16 4-12-10-18L-12-12C2-6 14-9 24-9Z;M24-14C14-20 4-22-10-15L-12-9C2-14 14-6 24-9Z;M24-14C14-16 4-12-10-18L-12-12C2-6 14-9 24-9Z"/></path>'+
-  '<ellipse cx="8" cy="6" rx="32" ry="5.5" fill="#c81e18"/>'+
-  '<ellipse cx="71" cy="-4" rx="6" ry="7" fill="#ffd24a"/>'+
-  '<ellipse class="fpd" cx="77" cy="-4" rx="3" ry="26" fill="#cfd6dd" stroke="none"/><rect class="fpp" x="75" y="-30" width="4" height="52" rx="2" fill="#444" stroke="none"/>'+
-  '</g></g>'+
-  '<rect x="-138" y="-96" width="112" height="46" rx="16" fill="#fff" stroke="#c9def0"/><path d="M-90-51H-76L-77-44Z" fill="#fff"/>'+
-  '<text class="lb" x="-125" y="-81">高度</text><text class="bg" id="fAlt" x="-125" y="-64">—</text><text class="sm" id="fAltFt" x="-125" y="-54"></text>'+
-  '<rect x="46" y="-96" width="112" height="46" rx="16" fill="#fff" stroke="#c9def0"/><path d="M66-51H80L77-43Z" fill="#fff"/>'+
-  '<circle cx="62" cy="-73" r="9" fill="#eef6ff" stroke="#c9def0"/><g id="fHd" transform="rotate(0 62 -73)"><path d="M62-81L66-69L62-71.5L58-69Z" fill="#ff6b3d"/></g>'+
-  '<text class="lb" x="76" y="-81">速度</text><text class="bg" id="fSpd" x="76" y="-64">—</text><text class="sm" id="fDir" x="76" y="-54"></text>'+
+const DASH='<svg viewBox="0 0 360 208" role="img" aria-label="飛行儀表板"><defs><linearGradient id="fSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#e6f5ff"/></linearGradient><clipPath id="fClip"><rect width="360" height="146"/></clipPath></defs>'+
+ '<rect width="360" height="146" fill="url(#fSky)"/><g clip-path="url(#fClip)">'+
+ '<g class="fcl"><g transform="translate(0 26) scale(1.1)">'+CLOUD+'</g></g><g class="fcl fcl2"><g transform="translate(0 70) scale(.8)">'+CLOUD+'</g></g><g class="fcl fcl3"><g transform="translate(0 118) scale(1.3)">'+CLOUD+'</g></g>'+
+ '<g id="fGnd"><path d="M0 136Q60 118 120 132Q190 116 260 130Q320 120 360 132V156H0Z" fill="#a7d98f"/><path d="M0 144Q90 128 180 140Q270 130 360 142V156H0Z" fill="#86c96f"/></g>'+
+ '<g id="fPl" transform="translate(190 102)"><g id="fPt"><svg class="fpil" x="-82.8" y="-55.2" width="147.2" height="92" viewBox="0 0 64 40" overflow="visible">'+PIL+'</svg></g>'+
+  '<rect x="-150" y="-86" width="112" height="42" rx="15" fill="#fff" stroke="#c9def0"/><path d="M-88-45H-74L-66-37Z" fill="#fff"/>'+
+  '<text class="lb" x="-137" y="-73">高度</text><text class="bg" id="fAlt" x="-137" y="-57">—</text><text class="sm" id="fAltFt" x="-137" y="-48"></text>'+
+  '<rect x="52" y="-86" width="112" height="42" rx="15" fill="#fff" stroke="#c9def0"/><path d="M60-45H74L62-36Z" fill="#fff"/>'+
+  '<circle cx="68" cy="-65" r="9" fill="#eef6ff" stroke="#c9def0"/><g id="fHd" transform="rotate(0 68 -65)"><path d="M68-73L72-61L68-63.5L64-61Z" fill="#ff6b3d"/></g>'+
+  '<text class="lb" x="82" y="-73">速度</text><text class="bg" id="fSpd" x="82" y="-57">—</text><text class="sm" id="fDir" x="82" y="-48"></text>'+
  '</g></g>'+
- '<rect y="160" width="360" height="72" fill="#fffaf0"/><line x1="0" y1="160.5" x2="360" y2="160.5" stroke="#f0e2c8"/>'+
- '<text class="slb" x="16" y="177">已飛</text><text class="slb" x="344" y="177" text-anchor="end">離目的地</text>'+
- '<text class="sbg" id="fPct" x="16" y="198">—</text><text class="sbg" id="fRem" x="344" y="198" text-anchor="end">—</text><text class="ssm" id="fEta" x="180" y="194" text-anchor="middle"></text>'+
- '<line x1="22" y1="209" x2="338" y2="209" stroke="#d9c6a6" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/><line id="fBar" x1="22" y1="209" x2="22" y2="209" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>'+
- '<circle cx="22" cy="209" r="4" fill="#0a5cff"/><path d="M338 209V195L349 198.5L338 202" fill="#e6261f" stroke="#2a1d16" stroke-width="1.2" stroke-linejoin="round"/><circle cx="338" cy="209" r="4.5" fill="#e6261f"/>'+
- '<g id="fMk" transform="translate(22 209)"><g transform="rotate(90)"><path d="M0-10C3-10 3.5-4 3.5 1L11 4V7L3.5 5V9L6 11V12.5L0 11.5L-6 12.5V11L-3.5 9V5L-11 7V4L-3.5 1C-3.5-4-3-10 0-10Z" fill="#ff4a3d" stroke="#2a1d16" stroke-width="1"/><circle cy="-3" r="2.6" fill="#fff" stroke="#2a1d16" stroke-width=".8"/></g></g>'+
- '<text class="ssm" id="fOn" x="16" y="226"></text><text class="ssm" id="fAcc" x="180" y="226" text-anchor="middle"></text><text class="ssm" id="fDn" x="344" y="226" text-anchor="end"></text></svg>';
-// 起飛鈕：招財貓機長正面照，螺旋槳會轉
-const CAT='<svg viewBox="0 0 64 56" aria-hidden="true">'+
- '<rect x="2" y="34" width="60" height="9" rx="4.5" fill="#e6261f"/><rect x="24" y="47" width="16" height="5" rx="2.5" fill="#b71c17"/>'+
- '<path d="M17 20 L19 6 L27 14Z M47 20 L45 6 L37 14Z" fill="#fff" stroke="#333" stroke-width="1.2"/><path d="M45 7 L40 14 L46 17Z" fill="#f59e0b"/>'+
- '<circle cx="32" cy="24" r="14" fill="#fff" stroke="#333" stroke-width="1.4"/>'+
- '<path d="M19 21 Q32 15 45 21" fill="none" stroke="#0a5cff" stroke-width="2.2"/><circle cx="26.5" cy="21.5" r="4" fill="#bfe3ff" stroke="#0a5cff" stroke-width="1.6"/><circle cx="37.5" cy="21.5" r="4" fill="#bfe3ff" stroke="#0a5cff" stroke-width="1.6"/>'+
- '<path d="M29 29 Q32 31.5 35 29" fill="none" stroke="#333" stroke-width="1.4"/><circle cx="23" cy="28" r="2" fill="#ffb3b3"/><circle cx="41" cy="28" r="2" fill="#ffb3b3"/>'+
- '<path d="M24 36 Q32 41 40 36 L38 39 Q32 43 26 39Z" fill="#facc15"/>'+
- '<circle cx="32" cy="40" r="12" fill="#cfd6dd" opacity=".25"/>'+
- '<g class="pr"><rect x="30.6" y="27" width="2.8" height="26" rx="1.4" fill="#444"/><rect x="19" y="38.6" width="26" height="2.8" rx="1.4" fill="#444" opacity=".85"/></g>'+
- '<circle cx="32" cy="40" r="3" fill="#2a1d16"/></svg>';
+ '<rect y="146" width="360" height="62" fill="#fffaf0"/><line x1="0" y1="146.5" x2="360" y2="146.5" stroke="#f0e2c8"/>'+
+ '<text class="slb" x="16" y="161">已飛</text><text class="slb" x="344" y="161" text-anchor="end">離目的地</text>'+
+ '<text class="sbg" id="fPct" x="16" y="181">—</text><text class="sbg" id="fRem" x="344" y="181" text-anchor="end">—</text><text class="ssm" id="fEta" x="180" y="177" text-anchor="middle"></text>'+
+ '<line x1="22" y1="191" x2="338" y2="191" stroke="#d9c6a6" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/><line id="fBar" x1="22" y1="191" x2="22" y2="191" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/>'+
+ '<circle cx="22" cy="191" r="4" fill="#0a5cff"/><path d="M338 191V178L349 181.5L338 185" fill="#e6261f" stroke="#2a1d16" stroke-width="1.2" stroke-linejoin="round"/><circle cx="338" cy="191" r="4.5" fill="#e6261f"/>'+
+ '<g id="fMk" transform="translate(22 191)"><g transform="rotate(90)"><path d="M0-10C3-10 3.5-4 3.5 1L11 4V7L3.5 5V9L6 11V12.5L0 11.5L-6 12.5V11L-3.5 9V5L-11 7V4L-3.5 1C-3.5-4-3-10 0-10Z" fill="#ff4a3d" stroke="#2a1d16" stroke-width="1"/><circle cy="-3" r="2.6" fill="#fff" stroke="#2a1d16" stroke-width=".8"/></g></g>'+
+ '<text class="ssm" id="fOn" x="16" y="205"></text><text class="ssm" id="fAcc" x="180" y="205" text-anchor="middle"></text><text class="ssm" id="fDn" x="344" y="205" text-anchor="end"></text></svg>';
+// 起飛鈕：同一隻原版機長（螺旋槳只在起飛時轉）
+const CAT='<svg viewBox="0 0 64 40" aria-hidden="true">'+PIL+'</svg>';
 const BORE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="12" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/></svg>';
 // ---------- 區塊 ----------
 const EMO=[['joy','😊','開心'],['angry','😠','生氣'],['laugh','😂','大笑'],['love','❤️','愛心'],['cry','😢','哭']];
@@ -113,7 +86,7 @@ sec.innerHTML=
  '<li>起飛前一天內，用 <b>Safari</b> 打開這頁一次，網頁就會存進手機。</li>'+
  '<li>上飛機開飛航模式後，再用 Safari 打開網站，按 ☰ 選「飛行中」，按「起飛」（機長的螺旋槳會轉、上方的繫安全帶燈會亮）。</li>'+
  '<li>手機放窗邊比較收得到衛星，第一次可能要等幾分鐘；走道座位可能收不到。</li>'+
- '<li>上面的小飛機就是儀表板：越飛越高，地面會往下掉；高度、速度、已飛和離目的地的數字都寫在上面。</li>'+
+ '<li>上面就是招財貓機長的儀表板：越飛越高，地面會往下掉；高度、速度、已飛和離目的地的數字都寫在上面。</li>'+
  '<li>高度是 GPS 算的，大約會差幾十公尺。</li>'+
  '<li>定位時螢幕會保持亮著；螢幕關掉或切到別的 App，定位就會停。</li>'+
  '<li>飛機往前飛，地球會跟著慢慢轉。用手指滑動可以自己轉，放手幾秒後會轉回飛機。</li>'+
@@ -135,16 +108,16 @@ function tw(id,v,f){const e=$(id);if(!e)return;if(v==null){cancelAnimationFrame(
  const from=TW[id]?TW[id].c:v,o=TW[id]={c:from,v:v},t0=performance.now();
  const st=()=>{const k=Math.max(0,Math.min(1,(performance.now()-t0)/700)),x=from+(v-from)*(1-Math.pow(1-k,3));o.c=x;e.textContent=f(x);if(k<1)e._r=requestAnimationFrame(st)};
  if(from==v||document.hidden){o.c=v;e.textContent=f(v)}else e._r=requestAnimationFrame(st)}
-const DA={y:120,g:0,p:0,f:0,h:0,vs:0,pa:null,pt:0,run:0,t:{y:120,g:0,p:0,f:0,h:0}};
+const DA={y:102,g:0,p:0,f:0,h:0,vs:0,pa:null,pt:0,run:0,t:{y:102,g:0,p:0,f:0,h:0}};
 function flyCls(){const d=$('fDash'),fly=watch!=null||!!demo;if(!d)return;d.classList.toggle('fly',fly);const sv=d.querySelector('svg');try{fly?sv.unpauseAnimations():sv.pauseAnimations()}catch(e){}}
 function dashGo(){if(!DA.run){DA.run=1;requestAnimationFrame(dTick)}}
 function dTick(ts){if(document.hidden||document.body.dataset.view!='flight'){DA.run=0;return}
  const k=.07,T=DA.t;['y','g','p','f'].forEach(n=>{DA[n]+=(T[n]-DA[n])*k});DA.h+=(((T.h-DA.h)%360+540)%360-180)*k;
  const fly=watch!=null||!!demo,bob=fly?Math.sin(ts/650)*2.4:0;
- $('fPl').setAttribute('transform','translate(196 '+(DA.y+bob).toFixed(2)+')');$('fPt').setAttribute('transform','rotate('+(DA.p+(fly?Math.sin(ts/900)*1.2:0)).toFixed(2)+')');
+ $('fPl').setAttribute('transform','translate(190 '+(DA.y+bob).toFixed(2)+')');$('fPt').setAttribute('transform','rotate('+(DA.p+(fly?Math.sin(ts/900)*1.2:0)).toFixed(2)+')');
  $('fGnd').setAttribute('transform','translate(0 '+DA.g.toFixed(2)+')');
- const x=22+316*DA.f;$('fBar').setAttribute('x2',x.toFixed(1));$('fMk').setAttribute('transform','translate('+x.toFixed(1)+' 209)');
- $('fHd').setAttribute('transform','rotate('+DA.h.toFixed(1)+' 62 -73)');
+ const x=22+316*DA.f;$('fBar').setAttribute('x2',x.toFixed(1));$('fMk').setAttribute('transform','translate('+x.toFixed(1)+' 191)');
+ $('fHd').setAttribute('transform','rotate('+DA.h.toFixed(1)+' 68 -65)');
  requestAnimationFrame(dTick)}
 function show(){
  const now=Date.now();
@@ -161,9 +134,9 @@ function show(){
  $('fAcc').textContent=acc!=null&&!demo?'位置誤差 ±'+fmt(acc)+' 公尺':'';
  $('fOn').textContent=ORG[ST.o][0];$('fDn').textContent=DST[ST.d][0];
  const a=Math.max(0,alt||0),vs=Math.abs(DA.vs)<3?0:DA.vs;
- DA.t.y=120-18*Math.min(1,a/3000);DA.t.g=50*Math.min(1,a/2500);DA.t.p=-Math.max(-8,Math.min(8,vs/3));DA.t.f=f;
+ DA.t.y=102-14*Math.min(1,a/3000);DA.t.g=46*Math.min(1,a/2500);DA.t.p=-Math.max(-8,Math.min(8,vs/3));DA.t.f=f;
  DA.t.h=hdg==null?(pos?brg(pos,D()):brg(O(),D())):hdg;
- $('fGear').classList.toggle('up',a>150);flyCls();dashGo();
+ flyCls();dashGo();
  draw();
 }
 
