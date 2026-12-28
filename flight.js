@@ -11,7 +11,8 @@ const DST={KIX:['大阪 關西',34.4347,135.244],NRT:['東京 成田',35.772,140
 const CITY2={osaka:'KIX',tokyo:'NRT',fukuoka:'FUK',okinawa:'OKA'};
 const LS='jfw-flight';
 let ST={};try{ST=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){ST={}}
-if(!ORG[ST.o])ST.o='TPE';if(!DST[ST.d])ST.d=CITY2[J.city]||'KIX';
+const AP=Object.assign({},ORG,DST);
+if(!AP[ST.o])ST.o='TPE';if(!AP[ST.d]||ST.d==ST.o)ST.d=ORG[ST.o]?(CITY2[J.city]||'KIX'):'TPE';
 const saveSt=()=>{try{localStorage.setItem(LS,JSON.stringify({o:ST.o,d:ST.d}))}catch(e){}};
 const R=6371,rad=x=>x*Math.PI/180,deg=x=>x*180/Math.PI;
 function hav(a,b){const dl=rad(b[0]-a[0]),dn=rad(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
@@ -26,7 +27,7 @@ const RINGS=LAND.map(f=>{const r=[];let x=f[0],y=f[1];r.push([y/100,x/100]);for(
 const css=document.createElement('style');
 css.textContent=
 'body[data-view=flight] #bdFab,body[data-view=flight] #chatFab{display:none!important}'+
-'#flight .fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
+'#flight .fsel{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;margin:10px 0;align-items:end}#flight .fswap{min-height:44px;min-width:40px;padding:0 8px;border-radius:12px;font-size:20px;font-weight:700;line-height:1}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
 '#flight .fdash{margin:10px 0 14px;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px #0002;border:1px solid #d6e6f5;line-height:0}#flight .fdash>svg{width:100%;height:auto;aspect-ratio:360/208;display:block;font-family:system-ui,-apple-system,sans-serif}#flight .fdash text{font-variant-numeric:tabular-nums}#flight .fdash .lb{fill:#6b7a88;font-size:10px}#flight .fdash .bg{fill:#1f2d3a;font-size:16px;font-weight:800}#flight .fdash .sm{fill:#6b7a88;font-size:9.5px}#flight .fdash .slb{fill:#8a7a66;font-size:11px}#flight .fdash .sbg{fill:#2b2118;font-size:20px;font-weight:800}#flight .fdash .ssm{fill:#8a7a66;font-size:10.5px}#flight .fdash .fcl{animation:fcl 46s linear infinite}#flight .fdash.fly .fcl{animation-duration:8s}#flight .fdash .fcl2{animation-delay:-15s}#flight .fdash .fcl3{animation-delay:-31s}#flight .fdash.fly .fcl2{animation-delay:-3s}#flight .fdash.fly .fcl3{animation-delay:-5.5s}@keyframes fcl{from{transform:translateX(400px)}to{transform:translateX(-60px)}}'+
 '#navTop .fbelt{display:none}body[data-view=flight] #navTop b{flex:0 1 auto}body[data-view=flight] #navTop .fbelt{display:inline-flex;margin-right:auto}'+'.fbelt{align-items:center;justify-content:center;width:40px;height:28px;border-radius:7px;background:#1b1f24;border:1px solid #3a4047;transition:.3s}.fbelt svg{width:26px;height:22px}.fbelt path,.fbelt circle{fill:#4a525b}.fbelt .bl{stroke:#4a525b}'+'.fbelt.on{background:#3a2a05;border-color:#f5b301;box-shadow:0 0 10px #f5b301aa,inset 0 0 8px #f5b30155}.fbelt.on path,.fbelt.on circle{fill:#ffd24a}.fbelt.on .bl{stroke:#ffd24a}'+'#flight .fact .fgo{display:flex;align-items:center;justify-content:center;gap:6px}#flight .fgo svg{width:58px;height:48px;flex:0 0 auto;overflow:visible}#flight .fgo .ffp{transform-box:fill-box;transform-origin:center}#flight .fgo.on .ffp{animation:fspin .14s linear infinite}#flight .fgo .ffd{opacity:0;transition:opacity .3s}#flight .fgo.on .ffd{opacity:.4}#flight .fact .fgo{min-height:56px}#flight .fgo:not(.on) .jp-prop,#flight .fdash:not(.fly) .jp-prop{animation-play-state:paused}#flight .fgo:not(.on) .jp-trail,#flight .fdash:not(.fly) .jp-trail{opacity:0}#flight .fdash .jp-trail{animation-duration:.35s}#flight .fgo.on{border-color:#e6261f;color:#e6261f}'+'@keyframes fspin{to{transform:rotate(360deg)}}#flight .fbore svg{width:22px;height:22px;flex:0 0 auto}#flight .fbore{display:flex;align-items:center;justify-content:center;gap:6px}'+
 '#flight .fmap{position:relative}#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:grab}'+'#flight .fmap.chat canvas{height:440px}#flight .fback{position:absolute;left:8px;bottom:8px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:700;background:rgba(255,255,255,.92);color:#0b1730;border:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}#flight .fback[hidden]{display:none}#flight .fmap.chat .fback{bottom:136px}'+'#flight .fhint{position:absolute;left:10px;top:8px;font-size:12px;color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+'#flight .fchat{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(11,23,48,.86);border-radius:12px;padding:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#flight .fchat[hidden]{display:none}'+'#flight .femo{display:flex;gap:6px;margin-bottom:6px}#flight .femo button{flex:1 1 0;min-width:0;min-height:40px;font-size:22px;padding:0;line-height:1;background:rgba(255,255,255,.14);border:0;border-radius:10px}'+'#flight .fsay{display:flex;gap:6px}#flight .fsay input{flex:1;min-width:0;min-height:40px;font-size:16px}#flight .fsay button{min-height:40px;padding:0 14px;font-weight:700}'+'#flight .fcn{font-size:12px;color:rgba(255,255,255,.75);margin:4px 2px 0;line-height:1.3}#flight .fcn.warn{color:#fdba74}'+'#flight .fhow{font-size:14px}#flight .fhow[hidden]{display:none}#flight .fhow ul{padding-left:20px;margin:4px 0 8px;line-height:1.6}'+
@@ -82,10 +83,11 @@ const CAT='<svg viewBox="6 0 60 50" aria-hidden="true">'+
 const BORE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="12" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/></svg>';
 // ---------- 區塊 ----------
 const EMO=[['joy','😊','開心'],['angry','😠','生氣'],['laugh','😂','大笑'],['love','❤️','愛心'],['cry','😢','哭']];
+const optAll=sel=>'<optgroup label="台灣">'+opt(ORG,sel)+'</optgroup><optgroup label="日本">'+opt(DST,sel)+'</optgroup>';
 const opt=(o,sel)=>Object.entries(o).map(([k,v])=>'<option value="'+k+'"'+(k==sel?' selected':'')+'>'+v[0]+'</option>').join('');
 const sec=document.createElement('section');sec.id='flight';sec.style.marginTop='6px';
 sec.innerHTML=
- '<div class="fsel"><div><label for="fO">出發</label><select id="fO">'+opt(ORG,ST.o)+'</select></div><div><label for="fD">目的地</label><select id="fD">'+opt(DST,ST.d)+'</select></div></div>'+
+ '<div class="fsel"><div><label for="fO">出發</label><select id="fO">'+optAll(ST.o)+'</select></div><button type="button" class="fswap" id="fSwap" aria-label="出發和目的地對調" title="對調">⇄</button><div><label for="fD">目的地</label><select id="fD">'+optAll(ST.d)+'</select></div></div>'+
  '<div class="fdemo" id="fDemoTag" hidden>示範中：這是模擬的一段航線，不是你現在的位置。</div>'+
  '<div class="fdash" id="fDash">'+DASH+'</div>'+
  '<div class="fmap"><canvas id="fMap" aria-label="航線地圖，可以用手指滑動轉地球"></canvas><button type="button" class="fback" id="fBack" hidden>回到飛機</button><span class="fhint" id="fHint">用手指滑動可以轉地球</span>'+
@@ -116,7 +118,7 @@ const anchor=$('diary')||$('airport');if(anchor)anchor.parentNode.insertBefore(s
 
 // ---------- 狀態 ----------
 let pos=null,alt=null,altAcc=null,spd=null,hdg=null,acc=null,lastT=0,trail=[],watch=null,startT=0,hintT=null,demo=null,wake=null;
-const O=()=>{const a=ORG[ST.o];return [a[1],a[2]]},D=()=>{const a=DST[ST.d];return [a[1],a[2]]};
+const O=()=>{const a=AP[ST.o];return [a[1],a[2]]},D=()=>{const a=AP[ST.d];return [a[1],a[2]]};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 function msg(t,warn){const m=$('fMsg');m.textContent=t||'';m.classList.toggle('warn',!!warn)}
 const TW={};
@@ -149,7 +151,7 @@ function show(){
   $('fEta').textContent=spd&&spd>40?'約 '+(m=>m>=60?Math.floor(m/60)+' 小時 '+(m%60)+' 分':m+' 分')(Math.round(rem/(spd*3.6)*60)):'';
  }else{tw('fRem',tot,x=>fmt(x)+' km');tw('fPct',null,()=>'—');$('fEta').textContent='全程直線距離'}
  $('fAcc').textContent=acc!=null&&!demo?'位置誤差 ±'+fmt(acc)+' 公尺':'';
- $('fOn').textContent=ORG[ST.o][0];$('fDn').textContent=DST[ST.d][0];
+ $('fOn').textContent=AP[ST.o][0];$('fDn').textContent=AP[ST.d][0];
  const a=Math.max(0,alt||0),vs=Math.abs(DA.vs)<3?0:DA.vs;
  DA.t.y=102-9*Math.min(1,a/3000);DA.t.g=46*Math.min(1,a/2500);DA.t.p=-Math.max(-8,Math.min(8,vs/3));DA.t.f=f;
  DA.t.h=hdg==null?(pos?brg(pos,D()):brg(O(),D())):hdg;
@@ -237,7 +239,7 @@ function draw(){
  const ap=(p,n)=>{const q=pj(v,p[0],p[1]),x=SX(v,q),y=SY(v,q);g.fillStyle='#0a5cff';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(x,y,5,0,7);g.fill();g.stroke();
   g.font='700 13px system-ui,sans-serif';const tw=g.measureText(n).width,tx=Math.min(w-tw-4,Math.max(4,x+8)),ty=y<18?y+16:y-8;
   g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.55)';g.strokeText(n,tx,ty);g.fillStyle='#fff';g.fillText(n,tx,ty)};
- ap(O(),ORG[ST.o][0]);ap(D(),DST[ST.d][0]);
+ ap(O(),AP[ST.o][0]);ap(D(),AP[ST.d][0]);
  if(pos){const q=pj(v,pos[0],pos[1]),x=SX(v,q),y=SY(v,q);
   // 螢幕上的航向：用前方一點點的位置算，地圖彎了機頭也對得準
   let a;const hh=hdg==null?brg(pos,D()):hdg,ah=rad(hh),dd=.05,ahead=[pos[0]+dd*Math.cos(ah),pos[1]+dd*Math.sin(ah)/Math.max(.2,Math.cos(rad(pos[0])))],q2=pj(v,ahead[0],ahead[1]);
@@ -425,8 +427,10 @@ $('fDemo').onclick=()=>{
   if(t>=1){clearInterval(demo.iv);demo.iv=null;msg('示範到了目的地。按「結束示範」回到一般畫面。')}};
  demo.iv=setInterval(step,400);step();keepAwake();
 };
-$('fO').onchange=e=>{ST.o=e.target.value;saveSt();trail=[];show()};
-$('fD').onchange=e=>{ST.d=e.target.value;saveSt();trail=[];show()};
+function setRoute(o,d){if(demo){stopDemo();pos=null;alt=spd=hdg=null;msg('換了航線，示範結束。')}ST.o=o;ST.d=d;$('fO').value=o;$('fD').value=d;saveSt();trail=[];ROT=null;VW=null;$('fBack').hidden=true;show()}
+$('fO').onchange=e=>{const v=e.target.value;setRoute(v,v==ST.d?ST.o:ST.d)};
+$('fD').onchange=e=>{const v=e.target.value;setRoute(v==ST.o?ST.d:ST.o,v)};
+$('fSwap').onclick=()=>setRoute(ST.d,ST.o);
 
 // ---------- 存進手機（離線） ----------
 async function offline(){
