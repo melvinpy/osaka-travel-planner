@@ -29,7 +29,7 @@ css.textContent=
 '#flight .fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
 '#flight .fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fbig div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}'+
 '#flight .fbig small{display:block;font-size:13px;color:var(--mute)}#flight .fbig b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}#flight .fbig em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}'+
-'#flight .fmap{position:relative}#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:grab}'+'#flight .fmap.chat canvas{height:420px}#flight .fback{position:absolute;left:8px;bottom:8px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:700;background:rgba(255,255,255,.92);color:#0b1730;border:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}#flight .fback[hidden]{display:none}#flight .fmap.chat .fback{bottom:112px}'+'#flight .fhint{position:absolute;left:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+'#flight .fchat{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(11,23,48,.86);border-radius:12px;padding:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#flight .fchat[hidden]{display:none}'+'#flight .femo{display:flex;gap:6px;margin-bottom:6px}#flight .femo button{flex:1 1 0;min-width:0;min-height:40px;font-size:22px;padding:0;line-height:1;background:rgba(255,255,255,.14);border:0;border-radius:10px}'+'#flight .fsay{display:flex;gap:6px}#flight .fsay input{flex:1;min-width:0;min-height:40px;font-size:16px}#flight .fsay button{min-height:40px;padding:0 14px;font-weight:700}'+'#flight .fcn{font-size:12px;color:rgba(255,255,255,.75);margin:4px 2px 0;line-height:1.3}#flight .fcn.warn{color:#fdba74}'+'#flight .fhow{font-size:14px}#flight .fhow[hidden]{display:none}#flight .fhow ul{padding-left:20px;margin:4px 0 8px;line-height:1.6}'+
+'#flight .fmap{position:relative}#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:grab}'+'#flight .fmap.chat canvas{height:440px}#flight .fback{position:absolute;left:8px;bottom:8px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:700;background:rgba(255,255,255,.92);color:#0b1730;border:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}#flight .fback[hidden]{display:none}#flight .fmap.chat .fback{bottom:136px}'+'#flight .fhint{position:absolute;left:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+'#flight .fchat{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(11,23,48,.86);border-radius:12px;padding:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#flight .fchat[hidden]{display:none}'+'#flight .femo{display:flex;gap:6px;margin-bottom:6px}#flight .femo button{flex:1 1 0;min-width:0;min-height:40px;font-size:22px;padding:0;line-height:1;background:rgba(255,255,255,.14);border:0;border-radius:10px}'+'#flight .fsay{display:flex;gap:6px}#flight .fsay input{flex:1;min-width:0;min-height:40px;font-size:16px}#flight .fsay button{min-height:40px;padding:0 14px;font-weight:700}'+'#flight .fcn{font-size:12px;color:rgba(255,255,255,.75);margin:4px 2px 0;line-height:1.3}#flight .fcn.warn{color:#fdba74}'+'#flight .fhow{font-size:14px}#flight .fhow[hidden]{display:none}#flight .fhow ul{padding-left:20px;margin:4px 0 8px;line-height:1.6}'+
 '#flight .fact{display:flex;gap:8px;margin:10px 0}#flight .fact button{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px;font-weight:700}'+
 '#flight .ftest{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}#flight .ftest[hidden]{display:none}#flight .ftest b{font-size:16px}#flight .ftest table{border-collapse:collapse;margin-top:6px;width:100%}#flight .ftest td{padding:3px 0;vertical-align:top}#flight .ftest td:first-child{color:var(--mute);width:6em}#flight .ftest .ok{color:#047857}#flight .ftest .ng{color:#c2410c}'+
 '#flight .fmsg{font-size:14px;color:var(--mute);margin:6px 0;min-height:1.4em}#flight .fmsg.warn{color:#c2410c}'+
@@ -156,7 +156,7 @@ function draw(){
  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=window.devicePixelRatio||1;
  if(cv.width!=Math.round(w*dpr)||cv.height!=Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  const dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
- const hv=chatOpen()?h-108:h;
+ const hv=chatOpen()?h-132:h;
  const key=[w,h,dark,O(),D(),ROT?[ROT.f1,ROT.l0,ROT.s].join('r'):(pos?pos.map(x=>Math.round(x*20)/20):0)].join();
  if(!VW||VW.key!=key){VW=view(w,hv);VW.H=h;VW.key=key;paintBG(VW,dark)}
  const v=VW,g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.drawImage(BG,0,0);g.setTransform(dpr,0,0,dpr,0,0);
@@ -201,7 +201,7 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,
 let backT=null,anim=0;
 const endDrag=()=>{const mv=drag&&drag.moved;drag=null;cv.style.cursor='';clearTimeout(backT);if(mv&&pos)backT=setTimeout(goBack,6000)};
 // 慢慢轉回跟著飛機的畫面
-function goBack(){clearTimeout(backT);if(!ROT){$('fBack').hidden=true;return}const w=cv.clientWidth,h=cv.clientHeight,hv=chatOpen()?h-108:h,from=Object.assign({},ROT);ROT=null;const to=view(w,hv);ROT=from;
+function goBack(){clearTimeout(backT);if(!ROT){$('fBack').hidden=true;return}const w=cv.clientWidth,h=cv.clientHeight,hv=chatOpen()?h-132:h,from=Object.assign({},ROT);ROT=null;const to=view(w,hv);ROT=from;
  let dl=to.l0-from.l0;dl=Math.atan2(Math.sin(dl),Math.cos(dl));const t0=performance.now(),T=1500;cancelAnimationFrame(anim);
  const st=now=>{if(drag)return;const k=Math.min(1,(now-t0)/T),e=k<.5?2*k*k:1-2*(1-k)*(1-k),L=(a,b)=>a+(b-a)*e;
   ROT={f1:L(from.f1,to.f1),l0:from.l0+dl*e,P:L(from.P,to.P),rl:Math.sqrt((L(from.P,to.P)-1)/(L(from.P,to.P)+1)),s:L(from.s,to.s),cx:L(from.cx,to.cx),cy:L(from.cy,to.cy)};draw();
@@ -258,14 +258,14 @@ function wrap(g,s,mw){const out=[];let l='';for(const ch of s){if(g.measureText(
 function crew(g,v,w,h){
  if(!FG.gid||!FG.mem.length)return;
  // 團員排在飛機右邊，由上到下；說的話和表情在頭像右邊，留到那個人說下一句
- const list=FG.mem.slice(0,12),n=list.length,now=Date.now(),sp=Math.max(24,Math.min(34,(h-24)/Math.max(1,n)));
+ const list=FG.mem.slice(0,12),n=list.length,now=Date.now(),sp=Math.max(24,Math.min(32,(h-24)/Math.max(1,n)));
  const ctr=pos||O(),q=pj(v,ctr[0],ctr[1]),px=SX(v,q),py=SY(v,q);
- const ax=Math.max(18,Math.min(w-150,px+38)),top=Math.max(16,Math.min(h-16-(n-1)*sp,py-(n-1)*sp/2));
+ const ax=Math.max(60,Math.min(w-150,px+40)),top=Math.max(16,Math.min(h-16-(n-1)*sp,py-(n-1)*sp/2));
  list.forEach((m,i)=>{
   const x=ax,y=top+i*sp,me=m.id==FG.me||m.id=='_me';
   face(g,x,y,COLORS[i%COLORS.length],me);
-  g.font='700 10px system-ui,sans-serif';const nm=me?'你':String(m.nickname||'').slice(0,4),tw=g.measureText(nm).width;
-  g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.65)';g.strokeText(nm,x-tw/2,y+21);g.fillStyle='#fff';g.fillText(nm,x-tw/2,y+21);
+  g.font='700 11px system-ui,sans-serif';const nm=me?'你':String(m.nickname||'').slice(0,4),tw=g.measureText(nm).width;
+  g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.65)';g.strokeText(nm,x-15-tw,y+4);g.fillStyle='#fff';g.fillText(nm,x-15-tw,y+4);
   const b=FG.bub[m.id]||(me?FG.bub._me:null);if(!b)return;const age=now-b.t,pop=age<220?.6+.4*age/220:1;
   const bx=x+17,mw=Math.max(60,w-bx-8);
   if(b.emo&&!b.body){g.save();g.font=Math.round(24*pop)+'px system-ui,"Apple Color Emoji",sans-serif';g.textBaseline='middle';g.fillText(EMOJ[b.emo]||'',bx,y+1);g.restore();return}
