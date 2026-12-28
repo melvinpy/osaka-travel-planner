@@ -80,6 +80,7 @@ const CAT='<svg viewBox="6 0 60 50" aria-hidden="true">'+
  '<circle cx="36" cy="32.6" r="2.8" fill="#ffb400" '+K+' stroke-width=".5"/>'+
  '<g class="jp-paw"><path d="M40.6 18.8Q43 15 43.8 10.6" '+K+' stroke-width="5" stroke-linecap="round" fill="none"/><path d="M40.6 18.8Q43 15 43.8 10.6" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"/><circle cx="44" cy="9.4" r="2.4" fill="#fff" '+K+' stroke-width=".7"/><circle cx="44" cy="9.6" r=".95" fill="#f7a8b8"/></g>'+
  '</svg>';
+const GAMEI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="10" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-10 8 12)"/><rect x="11" y="5" width="10" height="14" rx="2" fill="var(--bg,#fff)" stroke="currentColor" stroke-width="1.8"/><path d="M16 9.5l1.6 2.5-1.6 2.5-1.6-2.5z" fill="#e6261f"/></svg>';
 const BORE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="12" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/></svg>';
 // ---------- 區塊 ----------
 const EMO=[['joy','😊','開心'],['angry','😠','生氣'],['laugh','😂','大笑'],['love','❤️','愛心'],['cry','😢','哭']];
@@ -96,7 +97,7 @@ sec.innerHTML=
  '<p class="fcn" id="fChatNote"></p></div>'+
  '</div>'+
  '<p class="fmsg" id="fMsg" role="status"></p>'+
- '<div class="fact"><button type="button" id="fGo" class="fgo">'+CAT+'<span>起飛</span></button><button type="button" id="fChatB" class="fbore" hidden>'+BORE+'<span>無聊中</span></button></div>'+
+ '<div class="fact"><button type="button" id="fGo" class="fgo">'+CAT+'<span>起飛</span></button><button type="button" id="fChatB" class="fbore" hidden>'+BORE+'<span>無聊中</span></button><button type="button" id="fGame" class="fbore">'+GAMEI+'<span>遊戲</span></button></div>'+
 
  '<p class="foff" id="fOff"></p>'+
  '<div class="fact"><button type="button" id="fHowB" aria-expanded="false">怎麼用</button><button type="button" id="fDemo">示範</button><button type="button" id="fTestB">測試 GPS</button></div>'+
@@ -110,6 +111,7 @@ sec.innerHTML=
  '<li>定位時螢幕會保持亮著；螢幕關掉或切到別的 App，定位就會停。</li>'+
  '<li>飛機往前飛，地球會跟著慢慢轉。用手指滑動可以自己轉，放手幾秒後會轉回飛機。</li>'+
  '<li>有加入群組的話，團員的機長頭像排在飛機右邊。按「無聊中」打字或按表情，會出現在你的頭像右邊，留到你說下一句。機上有 Wi-Fi 時團員才看得到；飛航模式沒網路時只在你手機上。</li>'+
+ '<li>按「遊戲」可以玩大老二：有群組的話，同團的人按「大老二」就坐進同一桌（要有網路），空位由電腦補；也可以自己跟電腦玩，飛航模式也行。</li>'+
  '<li>主畫面圖示打開的網頁 App 目前 iPhone 不給定位，請用 Safari。</li></ul></div>';
 function belt(){const nt=$('navTop');if(!nt||$('fBelt'))return;const s=document.createElement('span');s.id='fBelt';s.className='fbelt';s.title='繫安全帶';s.setAttribute('aria-label','繫安全帶燈');
  s.innerHTML='<svg viewBox="0 0 26 22"><circle cx="13" cy="4" r="3"/><path d="M8 9h10l2 8h-4l-1-4h-4l-1 4H6z"/><line class="bl" x1="6" y1="13" x2="20" y2="13" stroke-width="2"/><path d="M3 18h20v2H3z"/></svg>';nt.insertBefore(s,nt.children[1]||null);if(watch!=null)s.classList.add('on')}
@@ -295,6 +297,10 @@ const EMOJ=Object.fromEntries(EMO.map(e=>[e[0],e[1]]));
 async function frpc(fn,args){const h={'Content-Type':'application/json',apikey:SKEY};if(/^eyJ/.test(SKEY))h.Authorization='Bearer '+SKEY;
  const r=await fetch(SURL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});const tx=await r.text();let d=null;try{d=tx?JSON.parse(tx):null}catch(e){}
  if(!r.ok)throw new Error(d&&d.message||'network');return d}
+const BV='bigtwo.js?v=1';let bvBusy=0;
+window.JFW_FLIGHT={grp,frpc,PIL};
+$('fGame').onclick=()=>{if(window.JFW_BIGTWO){window.JFW_BIGTWO.open();return}if(bvBusy)return;bvBusy=1;const s=document.createElement('script');s.src=BV;
+ s.onload=()=>{bvBusy=0;window.JFW_BIGTWO&&window.JFW_BIGTWO.open()};s.onerror=()=>{bvBusy=0;msg('遊戲沒有載入成功，請連上網路再試一次。',1)};document.body.appendChild(s)};
 function crewSync(){
  const g=grp();$('fChatB').hidden=!g;if(!g){FG.gid=null;FG.mem=[];if(!$('fChat').hidden){$('fChat').hidden=true;cv.parentNode.classList.remove('chat');$('fChatB').querySelector('span').textContent='無聊中'}return}
  if(FG.gid!==g.id){FG.gid=g.id;FG.after=0;FG.bub={};FG.me=null;FG.mem=[];try{const c=JSON.parse(localStorage.getItem(CK+g.id)||'null');if(c){FG.me=c.me;FG.mem=c.mem||[];FG.bub=c.bub||{};Object.values(FG.bub).forEach(b=>b.t=0)}}catch(e){}}
@@ -442,7 +448,7 @@ async function offline(){
   if(await has()){el.textContent='這頁已經存進手機，飛航模式下也打得開。';el.classList.add('ok')}else el.textContent='正在把網頁存進手機…';
   const urls=[location.href.split('#')[0]].concat((performance.getEntriesByType?performance.getEntriesByType('resource'):[]).map(r=>r.name));
   const sw=reg.active||navigator.serviceWorker.controller;
-  if(sw&&navigator.onLine!==false)sw.postMessage({type:'jfw-cache',urls});
+  if(sw&&navigator.onLine!==false)sw.postMessage({type:'jfw-cache',urls:urls.concat(new URL(BV,location.href).href)});
  }catch(e){el.textContent='沒能把網頁存進手機，飛航模式下可能打不開。'}
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type=='jfw-cached'&&d.n>0){const el=$('fOff');el.textContent='這頁已經存進手機，飛航模式下也打得開。';el.classList.add('ok')}});
