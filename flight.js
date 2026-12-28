@@ -27,8 +27,8 @@ const css=document.createElement('style');
 css.textContent=
 'body[data-view=flight] #bdFab,body[data-view=flight] #chatFab{display:none!important}'+
 '#flight .fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
-'#flight .fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fbig div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}'+
-'#flight .fbig small{display:block;font-size:13px;color:var(--mute)}#flight .fbig b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}#flight .fbig em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}'+
+'#flight .fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;padding:8px;border-radius:16px;background:linear-gradient(#2a2f36,#14181d);box-shadow:inset 0 1px 0 #ffffff22,0 2px 8px #0005}'+'#flight .fg{display:flex;align-items:center;gap:8px;background:#0b0e12;border:1px solid #000;border-radius:12px;padding:7px;box-shadow:inset 0 0 0 2px #2c3238,inset 0 6px 14px #000c;color:#e8eef5;min-width:0}'+'#flight .fg svg{flex:0 0 66px;width:66px;height:66px}#flight .fg .ft{min-width:0;flex:1}'+
+'#flight .fbig small{display:block;font-size:11px;letter-spacing:1px;color:#8fa1b3}#flight .fbig b{display:block;font-size:19px;line-height:1.2;color:#7cf2a4;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#flight .fbig em{display:block;font-style:normal;font-size:11px;color:#9fb0c0;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+'#navTop .fbelt{display:none}body[data-view=flight] #navTop b{flex:0 1 auto}body[data-view=flight] #navTop .fbelt{display:inline-flex;margin-right:auto}'+'.fbelt{align-items:center;justify-content:center;width:40px;height:28px;border-radius:7px;background:#1b1f24;border:1px solid #3a4047;transition:.3s}.fbelt svg{width:26px;height:22px}.fbelt path,.fbelt circle{fill:#4a525b}.fbelt .bl{stroke:#4a525b}'+'.fbelt.on{background:#3a2a05;border-color:#f5b301;box-shadow:0 0 10px #f5b301aa,inset 0 0 8px #f5b30155}.fbelt.on path,.fbelt.on circle{fill:#ffd24a}.fbelt.on .bl{stroke:#ffd24a}'+'#flight .fact .fgo{display:flex;align-items:center;justify-content:center;gap:6px}#flight .fgo svg{width:46px;height:40px;flex:0 0 auto}#flight .fgo .pr{transform-origin:32px 40px;transform-box:view-box}#flight .fgo.on .pr{animation:fspin .18s linear infinite}#flight .fgo.on{border-color:#e6261f;color:#e6261f}'+'@keyframes fspin{to{transform:rotate(360deg)}}#flight .fbore svg{width:22px;height:22px;flex:0 0 auto}#flight .fbore{display:flex;align-items:center;justify-content:center;gap:6px}'+
 '#flight .fmap{position:relative}#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:grab}'+'#flight .fmap.chat canvas{height:440px}#flight .fback{position:absolute;left:8px;bottom:8px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:700;background:rgba(255,255,255,.92);color:#0b1730;border:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}#flight .fback[hidden]{display:none}#flight .fmap.chat .fback{bottom:136px}'+'#flight .fhint{position:absolute;left:10px;top:8px;font-size:12px;color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+'#flight .fchat{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(11,23,48,.86);border-radius:12px;padding:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#flight .fchat[hidden]{display:none}'+'#flight .femo{display:flex;gap:6px;margin-bottom:6px}#flight .femo button{flex:1 1 0;min-width:0;min-height:40px;font-size:22px;padding:0;line-height:1;background:rgba(255,255,255,.14);border:0;border-radius:10px}'+'#flight .fsay{display:flex;gap:6px}#flight .fsay input{flex:1;min-width:0;min-height:40px;font-size:16px}#flight .fsay button{min-height:40px;padding:0 14px;font-weight:700}'+'#flight .fcn{font-size:12px;color:rgba(255,255,255,.75);margin:4px 2px 0;line-height:1.3}#flight .fcn.warn{color:#fdba74}'+'#flight .fhow{font-size:14px}#flight .fhow[hidden]{display:none}#flight .fhow ul{padding-left:20px;margin:4px 0 8px;line-height:1.6}'+
 '#flight .fact{display:flex;gap:8px;margin:10px 0}#flight .fact button{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px;font-weight:700}'+
 '#flight .ftest{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}#flight .ftest[hidden]{display:none}#flight .ftest b{font-size:16px}#flight .ftest table{border-collapse:collapse;margin-top:6px;width:100%}#flight .ftest td{padding:3px 0;vertical-align:top}#flight .ftest td:first-child{color:var(--mute);width:6em}#flight .ftest .ok{color:#047857}#flight .ftest .ng{color:#c2410c}'+
@@ -38,35 +38,68 @@ css.textContent=
 '#flight details{margin-top:12px;font-size:14px}#flight details summary{cursor:pointer;font-weight:700}#flight details ul{padding-left:20px;margin:8px 0;line-height:1.6}';
 document.head.appendChild(css);
 
+
+// ---------- 儀表板 ----------
+function DIAL(id,labs,unit){ // 270° 指針表
+ let s='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#05070a" stroke="#3b434c" stroke-width="3"/>';
+ const n=labs.length-1;for(let i=0;i<=n*5;i++){const a=(-135+270*i/(n*5))*Math.PI/180,mj=i%5==0,r1=mj?34:38;
+  s+='<line x1="'+(50+r1*Math.sin(a)).toFixed(1)+'" y1="'+(50-r1*Math.cos(a)).toFixed(1)+'" x2="'+(50+43*Math.sin(a)).toFixed(1)+'" y2="'+(50-43*Math.cos(a)).toFixed(1)+'" stroke="#dfe6ee" stroke-width="'+(mj?2.4:1)+'"/>';
+  if(mj){const L=labs[i/5];s+='<text x="'+(50+25*Math.sin(a)).toFixed(1)+'" y="'+(53.5-25*Math.cos(a)).toFixed(1)+'" fill="#dfe6ee" font-size="10" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">'+L+'</text>'}}
+ s+='<text x="50" y="76" fill="#7f8c99" font-size="7.5" text-anchor="middle" font-family="system-ui,sans-serif">'+unit+'</text>';
+ s+='<g id="'+id+'" style="transition:transform .5s" transform="rotate(-135 50 50)"><path d="M48.6 54 L50 11 L51.4 54Z" fill="#ff9d1c"/></g><circle cx="50" cy="50" r="5" fill="#2b3036" stroke="#9aa5b1" stroke-width="1.2"/></svg>';return s}
+const COMPASS=(()=>{let s='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#05070a" stroke="#3b434c" stroke-width="3"/><g id="nCmp" style="transition:transform .5s">';
+ for(let i=0;i<72;i++){const a=i*5*Math.PI/180,mj=i%6==0;s+='<line x1="'+(50+(mj?36:40)*Math.sin(a)).toFixed(1)+'" y1="'+(50-(mj?36:40)*Math.cos(a)).toFixed(1)+'" x2="'+(50+44*Math.sin(a)).toFixed(1)+'" y2="'+(50-44*Math.cos(a)).toFixed(1)+'" stroke="#dfe6ee" stroke-width="'+(mj?2:.8)+'"/>'}
+ [['N',0,'#ff6b5e'],['E',90,'#dfe6ee'],['S',180,'#dfe6ee'],['W',270,'#dfe6ee']].forEach(d=>{const a=d[1]*Math.PI/180;s+='<text x="'+(50+27*Math.sin(a)).toFixed(1)+'" y="'+(54-27*Math.cos(a)).toFixed(1)+'" fill="'+d[2]+'" font-size="12" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">'+d[0]+'</text>'});
+ return s+'</g><path d="M50 30 L57 62 L50 56 L43 62Z" fill="#ff9d1c"/><line x1="50" y1="3" x2="50" y2="12" stroke="#ff9d1c" stroke-width="3"/></svg>'})();
+const RING='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#05070a" stroke="#3b434c" stroke-width="3"/><circle cx="50" cy="50" r="34" fill="none" stroke="#1d242c" stroke-width="10"/>'+
+ '<circle id="nPct" cx="50" cy="50" r="34" fill="none" stroke="#7cf2a4" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 214" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .5s"/>'+
+ '<path d="M38 52 L50 36 L62 52 L54 50 L54 62 L46 62 L46 50Z" fill="#dfe6ee" transform="rotate(45 50 50)"/></svg>';
+// 起飛鈕：招財貓機長正面照，螺旋槳會轉
+const CAT='<svg viewBox="0 0 64 56" aria-hidden="true">'+
+ '<rect x="2" y="34" width="60" height="9" rx="4.5" fill="#e6261f"/><rect x="24" y="47" width="16" height="5" rx="2.5" fill="#b71c17"/>'+
+ '<path d="M17 20 L19 6 L27 14Z M47 20 L45 6 L37 14Z" fill="#fff" stroke="#333" stroke-width="1.2"/><path d="M45 7 L40 14 L46 17Z" fill="#f59e0b"/>'+
+ '<circle cx="32" cy="24" r="14" fill="#fff" stroke="#333" stroke-width="1.4"/>'+
+ '<path d="M19 21 Q32 15 45 21" fill="none" stroke="#0a5cff" stroke-width="2.2"/><circle cx="26.5" cy="21.5" r="4" fill="#bfe3ff" stroke="#0a5cff" stroke-width="1.6"/><circle cx="37.5" cy="21.5" r="4" fill="#bfe3ff" stroke="#0a5cff" stroke-width="1.6"/>'+
+ '<path d="M29 29 Q32 31.5 35 29" fill="none" stroke="#333" stroke-width="1.4"/><circle cx="23" cy="28" r="2" fill="#ffb3b3"/><circle cx="41" cy="28" r="2" fill="#ffb3b3"/>'+
+ '<path d="M24 36 Q32 41 40 36 L38 39 Q32 43 26 39Z" fill="#facc15"/>'+
+ '<circle cx="32" cy="40" r="12" fill="#cfd6dd" opacity=".25"/>'+
+ '<g class="pr"><rect x="30.6" y="27" width="2.8" height="26" rx="1.4" fill="#444"/><rect x="19" y="38.6" width="26" height="2.8" rx="1.4" fill="#444" opacity=".85"/></g>'+
+ '<circle cx="32" cy="40" r="3" fill="#2a1d16"/></svg>';
+const BORE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="12" cy="11" r="1.3" fill="currentColor"/><circle cx="16" cy="11" r="1.3" fill="currentColor"/></svg>';
 // ---------- 區塊 ----------
 const EMO=[['joy','😊','開心'],['angry','😠','生氣'],['laugh','😂','大笑'],['love','❤️','愛心'],['cry','😢','哭']];
 const opt=(o,sel)=>Object.entries(o).map(([k,v])=>'<option value="'+k+'"'+(k==sel?' selected':'')+'>'+v[0]+'</option>').join('');
-const sec=document.createElement('section');sec.id='flight';sec.style.marginTop='22px';
-sec.innerHTML='<h2>飛行中</h2>'+
+const sec=document.createElement('section');sec.id='flight';sec.style.marginTop='6px';
+sec.innerHTML=
  '<div class="fsel"><div><label for="fO">出發</label><select id="fO">'+opt(ORG,ST.o)+'</select></div><div><label for="fD">目的地</label><select id="fD">'+opt(DST,ST.d)+'</select></div></div>'+
  '<div class="fdemo" id="fDemoTag" hidden>示範中：這是模擬的一段航線，不是你現在的位置。</div>'+
- '<div class="fbig"><div><small>高度</small><b id="fAlt">—</b><em id="fAltFt">&nbsp;</em></div><div><small>速度</small><b id="fSpd">—</b><em id="fDir">&nbsp;</em></div>'+
- '<div><small>離目的地</small><b id="fRem">—</b><em id="fEta">&nbsp;</em></div><div><small>已飛</small><b id="fPct">—</b><em id="fAcc">&nbsp;</em></div></div>'+
+ '<div class="fbig">'+
+ '<div class="fg">'+DIAL('nAlt',[0,'2','4','6','8','10','12','14'],'×1000m')+'<div class="ft"><small>高度</small><b id="fAlt">—</b><em id="fAltFt">&nbsp;</em></div></div>'+
+ '<div class="fg">'+DIAL('nSpd',[0,'2','4','6','8','10'],'×100km/h')+'<div class="ft"><small>速度</small><b id="fSpd">—</b><em id="fDir">&nbsp;</em></div></div>'+
+ '<div class="fg">'+COMPASS+'<div class="ft"><small>離目的地</small><b id="fRem">—</b><em id="fEta">&nbsp;</em></div></div>'+
+ '<div class="fg">'+RING+'<div class="ft"><small>已飛</small><b id="fPct">—</b><em id="fAcc">&nbsp;</em></div></div></div>'+
  '<div class="fmap"><canvas id="fMap" aria-label="航線地圖，可以用手指滑動轉地球"></canvas><button type="button" class="fback" id="fBack" hidden>回到飛機</button><span class="fhint" id="fHint">用手指滑動可以轉地球</span>'+
  '<div class="fchat" id="fChat" hidden><div class="femo">'+EMO.map(e=>'<button type="button" data-emo="'+e[0]+'" aria-label="'+e[2]+'">'+e[1]+'</button>').join('')+'</div>'+
  '<form class="fsay" id="fSay"><input id="fSayIn" maxlength="40" placeholder="說句話（最多 40 字）" autocomplete="off" enterkeyhint="send"><button type="submit">送出</button></form>'+
  '<p class="fcn" id="fChatNote"></p></div>'+
  '</div>'+
  '<p class="fmsg" id="fMsg" role="status"></p>'+
- '<div class="fact"><button type="button" id="fGo">起飛</button><button type="button" id="fChatB" hidden>聊天</button></div>'+
+ '<div class="fact"><button type="button" id="fGo" class="fgo">'+CAT+'<span>起飛</span></button><button type="button" id="fChatB" class="fbore" hidden>'+BORE+'<span>無聊中</span></button></div>'+
 
  '<p class="foff" id="fOff"></p>'+
  '<div class="fact"><button type="button" id="fHowB" aria-expanded="false">怎麼用</button><button type="button" id="fDemo">示範</button><button type="button" id="fTestB">測試 GPS</button></div>'+
  '<div class="ftest" id="fTest" hidden></div>'+
  '<div class="fhow" id="fHow" hidden><ul>'+
  '<li>起飛前一天內，用 <b>Safari</b> 打開這頁一次，網頁就會存進手機。</li>'+
- '<li>上飛機開飛航模式後，再用 Safari 打開網站，按 ☰ 選「飛行中」，按「起飛」。</li>'+
+ '<li>上飛機開飛航模式後，再用 Safari 打開網站，按 ☰ 選「飛行中」，按「起飛」（機長的螺旋槳會轉、上方的繫安全帶燈會亮）。</li>'+
  '<li>手機放窗邊比較收得到衛星，第一次可能要等幾分鐘；走道座位可能收不到。</li>'+
  '<li>高度是 GPS 算的，大約會差幾十公尺。</li>'+
  '<li>定位時螢幕會保持亮著；螢幕關掉或切到別的 App，定位就會停。</li>'+
  '<li>飛機往前飛，地球會跟著慢慢轉。用手指滑動可以自己轉，放手幾秒後會轉回飛機。</li>'+
- '<li>有加入群組的話，團員的機長頭像排在飛機右邊。按「聊天」打字或按表情，會出現在你的頭像右邊，留到你說下一句。機上有 Wi-Fi 時團員才看得到；飛航模式沒網路時只在你手機上。</li>'+
+ '<li>有加入群組的話，團員的機長頭像排在飛機右邊。按「無聊中」打字或按表情，會出現在你的頭像右邊，留到你說下一句。機上有 Wi-Fi 時團員才看得到；飛航模式沒網路時只在你手機上。</li>'+
  '<li>主畫面圖示打開的網頁 App 目前 iPhone 不給定位，請用 Safari。</li></ul></div>';
+(function(){const nt=$('navTop');if(!nt||$('fBelt'))return;const s=document.createElement('span');s.id='fBelt';s.className='fbelt';s.title='繫安全帶';s.setAttribute('aria-label','繫安全帶燈');
+ s.innerHTML='<svg viewBox="0 0 26 22"><circle cx="13" cy="4" r="3"/><path d="M8 9h10l2 8h-4l-1-4h-4l-1 4H6z"/><line class="bl" x1="6" y1="13" x2="20" y2="13" stroke-width="2"/><path d="M3 18h20v2H3z"/></svg>';nt.insertBefore(s,nt.children[1]||null)})();
 const anchor=$('diary')||$('airport');if(anchor)anchor.parentNode.insertBefore(sec,anchor.nextSibling);else document.body.appendChild(sec);
 
 // ---------- 狀態 ----------
@@ -84,6 +117,10 @@ function show(){
   $('fEta').textContent=spd&&spd>40?'約 '+(m=>m>=60?Math.floor(m/60)+' 小時 '+(m%60)+' 分':m+' 分')(Math.round(rem/(spd*3.6)*60)):'\u00a0';
  }else{$('fRem').textContent=fmt(hav(O(),D()))+' km';$('fPct').textContent='—';$('fEta').textContent='全程直線距離'}
  $('fAcc').textContent=acc!=null&&!demo?'位置誤差 ±'+fmt(acc)+' 公尺':'\u00a0';
+ const nd=(id,f)=>{const e=$(id);if(e)e.setAttribute('transform','rotate('+(-135+270*Math.max(0,Math.min(1,f)))+' 50 50)')};
+ nd('nAlt',(alt||0)/14000);nd('nSpd',(spd||0)*3.6/1000);
+ const cp=$('nCmp');if(cp)cp.setAttribute('transform','rotate('+(-(hdg==null?(pos?brg(pos,D()):brg(O(),D())):hdg))+' 50 50)');
+ const pr=$('nPct');if(pr){const f=pos?Math.max(0,Math.min(1,1-hav(pos,D())/hav(O(),D()))):0;pr.setAttribute('stroke-dasharray',(213.6*f).toFixed(1)+' 214')}
  draw();
 }
 
@@ -224,7 +261,7 @@ async function frpc(fn,args){const h={'Content-Type':'application/json',apikey:S
  const r=await fetch(SURL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});const tx=await r.text();let d=null;try{d=tx?JSON.parse(tx):null}catch(e){}
  if(!r.ok)throw new Error(d&&d.message||'network');return d}
 function crewSync(){
- const g=grp();$('fChatB').hidden=!g;if(!g){FG.gid=null;FG.mem=[];if(!$('fChat').hidden){$('fChat').hidden=true;cv.parentNode.classList.remove('chat');$('fChatB').textContent='聊天'}return}
+ const g=grp();$('fChatB').hidden=!g;if(!g){FG.gid=null;FG.mem=[];if(!$('fChat').hidden){$('fChat').hidden=true;cv.parentNode.classList.remove('chat');$('fChatB').querySelector('span').textContent='無聊中'}return}
  if(FG.gid!==g.id){FG.gid=g.id;FG.after=0;FG.bub={};FG.me=null;FG.mem=[];try{const c=JSON.parse(localStorage.getItem(CK+g.id)||'null');if(c){FG.me=c.me;FG.mem=c.mem||[];FG.bub=c.bub||{};Object.values(FG.bub).forEach(b=>b.t=0)}}catch(e){}}
  if(!FG.mem.length)FG.mem=[{id:FG.me||'_me',nickname:g.nick}];
  chatNote();
@@ -281,7 +318,7 @@ async function say(body,emo){const g=grp();if(!g)return;body=(body||'').trim().s
  if(navigator.onLine===false){chatNote();return}
  try{const r=await frpc('jfw_flight_say',{p_group_id:g.id,p_member_token:g.token,p_body:body||null,p_emo:emo||null});if(FG.bub[k]&&!FG.bub[k].id)FG.bub[k].id=r.id;saveCrew();chatNote()}
  catch(e){chatNote(e.message=='too_fast'?'傳太快了，等幾秒再傳。':e.message=='group_readonly'?'旅程已經結束，群組只能看。':'沒送出去：可能沒網路，泡泡只在你手機上。',1)}}
-$('fChatB').onclick=()=>{const c=$('fChat'),o=c.hidden;c.hidden=!o;cv.parentNode.classList.toggle('chat',o);$('fChatB').textContent=o?'收起聊天':'聊天';VW=null;draw();
+$('fChatB').onclick=()=>{const c=$('fChat'),o=c.hidden;c.hidden=!o;cv.parentNode.classList.toggle('chat',o);$('fChatB').querySelector('span').textContent=o?'收起':'無聊中';VW=null;draw();
  if(o){chatNote();const r=cv.getBoundingClientRect();window.scrollBy({top:r.top-70,behavior:'smooth'})}};
 $('fChat').addEventListener('click',e=>{const b=e.target.closest('[data-emo]');if(b)say('',b.dataset.emo)});
 $('fSay').onsubmit=e=>{e.preventDefault();const i=$('fSayIn');say(i.value,null);i.value=''};
@@ -313,9 +350,10 @@ function start(){
  msg('找衛星中…手機放窗邊比較快，第一次可能要幾分鐘。');
  try{watch=navigator.geolocation.watchPosition(onFix,onErr,{enableHighAccuracy:true,maximumAge:0,timeout:180000})}catch(e){msg('定位沒有啟動，再按一次試試。',true);return}
  clearTimeout(hintT);hintT=setTimeout(()=>{if(!pos)msg('還沒收到衛星訊號。手機貼近窗戶、不要放包包裡；走道座位可能收不到。',true)},30000);
- keepAwake();$('fGo').textContent='降落';
+ keepAwake();goState(1);
 }
-function stop(){if(watch!=null){try{navigator.geolocation.clearWatch(watch)}catch(e){}}watch=null;clearTimeout(hintT);dropAwake();$('fGo').textContent='起飛'}
+function stop(){if(watch!=null){try{navigator.geolocation.clearWatch(watch)}catch(e){}}watch=null;clearTimeout(hintT);dropAwake();goState(0)}
+function goState(on){const b=$('fGo');b.classList.toggle('on',!!on);b.querySelector('span').textContent=on?'降落':'起飛';const s=$('fBelt');if(s){s.classList.toggle('on',!!on);s.title=on?'繫安全帶（亮）':'繫安全帶'}}
 $('fGo').onclick=()=>{if(watch!=null){stop();msg('已降落，停止定位。')}else start()};
 
 // ---------- 測試 GPS（在地面先確認收不收得到訊號） ----------
@@ -342,10 +380,10 @@ $('fTestB').onclick=()=>{
 };
 
 // ---------- 示範 ----------
-function stopDemo(){if(demo){clearInterval(demo.iv);demo=null}$('fDemoTag').hidden=true;$('fDemo').textContent='示範';dropAwake()}
+function stopDemo(){if(demo){clearInterval(demo.iv);demo=null}$('fDemoTag').hidden=true;$('fDemo').textContent='示範';dropAwake();if(watch==null&&$('fBelt'))$('fBelt').classList.remove('on')}
 $('fDemo').onclick=()=>{
  if(demo){stopDemo();pos=null;trail=[];alt=spd=hdg=null;show();msg('示範結束。');return}
- stop();trail=[];const T=60,t0=Date.now();demo={};$('fDemoTag').hidden=false;$('fDemo').textContent='結束示範';msg('');
+ stop();trail=[];const T=60,t0=Date.now();demo={};$('fDemoTag').hidden=false;$('fBelt')&&$('fBelt').classList.add('on');$('fDemo').textContent='結束示範';msg('');
  const ease=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
  const step=()=>{const t=Math.min(1,(Date.now()-t0)/1000/T),f=ease(t);const np=gc(O(),D(),f);
   hdg=pos?brg(pos,np):brg(O(),D());pos=np;trail.push(np);
