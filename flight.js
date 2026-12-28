@@ -102,10 +102,11 @@ function view(w,h){
  pts.forEach(p=>{const f=rad(p[0]),l=rad(p[1]);X+=Math.cos(f)*Math.cos(l);Y+=Math.cos(f)*Math.sin(l);Z+=Math.sin(f)});
  const f1=Math.atan2(Z,Math.hypot(X,Y)),l0=Math.atan2(Y,X);
  let cm=0;pts.forEach(p=>{cm=Math.max(cm,hav([deg(f1),deg(l0)],p)/R)});
- const cmax=Math.min(.5,Math.max(.25,cm*1.7+.05)),P=1/Math.cos(cmax);
- const v={f1,l0,P,sf:Math.sin(f1),cf:Math.cos(f1),rl:Math.sqrt((P-1)/(P+1)),w,h};
- const pp=pts.map(p=>pj(v,p[0],p[1]));let x0=Math.min(...pp.map(q=>q[0])),x1=Math.max(...pp.map(q=>q[0])),y0=Math.min(...pp.map(q=>q[1])),y1=Math.max(...pp.map(q=>q[1]));
- const s=Math.min((w-70)/Math.max(x1-x0,1e-6),(h-70)/Math.max(y1-y0,1e-6),Math.min(w,h)*.62/v.rl*1.9);
+ // 越飛越高看下去，直到地球邊緣（地平線）在畫面兩側看得到
+ let v,s;for(let cmax=Math.max(.25,cm*1.5+.05);cmax<1.3;cmax+=.05){const P=1/Math.cos(cmax);
+  v={f1,l0,P,sf:Math.sin(f1),cf:Math.cos(f1),rl:Math.sqrt((P-1)/(P+1)),w,h};
+  const pp=pts.map(p=>pj(v,p[0],p[1]));var x0=Math.min(...pp.map(q=>q[0])),x1=Math.max(...pp.map(q=>q[0])),y0=Math.min(...pp.map(q=>q[1])),y1=Math.max(...pp.map(q=>q[1]));
+  s=Math.min((w-70)/Math.max(x1-x0,1e-6),(h-70)/Math.max(y1-y0,1e-6));if(v.rl*s<=Math.max(w*.56,h*.62))break}
  v.s=s;v.cx=w/2-s*(x0+x1)/2;v.cy=h/2+s*(y0+y1)/2;return v;
 }
 function pj(v,la,lo){
@@ -129,8 +130,8 @@ function paintBG(v,dark){
  g.save();g.beginPath();g.arc(v.cx,v.cy,r,0,7);g.fillStyle=sea;g.fill();g.clip();
  // 經緯線（看得出弧度）
  g.strokeStyle=dark?'rgba(255,255,255,.08)':'rgba(30,60,110,.13)';g.lineWidth=1;
- for(let lo=90;lo<=180;lo+=5){g.beginPath();let st=0;for(let la=-10;la<=70;la+=2){const q=pj(v,la,lo);if(!q[2]){st=0;continue}st?g.lineTo(SX(v,q),SY(v,q)):g.moveTo(SX(v,q),SY(v,q));st=1}g.stroke()}
- for(let la=0;la<=65;la+=5){g.beginPath();let st=0;for(let lo=85;lo<=185;lo+=2){const q=pj(v,la,lo);if(!q[2]){st=0;continue}st?g.lineTo(SX(v,q),SY(v,q)):g.moveTo(SX(v,q),SY(v,q));st=1}g.stroke()}
+ for(let lo=40;lo<=230;lo+=10){g.beginPath();let st=0;for(let la=-60;la<=85;la+=2){const q=pj(v,la,lo);if(!q[2]){st=0;continue}st?g.lineTo(SX(v,q),SY(v,q)):g.moveTo(SX(v,q),SY(v,q));st=1}g.stroke()}
+ for(let la=-60;la<=80;la+=10){g.beginPath();let st=0;for(let lo=30;lo<=240;lo+=2){const q=pj(v,la,lo);if(!q[2]){st=0;continue}st?g.lineTo(SX(v,q),SY(v,q)):g.moveTo(SX(v,q),SY(v,q));st=1}g.stroke()}
  // 陸地
  g.fillStyle=dark?'#2f4636':'#f3eee2';g.strokeStyle=dark?'#5a7060':'#b8ab92';
  RINGS.forEach(rg=>{let any=0;g.beginPath();rg.forEach((p,i)=>{const q=pj(v,p[0],p[1]);any|=q[2];i?g.lineTo(SX(v,q),SY(v,q)):g.moveTo(SX(v,q),SY(v,q))});if(any){g.closePath();g.fill();g.stroke()}});
