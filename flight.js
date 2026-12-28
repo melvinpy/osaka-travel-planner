@@ -29,7 +29,7 @@ css.textContent=
 '#flight .fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
 '#flight .fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fbig div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}'+
 '#flight .fbig small{display:block;font-size:13px;color:var(--mute)}#flight .fbig b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}#flight .fbig em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}'+
-'#flight .fmap{position:relative}#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:grab}'+'#flight .fback{position:absolute;right:8px;top:8px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:700;background:rgba(255,255,255,.92);color:#0b1730;border:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}#flight .fback[hidden]{display:none}'+'#flight .fhint{position:absolute;left:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+'#flight .fchat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}#flight .fchat[hidden]{display:none}'+'#flight .femo{display:flex;gap:6px;margin-bottom:8px}#flight .femo button{flex:1 1 0;min-width:0;min-height:48px;font-size:26px;padding:0;line-height:1}'+'#flight .fsay{display:flex;gap:6px}#flight .fsay input{flex:1;min-width:0;min-height:44px;font-size:16px}#flight .fsay button{min-height:44px;padding:0 14px;font-weight:700}'+'#flight .fcn{font-size:13px;color:var(--mute);margin:8px 0 0}#flight .fcn.warn{color:#c2410c}'+'#flight .fhow{font-size:14px}#flight .fhow[hidden]{display:none}#flight .fhow ul{padding-left:20px;margin:4px 0 8px;line-height:1.6}'+
+'#flight .fmap{position:relative}#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:grab}'+'#flight .fmap.chat canvas{height:420px}#flight .fback{position:absolute;left:8px;bottom:8px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:700;background:rgba(255,255,255,.92);color:#0b1730;border:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}#flight .fback[hidden]{display:none}#flight .fmap.chat .fback{bottom:112px}'+'#flight .fhint{position:absolute;left:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+'#flight .fchat{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(11,23,48,.86);border-radius:12px;padding:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#flight .fchat[hidden]{display:none}'+'#flight .femo{display:flex;gap:6px;margin-bottom:6px}#flight .femo button{flex:1 1 0;min-width:0;min-height:40px;font-size:22px;padding:0;line-height:1;background:rgba(255,255,255,.14);border:0;border-radius:10px}'+'#flight .fsay{display:flex;gap:6px}#flight .fsay input{flex:1;min-width:0;min-height:40px;font-size:16px}#flight .fsay button{min-height:40px;padding:0 14px;font-weight:700}'+'#flight .fcn{font-size:12px;color:rgba(255,255,255,.75);margin:4px 2px 0;line-height:1.3}#flight .fcn.warn{color:#fdba74}'+'#flight .fhow{font-size:14px}#flight .fhow[hidden]{display:none}#flight .fhow ul{padding-left:20px;margin:4px 0 8px;line-height:1.6}'+
 '#flight .fact{display:flex;gap:8px;margin:10px 0}#flight .fact button{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px;font-weight:700}'+
 '#flight .ftest{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}#flight .ftest[hidden]{display:none}#flight .ftest b{font-size:16px}#flight .ftest table{border-collapse:collapse;margin-top:6px;width:100%}#flight .ftest td{padding:3px 0;vertical-align:top}#flight .ftest td:first-child{color:var(--mute);width:6em}#flight .ftest .ok{color:#047857}#flight .ftest .ng{color:#c2410c}'+
 '#flight .fmsg{font-size:14px;color:var(--mute);margin:6px 0;min-height:1.4em}#flight .fmsg.warn{color:#c2410c}'+
@@ -47,12 +47,14 @@ sec.innerHTML='<h2>飛行中</h2>'+
  '<div class="fdemo" id="fDemoTag" hidden>示範中：這是模擬的一段航線，不是你現在的位置。</div>'+
  '<div class="fbig"><div><small>高度</small><b id="fAlt">—</b><em id="fAltFt">&nbsp;</em></div><div><small>速度</small><b id="fSpd">—</b><em id="fDir">&nbsp;</em></div>'+
  '<div><small>離目的地</small><b id="fRem">—</b><em id="fEta">&nbsp;</em></div><div><small>已飛</small><b id="fPct">—</b><em id="fAcc">&nbsp;</em></div></div>'+
- '<div class="fmap"><canvas id="fMap" aria-label="航線地圖，可以用手指滑動轉地球"></canvas><button type="button" class="fback" id="fBack" hidden>回到飛機</button><span class="fhint" id="fHint">用手指滑動可以轉地球</span></div>'+
- '<p class="fmsg" id="fMsg" role="status"></p>'+
- '<div class="fact"><button type="button" id="fGo">起飛</button><button type="button" id="fChatB" hidden>聊天</button></div>'+
+ '<div class="fmap"><canvas id="fMap" aria-label="航線地圖，可以用手指滑動轉地球"></canvas><button type="button" class="fback" id="fBack" hidden>回到飛機</button><span class="fhint" id="fHint">用手指滑動可以轉地球</span>'+
  '<div class="fchat" id="fChat" hidden><div class="femo">'+EMO.map(e=>'<button type="button" data-emo="'+e[0]+'" aria-label="'+e[2]+'">'+e[1]+'</button>').join('')+'</div>'+
  '<form class="fsay" id="fSay"><input id="fSayIn" maxlength="40" placeholder="說句話（最多 40 字）" autocomplete="off" enterkeyhint="send"><button type="submit">送出</button></form>'+
  '<p class="fcn" id="fChatNote"></p></div>'+
+ '</div>'+
+ '<p class="fmsg" id="fMsg" role="status"></p>'+
+ '<div class="fact"><button type="button" id="fGo">起飛</button><button type="button" id="fChatB" hidden>聊天</button></div>'+
+
  '<p class="foff" id="fOff"></p>'+
  '<div class="fact"><button type="button" id="fHowB" aria-expanded="false">怎麼用</button><button type="button" id="fDemo">示範</button><button type="button" id="fTestB">測試 GPS</button></div>'+
  '<div class="ftest" id="fTest" hidden></div>'+
@@ -62,8 +64,8 @@ sec.innerHTML='<h2>飛行中</h2>'+
  '<li>手機放窗邊比較收得到衛星，第一次可能要等幾分鐘；走道座位可能收不到。</li>'+
  '<li>高度是 GPS 算的，大約會差幾十公尺。</li>'+
  '<li>定位時螢幕會保持亮著；螢幕關掉或切到別的 App，定位就會停。</li>'+
- '<li>地球可以用手指滑動轉；按「回到飛機」轉回來。</li>'+
- '<li>有加入群組的話，團員的機長頭像會圍在飛機旁。按「聊天」打字或按表情，泡泡會出現在你的頭像上。機上有 Wi-Fi 時團員才看得到；飛航模式沒網路時只在你手機上。</li>'+
+ '<li>飛機往前飛，地球會跟著慢慢轉。用手指滑動可以自己轉，放手幾秒後會轉回飛機。</li>'+
+ '<li>有加入群組的話，團員的機長頭像排在飛機右邊。按「聊天」打字或按表情，會出現在你的頭像右邊，留到你說下一句。機上有 Wi-Fi 時團員才看得到；飛航模式沒網路時只在你手機上。</li>'+
  '<li>主畫面圖示打開的網頁 App 目前 iPhone 不給定位，請用 Safari。</li></ul></div>';
 const anchor=$('diary')||$('airport');if(anchor)anchor.parentNode.insertBefore(sec,anchor.nextSibling);else document.body.appendChild(sec);
 
@@ -106,8 +108,9 @@ const cv=$('fMap');const BG=document.createElement('canvas');let VW=null,spin=0,
 function view(w,h){
  if(ROT)return Object.assign({},ROT,{sf:Math.sin(ROT.f1),cf:Math.cos(ROT.f1),w,h});
  // 中心：所有點的球面平均；視野半徑決定「多高看下去」，地平線就會出現在畫面邊緣
- const pts=[O(),D()].concat(pos?[pos]:[]);let X=0,Y=0,Z=0;
- pts.forEach(p=>{const f=rad(p[0]),l=rad(p[1]);X+=Math.cos(f)*Math.cos(l);Y+=Math.cos(f)*Math.sin(l);Z+=Math.sin(f)});
+ // 起飛後：以飛機和目的地為主，飛機往前飛，地球就跟著慢慢轉
+ const pts=pos?[pos,D()]:[O(),D()],wts=pos?[2,1]:[1,1];let X=0,Y=0,Z=0;
+ pts.forEach((p,i)=>{const f=rad(p[0]),l=rad(p[1]),k=wts[i];X+=k*Math.cos(f)*Math.cos(l);Y+=k*Math.cos(f)*Math.sin(l);Z+=k*Math.sin(f)});
  const f1=Math.atan2(Z,Math.hypot(X,Y)),l0=Math.atan2(Y,X);
  let cm=0;pts.forEach(p=>{cm=Math.max(cm,hav([deg(f1),deg(l0)],p)/R)});
  // 選一個高度：地球的圓邊剛好落在畫面兩側，看得出弧度
@@ -127,9 +130,9 @@ function pj(v,la,lo){
 }
 const SX=(v,q)=>v.cx+q[0]*v.s,SY=(v,q)=>v.cy-q[1]*v.s;
 function paintBG(v,dark){
- const dpr=window.devicePixelRatio||1;BG.width=Math.round(v.w*dpr);BG.height=Math.round(v.h*dpr);
+ const dpr=window.devicePixelRatio||1;const H=v.H||v.h;BG.width=Math.round(v.w*dpr);BG.height=Math.round(H*dpr);
  const g=BG.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
- const sp=g.createLinearGradient(0,0,0,v.h);sp.addColorStop(0,dark?'#02040a':'#0b1730');sp.addColorStop(1,dark?'#0a1224':'#1d3557');g.fillStyle=sp;g.fillRect(0,0,v.w,v.h);
+ const sp=g.createLinearGradient(0,0,0,H);sp.addColorStop(0,dark?'#02040a':'#0b1730');sp.addColorStop(1,dark?'#0a1224':'#1d3557');g.fillStyle=sp;g.fillRect(0,0,v.w,H);
  const r=v.rl*v.s;
  // 大氣光暈
  const glow=g.createRadialGradient(v.cx,v.cy,r*.96,v.cx,v.cy,r*1.08);glow.addColorStop(0,'rgba(120,190,255,.55)');glow.addColorStop(1,'rgba(120,190,255,0)');
@@ -146,15 +149,16 @@ function paintBG(v,dark){
  g.fillStyle=dark?'#2f4636':'#f3eee2';g.strokeStyle=dark?'#5a7060':'#b8ab92';
  RINGS.forEach(rg=>{let any=0;g.beginPath();rg.forEach((p,i)=>{const q=pj(v,p[0],p[1]);any|=q[2];i?g.lineTo(SX(v,q),SY(v,q)):g.moveTo(SX(v,q),SY(v,q))});if(any){g.closePath();g.fill();g.stroke()}});
  // 邊緣變暗，更有球的感覺
- const sh=g.createRadialGradient(v.cx,v.cy,r*.55,v.cx,v.cy,r);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=sh;g.fillRect(0,0,v.w,v.h);
+ const sh=g.createRadialGradient(v.cx,v.cy,r*.55,v.cx,v.cy,r);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.28)');g.fillStyle=sh;g.fillRect(0,0,v.w,H);
  g.restore();
 }
 function draw(){
  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=window.devicePixelRatio||1;
  if(cv.width!=Math.round(w*dpr)||cv.height!=Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  const dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
- const key=[w,h,dark,O(),D(),ROT?[ROT.f1,ROT.l0].join('r'):(pos?pos.map(x=>Math.round(x*5)/5):0)].join();
- if(!VW||VW.key!=key){VW=view(w,h);VW.key=key;paintBG(VW,dark)}
+ const hv=chatOpen()?h-108:h;
+ const key=[w,h,dark,O(),D(),ROT?[ROT.f1,ROT.l0,ROT.s].join('r'):(pos?pos.map(x=>Math.round(x*20)/20):0)].join();
+ if(!VW||VW.key!=key){VW=view(w,hv);VW.H=h;VW.key=key;paintBG(VW,dark)}
  const v=VW,g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.drawImage(BG,0,0);g.setTransform(dpr,0,0,dpr,0,0);
  const line=(a)=>{g.beginPath();let st=0;a.forEach(p=>{const q=pj(v,p[0],p[1]);st?g.lineTo(SX(v,q),SY(v,q)):g.moveTo(SX(v,q),SY(v,q));st=1});g.stroke()};
  // 航線（大圓，照投影是弧線）
@@ -178,7 +182,7 @@ function draw(){
   g.fillStyle='#2a1d16';g.beginPath();g.arc(0,py,1.8,0,7);g.fill();g.restore();
   if(!raf&&document.visibilityState=='visible'&&document.body.dataset.view=='flight')raf=requestAnimationFrame(loop);
  }
- crew(g,v,w,h);
+ crew(g,v,w,hv);
 }
 function loop(t){raf=0;if(!(pos||bubbleOn())||document.visibilityState!='visible'||document.body.dataset.view!='flight')return;
  spin+=Math.min(.1,(t-(lastF||t))/1000)*38;lastF=t;draw()}
@@ -189,14 +193,21 @@ window.addEventListener('resize',()=>{if(document.body.dataset.view=='flight')dr
 // ---------- 手指滑動轉地球 ----------
 let drag=null,dq=0;
 const redraw=()=>{if(!dq)dq=requestAnimationFrame(()=>{dq=0;draw()})};
-cv.addEventListener('pointerdown',e=>{if(!VW)return;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);
+cv.addEventListener('pointerdown',e=>{if(!VW)return;cancelAnimationFrame(anim);clearTimeout(backT);cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);
  const b=ROT||{f1:VW.f1,l0:VW.l0,P:VW.P,rl:VW.rl,s:VW.s,cx:VW.cx,cy:VW.cy};drag={x:e.clientX,y:e.clientY,b,moved:0};cv.style.cursor='grabbing'});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<4)return;drag.moved=1;
  const b=drag.b,f1=Math.max(-1.3,Math.min(1.3,b.f1+dy/b.s));
  ROT=Object.assign({},b,{f1,l0:b.l0-dx/b.s/Math.max(.3,Math.cos(b.f1))});$('fBack').hidden=false;$('fBack').textContent=pos?'回到飛機':'回到航線';$('fHint').hidden=true;redraw()});
-const endDrag=()=>{drag=null;cv.style.cursor=''};
+let backT=null,anim=0;
+const endDrag=()=>{const mv=drag&&drag.moved;drag=null;cv.style.cursor='';clearTimeout(backT);if(mv&&pos)backT=setTimeout(goBack,6000)};
+// 慢慢轉回跟著飛機的畫面
+function goBack(){clearTimeout(backT);if(!ROT){$('fBack').hidden=true;return}const w=cv.clientWidth,h=cv.clientHeight,hv=chatOpen()?h-108:h,from=Object.assign({},ROT);ROT=null;const to=view(w,hv);ROT=from;
+ let dl=to.l0-from.l0;dl=Math.atan2(Math.sin(dl),Math.cos(dl));const t0=performance.now(),T=1500;cancelAnimationFrame(anim);
+ const st=now=>{if(drag)return;const k=Math.min(1,(now-t0)/T),e=k<.5?2*k*k:1-2*(1-k)*(1-k),L=(a,b)=>a+(b-a)*e;
+  ROT={f1:L(from.f1,to.f1),l0:from.l0+dl*e,P:L(from.P,to.P),rl:Math.sqrt((L(from.P,to.P)-1)/(L(from.P,to.P)+1)),s:L(from.s,to.s),cx:L(from.cx,to.cx),cy:L(from.cy,to.cy)};draw();
+  if(k<1)anim=requestAnimationFrame(st);else{ROT=null;VW=null;$('fBack').hidden=true;draw()}};anim=requestAnimationFrame(st)}
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
-$('fBack').onclick=()=>{ROT=null;$('fBack').hidden=true;draw()};
+$('fBack').onclick=goBack;
 
 // ---------- 怎麼用 ----------
 $('fHowB').onclick=()=>{const h=$('fHow'),o=h.hidden;h.hidden=!o;$('fHowB').setAttribute('aria-expanded',String(o));$('fHowB').textContent=o?'收起說明':'怎麼用'};
@@ -213,8 +224,8 @@ async function frpc(fn,args){const h={'Content-Type':'application/json',apikey:S
  const r=await fetch(SURL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});const tx=await r.text();let d=null;try{d=tx?JSON.parse(tx):null}catch(e){}
  if(!r.ok)throw new Error(d&&d.message||'network');return d}
 function crewSync(){
- const g=grp();$('fChatB').hidden=!g;if(!g){FG.gid=null;FG.mem=[];$('fChat').hidden=true;return}
- if(FG.gid!==g.id){FG.gid=g.id;FG.after=0;FG.bub={};FG.me=null;FG.mem=[];try{const c=JSON.parse(localStorage.getItem(CK+g.id)||'null');if(c){FG.me=c.me;FG.mem=c.mem||[]}}catch(e){}}
+ const g=grp();$('fChatB').hidden=!g;if(!g){FG.gid=null;FG.mem=[];if(!$('fChat').hidden){$('fChat').hidden=true;cv.parentNode.classList.remove('chat');$('fChatB').textContent='聊天'}return}
+ if(FG.gid!==g.id){FG.gid=g.id;FG.after=0;FG.bub={};FG.me=null;FG.mem=[];try{const c=JSON.parse(localStorage.getItem(CK+g.id)||'null');if(c){FG.me=c.me;FG.mem=c.mem||[];FG.bub=c.bub||{};Object.values(FG.bub).forEach(b=>b.t=0)}}catch(e){}}
  if(!FG.mem.length)FG.mem=[{id:FG.me||'_me',nickname:g.nick}];
  chatNote();
 }
@@ -223,12 +234,14 @@ function chatNote(t,warn){const n=$('fChatNote');if(!n)return;const on=navigator
 async function feed(){const g=grp();if(!g||FG.busy||navigator.onLine===false||document.body.dataset.view!='flight')return;FG.busy=1;
  try{const d=await frpc('jfw_flight_feed',{p_group_id:g.id,p_member_token:g.token,p_after:FG.after||0});
   if(FG.gid!==g.id)return;FG.me=d.me;FG.mem=d.members||FG.mem;if(FG.bub._me){FG.bub[d.me]=FG.bub._me;delete FG.bub._me}
-  try{localStorage.setItem(CK+g.id,JSON.stringify({me:d.me,mem:FG.mem}))}catch(e){}
-  const now=new Date(d.now).getTime();
-  (d.items||[]).forEach(it=>{FG.after=Math.max(FG.after,it.id);if(now-new Date(it.at).getTime()<12000&&!(it.member==FG.me&&FG.bub[it.member]&&FG.bub[it.member].id==it.id))FG.bub[it.member]={body:it.body,emo:it.emo,t:Date.now(),id:it.id}});
+  const first=!FG.after;
+  (d.items||[]).forEach(it=>{FG.after=Math.max(FG.after,it.id);const o=FG.bub[it.member];if(o&&o.id&&o.id>=it.id)return;if(o&&!o.id&&it.member==FG.me&&o.body==it.body&&o.emo==it.emo){o.id=it.id;return}FG.bub[it.member]={body:it.body,emo:it.emo,t:first?0:Date.now(),id:it.id}});
+  saveCrew();
   draw();
  }catch(e){}finally{FG.busy=0}}
-function bubbleOn(){const n=Date.now();return Object.values(FG.bub).some(b=>n-b.t<8000)}
+function bubbleOn(){const n=Date.now();return Object.values(FG.bub).some(b=>n-b.t<300)}
+const chatOpen=()=>!$('fChat').hidden;
+const saveCrew=()=>{if(FG.gid)try{localStorage.setItem(CK+FG.gid,JSON.stringify({me:FG.me,mem:FG.mem,bub:FG.bub}))}catch(e){}};
 function crewTick(){const on=document.body.dataset.view=='flight';if(on&&!FG.poll){crewSync();feed();FG.poll=setInterval(feed,4000)}else if(!on&&FG.poll){clearInterval(FG.poll);FG.poll=null}}
 setInterval(crewTick,1500);window.addEventListener('jfw-group',()=>{crewSync();FG.after=0;feed();draw()});
 window.addEventListener('online',()=>{chatNote();feed()});window.addEventListener('offline',()=>chatNote());
@@ -244,32 +257,35 @@ function face(g,x,y,col,me){
 function wrap(g,s,mw){const out=[];let l='';for(const ch of s){if(g.measureText(l+ch).width>mw&&l){out.push(l);l=ch}else l+=ch}if(l)out.push(l);return out.slice(0,3)}
 function crew(g,v,w,h){
  if(!FG.gid||!FG.mem.length)return;
- const list=FG.mem.slice(0,12),n=list.length,R0=n<=1?0:Math.min(70,34+n*4),now=Date.now();
- const ctr=pos||O(),q=pj(v,ctr[0],ctr[1]),cl=(a,lo,hi)=>Math.max(lo,Math.min(hi,a)),cx=cl(SX(v,q),R0+18,w-R0-18),cy=cl(SY(v,q),R0+22,h-R0-30);
+ // 團員排在飛機右邊，由上到下；說的話和表情在頭像右邊，留到那個人說下一句
+ const list=FG.mem.slice(0,12),n=list.length,now=Date.now(),sp=Math.max(24,Math.min(34,(h-24)/Math.max(1,n)));
+ const ctr=pos||O(),q=pj(v,ctr[0],ctr[1]),px=SX(v,q),py=SY(v,q);
+ const ax=Math.max(18,Math.min(w-150,px+38)),top=Math.max(16,Math.min(h-16-(n-1)*sp,py-(n-1)*sp/2));
  list.forEach((m,i)=>{
-  const a=-Math.PI/2+(i+.5)*2*Math.PI/Math.max(1,n),x=cx+(n<=1?30:R0*Math.cos(a)),y=cy+(n<=1?26:R0*Math.sin(a));
-  const me=m.id==FG.me||m.id=='_me';face(g,x,y,COLORS[i%COLORS.length],me);
-  g.font='700 11px system-ui,sans-serif';const nm=me?'你':String(m.nickname||'').slice(0,5),tw=g.measureText(nm).width;
-  g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(nm,x-tw/2,y+23);g.fillStyle='#fff';g.fillText(nm,x-tw/2,y+23);
-  const b=FG.bub[m.id]||(me?FG.bub._me:null);if(!b)return;const age=now-b.t;if(age>8000)return;
-  g.save();g.globalAlpha=age>7000?(8000-age)/1000:1;const pop=age<200?.6+.4*age/200:1;
-  if(b.emo&&!b.body){g.font=Math.round(30*pop)+'px system-ui,"Apple Color Emoji",sans-serif';const e=EMOJ[b.emo]||'',ew=g.measureText(e).width;g.fillText(e,x-ew/2,y-18)}
-  else{g.font='600 13px system-ui,sans-serif';const txt=(b.emo?EMOJ[b.emo]+' ':'')+(b.body||''),ls=wrap(g,txt,130),bw=Math.max(...ls.map(l=>g.measureText(l).width))+16,bh=ls.length*17+10;
-   let bx=Math.max(4,Math.min(w-bw-4,x-bw/2)),by=Math.max(4,y-20-bh);
-   g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(bx,by,bw,bh,10):g.rect(bx,by,bw,bh);g.fill();g.stroke();
-   g.beginPath();g.moveTo(x-5,by+bh-1);g.lineTo(x,by+bh+6);g.lineTo(x+5,by+bh-1);g.fill();
-   g.fillStyle='#1a1a1a';ls.forEach((l,k)=>g.fillText(l,bx+8,by+18+k*17))}
-  g.restore()});
+  const x=ax,y=top+i*sp,me=m.id==FG.me||m.id=='_me';
+  face(g,x,y,COLORS[i%COLORS.length],me);
+  g.font='700 10px system-ui,sans-serif';const nm=me?'你':String(m.nickname||'').slice(0,4),tw=g.measureText(nm).width;
+  g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.65)';g.strokeText(nm,x-tw/2,y+21);g.fillStyle='#fff';g.fillText(nm,x-tw/2,y+21);
+  const b=FG.bub[m.id]||(me?FG.bub._me:null);if(!b)return;const age=now-b.t,pop=age<220?.6+.4*age/220:1;
+  const bx=x+17,mw=Math.max(60,w-bx-8);
+  if(b.emo&&!b.body){g.save();g.font=Math.round(24*pop)+'px system-ui,"Apple Color Emoji",sans-serif';g.textBaseline='middle';g.fillText(EMOJ[b.emo]||'',bx,y+1);g.restore();return}
+  g.save();g.font='600 12px system-ui,sans-serif';const txt=(b.emo?EMOJ[b.emo]+' ':'')+(b.body||''),ls=wrap(g,txt,Math.min(170,mw-14)).slice(0,2),bw=Math.max(...ls.map(l=>g.measureText(l).width))+14,bh=ls.length*15+8,by=y-bh/2;
+  g.globalAlpha=age<220?.4+.6*age/220:1;
+  g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(bx+5,by,bw,bh,9):g.rect(bx+5,by,bw,bh);g.fill();g.stroke();
+  g.beginPath();g.moveTo(bx+6,y-4);g.lineTo(bx,y);g.lineTo(bx+6,y+4);g.fill();
+  g.fillStyle='#1a1a1a';ls.forEach((l,k)=>g.fillText(l,bx+12,by+13+k*15));g.restore()});
  if(bubbleOn()&&!raf&&document.visibilityState=='visible'&&document.body.dataset.view=='flight')raf=requestAnimationFrame(loop);
 }
 async function say(body,emo){const g=grp();if(!g)return;body=(body||'').trim().slice(0,40);if(!body&&!emo)return;
- const k=FG.me||'_me';FG.bub[k]={body:body||null,emo:emo||null,t:Date.now()};draw();
+ const k=FG.me||'_me';FG.bub[k]={body:body||null,emo:emo||null,t:Date.now()};saveCrew();draw();
  if(navigator.onLine===false){chatNote();return}
- try{const r=await frpc('jfw_flight_say',{p_group_id:g.id,p_member_token:g.token,p_body:body||null,p_emo:emo||null});if(FG.bub[k])FG.bub[k].id=r.id;chatNote()}
+ try{const r=await frpc('jfw_flight_say',{p_group_id:g.id,p_member_token:g.token,p_body:body||null,p_emo:emo||null});if(FG.bub[k]&&!FG.bub[k].id)FG.bub[k].id=r.id;saveCrew();chatNote()}
  catch(e){chatNote(e.message=='too_fast'?'傳太快了，等幾秒再傳。':e.message=='group_readonly'?'旅程已經結束，群組只能看。':'沒送出去：可能沒網路，泡泡只在你手機上。',1)}}
-$('fChatB').onclick=()=>{const c=$('fChat'),o=c.hidden;c.hidden=!o;$('fChatB').textContent=o?'收起聊天':'聊天';if(o){chatNote()}};
+$('fChatB').onclick=()=>{const c=$('fChat'),o=c.hidden;c.hidden=!o;cv.parentNode.classList.toggle('chat',o);$('fChatB').textContent=o?'收起聊天':'聊天';VW=null;draw();
+ if(o){chatNote();const r=cv.getBoundingClientRect();window.scrollBy({top:r.top-70,behavior:'smooth'})}};
 $('fChat').addEventListener('click',e=>{const b=e.target.closest('[data-emo]');if(b)say('',b.dataset.emo)});
 $('fSay').onsubmit=e=>{e.preventDefault();const i=$('fSayIn');say(i.value,null);i.value=''};
+$('fSayIn').addEventListener('focus',()=>setTimeout(()=>{const r=cv.getBoundingClientRect();if(r.top<60||r.top>200)window.scrollBy({top:r.top-70})},350));
 crewSync();
 
 // ---------- GPS ----------
