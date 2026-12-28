@@ -20,7 +20,7 @@ function gc(a,b,f){const p1=rad(a[0]),l1=rad(a[1]),p2=rad(b[0]),l2=rad(b[1]);con
  const x=A*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),y=A*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),z=A*Math.sin(p1)+B*Math.sin(p2);return [deg(Math.atan2(z,Math.hypot(x,y))),deg(Math.atan2(y,x))]}
 const DIRS=['北','東北','東','東南','南','西南','西','西北'];const dirName=h=>DIRS[Math.round(h/45)%8];
 // 海岸線解碼（經緯度×100，差分）
-const RINGS=LAND.map(f=>{const r=[];let x=f[0],y=f[1];r.push([y/100,x/100]);for(let i=2;i<f.length;i+=2){x+=f[i];y+=f[i+1];r.push([y/100,x/100])}return r});
+const RINGS=LAND.map(f=>{const r=[];let x=f[0],y=f[1];r.push([y/100,x/100]);for(let i=2;i<f.length;i+=2){const px=x,py=y;x+=f[i];y+=f[i+1];const n=Math.ceil(Math.max(Math.abs(x-px),Math.abs(y-py))/100);for(let k=1;k<n;k++)r.push([(py+(y-py)*k/n)/100,(px+(x-px)*k/n)/100]);r.push([y/100,x/100])}return r});
 
 // ---------- 樣式 ----------
 const css=document.createElement('style');
