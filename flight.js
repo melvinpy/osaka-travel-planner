@@ -118,7 +118,7 @@ function view(w,h){
  for(let cmax=cm*1.3+.01;cmax<1.3;cmax+=.01){const P=1/Math.cos(cmax);
   const u={f1,l0,P,sf:Math.sin(f1),cf:Math.cos(f1),rl:Math.sqrt((P-1)/(P+1)),w,h};
   const pp=pts.map(p=>pj(u,p[0],p[1])),a0=Math.min(...pp.map(q=>q[0])),a1=Math.max(...pp.map(q=>q[0])),b0=Math.min(...pp.map(q=>q[1])),b1=Math.max(...pp.map(q=>q[1]));
-  const ss=Math.min((w-70)/Math.max(a1-a0,1e-6),(h-70)/Math.max(b1-b0,1e-6));
+  const ss=Math.min((w-150)/Math.max(a1-a0,1e-6),(h-130)/Math.max(b1-b0,1e-6));
   if(!first&&u.rl*ss>lim)break;v=u;s=ss;x0=a0;x1=a1;y0=b0;y1=b1;first=0;if(u.rl*ss>lim)break}
  v.s=s;v.cx=w/2-s*(x0+x1)/2;v.cy=h/2+s*(y0+y1)/2;return v;
 }
@@ -258,9 +258,9 @@ function wrap(g,s,mw){const out=[];let l='';for(const ch of s){if(g.measureText(
 function crew(g,v,w,h){
  if(!FG.gid||!FG.mem.length)return;
  // 團員排在飛機右邊，由上到下；說的話和表情在頭像右邊，留到那個人說下一句
- const list=FG.mem.slice(0,12),n=list.length,now=Date.now(),sp=Math.max(24,Math.min(32,(h-24)/Math.max(1,n)));
+ const list=FG.mem.slice(0,12),n=list.length,now=Date.now(),sp=Math.max(26,Math.min(40,(h-30)/Math.max(1,n)));
  const ctr=pos||O(),q=pj(v,ctr[0],ctr[1]),px=SX(v,q),py=SY(v,q);
- const ax=Math.max(60,Math.min(w-150,px+40)),top=Math.max(16,Math.min(h-16-(n-1)*sp,py-(n-1)*sp/2));
+ const ax=Math.max(w*.5,Math.min(w-160,px+110)),top=Math.max(20,Math.min(h-20-(n-1)*sp,py-(n-1)*sp/2));
  list.forEach((m,i)=>{
   const x=ax,y=top+i*sp,me=m.id==FG.me||m.id=='_me';
   face(g,x,y,COLORS[i%COLORS.length],me);
