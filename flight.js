@@ -25,7 +25,7 @@ const RINGS=LAND.map(f=>{const r=[];let x=f[0],y=f[1];r.push([y/100,x/100]);for(
 // ---------- 樣式 ----------
 const css=document.createElement('style');
 css.textContent=
-'body[data-view=flight] #bdFab{display:none!important}'+
+'body[data-view=flight] #bdFab,body[data-view=flight] #chatFab{display:none!important}'+
 '#flight .fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
 '#flight .fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fbig div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}'+
 '#flight .fbig small{display:block;font-size:13px;color:var(--mute)}#flight .fbig b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}#flight .fbig em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}'+
@@ -244,8 +244,8 @@ function face(g,x,y,col,me){
 function wrap(g,s,mw){const out=[];let l='';for(const ch of s){if(g.measureText(l+ch).width>mw&&l){out.push(l);l=ch}else l+=ch}if(l)out.push(l);return out.slice(0,3)}
 function crew(g,v,w,h){
  if(!FG.gid||!FG.mem.length)return;
- const ctr=pos||O(),q=pj(v,ctr[0],ctr[1]),cx=SX(v,q),cy=SY(v,q);
  const list=FG.mem.slice(0,12),n=list.length,R0=n<=1?0:Math.min(70,34+n*4),now=Date.now();
+ const ctr=pos||O(),q=pj(v,ctr[0],ctr[1]),cl=(a,lo,hi)=>Math.max(lo,Math.min(hi,a)),cx=cl(SX(v,q),R0+18,w-R0-18),cy=cl(SY(v,q),R0+22,h-R0-30);
  list.forEach((m,i)=>{
   const a=-Math.PI/2+(i+.5)*2*Math.PI/Math.max(1,n),x=cx+(n<=1?30:R0*Math.cos(a)),y=cy+(n<=1?26:R0*Math.sin(a));
   const me=m.id==FG.me||m.id=='_me';face(g,x,y,COLORS[i%COLORS.length],me);
