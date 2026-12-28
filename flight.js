@@ -297,7 +297,7 @@ const EMOJ=Object.fromEntries(EMO.map(e=>[e[0],e[1]]));
 async function frpc(fn,args){const h={'Content-Type':'application/json',apikey:SKEY};if(/^eyJ/.test(SKEY))h.Authorization='Bearer '+SKEY;
  const r=await fetch(SURL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});const tx=await r.text();let d=null;try{d=tx?JSON.parse(tx):null}catch(e){}
  if(!r.ok)throw new Error(d&&d.message||'network');return d}
-const BV='bigtwo.js?v=1';let bvBusy=0;
+const BV='bigtwo.js?v=2';let bvBusy=0;
 window.JFW_FLIGHT={grp,frpc,PIL};
 $('fGame').onclick=()=>{if(window.JFW_BIGTWO){window.JFW_BIGTWO.open();return}if(bvBusy)return;bvBusy=1;const s=document.createElement('script');s.src=BV;
  s.onload=()=>{bvBusy=0;window.JFW_BIGTWO&&window.JFW_BIGTWO.open()};s.onerror=()=>{bvBusy=0;msg('遊戲沒有載入成功，請連上網路再試一次。',1)};document.body.appendChild(s)};

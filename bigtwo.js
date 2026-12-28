@@ -69,8 +69,8 @@ css.textContent=
 '#bdg .ctr .cs{display:flex;gap:3px;justify-content:center;min-height:68px}#bdg .ctr .who{font-size:13px;opacity:.9;text-align:center}'+
 '.bc{position:relative;width:46px;height:66px;border-radius:6px;background:#fff;color:#1b1b1b;box-shadow:0 1px 3px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;font-size:17px;flex:none}'+
 '.bc.r{color:#d0021b}.bc span{font-size:1.15em;margin-top:2px}'+
-'#bdg .me{position:absolute;left:0;right:0;bottom:0;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(0,0,0,.2)}'+
-'#bdg .msg{min-height:20px;font-size:14px;text-align:center;margin-bottom:4px}#bdg .msg.w{color:#ffd24a}'+
+'#bdg .bme{position:absolute;left:0;right:0;bottom:0;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(0,0,0,.2)}'+
+'#bdg .bmsg{min-height:20px;font-size:14px;text-align:center;margin-bottom:4px}#bdg .bmsg.w{color:#ffd24a}'+
 '#bdg .hand{position:relative;height:84px;margin:0 auto}#bdg .hand .bc{position:absolute;bottom:0;transition:transform .12s}#bdg .hand .bc.sel{transform:translateY(-16px);box-shadow:0 0 0 3px #ffd24a}'+
 '#bdg .btns{display:flex;gap:8px;margin-top:6px}#bdg .btns button{flex:1}#bdg .btns button:disabled{opacity:.4}'+
 '#bdg .myn{font-size:13px;text-align:center;margin-bottom:2px}#bdg .myn.on b{background:#ffd24a;color:#3a2a05;padding:1px 8px;border-radius:999px}'+
@@ -112,7 +112,7 @@ function lobby(){
  const hum=S.seats.filter(s=>s&&s.m).length;
  $('bdB').innerHTML='<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?esc(s.n)+(i==S.me?'（你）':''):'空位')+'</div>').join('')+'</div>'+
   '<p>同團的人在飛行中頁按「遊戲」→「大老二」就會坐進來。人到齊或不想等了就按開始，空位由電腦補上。</p>'+
-  '<div class="row"><button type="button" class="pri" id="bdGo">開始</button></div><p class="msg" id="bdMsg"></p></div>';
+  '<div class="row"><button type="button" class="pri" id="bdGo">開始</button></div><p class="bmsg" id="bdMsg"></p></div>';
  $('bdGo').onclick=startOnline;
 }
 function table(){
@@ -126,8 +126,8 @@ function table(){
  if(S.last){const e=ev(S.last.c);ctr='<div class="cs">'+S.last.c.map(c=>card(c)).join('')+'</div><div class="who">'+esc(nm(S,S.last.s))+(S.last.s==me?'（你）':'')+' 出的'+(e?KN[e[0]]:'')+'</div>'}
  else if(S.status=='play')ctr='<div class="cs"></div><div class="who">'+(S.first?esc(nm(S,S.turn))+(S.turn==me?'（你）':'')+' 有梅花 3，先出':esc(nm(S,S.turn))+(S.turn==me?'（你）':'')+' 重新開始，出什麼都可以')+'</div>';
  $('bdB').innerHTML=op(1,'o1')+op(2,'o2')+op(3,'o3')+'<div class="ctr">'+ctr+'</div>'+
-  '<div class="me"><div class="myn'+(myTurn?' on':'')+'"><b>'+(myTurn?'輪到你':esc(nm(S,me))+'（你）')+'</b>'+(S.status=='play'&&!myTurn?' · 等 '+esc(nm(S,S.turn))+(S.turn!=null&&S.seats[S.turn]&&S.seats[S.turn].bot?'（電腦）':''):'')+'</div>'+
-  '<div class="msg" id="bdMsg"></div><div class="hand" id="bdH"></div>'+
+  '<div class="bme"><div class="myn'+(myTurn?' on':'')+'"><b>'+(myTurn?'輪到你':esc(nm(S,me))+'（你）')+'</b>'+(S.status=='play'&&!myTurn?' · 等 '+esc(nm(S,S.turn))+(S.turn!=null&&S.seats[S.turn]&&S.seats[S.turn].bot?'（電腦）':''):'')+'</div>'+
+  '<div class="bmsg" id="bdMsg"></div><div class="hand" id="bdH"></div>'+
   '<div class="btns"><button type="button" class="sec" id="bdHint"'+(myTurn?'':' disabled')+'>提示</button><button type="button" class="sec" id="bdPass"'+(myTurn&&S.last?'':' disabled')+'>過</button><button type="button" class="pri" id="bdPlay"'+(myTurn?'':' disabled')+'>出牌</button></div></div>'+
   (S.status=='done'?winBox():'');
  sel=new Set([...sel].filter(c=>mine.indexOf(c)>=0));
