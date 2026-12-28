@@ -63,7 +63,7 @@ css.textContent=
 '#bdg .op{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;text-align:center;max-width:34%}'+
 '#bdg .op .nm{font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#bdg .op.on .nm{background:#ffd24a;color:#3a2a05}'+
 '#bdg .op .bk{display:flex;align-items:center;gap:4px}#bdg .op .bk i{display:block;width:22px;height:32px;border-radius:4px;background:repeating-linear-gradient(45deg,#c81e18 0 4px,#e6261f 4px 8px);border:2px solid #fff}#bdg .op .bk b{font-size:16px}'+
-'#bdg .op .act{min-height:24px;display:flex;gap:2px}#bdg .op .act .bc{width:24px;height:34px;font-size:11px}#bdg .op .ps{opacity:.8;font-size:13px}'+
+'#bdg .op .act{min-height:24px;display:flex;gap:2px}#bdg .op .act .bc{width:24px;height:34px;font-size:11px}#bdg .op .act .bc+.bc{margin-left:-9px}#bdg .op .ps{opacity:.8;font-size:13px}'+
 '#bdg .o1{right:6px;top:34%}#bdg .o2{left:50%;top:8px;transform:translateX(-50%)}#bdg .o3{left:6px;top:34%}'+
 '#bdg .ctr{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:62%}'+
 '#bdg .ctr .cs{display:flex;gap:3px;justify-content:center;min-height:68px}#bdg .ctr .who{font-size:13px;opacity:.9;text-align:center}'+
@@ -118,9 +118,9 @@ function lobby(){
 function table(){
  const me=S.me,mine=S.hand||[],myTurn=S.status=='play'&&S.turn==me;
  $('bdT').textContent='大老二';$('bdM').textContent=mode=='solo'?'自己跟電腦玩':'同團牌桌';$('bdQ').hidden=mode=='solo';
- const lastAct=i=>{for(let k=S.log.length-1;k>=0;k--){const L=S.log[k];if(L.s==i)return L}return null};
+ const lastAct=i=>{const R=S.log.slice(-3);for(let k=R.length-1;k>=0;k--){if(R[k].s==i)return R[k]}return null};
  const op=(k,cls)=>{const i=(me+k)%4,L=lastAct(i),on=S.status=='play'&&S.turn==i;
-  const act=L&&!L.c.length&&S.last?'<span class="ps">過</span>':'';
+  const act=!L||S.status!='play'?'':L.c.length?L.c.map(c=>card(c)).join(''):'<span class="ps">過</span>';
   return '<div class="op '+cls+(on?' on':'')+'"><div class="nm">'+esc(nm(S,i))+'</div><div class="bk"><i></i><b>'+S.counts[i]+'</b></div><div class="act">'+act+'</div></div>'};
  let ctr='';
  if(S.last){const e=ev(S.last.c);ctr='<div class="cs">'+S.last.c.map(c=>card(c)).join('')+'</div><div class="who">'+esc(nm(S,S.last.s))+(S.last.s==me?'（你）':'')+' 出的'+(e?KN[e[0]]:'')+'</div>'}
@@ -179,8 +179,8 @@ function botDuty(){ // 輪到電腦（或有人 45 秒沒動）時，由座位�
  botT=setTimeout(async()=>{if(!S||S.ver!==ver||busy)return;busy=1;try{got(await F.frpc('jfw_bd_play',{p_group_id:g().id,p_member_token:g().token,p_table:S.id,p_seat:seat,p_cards:bestMove(h,S),p_ver:ver}))}catch(e){}busy=0},lead?900:50)}
 async function act(c){
  const e=check(c,S);if(e){say(ERR[e],1);return}
- if(mode=='solo'){soloApply(S.me,c);sel.clear();render();soloBot();return}
- if(busy)return;busy=1;try{got(await rpc('jfw_bd_play',{p_table:S.id,p_seat:S.me,p_cards:c,p_ver:S.ver}));sel.clear();render()}catch(err){say(errText(err),1);tick()}busy=0}
+ if(mode=='solo'){soloApply(S.me,c);sel.clear();errMsg='';render();soloBot();return}
+ if(busy)return;busy=1;try{got(await rpc('jfw_bd_play',{p_table:S.id,p_seat:S.me,p_cards:c,p_ver:S.ver}));sel.clear();errMsg='';render()}catch(err){say(errText(err),1);tick()}busy=0}
 async function leave(){
  if(mode=='solo'){hide();mode=null;S=null;return}
  if(S&&S.id){try{await rpc('jfw_bd_leave',{p_table:S.id})}catch(e){}}
