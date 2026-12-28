@@ -96,7 +96,7 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;gap:18px;gr
 .me{width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 6px #0a5cff40}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
 .leaflet-popup-content{margin:10px 12px;font-size:14px}
-.maptools{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:8px;padding-bottom:2px}.maptools::-webkit-scrollbar{display:none}.maptools>button,.maptools>a.btn{flex:none;white-space:nowrap;border-radius:999px;min-height:36px;font-size:14px;padding:0 13px;display:inline-flex;align-items:center}.maptools>[hidden]{display:none}.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font-size:13px;color:var(--mute)}.legend span{white-space:nowrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.maptools{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:8px;padding-bottom:2px}.maptools::-webkit-scrollbar{display:none}.maptools>button,.maptools>a.btn{flex:none;white-space:nowrap;border-radius:999px;min-height:36px;font-size:14px;padding:0 13px;display:inline-flex;align-items:center}.maptools>[hidden]{display:none}.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font-size:13px;color:var(--mute)}.legend span,.legend button{white-space:nowrap}.legend button{all:unset;cursor:pointer;padding:4px 2px;border-radius:6px;-webkit-tap-highlight-color:transparent;transition:opacity .15s}.legend button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.legend.lfon button{opacity:.35;filter:grayscale(1)}.legend.lfon button.on{opacity:1;filter:none;color:var(--ink,#14171c);font-weight:700}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .msg{font-size:14px;color:var(--mute);margin:6px 0 0}#locMsg .ln{display:flex;gap:8px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 12px;color:var(--ink)}#locMsg .lt{flex:1;min-width:0}#locMsg .lx{flex:none;min-width:36px;min-height:36px;padding:0;border-radius:10px}#locMsg .la{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#locMsg .la button{min-height:40px;padding:0 12px;border-radius:999px}#locMsg .lhow{display:block;margin-top:8px;font-size:13px;color:var(--mute)}#locMsg .lhow[hidden]{display:none}
 section{border-top:4px solid var(--ink);padding-top:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
@@ -186,7 +186,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
       <button id="seeMeBtn" hidden>看我現在在哪</button>
       <a class="btn" id="gmMe" href="https://www.google.com/maps/search/?api=1&query=%E9%A7%85" target="_blank" rel="noopener">用 Google 地圖找附近車站</a>
     </div>
-    <p class="legend" aria-label="地圖上的顏色"><span><i style="background:var(--red)"></i>購物</span><span><i style="background:var(--green)"></i>景點</span><span><i style="background:var(--orange)"></i>美食</span><span><i style="background:var(--blue)"></i>車站</span><span><i style="background:var(--purple)"></i>自訂地點</span><span><i class="lsel"></i>你選的車站</span></p>
+    <p class="legend" id="legend" aria-label="地圖上的顏色，點一個顏色只看那一種"><button type="button" data-lf="shop" aria-pressed="false"><i style="background:var(--red)"></i>購物</button><button type="button" data-lf="sight" aria-pressed="false"><i style="background:var(--green)"></i>景點</button><button type="button" data-lf="food" aria-pressed="false"><i style="background:var(--orange)"></i>美食</button><button type="button" data-lf="station" aria-pressed="false"><i style="background:var(--blue)"></i>車站</button><button type="button" data-lf="mine" aria-pressed="false"><i style="background:var(--purple)"></i>自訂地點</button><button type="button" data-lf="sel" aria-pressed="false"><i class="lsel"></i>你選的車站</button></p>
     <p class="msg" id="locMsg">按「顯示我的位置」並允許定位，地圖會標出你在哪、離哪個車站最近（人不在當地或沒辦法定位時，在地圖上長按一個位置，或貼 Google 地圖連結，選「使用這個位置」）。彩色線是 JR 環狀線、御堂筋線、中央線、夢咲線。</p>
   </div>
   <div>
@@ -228,7 +228,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'自訂地點',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.28-2';
+const VERSION='v2026.12.28-3';
 // 標題下方動畫：手機時間晚上 6 點到早上 6 點用夜晚版。網址加 ?night=1 可先看夜晚版，?night=0 看白天版，?ufo=1 讓 UFO 一直飛（預覽用）
 (function(){const sky=document.querySelector('.jp-sky');if(!sky)return;const f=new URLSearchParams(location.search).get('night');
  if(new URLSearchParams(location.search).get('ufo')==='1')sky.classList.add('ufo-demo');
@@ -279,6 +279,7 @@ let undo=null,me=null,meFake=false,realMe=null,booted=false;
 
 // ---- map ----
 let map=null,layer=null,route=null,lineLayer=null,meMk=null;
+let LF=null; // 地圖圖例篩選：null=全部；shop/sight/food/station/mine/sel=只看那一種
 // 手機上地圖平常收起來；收起時要移動地圖的動作先記著，打開時再做（地圖藏起來時量不到大小）
 const MQ=window.matchMedia?matchMedia('(max-width:899px)'):{matches:false};let PV=null;
 function mapShown(){return !MQ.matches||document.body.classList.contains('mapon')}
@@ -302,6 +303,7 @@ function drawMap(fit){
   if((p.old||p.mine)&&!on)return;
   if(!inA&&!isSt&&!on)return;
   if(!inA&&isSt&&p.a!='air'&&z<14&&!on)return;
+  if(LF&&(LF=='sel'?!(isSt&&p.id==S.st):p.t!=LF))return;
   const pop=()=>'<b>'+esc(p.n)+'</b><br><span style="opacity:.7">'+esc(p.j)+'</span><br>'+esc(p.d)+'<br><a href="#" data-add="'+p.id+'">'+(S.items.includes(p.id)?'從行程移除':'加入行程')+'</a> · <a href="'+gmPlace(p)+'" target="_blank" rel="noopener">Google 地圖</a>';
   // 你選的車站：畫在最上層，大藍點＋外圈＋藍底站名，不會被附近的店蓋住
   if(isSt&&p.id==S.st){L.marker(p.ll,{icon:L.divIcon({className:'selst',html:'<i class="ring"></i><i class="dot"></i><b class="tag">🚉 '+esc(p.n.replace(/（.*）/,''))+'</b>',iconSize:[20,20],iconAnchor:[10,10]}),pane:'selPane',zIndexOffset:900,keyboard:false}).bindPopup(pop).addTo(layer);return}
@@ -319,6 +321,8 @@ function drawRoute(){
  S.items.forEach((id,i)=>L.marker(P[id].ll,{icon:L.divIcon({className:'',html:'<div class="num">'+(i+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).on('click',()=>{S.area=P[id].a!='air'?P[id].a:S.area;render(1)}).addTo(route));
  }catch(e){}
 }
+// 圖例：點一個顏色只看那一種，其他變灰；再點同一個就回復
+$('legend').addEventListener('click',e=>{const b=e.target.closest('[data-lf]');if(!b)return;LF=LF==b.dataset.lf?null:b.dataset.lf;$('legend').classList.toggle('lfon',!!LF);$('legend').querySelectorAll('[data-lf]').forEach(x=>{const on=x.dataset.lf==LF;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});drawMap(0);document.dispatchEvent(new Event('jfw-mapfilter'))});
 if(map){map.on('zoomend',()=>drawMap(0));map.on('popupopen',e=>{const a=e.popup.getElement().querySelector('[data-add]');a&&a.addEventListener('click',ev=>{ev.preventDefault();toggle(a.dataset.add);map.closePopup()})})}
 
 // ---- UI ----
@@ -378,7 +382,7 @@ function renderAir(){
 }
 function render(fit){renderCities();renderAreas();renderPick();renderPlan();drawMap(fit);drawRoute();save();hook()}
 // 給 groups.js 用的介面
-const JFW=window.JFW={P,esc,gmPlace,toggle:id=>toggle(id),addMine:o=>addMine(o),get city(){return G.city},get S(){return S},get here(){return me?{ll:me,fake:meFake}:null},get map(){return map},onRender:[]};
+const JFW=window.JFW={P,esc,gmPlace,toggle:id=>toggle(id),addMine:o=>addMine(o),get city(){return G.city},get S(){return S},get here(){return me?{ll:me,fake:meFake}:null},get map(){return map},get mapFilter(){return LF},onRender:[]};
 function hook(){JFW.onRender.forEach(f=>{try{f()}catch(e){}})}
 function switchCity(ck){
  if(!CITIES[ck]||ck==G.city)return;
@@ -501,7 +505,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.conta
 window.JFW_MAP={open:openMap,close:closeMap};
 }
 </script>
-<script src="groups.js?v=28"></script>
+<script src="groups.js?v=29"></script>
 <script src="chat.js?v=29"></script>
 <script src="budget.js?v=13"></script>
 <script src="diary.js?v=12"></script>

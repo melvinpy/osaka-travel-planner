@@ -305,6 +305,7 @@ function drawMap(){
   if(!mapLayer)mapLayer=L.layerGroup().addTo(m);
   mapLayer.clearLayers();
   if(!cur()||!DATA||DATA.deleted_at)return;
+  if(J.mapFilter&&J.mapFilter!='mine')return;
   DATA.spots.filter(s=>s.city==J.city).forEach(s=>{
    const p=s.place_id&&J.P[s.place_id];const ll=p?p.ll:(s.lat!=null?[s.lat,s.lng]:null);if(!ll)return;
    const mk=L.circleMarker(ll,{radius:p?11:9,color:'#7a3cff',weight:3,fillColor:'#7a3cff',fillOpacity:p?.15:.85,interactive:!p}).addTo(mapLayer);
@@ -313,6 +314,7 @@ function drawMap(){
  }catch(e){}
 }
 function paint(){body();decorateList();decoratePlan();drawMap()}
+document.addEventListener('jfw-mapfilter',()=>drawMap());
 J.onRender.push(()=>{decorateList();decoratePlan();if(cur()){body();drawMap()}});
 
 // ---------- 📍 大頭針：長按地圖（電腦按右鍵）放一個，填名稱加到群組 ----------
