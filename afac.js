@@ -10,7 +10,7 @@ const D={"origin":{"lon":130.444,"lat":33.585,"nx":-127.532,"ny":383.093,"ang":-
 const CAT=[['toilet','廁所','#db2777'],['elevator','電梯','#2563eb'],['escalator','手扶梯','#0891b2'],['restaurant','餐廳','#ea580c'],['shop','商店','#9333ea'],['smoking','吸菸區','#64748b'],['info','詢問處','#16a34a'],['luggage','置物櫃／行李寄放','#a16207'],['money','ATM／換錢','#ca8a04'],['departure','出入境閘口','#dc2626'],['checkin','報到櫃台','#0f766e'],['gate','登機口','#1d4ed8']];
 const CC={};CAT.forEach(c=>CC[c[0]]={n:c[1],c:c[2]});
 const FL=D.floors,LV={};FL.forEach((f,i)=>LV[f.id]=i);
-const GAP=95;                       // 立體圖裡每層之間畫多高（公尺，故意拉開才看得清楚）
+const GAP=125;                       // 立體圖裡每層之間畫多高（公尺，故意拉開才看得清楚）
 const O=D.origin,A=O.ang*Math.PI/180,UX=Math.cos(A),UY=Math.sin(A),KX=111320*Math.cos(O.lat0*Math.PI/180),KY=110540;
 function ll2uv(lat,lon){const dx=(lon-O.lon)*KX-O.nx,dy=(lat-O.lat)*KY-O.ny;return [dx*UX+dy*UY,-dx*UY+dy*UX]}
 // u,v 方向換成方位角（0=北，90=東）
@@ -22,7 +22,7 @@ FL.forEach(f=>{f.outline.forEach(p=>{BU0=Math.min(BU0,p[0]);BU1=Math.max(BU1,p[0
  let su=0,sv=0;f.outline.forEach(p=>{su+=p[0];sv+=p[1]});f.c=[su/f.outline.length,sv/f.outline.length]});
 const CU=(BU0+BU1)/2,CV=(BV0+BV1)/2;
 
-const st={myF:null,me:null,cat:null,view:'3d',flatF:'3F',yaw:0,pitch:.95,zoom:1,fz:1,fpx:0,fpy:0,head:null,watch:null,acc:null,far:null};
+const st={myF:null,me:null,cat:null,view:'3d',flatF:'3F',yaw:-.5,pitch:.95,zoom:1,fz:1,fpx:0,fpy:0,head:null,watch:null,acc:null,far:null};
 
 // ---------- 樣式 ----------
 const css=document.createElement('style');
@@ -61,7 +61,9 @@ sec.innerHTML=
 
 const cv=$('aCv'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
-function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
+// 網站的顏色變數用 light-dark()，canvas 看不懂，先讓瀏覽器算成實際顏色
+const probe=document.createElement('span');probe.style.display='none';sec.appendChild(probe);
+function col(n){probe.style.color='var('+n+')';return getComputedStyle(probe).color||'#888'}
 function size(){
  const w=cv.parentElement.clientWidth;if(!w)return false;
  const vh=window.innerHeight||700;
@@ -97,8 +99,8 @@ function fit3d(){
  const cp=Math.cos(st.pitch),sp=Math.sin(st.pitch),cy=Math.cos(st.yaw),sy=Math.sin(st.yaw);
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
  FL.forEach((f,i)=>{const z=(i-1.5)*GAP;f.outline.forEach(p=>{const x=p[0]-CU,y=p[1]-CV,a=x*cy-y*sy,b=x*sy+y*cy,Y=-(b*cp+z*sp);x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,Y);y1=Math.max(y1,Y)})});
- const s=Math.min((W-24)/(x1-x0),(H-40)/(y1-y0));
- return {s,ox:W/2-(x0+x1)/2*s,oy:H/2-(y0+y1)/2*s+6};
+ const s=Math.min((W-70)/(x1-x0),(H-46)/(y1-y0));
+ return {s,ox:W/2+18-(x0+x1)/2*s,oy:H/2-(y0+y1)/2*s+4};
 }
 let T3=null;
 function pr3(u,v,i){const z=(i-1.5)*GAP,x=u-CU,y=v-CV,cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),a=x*cy-y*sy,b=x*sy+y*cy;
@@ -123,7 +125,7 @@ function draw3d(){
    if(on){cx.lineWidth=1;cx.strokeStyle='#fff';cx.stroke()}
   });
   if(pl&&pl.t&&pl.f===f.id){const q=pr3(pl.t[1],pl.t[2],i);ring(q,10,'#ea580c')}
-  if(pl&&pl.k==='other'&&mine){const q=pr3(pl.c[1],pl.c[2],i);ring(q,10,'#ea580c');
+  if(pl&&pl.k==='other'&&mine){const q=pr3(pl.c[1],pl.c[2],i);ring(q,10,'#ea580c');cx.beginPath();cx.arc(q[0],q[1],4.5,0,7);cx.fillStyle=CC[pl.c[0]].c;cx.fill();
    const q2=pr3(pl.c[1],pl.c[2],LV[pl.f]);cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(q2[0],q2[1]);cx.strokeStyle='#ea580c';cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
   if(st.me&&st.me.f===f.id)dot(pr3(st.me.u,st.me.v,i));
  });
@@ -151,13 +153,13 @@ function drawFlat(){
  cx.beginPath();f.outline.forEach((p,k)=>{const q=pf(p[0],p[1]);k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath();
  cx.fillStyle=f.id===st.myF?'rgba(37,99,235,.12)':'rgba(140,150,165,.16)';cx.fill();cx.lineWidth=1.6;cx.strokeStyle=f.id===st.myF?'#2563eb':mute;cx.stroke();
  // 指北（螢幕上哪邊是北）
- const nb=upBrg()*Math.PI/180,NX=W-30,NY=36;
+ const nb=upBrg()*Math.PI/180,NX=30,NY=36;
  cx.save();cx.translate(NX,NY);cx.rotate(-nb);cx.beginPath();cx.moveTo(0,-13);cx.lineTo(6,7);cx.lineTo(0,3);cx.lineTo(-6,7);cx.closePath();cx.fillStyle='#dc2626';cx.fill();cx.restore();
  cx.font='700 11px system-ui,sans-serif';cx.fillStyle=ink;cx.textAlign='center';cx.textBaseline='middle';cx.fillText('北',NX-22*Math.sin(nb),NY-22*Math.cos(nb));
  // 航廈哪邊是停機坪
  const ap=pf(TF.cu,TF.v1+9);cx.font='12px system-ui,sans-serif';cx.fillStyle=mute;cx.textAlign='center';cx.textBaseline='middle';
  cx.save();cx.translate(ap[0],ap[1]);if(TF.port)cx.rotate(Math.PI/2);cx.fillText('停機坪這一側',0,0);cx.restore();
- if(pl&&pl.k==='other'&&f.id===st.myF){const a=pf(pl.c[1],pl.c[2]);ring(a,13,'#ea580c')}
+ if(pl&&pl.k==='other'&&f.id===st.myF){const a=pf(pl.c[1],pl.c[2]);ring(a,13,'#ea580c');cx.beginPath();cx.arc(a[0],a[1],6.5,0,7);cx.fillStyle=CC[pl.c[0]].c;cx.fill();cx.font='700 12px system-ui,sans-serif';cx.fillStyle='#ea580c';cx.textAlign='left';cx.textBaseline='middle';cx.fillText((pl.c[0]==='elevator'?'電梯':'手扶梯')+'→'+pl.f,a[0]+16,a[1])}
  if(pl&&pl.t&&pl.f===f.id){const a=pf(pl.t[1],pl.t[2]);ring(a,13,'#ea580c')}
  f.pts.forEach(p=>{
   const on=!st.cat||p[0]===st.cat;if(!on&&st.cat)return;
@@ -249,7 +251,7 @@ sec.addEventListener('click',e=>{
  const c=e.target.closest('[data-cat]');if(c){st.cat=st.cat===c.dataset.cat?null:c.dataset.cat;
   // 目標在別層時，平面圖先看「我在」的那層（要去搭的電梯在這層）
   draw();return}
- if(e.target.closest('#aReset')){st.yaw=0;st.pitch=.95;st.zoom=1;st.fz=1;st.fpx=0;st.fpy=0;draw();return}
+ if(e.target.closest('#aReset')){st.yaw=-.5;st.pitch=.95;st.zoom=1;st.fz=1;st.fpx=0;st.fpy=0;draw();return}
  if(e.target.closest('#aGps')){st.watch!=null?stopGps():startGps();return}
  if(e.target.closest('#aCmp')){compass();return}
 });
