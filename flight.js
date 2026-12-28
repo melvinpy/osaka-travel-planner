@@ -130,9 +130,10 @@ const O=()=>{const a=ORG[ST.o];return [a[1],a[2]]},D=()=>{const a=DST[ST.d];retu
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 function msg(t,warn){const m=$('fMsg');m.textContent=t||'';m.classList.toggle('warn',!!warn)}
 const TW={};
-function tw(id,v,f){const e=$(id);if(!e)return;cancelAnimationFrame(e._r);if(v==null){TW[id]=null;e.textContent=f(null);return}
- const from=TW[id]?TW[id].c:v,o=TW[id]={c:from},t0=performance.now();
- const st=t=>{const k=Math.min(1,(t-t0)/700),x=from+(v-from)*(1-Math.pow(1-k,3));o.c=x;e.textContent=f(x);if(k<1)e._r=requestAnimationFrame(st)};
+function tw(id,v,f){const e=$(id);if(!e)return;if(v==null){cancelAnimationFrame(e._r);TW[id]=null;e.textContent=f(null);return}
+ if(TW[id]&&TW[id].v===v)return;cancelAnimationFrame(e._r);
+ const from=TW[id]?TW[id].c:v,o=TW[id]={c:from,v:v},t0=performance.now();
+ const st=()=>{const k=Math.max(0,Math.min(1,(performance.now()-t0)/700)),x=from+(v-from)*(1-Math.pow(1-k,3));o.c=x;e.textContent=f(x);if(k<1)e._r=requestAnimationFrame(st)};
  if(from==v||document.hidden){o.c=v;e.textContent=f(v)}else e._r=requestAnimationFrame(st)}
 const DA={y:120,g:0,p:0,f:0,h:0,vs:0,pa:null,pt:0,run:0,t:{y:120,g:0,p:0,f:0,h:0}};
 function flyCls(){const d=$('fDash'),fly=watch!=null||!!demo;if(!d)return;d.classList.toggle('fly',fly);const sv=d.querySelector('svg');try{fly?sv.unpauseAnimations():sv.pauseAnimations()}catch(e){}}
