@@ -134,7 +134,7 @@ function show(){
  $('fAcc').textContent=acc!=null&&!demo?'位置誤差 ±'+fmt(acc)+' 公尺':'';
  $('fOn').textContent=ORG[ST.o][0];$('fDn').textContent=DST[ST.d][0];
  const a=Math.max(0,alt||0),vs=Math.abs(DA.vs)<3?0:DA.vs;
- DA.t.y=102-14*Math.min(1,a/3000);DA.t.g=46*Math.min(1,a/2500);DA.t.p=-Math.max(-8,Math.min(8,vs/3));DA.t.f=f;
+ DA.t.y=102-9*Math.min(1,a/3000);DA.t.g=46*Math.min(1,a/2500);DA.t.p=-Math.max(-8,Math.min(8,vs/3));DA.t.f=f;
  DA.t.h=hdg==null?(pos?brg(pos,D()):brg(O(),D())):hdg;
  flyCls();dashGo();
  draw();
