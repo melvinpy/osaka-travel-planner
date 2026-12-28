@@ -109,7 +109,7 @@ function paint(){
  if(VIEW&&!bk[VIEW])VIEW=null;
  $('dNew').hidden=!!EDIT;
  if(VIEW){paintBook(bk[VIEW]);return}
- if(!ENT.length){$('dList').innerHTML='<div class="dshelf"><div class="drow dempty"><span>書架還是空的</span></div></div><p class="note">在「我的行程」每一站按「📔 日記」，就會直接用那個點寫一篇；每個去過的點會變成書架上的一本書。不在行程裡的地方，按上面的「＋ 寫一篇」。</p>';return}
+ if(!ENT.length){$('dList').innerHTML='<div class="dshelf"><div class="drow dempty"><span>書架還是空的</span></div></div><p class="note">在「我的行程」每一站按「日記」，就會直接用那個點寫一篇；每個去過的點會變成書架上的一本書。不在行程裡的地方，按上面的「＋ 寫一篇」。</p>';return}
  const days={};Object.values(bk).forEach(b=>{(days[b.day]=days[b.day]||[]).push(b)});
  let h='<div class="dshelf">';
  Object.keys(days).sort().reverse().forEach(k=>{
@@ -310,7 +310,7 @@ function decorate(){
   const rm=st.querySelector('button[data-rm]'),t=st.querySelector('.t'),old=st.querySelector('.dgx');
   const id=rm&&S.items[+rm.dataset.rm],p=id&&P[id];
   if(!p||!t){old&&old.remove();return}
-  const n=countAt(p.n),html='<button type="button" class="ckb dyb" data-ditin="'+esc(id)+'" aria-label="在 '+esc(p.n)+' 寫旅行日記">📔 日記'+(n?' '+n:'')+'</button>';
+  const n=countAt(p.n),html='<button type="button" class="ckb dyb" data-ditin="'+esc(id)+'" aria-label="在 '+esc(p.n)+' 寫旅行日記">日記'+(n?' '+n:'')+'</button>';
   if(old){if(old.innerHTML!==html)old.innerHTML=html}else{const w=document.createElement('span');w.className='dgx';w.innerHTML=html;t.appendChild(w)}
  });
 }
