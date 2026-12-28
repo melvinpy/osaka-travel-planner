@@ -88,7 +88,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;'
 const nm=(S,i)=>{const s=S.seats[i];return s?(s.n||'玩家'):'空位'};
 
 // ---------- 狀態 ----------
-let mode=null,S=null,sel=new Set(),poll=null,busy=0,lastVer=0,lastChange=0,botT=null,offT=null,errMsg='';
+let stF=0,mode=null,S=null,sel=new Set(),poll=null,busy=0,lastVer=0,lastChange=0,botT=null,offT=null,errMsg='';
 function g(){return F.grp?F.grp():null}
 async function rpc(fn,a){const G=g();if(!G)throw new Error('network');return F.frpc(fn,Object.assign({p_group_id:G.id,p_member_token:G.token},a))}
 function say(t,w){errMsg=t||'';const m=$('bdMsg');if(m){m.textContent=errMsg;m.classList.toggle('w',!!w)}}
@@ -166,7 +166,11 @@ async function joinOnline(){mode='online';show();$('bdB').innerHTML='<div class=
  try{const v=await rpc('jfw_bd_join',{});S=null;got(v);startPoll()}catch(e){$('bdB').innerHTML='<div class="lob"><p>'+esc(errText(e))+'</p><div class="row"><button type="button" class="sec" id="bdSolo2">改成自己跟電腦玩</button></div></div>';$('bdSolo2').onclick=startSolo}}
 async function startOnline(){if(busy)return;busy=1;try{got(await rpc('jfw_bd_start',{p_table:S.id}))}catch(e){say(errText(e),1)}busy=0}
 function got(v){if(!v)return;if(v.gone){S=null;stopPoll();say('');$('bdB').innerHTML='<div class="lob"><p>這一桌已經散了。</p><div class="row"><button type="button" class="pri" id="bdRe">再找一桌</button></div></div>';$('bdRe').onclick=joinOnline;return}
- if(v.same)return;const ch=!S||v.ver!==S.ver;S=v;if(ch){lastChange=Date.now();if(S.turn!==S.me||S.status!='play')sel.clear();errMsg=''}render();botDuty()}
+ if(v.same){ // 有人 45 秒沒動：伺服器才會給他的牌，要整份重抓一次才拿得到
+  if(v.age>45&&S&&S.status=='play'&&S.turn!==S.me&&!(S.bots&&S.bots[String(S.turn)])&&!stF){stF=1;
+   rpc('jfw_bd_state',{p_table:S.id,p_ver:null}).then(x=>{stF=0;if(x&&!x.same&&!x.gone&&S&&x.ver===S.ver){S=x;render();botDuty()}}).catch(()=>{stF=0})}
+  return}
+ const ch=!S||v.ver!==S.ver;S=v;if(ch){lastChange=Date.now();if(S.turn!==S.me||S.status!='play')sel.clear();errMsg=''}render();botDuty()}
 async function tick(){if(mode!='online'||!S||root.hidden||document.hidden)return;try{got(await rpc('jfw_bd_state',{p_table:S.id,p_ver:S.ver}))}catch(e){}botDuty()}
 function startPoll(){stopPoll();poll=setInterval(tick,1500)}
 function stopPoll(){if(poll){clearInterval(poll);poll=null}}
