@@ -29,7 +29,7 @@ css.textContent=
 '#flight .fsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fsel label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}#flight .fsel select{width:100%;min-height:44px}'+
 '#flight .fbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#flight .fbig div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}'+
 '#flight .fbig small{display:block;font-size:13px;color:var(--mute)}#flight .fbig b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}#flight .fbig em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}'+
-'#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:manipulation}'+
+'#flight .fmap{position:relative}#flight canvas{display:block;width:100%;height:300px;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:grab}'+'#flight .fback{position:absolute;right:8px;top:8px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:700;background:rgba(255,255,255,.92);color:#0b1730;border:0;box-shadow:0 2px 6px rgba(0,0,0,.3)}#flight .fback[hidden]{display:none}'+'#flight .fhint{position:absolute;left:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.85);pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+'#flight .fchat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}#flight .fchat[hidden]{display:none}'+'#flight .femo{display:flex;gap:6px;margin-bottom:8px}#flight .femo button{flex:1 1 0;min-width:0;min-height:48px;font-size:26px;padding:0;line-height:1}'+'#flight .fsay{display:flex;gap:6px}#flight .fsay input{flex:1;min-width:0;min-height:44px;font-size:16px}#flight .fsay button{min-height:44px;padding:0 14px;font-weight:700}'+'#flight .fcn{font-size:13px;color:var(--mute);margin:8px 0 0}#flight .fcn.warn{color:#c2410c}'+'#flight .fhow{font-size:14px}#flight .fhow[hidden]{display:none}#flight .fhow ul{padding-left:20px;margin:4px 0 8px;line-height:1.6}'+
 '#flight .fact{display:flex;gap:8px;margin:10px 0}#flight .fact button{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:15px;font-weight:700}'+
 '#flight .ftest{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}#flight .ftest[hidden]{display:none}#flight .ftest b{font-size:16px}#flight .ftest table{border-collapse:collapse;margin-top:6px;width:100%}#flight .ftest td{padding:3px 0;vertical-align:top}#flight .ftest td:first-child{color:var(--mute);width:6em}#flight .ftest .ok{color:#047857}#flight .ftest .ng{color:#c2410c}'+
 '#flight .fmsg{font-size:14px;color:var(--mute);margin:6px 0;min-height:1.4em}#flight .fmsg.warn{color:#c2410c}'+
@@ -39,6 +39,7 @@ css.textContent=
 document.head.appendChild(css);
 
 // ---------- 區塊 ----------
+const EMO=[['joy','😊','開心'],['angry','😠','生氣'],['laugh','😂','大笑'],['love','❤️','愛心'],['cry','😢','哭']];
 const opt=(o,sel)=>Object.entries(o).map(([k,v])=>'<option value="'+k+'"'+(k==sel?' selected':'')+'>'+v[0]+'</option>').join('');
 const sec=document.createElement('section');sec.id='flight';sec.style.marginTop='22px';
 sec.innerHTML='<h2>飛行中</h2>'+
@@ -46,18 +47,24 @@ sec.innerHTML='<h2>飛行中</h2>'+
  '<div class="fdemo" id="fDemoTag" hidden>示範中：這是模擬的一段航線，不是你現在的位置。</div>'+
  '<div class="fbig"><div><small>高度</small><b id="fAlt">—</b><em id="fAltFt">&nbsp;</em></div><div><small>速度</small><b id="fSpd">—</b><em id="fDir">&nbsp;</em></div>'+
  '<div><small>離目的地</small><b id="fRem">—</b><em id="fEta">&nbsp;</em></div><div><small>已飛</small><b id="fPct">—</b><em id="fAcc">&nbsp;</em></div></div>'+
- '<canvas id="fMap" aria-label="航線地圖"></canvas>'+
+ '<div class="fmap"><canvas id="fMap" aria-label="航線地圖，可以用手指滑動轉地球"></canvas><button type="button" class="fback" id="fBack" hidden>回到飛機</button><span class="fhint" id="fHint">用手指滑動可以轉地球</span></div>'+
  '<p class="fmsg" id="fMsg" role="status"></p>'+
- '<div class="fact"><button type="button" id="fGo">開始定位</button><button type="button" id="fDemo">示範</button><button type="button" id="fTestB">測試 GPS</button></div>'+
- '<div class="ftest" id="fTest" hidden></div>'+
+ '<div class="fact"><button type="button" id="fGo">起飛</button><button type="button" id="fChatB" hidden>聊天</button></div>'+
+ '<div class="fchat" id="fChat" hidden><div class="femo">'+EMO.map(e=>'<button type="button" data-emo="'+e[0]+'" aria-label="'+e[2]+'">'+e[1]+'</button>').join('')+'</div>'+
+ '<form class="fsay" id="fSay"><input id="fSayIn" maxlength="40" placeholder="說句話（最多 40 字）" autocomplete="off" enterkeyhint="send"><button type="submit">送出</button></form>'+
+ '<p class="fcn" id="fChatNote"></p></div>'+
  '<p class="foff" id="fOff"></p>'+
- '<details><summary>怎麼用</summary><ul>'+
+ '<div class="fact"><button type="button" id="fHowB" aria-expanded="false">怎麼用</button><button type="button" id="fDemo">示範</button><button type="button" id="fTestB">測試 GPS</button></div>'+
+ '<div class="ftest" id="fTest" hidden></div>'+
+ '<div class="fhow" id="fHow" hidden><ul>'+
  '<li>起飛前一天內，用 <b>Safari</b> 打開這頁一次，網頁就會存進手機。</li>'+
- '<li>上飛機開飛航模式後，再用 Safari 打開網站，按 ☰ 選「飛行中」，按「開始定位」。</li>'+
+ '<li>上飛機開飛航模式後，再用 Safari 打開網站，按 ☰ 選「飛行中」，按「起飛」。</li>'+
  '<li>手機放窗邊比較收得到衛星，第一次可能要等幾分鐘；走道座位可能收不到。</li>'+
  '<li>高度是 GPS 算的，大約會差幾十公尺。</li>'+
  '<li>定位時螢幕會保持亮著；螢幕關掉或切到別的 App，定位就會停。</li>'+
- '<li>主畫面圖示打開的網頁 App 目前 iPhone 不給定位，請用 Safari。</li></ul></details>';
+ '<li>地球可以用手指滑動轉；按「回到飛機」轉回來。</li>'+
+ '<li>有加入群組的話，團員的機長頭像會圍在飛機旁。按「聊天」打字或按表情，泡泡會出現在你的頭像上。機上有 Wi-Fi 時團員才看得到；飛航模式沒網路時只在你手機上。</li>'+
+ '<li>主畫面圖示打開的網頁 App 目前 iPhone 不給定位，請用 Safari。</li></ul></div>';
 const anchor=$('diary')||$('airport');if(anchor)anchor.parentNode.insertBefore(sec,anchor.nextSibling);else document.body.appendChild(sec);
 
 // ---------- 狀態 ----------
@@ -95,8 +102,9 @@ const PLANE='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+
 const PIMG=new Image();PIMG.onload=()=>draw();PIMG.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PLANE);
 
 // ---------- 地圖（地球弧面：從高空斜看地球的透視投影，不用網路） ----------
-const cv=$('fMap');const BG=document.createElement('canvas');let VW=null,spin=0,raf=0,lastF=0;
+const cv=$('fMap');const BG=document.createElement('canvas');let VW=null,spin=0,raf=0,lastF=0,ROT=null;
 function view(w,h){
+ if(ROT)return Object.assign({},ROT,{sf:Math.sin(ROT.f1),cf:Math.cos(ROT.f1),w,h});
  // 中心：所有點的球面平均；視野半徑決定「多高看下去」，地平線就會出現在畫面邊緣
  const pts=[O(),D()].concat(pos?[pos]:[]);let X=0,Y=0,Z=0;
  pts.forEach(p=>{const f=rad(p[0]),l=rad(p[1]);X+=Math.cos(f)*Math.cos(l);Y+=Math.cos(f)*Math.sin(l);Z+=Math.sin(f)});
@@ -145,7 +153,7 @@ function draw(){
  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const dpr=window.devicePixelRatio||1;
  if(cv.width!=Math.round(w*dpr)||cv.height!=Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  const dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
- const key=[w,h,dark,O(),D(),pos?pos.map(x=>Math.round(x*5)/5):0].join();
+ const key=[w,h,dark,O(),D(),ROT?[ROT.f1,ROT.l0].join('r'):(pos?pos.map(x=>Math.round(x*5)/5):0)].join();
  if(!VW||VW.key!=key){VW=view(w,h);VW.key=key;paintBG(VW,dark)}
  const v=VW,g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.drawImage(BG,0,0);g.setTransform(dpr,0,0,dpr,0,0);
  const line=(a)=>{g.beginPath();let st=0;a.forEach(p=>{const q=pj(v,p[0],p[1]);st?g.lineTo(SX(v,q),SY(v,q)):g.moveTo(SX(v,q),SY(v,q));st=1});g.stroke()};
@@ -170,11 +178,99 @@ function draw(){
   g.fillStyle='#2a1d16';g.beginPath();g.arc(0,py,1.8,0,7);g.fill();g.restore();
   if(!raf&&document.visibilityState=='visible'&&document.body.dataset.view=='flight')raf=requestAnimationFrame(loop);
  }
+ crew(g,v,w,h);
 }
-function loop(t){raf=0;if(!pos||document.visibilityState!='visible'||document.body.dataset.view!='flight')return;
+function loop(t){raf=0;if(!(pos||bubbleOn())||document.visibilityState!='visible'||document.body.dataset.view!='flight')return;
  spin+=Math.min(.1,(t-(lastF||t))/1000)*38;lastF=t;draw()}
 document.addEventListener('visibilitychange',()=>{lastF=0;if(document.visibilityState=='visible')draw()});
 window.addEventListener('resize',()=>{if(document.body.dataset.view=='flight')draw()});
+
+
+// ---------- 手指滑動轉地球 ----------
+let drag=null,dq=0;
+const redraw=()=>{if(!dq)dq=requestAnimationFrame(()=>{dq=0;draw()})};
+cv.addEventListener('pointerdown',e=>{if(!VW)return;cv.setPointerCapture&&cv.setPointerCapture(e.pointerId);
+ const b=ROT||{f1:VW.f1,l0:VW.l0,P:VW.P,rl:VW.rl,s:VW.s,cx:VW.cx,cy:VW.cy};drag={x:e.clientX,y:e.clientY,b,moved:0};cv.style.cursor='grabbing'});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<4)return;drag.moved=1;
+ const b=drag.b,f1=Math.max(-1.3,Math.min(1.3,b.f1+dy/b.s));
+ ROT=Object.assign({},b,{f1,l0:b.l0-dx/b.s/Math.max(.3,Math.cos(b.f1))});$('fBack').hidden=false;$('fBack').textContent=pos?'回到飛機':'回到航線';$('fHint').hidden=true;redraw()});
+const endDrag=()=>{drag=null;cv.style.cursor=''};
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+$('fBack').onclick=()=>{ROT=null;$('fBack').hidden=true;draw()};
+
+// ---------- 怎麼用 ----------
+$('fHowB').onclick=()=>{const h=$('fHow'),o=h.hidden;h.hidden=!o;$('fHowB').setAttribute('aria-expanded',String(o));$('fHowB').textContent=o?'收起說明':'怎麼用'};
+
+// ---------- 群組團員頭像＋聊天泡泡 ----------
+const CFG=window.JFW_CONFIG||{};
+const SURL=String(CFG.supabaseUrl||'').replace(/\/+$/,''),SKEY=String(CFG.supabaseKey||'');
+const grp=()=>{if(!CFG.groups||!SURL||!SKEY||/^sb_secret_/.test(SKEY))return null;try{const s=JSON.parse(localStorage.getItem('jfw-groups')||'null');const g=s&&s.cur&&s.list&&s.list[s.cur];return g&&g.token?{id:s.cur,token:g.token,nick:g.nick||'我',name:g.name||''}:null}catch(e){return null}};
+const FG={gid:null,me:null,mem:[],after:0,bub:{},poll:null,busy:0};
+const CK='jfw-flight-crew-';
+const COLORS=['#e6261f','#0a5cff','#0f9d58','#f59e0b','#8b5cf6','#ec4899','#14b8a6','#f97316','#64748b','#84cc16','#06b6d4','#a16207'];
+const EMOJ=Object.fromEntries(EMO.map(e=>[e[0],e[1]]));
+async function frpc(fn,args){const h={'Content-Type':'application/json',apikey:SKEY};if(/^eyJ/.test(SKEY))h.Authorization='Bearer '+SKEY;
+ const r=await fetch(SURL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});const tx=await r.text();let d=null;try{d=tx?JSON.parse(tx):null}catch(e){}
+ if(!r.ok)throw new Error(d&&d.message||'network');return d}
+function crewSync(){
+ const g=grp();$('fChatB').hidden=!g;if(!g){FG.gid=null;FG.mem=[];$('fChat').hidden=true;return}
+ if(FG.gid!==g.id){FG.gid=g.id;FG.after=0;FG.bub={};FG.me=null;FG.mem=[];try{const c=JSON.parse(localStorage.getItem(CK+g.id)||'null');if(c){FG.me=c.me;FG.mem=c.mem||[]}}catch(e){}}
+ if(!FG.mem.length)FG.mem=[{id:FG.me||'_me',nickname:g.nick}];
+ chatNote();
+}
+function chatNote(t,warn){const n=$('fChatNote');if(!n)return;const on=navigator.onLine!==false;
+ n.textContent=t||(on?'有網路：團員看得到你的泡泡。飛航模式沒網路時，泡泡只在你手機上。':'現在沒有網路：泡泡只在你手機上，團員看不到。有機上 Wi-Fi 時再試。');n.classList.toggle('warn',!!warn||!on)}
+async function feed(){const g=grp();if(!g||FG.busy||navigator.onLine===false||document.body.dataset.view!='flight')return;FG.busy=1;
+ try{const d=await frpc('jfw_flight_feed',{p_group_id:g.id,p_member_token:g.token,p_after:FG.after||0});
+  if(FG.gid!==g.id)return;FG.me=d.me;FG.mem=d.members||FG.mem;if(FG.bub._me){FG.bub[d.me]=FG.bub._me;delete FG.bub._me}
+  try{localStorage.setItem(CK+g.id,JSON.stringify({me:d.me,mem:FG.mem}))}catch(e){}
+  const now=new Date(d.now).getTime();
+  (d.items||[]).forEach(it=>{FG.after=Math.max(FG.after,it.id);if(now-new Date(it.at).getTime()<12000&&!(it.member==FG.me&&FG.bub[it.member]&&FG.bub[it.member].id==it.id))FG.bub[it.member]={body:it.body,emo:it.emo,t:Date.now(),id:it.id}});
+  draw();
+ }catch(e){}finally{FG.busy=0}}
+function bubbleOn(){const n=Date.now();return Object.values(FG.bub).some(b=>n-b.t<8000)}
+function crewTick(){const on=document.body.dataset.view=='flight';if(on&&!FG.poll){crewSync();feed();FG.poll=setInterval(feed,4000)}else if(!on&&FG.poll){clearInterval(FG.poll);FG.poll=null}}
+setInterval(crewTick,1500);window.addEventListener('jfw-group',()=>{crewSync();FG.after=0;feed();draw()});
+window.addEventListener('online',()=>{chatNote();feed()});window.addEventListener('offline',()=>chatNote());
+function face(g,x,y,col,me){
+ g.save();g.translate(x,y);g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=4;g.shadowOffsetY=2;
+ g.fillStyle='#fff';g.beginPath();g.moveTo(-11,-5);g.lineTo(-9,-15);g.lineTo(-3,-10);g.closePath();g.moveTo(11,-5);g.lineTo(9,-15);g.lineTo(3,-10);g.closePath();g.fill();
+ g.beginPath();g.arc(0,0,11,0,7);g.fill();g.shadowColor='transparent';
+ g.fillStyle=col;g.beginPath();g.moveTo(11,-5);g.lineTo(9,-15);g.lineTo(3,-10);g.closePath();g.fill();
+ g.strokeStyle=col;g.lineWidth=me?3.2:2.2;g.beginPath();g.arc(0,0,11,0,7);g.stroke();
+ g.fillStyle='#2a1d16';g.beginPath();g.arc(-4,-1,1.5,0,7);g.arc(4,-1,1.5,0,7);g.fill();
+ g.strokeStyle='#2a1d16';g.lineWidth=1.2;g.beginPath();g.moveTo(-2.5,3.5);g.quadraticCurveTo(0,5.5,2.5,3.5);g.stroke();
+ g.fillStyle='#ffb3b3';g.beginPath();g.arc(-6.5,3,1.6,0,7);g.arc(6.5,3,1.6,0,7);g.fill();g.restore()}
+function wrap(g,s,mw){const out=[];let l='';for(const ch of s){if(g.measureText(l+ch).width>mw&&l){out.push(l);l=ch}else l+=ch}if(l)out.push(l);return out.slice(0,3)}
+function crew(g,v,w,h){
+ if(!FG.gid||!FG.mem.length)return;
+ const ctr=pos||O(),q=pj(v,ctr[0],ctr[1]),cx=SX(v,q),cy=SY(v,q);
+ const list=FG.mem.slice(0,12),n=list.length,R0=n<=1?0:Math.min(70,34+n*4),now=Date.now();
+ list.forEach((m,i)=>{
+  const a=-Math.PI/2+(i+.5)*2*Math.PI/Math.max(1,n),x=cx+(n<=1?30:R0*Math.cos(a)),y=cy+(n<=1?26:R0*Math.sin(a));
+  const me=m.id==FG.me||m.id=='_me';face(g,x,y,COLORS[i%COLORS.length],me);
+  g.font='700 11px system-ui,sans-serif';const nm=me?'你':String(m.nickname||'').slice(0,5),tw=g.measureText(nm).width;
+  g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(nm,x-tw/2,y+23);g.fillStyle='#fff';g.fillText(nm,x-tw/2,y+23);
+  const b=FG.bub[m.id]||(me?FG.bub._me:null);if(!b)return;const age=now-b.t;if(age>8000)return;
+  g.save();g.globalAlpha=age>7000?(8000-age)/1000:1;const pop=age<200?.6+.4*age/200:1;
+  if(b.emo&&!b.body){g.font=Math.round(30*pop)+'px system-ui,"Apple Color Emoji",sans-serif';const e=EMOJ[b.emo]||'',ew=g.measureText(e).width;g.fillText(e,x-ew/2,y-18)}
+  else{g.font='600 13px system-ui,sans-serif';const txt=(b.emo?EMOJ[b.emo]+' ':'')+(b.body||''),ls=wrap(g,txt,130),bw=Math.max(...ls.map(l=>g.measureText(l).width))+16,bh=ls.length*17+10;
+   let bx=Math.max(4,Math.min(w-bw-4,x-bw/2)),by=Math.max(4,y-20-bh);
+   g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(bx,by,bw,bh,10):g.rect(bx,by,bw,bh);g.fill();g.stroke();
+   g.beginPath();g.moveTo(x-5,by+bh-1);g.lineTo(x,by+bh+6);g.lineTo(x+5,by+bh-1);g.fill();
+   g.fillStyle='#1a1a1a';ls.forEach((l,k)=>g.fillText(l,bx+8,by+18+k*17))}
+  g.restore()});
+ if(bubbleOn()&&!raf&&document.visibilityState=='visible'&&document.body.dataset.view=='flight')raf=requestAnimationFrame(loop);
+}
+async function say(body,emo){const g=grp();if(!g)return;body=(body||'').trim().slice(0,40);if(!body&&!emo)return;
+ const k=FG.me||'_me';FG.bub[k]={body:body||null,emo:emo||null,t:Date.now()};draw();
+ if(navigator.onLine===false){chatNote();return}
+ try{const r=await frpc('jfw_flight_say',{p_group_id:g.id,p_member_token:g.token,p_body:body||null,p_emo:emo||null});if(FG.bub[k])FG.bub[k].id=r.id;chatNote()}
+ catch(e){chatNote(e.message=='too_fast'?'傳太快了，等幾秒再傳。':e.message=='group_readonly'?'旅程已經結束，群組只能看。':'沒送出去：可能沒網路，泡泡只在你手機上。',1)}}
+$('fChatB').onclick=()=>{const c=$('fChat'),o=c.hidden;c.hidden=!o;$('fChatB').textContent=o?'收起聊天':'聊天';if(o){chatNote()}};
+$('fChat').addEventListener('click',e=>{const b=e.target.closest('[data-emo]');if(b)say('',b.dataset.emo)});
+$('fSay').onsubmit=e=>{e.preventDefault();const i=$('fSayIn');say(i.value,null);i.value=''};
+crewSync();
 
 // ---------- GPS ----------
 async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch(e){}}
@@ -201,10 +297,10 @@ function start(){
  msg('找衛星中…手機放窗邊比較快，第一次可能要幾分鐘。');
  try{watch=navigator.geolocation.watchPosition(onFix,onErr,{enableHighAccuracy:true,maximumAge:0,timeout:180000})}catch(e){msg('定位沒有啟動，再按一次試試。',true);return}
  clearTimeout(hintT);hintT=setTimeout(()=>{if(!pos)msg('還沒收到衛星訊號。手機貼近窗戶、不要放包包裡；走道座位可能收不到。',true)},30000);
- keepAwake();$('fGo').textContent='停止定位';
+ keepAwake();$('fGo').textContent='降落';
 }
-function stop(){if(watch!=null){try{navigator.geolocation.clearWatch(watch)}catch(e){}}watch=null;clearTimeout(hintT);dropAwake();$('fGo').textContent='開始定位'}
-$('fGo').onclick=()=>{if(watch!=null){stop();msg('已停止定位。')}else start()};
+function stop(){if(watch!=null){try{navigator.geolocation.clearWatch(watch)}catch(e){}}watch=null;clearTimeout(hintT);dropAwake();$('fGo').textContent='起飛'}
+$('fGo').onclick=()=>{if(watch!=null){stop();msg('已降落，停止定位。')}else start()};
 
 // ---------- 測試 GPS（在地面先確認收不收得到訊號） ----------
 let testing=null;
