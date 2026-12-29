@@ -34,27 +34,27 @@ const st={myF:null,me:null,cat:null,view:'3d',flatF:'3F',yaw:-.5,pitch:.95,zoom:
 const css=document.createElement('style');
 css.textContent=
 'body[data-view=afac] #bdFab,body[data-view=afac] #chatFab{display:none!important}'+
-'#afac .ahd{display:flex;align-items:center;gap:8px;margin:2px 0 8px}#afac .ahd b{font-size:17px}#afac .atry{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(255,180,0,.18);border:1px solid rgba(255,180,0,.6)}'+
-'#afac .arow{display:flex;align-items:center;gap:8px;margin:6px 0}#afac .alab{font-size:14px;color:var(--mute);flex:none;width:3.2em}'+
-'#afac .seg{display:flex;gap:6px;flex-wrap:wrap}#afac .seg button{min-height:40px;min-width:52px;padding:0 10px;border-radius:10px;font-weight:700}'+
-'#afac .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}'+
-'#afac .acat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#afac .acat button{min-height:38px;padding:0 10px;border-radius:999px;font-size:14px;display:inline-flex;align-items:center;gap:6px}'+
-'#afac .acat button i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}#afac .acat button[hidden]{display:none}#afac .acat button.dim{opacity:.38}#afac .acat button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}'+
-'#afac .acv{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--map,var(--panel));overflow:hidden}#afac canvas{display:block;width:100%;touch-action:none}'+
-'#afac .ahint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mute);pointer-events:none}#afac .areset{position:absolute;right:6px;top:6px;min-height:34px;padding:0 10px;font-size:13px;border-radius:999px;opacity:.92}'+
-'#afac .aleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin:6px 2px 0}#afac .aleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}'+
-'#afac .amsg{font-size:15px;margin:8px 2px;min-height:1.5em;line-height:1.5}#afac .amsg b{font-weight:700}'+
-'#afac .anav{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}#afac .anav[hidden]{display:none}'+
-'#afac .anav svg{width:64px;height:64px;flex:none;transition:transform .25s}#afac .anav b{font-size:22px;display:block}#afac .anav span{font-size:13px;color:var(--mute)}'+
-'#afac .aact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#afac .aact button{flex:1;min-width:140px}#afac .aact button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}'+
-'#afac .amap{position:fixed;inset:0;z-index:2147483000;background:var(--bg,var(--panel));display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 6px)}#afac .amap[hidden]{display:none}'+
-'#afac .amtop{display:flex;align-items:center;gap:6px}#afac .amtop .seg{flex:1;flex-wrap:nowrap}#afac .amtop .seg button{min-width:0;flex:1;padding:0 6px}#afac .amclose{min-height:40px;min-width:44px;border-radius:10px;font-size:18px;font-weight:700}'+
-'#afac .amap .acat{flex-wrap:nowrap;overflow-x:auto;margin:6px 0;padding-bottom:2px;scrollbar-width:none}#afac .amap .acat button{flex:none}'+
-'#afac .amap .acv{flex:1 1 0;min-height:0}#afac .amap canvas{position:absolute;left:0;top:0}'+
-'#afac .ambot{max-height:34vh;overflow-y:auto}#afac .amap .amsg{font-size:14px;margin:6px 2px 4px}#afac .amap .amsg span{display:none}#afac .amap .anav{margin:4px 0;padding:6px 12px}#afac .amap .anav svg{width:44px;height:44px}#afac .amap .anav b{font-size:18px}'+
-'#afac .amap .aact{margin:4px 0 0}#afac .amap .aact button{min-height:42px}'+
-'#afac .aopen{margin:10px 0 4px}#afac .aopen .seg button{min-height:46px;min-width:60px}'+
-'#afac .anote{font-size:12px;color:var(--mute);line-height:1.5;margin:10px 2px 0}';
+':is(#afac,#afacMap) .ahd{display:flex;align-items:center;gap:8px;margin:2px 0 8px}:is(#afac,#afacMap) .ahd b{font-size:17px}:is(#afac,#afacMap) .atry{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(255,180,0,.18);border:1px solid rgba(255,180,0,.6)}'+
+':is(#afac,#afacMap) .arow{display:flex;align-items:center;gap:8px;margin:6px 0}:is(#afac,#afacMap) .alab{font-size:14px;color:var(--mute);flex:none;width:3.2em}'+
+':is(#afac,#afacMap) .seg{display:flex;gap:6px;flex-wrap:wrap}:is(#afac,#afacMap) .seg button{min-height:40px;min-width:52px;padding:0 10px;border-radius:10px;font-weight:700}'+
+':is(#afac,#afacMap) .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}'+
+':is(#afac,#afacMap) .acat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}:is(#afac,#afacMap) .acat button{min-height:38px;padding:0 10px;border-radius:999px;font-size:14px;display:inline-flex;align-items:center;gap:6px}'+
+':is(#afac,#afacMap) .acat button i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}:is(#afac,#afacMap) .acat button[hidden]{display:none}:is(#afac,#afacMap) .acat button.dim{opacity:.38}:is(#afac,#afacMap) .acat button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}'+
+':is(#afac,#afacMap) .acv{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--map,var(--panel));overflow:hidden}:is(#afac,#afacMap) canvas{display:block;width:100%;touch-action:none}'+
+':is(#afac,#afacMap) .ahint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mute);pointer-events:none}:is(#afac,#afacMap) .areset{position:absolute;right:6px;top:6px;min-height:34px;padding:0 10px;font-size:13px;border-radius:999px;opacity:.92}'+
+':is(#afac,#afacMap) .aleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin:6px 2px 0}:is(#afac,#afacMap) .aleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}'+
+':is(#afac,#afacMap) .amsg{font-size:15px;margin:8px 2px;min-height:1.5em;line-height:1.5}:is(#afac,#afacMap) .amsg b{font-weight:700}'+
+':is(#afac,#afacMap) .anav{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}:is(#afac,#afacMap) .anav[hidden]{display:none}'+
+':is(#afac,#afacMap) .anav svg{width:64px;height:64px;flex:none;transition:transform .25s}:is(#afac,#afacMap) .anav b{font-size:22px;display:block}:is(#afac,#afacMap) .anav span{font-size:13px;color:var(--mute)}'+
+':is(#afac,#afacMap) .aact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}:is(#afac,#afacMap) .aact button{flex:1;min-width:140px}:is(#afac,#afacMap) .aact button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}'+
+':is(#afac,#afacMap) .amap{position:fixed;inset:0;z-index:2147483000;background:var(--bg,var(--panel));display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 6px)}:is(#afac,#afacMap) .amap[hidden]{display:none}'+
+':is(#afac,#afacMap) .amtop{display:flex;align-items:center;gap:6px}:is(#afac,#afacMap) .amtop .seg{flex:1;flex-wrap:nowrap}:is(#afac,#afacMap) .amtop .seg button{min-width:0;flex:1;padding:0 6px}:is(#afac,#afacMap) .amclose{min-height:40px;min-width:44px;border-radius:10px;font-size:18px;font-weight:700}'+
+':is(#afac,#afacMap) .amap .acat{flex-wrap:nowrap;overflow-x:auto;margin:6px 0;padding-bottom:2px;scrollbar-width:none}:is(#afac,#afacMap) .amap .acat button{flex:none}'+
+':is(#afac,#afacMap) .amap .acv{flex:1 1 0;min-height:0}:is(#afac,#afacMap) .amap canvas{position:absolute;left:0;top:0}'+
+':is(#afac,#afacMap) .ambot{max-height:34vh;overflow-y:auto}:is(#afac,#afacMap) .amap .amsg{font-size:14px;margin:6px 2px 4px}:is(#afac,#afacMap) .amap .amsg span{display:none}:is(#afac,#afacMap) .amap .anav{margin:4px 0;padding:6px 12px}:is(#afac,#afacMap) .amap .anav svg{width:44px;height:44px}:is(#afac,#afacMap) .amap .anav b{font-size:18px}'+
+':is(#afac,#afacMap) .amap .aact{margin:4px 0 0}:is(#afac,#afacMap) .amap .aact button{min-height:42px}'+
+':is(#afac,#afacMap) .aopen{margin:10px 0 4px}:is(#afac,#afacMap) .aopen .seg button{min-height:46px;min-width:60px}'+
+':is(#afac,#afacMap) .anote{font-size:12px;color:var(--mute);line-height:1.5;margin:10px 2px 0}';
 document.head.appendChild(css);
 
 // ---------- 畫面 ----------
@@ -76,6 +76,7 @@ sec.innerHTML=
  '<p class="anote">用法：先點「我在」幾樓，再點要找的設施，下面會寫最近的在哪。要看圖就按「看地圖」的立體或某一層，地圖會放大打開，定位和指南針在地圖下方，按右上角 ✕ 關閉。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。按「開指南針」後，藍點會多一個扇形，表示你手機面對的方向（地圖不會自己跟著轉）。平面圖可以用兩指轉動，左上角的指南針會一直指北，按「重設」轉回原來方向。<br>'+
  '機場室內 GPS 常常偏差幾十公尺，位置和距離只供參考，請以現場指標為準。設施位置是依福岡機場官網樓層圖判讀的約略位置（2026 年 12 月），店家會變動。航廈外框參考 © OpenStreetMap contributors（ODbL）。</p>';
 
+const mapWrap=document.createElement('div');mapWrap.id='afacMap';document.body.appendChild(mapWrap);mapWrap.appendChild($('aMap'));mapWrap.addEventListener('click',onClick);
 const cv=$('aCv'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 // 網站的顏色變數用 light-dark()，canvas 看不懂，先讓瀏覽器算成實際顏色
@@ -333,7 +334,7 @@ function center(){if(!st.me||st.view!=='flat')return;TF=flatT();const q=pf(st.me
  // 拉回來別讓整層跑出畫面太多
  if(st.fz<=1.01){st.fpx=0;st.fpy=0}draw()}
 
-sec.addEventListener('click',e=>{
+function onClick(e){
  const my=e.target.closest('[data-my]');if(my){st.myF=st.myF===my.dataset.my?null:my.dataset.my;if(st.me&&st.myF)st.me.f=st.myF;if(st.view==='flat'&&st.myF)st.flatF=st.myF;draw();return}
  const fl=e.target.closest('[data-flat]');if(fl){openFlat(fl.dataset.flat);return}
  if(e.target.closest('[data-view3d]')){mapOpen(true);st.view='3d';draw();return}
@@ -344,7 +345,8 @@ sec.addEventListener('click',e=>{
  if(e.target.closest('#aReset')){st.yaw=-.5;st.pitch=.95;st.zoom=1;st.fz=1;st.fpx=0;st.fpy=0;st.frot=0;draw();return}
  if(e.target.closest('#aGps')){st.watch!=null?stopGps():startGps();return}
  if(e.target.closest('#aCmp')){compass();return}
-});
+}
+sec.addEventListener('click',onClick);
 
 // ---------- GPS ----------
 function stopGps(){if(st.watch!=null)navigator.geolocation.clearWatch(st.watch);st.watch=null;$('aGps').setAttribute('aria-pressed','false');$('aGps').textContent='📍 用 GPS 定位'}
