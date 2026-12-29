@@ -4,7 +4,7 @@
 // 分數（只是遊戲分數，沒有錢）：進牌桌 1000 分，每局每家扣 100，贏的人拿 300；離開就歸零，再進來重新 1000。
 // 牌：0..51，點數 = 牌>>2（0 是 3 … 11 是 A、12 是 2），花色 = 牌&3（0 梅花、1 方塊、2 紅心、3 黑桃）。牌越大數字越大。
 // 規則跟 supabase/020_bigtwo.sql 的 jfw.bd_eval、021 的 jfw.bd_beats 一模一樣：伺服器會再檢查一次。
-// 不能出三條（三張一樣只能放在葫蘆、鐵支裡），也不能出單純的同花（同花順可以）。鐵支、同花順是炸彈，什麼都能壓；其他要同張數才能壓。
+// 不能出三條（三張一樣只能放在葫蘆、鐵支裡），也不能出單純的同花（同花順可以）。鐵支、同花順是炸彈，什麼都能壓；其他要同牌型才能壓（葫蘆不能壓順子）。
 (function(){
 'use strict';
 const F=window.JFW_FLIGHT||{};
@@ -33,7 +33,8 @@ function ev(c){
 const BOMB=k=>k==54||k==55;
 function beats(c,last){const e=ev(c);if(!e)return false;if(!last)return true;const l=ev(last);
  if(BOMB(e[0])&&!BOMB(l[0]))return true;if(BOMB(l[0])&&!BOMB(e[0]))return false;
- if(c.length!=last.length)return false;return e[0]>l[0]||(e[0]==l[0]&&e[1]>l[1])}
+ if(BOMB(e[0])&&BOMB(l[0]))return e[0]>l[0]||(e[0]==l[0]&&e[1]>l[1]); // 炸彈之間：同花順 > 鐵支，同種比大小
+ if(c.length!=last.length||e[0]!=l[0])return false;return e[1]>l[1]} // 其他一定要同牌型：順子只能被順子壓、葫蘆只能被葫蘆壓
 function check(c,S){ // 回傳錯誤代碼或 ''
  if(!c.length)return S.last?'':'must_play';
  if(!ev(c))return 'bad_combo';
