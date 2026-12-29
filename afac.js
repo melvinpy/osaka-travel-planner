@@ -48,7 +48,7 @@ css.textContent=
 ':is(#afac,#afacMap) .anav svg{width:64px;height:64px;flex:none;transition:transform .25s}:is(#afac,#afacMap) .anav b{font-size:22px;display:block}:is(#afac,#afacMap) .anav span{font-size:13px;color:var(--mute)}'+
 ':is(#afac,#afacMap) .aact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}:is(#afac,#afacMap) .aact button{flex:1;min-width:140px}:is(#afac,#afacMap) .aact button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}'+
 ':is(#afac,#afacMap) .amap{position:fixed;inset:0;z-index:2147483000;background:var(--bg,var(--panel));display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 6px)}:is(#afac,#afacMap) .amap[hidden]{display:none}'+
-':is(#afac,#afacMap) .amtop{display:flex;align-items:center;gap:6px}:is(#afac,#afacMap) .amtop .seg{flex:1;flex-wrap:nowrap}:is(#afac,#afacMap) .amtop .seg button{min-width:0;flex:1;padding:0 6px}:is(#afac,#afacMap) .amclose{min-height:40px;min-width:44px;border-radius:10px;font-size:18px;font-weight:700}'+
+':is(#afac,#afacMap) .amtop{display:flex;align-items:center;gap:6px}:is(#afac,#afacMap) .amtop .seg{flex:1;flex-wrap:nowrap}:is(#afac,#afacMap) .amtop .seg button{min-width:0;flex:1;padding:0 6px}:is(#afac,#afacMap) .amc{display:block;margin:6px 0}:is(#afac,#afacMap) .amclose{min-height:40px;min-width:44px;border-radius:10px;font-size:18px;font-weight:700}'+
 ':is(#afac,#afacMap) .amap .acat{flex-wrap:nowrap;overflow-x:auto;margin:6px 0;padding-bottom:2px;scrollbar-width:none}:is(#afac,#afacMap) .amap .acat button{flex:none}'+
 ':is(#afac,#afacMap) .amap .acv{flex:1 1 0;min-height:0}:is(#afac,#afacMap) .amap canvas{position:absolute;left:0;top:0}'+
 ':is(#afac,#afacMap) .ambot{max-height:34vh;overflow-y:auto}:is(#afac,#afacMap) .amap .amsg{font-size:14px;margin:6px 2px 4px}:is(#afac,#afacMap) .amap .amsg span{display:none}:is(#afac,#afacMap) .amap .anav{margin:4px 0;padding:6px 12px}:is(#afac,#afacMap) .amap .anav svg{width:44px;height:44px}:is(#afac,#afacMap) .amap .anav b{font-size:18px}'+
@@ -70,13 +70,14 @@ sec.innerHTML=
  '<div class="arow aopen"><span class="alab">看地圖</span><div class="seg" id="aView"><button type="button" data-view3d aria-pressed="false">立體</button>'+fbtn('data-flat',null)+'</div></div>'+
  '<div class="aleg"><span><i style="background:rgba(148,163,184,.45)"></i>一般區（誰都能進）</span><span><i style="background:rgba(236,72,153,.35)"></i>管制區（過了安檢、出境審查，或下機還沒入境）</span><span><b style="color:#dc2626">- - -</b> 紅虛線：一般區和管制區的分界</span><span><b style="color:#dc2626">◆</b> 通過點（安檢・出境審查、入境審查、海關・入境出口、轉機通道）</span><span><b style="color:#2563eb">▢</b> 藍框：設施空間，這層不能進出</span><span><b style="color:#64748b">—</b> 灰線：外牆</span><span><b style="color:#2563eb">▼</b> 3F 往 1F 巴士候機室的下樓處</span><span><i style="background:repeating-linear-gradient(135deg,rgba(100,116,139,.55) 0 1.5px,rgba(148,163,184,.18) 1.5px 5px)"></i>淡灰斜線：旅客不能進（員工區）</span><span><b style="color:#2563eb">┅</b> 藍虛線框：1F 巴士候機室。官網只畫示意圖、沒標實際位置，這裡放在 3F 下樓處附近</span></div>'+
  '<div class="amap" id="aMap" hidden role="dialog" aria-label="機場樓層圖"><div class="amtop"><div class="seg" id="aView2"><button type="button" data-view3d aria-pressed="true">立體</button>'+fbtn('data-flat',null)+'</div><button type="button" class="amclose" id="aClose" aria-label="關閉地圖">✕</button></div>'+
- '<div id="aCatSlot"></div>'+
+ '<label class="pk amc"><span>要找的設施</span><select id="aCSel"></select></label>'+
  '<div class="acv"><canvas id="aCv" aria-label="航廈樓層圖"></canvas><button type="button" class="areset" id="aReset">重設</button><span class="ahint" id="aHint"></span></div>'+
  '<div class="ambot"><div id="aMsgSlot"></div><div class="aact"><button type="button" id="aGps" aria-pressed="false">📍 用 GPS 定位</button><button type="button" id="aCmp" aria-pressed="false">🧭 開指南針</button></div></div></div>'+
- '<p class="anote">用法：先點「我在」幾樓，再點要找的設施，下面會寫最近的在哪。要看圖就按「看地圖」的立體或某一層，地圖會放大打開，定位和指南針在地圖下方，按右上角 ✕ 關閉。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。按「開指南針」後，藍點會多一個扇形，表示你手機面對的方向（地圖不會自己跟著轉）。平面圖可以用兩指轉動，左上角的指南針會一直指北，按「重設」轉回原來方向。<br>'+
+ '<p class="anote">用法：先點「我在」幾樓，再點要找的設施，下面會寫最近的在哪。要看圖就按「看地圖」的立體或某一層，地圖會放大打開；地圖上方可以換樓層，下面的「要找的設施」用滾動選單選，定位和指南針在地圖下方，按右上角 ✕ 關閉。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。按「開指南針」後，藍點會多一個扇形，表示你手機面對的方向（地圖不會自己跟著轉）。平面圖可以用兩指轉動，左上角的指南針會一直指北，按「重設」轉回原來方向。<br>'+
  '機場室內 GPS 常常偏差幾十公尺，位置和距離只供參考，請以現場指標為準。設施位置是依福岡機場官網樓層圖判讀的約略位置（2026 年 12 月），店家會變動。航廈外框參考 © OpenStreetMap contributors（ODbL）。</p>';
 
-const mapWrap=document.createElement('div');mapWrap.id='afacMap';document.body.appendChild(mapWrap);mapWrap.appendChild($('aMap'));mapWrap.addEventListener('click',onClick);
+function onSel(e){if(e.target.id==='aCSel'){st.cat=e.target.value||null;draw()}}
+const mapWrap=document.createElement('div');mapWrap.id='afacMap';document.body.appendChild(mapWrap);mapWrap.appendChild($('aMap'));mapWrap.addEventListener('click',onClick);mapWrap.addEventListener('change',onSel);
 const cv=$('aCv'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 // 網站的顏色變數用 light-dark()，canvas 看不懂，先讓瀏覽器算成實際顏色
@@ -293,6 +294,10 @@ function draw(){
  document.querySelectorAll('#aMy [data-my]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.my===st.myF));
  document.querySelectorAll('#aView [data-flat],#aView2 [data-flat]').forEach(b=>b.setAttribute('aria-pressed',st.open&&st.view==='flat'&&b.dataset.flat===st.flatF));
  document.querySelectorAll('#aView [data-view3d],#aView2 [data-view3d]').forEach(b=>b.setAttribute('aria-pressed',st.open&&st.view==='3d'));
+ // 地圖上的設施滾動選單：平面圖只列這層有的
+ if(st.open){const fp1=st.view==='flat'?FL[LV[st.flatF]].pts:null,cs=CAT.filter(c=>!fp1||c[0]===st.cat||fp1.some(p=>p[0]===c[0]));
+  const html='<option value="">'+(fp1?st.flatF+' 全部設施':'全部設施')+'</option>'+cs.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('');
+  const s=$('aCSel');if(s.dataset.h!==html){s.innerHTML=html;s.dataset.h=html}s.value=st.cat||''}
  // 平面圖：只列這層有的設施；按了一個，其他反灰，再按一次回全部
  const fp0=st.open&&st.view==='flat'?FL[LV[st.flatF]].pts:null;
  document.querySelectorAll('#aCat [data-cat]').forEach(b=>{const c=b.dataset.cat;b.setAttribute('aria-pressed',c===st.cat);
@@ -332,8 +337,8 @@ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.
 cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?1.12:1/1.12;if(st.view=='3d')st.zoom=Math.max(.6,Math.min(5,st.zoom*k));else{const z=Math.max(.8,Math.min(8,st.fz*k)),r=z/st.fz;st.fpx*=r;st.fpy*=r;st.fz=z}draw()},{passive:false});
 
 function mapOpen(on){if(st.open===on)return;st.open=on;const m=$('aMap');m.hidden=!on;document.documentElement.style.overflow=on?'hidden':'';
- if(on){$('aCatSlot').appendChild($('aCat'));$('aMsgSlot').appendChild($('aMsg'));$('aMsgSlot').appendChild($('aNav'))}
- else{const h=$('aMsgHome');h.parentNode.insertBefore($('aCat'),h);h.appendChild($('aMsg'));h.appendChild($('aNav'))}
+ if(on){$('aMsgSlot').appendChild($('aMsg'));$('aMsgSlot').appendChild($('aNav'))}
+ else{const h=$('aMsgHome');h.appendChild($('aMsg'));h.appendChild($('aNav'))}
  W=0;H=0;requestAnimationFrame(draw)}
 function openFlat(id){mapOpen(true);st.view='flat';st.flatF=id;st.fz=1;st.fpx=0;st.fpy=0;draw();if(st.me&&st.me.f===id)center()}
 function center(){if(!st.me||st.view!=='flat')return;TF=flatT();const q=pf(st.me.u,st.me.v);st.fpx+=W/2-q[0];st.fpy+=H/2-q[1];
