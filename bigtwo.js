@@ -171,7 +171,7 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=5';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=6';let G3=null,g3st=0,g3key='';
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
  g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
 function roomOf(S){return (mode=='solo'&&soloSeed?soloSeed[0]>>>5:hsh((S.id||'')+'|room'))%3} // 每桌隨機一間房間（遊戲間／車庫／夜市），同一桌大家一樣
@@ -205,7 +205,7 @@ function flight(){const el=$('bdF');const st=F.stat&&F.stat();if(!st){el.hidden=
 function show(){root.hidden=false;document.documentElement.style.overflow='hidden';flight();clearInterval(flT);flT=setInterval(flight,2000)}
 function hide(){root.hidden=true;$('bd3').hidden=true;clearInterval(flT);document.documentElement.style.overflow='';stopPoll();clearTimeout(offT);clearTimeout(botT)}
 let scr='';
-function parade(){ // 大廳背景：10 隻醜萌怪在亂亂的房間裡跑（有 3D 才有，沒有就是平面房間）
+function parade(){ // 大廳背景：隨機一間醜萌怪的亂亂房間（有 3D 才有，沒有就是平面房間）
  if(g3st==2){root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');G3.setMode('parade');$('bd3').hidden=false;const r=root.querySelector('#bdB>.rm');if(r)r.remove()}else{$('bd3').hidden=true;if(!g3st)want3()}}
 function picker(){
  mode=null;S=null;scr='pick';show();$('bdT').textContent='遊戲';$('bdM').textContent='';
