@@ -65,7 +65,8 @@ function backMat() { if (BACK) return BACK; const t = canvasTex(64, 96, (x, w, h
   x.fillStyle = '#ffffff'; x.beginPath(); x.arc(32, 43, 9, 0, 7); x.fill(); x.fillStyle = '#1b1b1b'; x.beginPath(); x.arc(34, 45, 4, 0, 7); x.fill();
   x.fillStyle = '#3a1a10'; x.fillRect(22, 55, 20, 6); x.fillStyle = '#ffffff'; x.fillRect(25, 55, 4, 3); x.fillRect(35, 55, 4, 3); });
   BACK = matte(0xffffff, .6, { map: t }); return BACK; }
-export function makeChar(seed, type) {
+export function makeChar(seed, type, opt = {}) { // opt.run：站著、有會動的手腳（大廳跑步用）
+  const run = !!opt.run;
   const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
   const base = pk(BODY), map = patternTex(R, base);
   const fur = fuzz(base, map), plain = fuzz(base), dark = fuzz(new T.Color(base).multiplyScalar(.7).getHex());
@@ -75,7 +76,8 @@ export function makeChar(seed, type) {
   g.add(mesh(G.sph, fur, [0, tall, 0], [wide, tall, wide * .9], [0, 0, (R() - .5) * .15]));
   if (R() < .4) g.add(mesh(G.sph, fur, [(R() - .5) * .5, tall * 1.6, -.1], [.22, .18, .2])); // 頭上一個腫包
   // 短腿（一長一短）
-  for (const s of [-1, 1]) { const L = .12 + R() * .06; g.add(mesh(G.cap, plain, [s * wide * .55, .14, .28], [L, .13, L], [Math.PI / 2, 0, 0])); g.add(mesh(G.sph, dark, [s * wide * .55, .12, .46], [L * 1.2, L, L * 1.1])); }
+  const LL = [.12 + R() * .06, .12 + R() * .06];
+  if (!run) for (const s of [-1, 1]) { const L = LL[(s + 1) / 2]; g.add(mesh(G.cap, plain, [s * wide * .55, .14, .28], [L, .13, L], [Math.PI / 2, 0, 0])); g.add(mesh(G.sph, dark, [s * wide * .55, .12, .46], [L * 1.2, L, L * 1.1])); }
   const fz = wide * .9, top = tall * 2, face = new T.Group(); face.position.set(0, tall * 1.15, 0); g.add(face);
   // 臉上一點的 z：貼著身體表面
   const fy = y => y * tall * .85, Z = y => fz * Math.sqrt(Math.max(.05, 1 - ((y * .85 + .15) ** 2)));
@@ -104,8 +106,9 @@ export function makeChar(seed, type) {
   const acc = Math.floor(R() * 4);
   if (acc == 1) g.add(mesh(G.box, matte(0xf0c79a, .8), [wide * .4, tall * 1.6, fz * .6], [.18, .06, .02], [-.5, .3, .6]));
   if (acc == 2) { const bc = matte(pk([0xff4f6d, 0x34c0ff, 0xffd23a]), .6); for (const s of [-1, 1]) g.add(mesh(G.cone, bc, [s * .07, tall * .55, fz * .97], [.06, .1, .04], [0, 0, s * Math.PI / 2])); g.add(mesh(G.sph, bc, [0, tall * .55, fz], .035)); }
-  if (acc == 3) g.add(mesh(G.cyl, matte(pk([0xffffff, 0xff7a5a, 0x7ad1a0]), .9), [-wide * .55, .14, .38], [.15, .18, .15], [Math.PI / 2, 0, 0]));
-  // 手：粗短，在胸前拿牌（紅色牌背朝外）
+  if (acc == 3 && !run) g.add(mesh(G.cyl, matte(pk([0xffffff, 0xff7a5a, 0x7ad1a0]), .9), [-wide * .55, .14, .38], [.15, .18, .15], [Math.PI / 2, 0, 0]));
+  if (run) return runRig(g, { wide, tall, fz, top, plain, dark, LL, type });
+  // 手：粗短，在胸前拿牌（牌背朝外）
   const cards = new T.Group(); cards.position.set(0, tall * .62, fz * .98); g.add(cards);
   const cb = backMat(), cw = matte(0xffffff, .6);
   for (let i = -1; i <= 1; i++) { const k = new T.Group(); k.rotation.set(-.3, 0, i * .32); k.position.set(i * .04, 0, i * .005);
@@ -113,6 +116,21 @@ export function makeChar(seed, type) {
   for (const s of [-1, 1]) { g.add(mesh(G.cap, plain, [s * wide * .8, tall * .75, fz * .5], [.09, .14, .09], [1.0, 0, s * .7])); g.add(mesh(G.sph, dark, [s * .13, tall * .64, fz * 1.02], .085)); }
   g.userData = { type, top: top + .3 };
   return g;
+}
+
+// 站著跑的醜萌怪：身體抬高，下面兩隻會跨步的腿、兩邊會甩的手（各自有關節，繞肩膀／屁股轉）
+function runRig(g, o) {
+  const { wide, tall, plain, dark, LL } = o, legH = .3, root = new T.Group(), body = new T.Group();
+  while (g.children.length) body.add(g.children[0]);
+  body.position.y = legH; root.add(body);
+  const legs = [], arms = [];
+  [-1, 1].forEach((s, i) => { const L = LL[i], hip = new T.Group(); hip.position.set(s * wide * .45, legH + .1, 0); root.add(hip);
+    hip.add(mesh(G.cap, plain, [0, -.2, 0], [L, .2, L])); hip.add(mesh(G.sph, dark, [0, -.38, .07], [L * 1.25, L * .85, L * 1.5])); legs.push(hip);
+    const sh = new T.Group(); sh.position.set(s * wide * .9, legH + tall * .95, 0); body.add(sh);
+    const arm = new T.Group(); arm.rotation.z = s * .5; sh.add(arm);
+    arm.add(mesh(G.cap, plain, [0, -.18, 0], [.11, .17, .11])); arm.add(mesh(G.sph, dark, [0, -.37, 0], .11)); arms.push(sh); });
+  root.userData = { type: o.type, top: o.top + .3 + legH, legs, arms, body, legH };
+  return root;
 }
 
 // ---------- 房間 ----------
@@ -265,7 +283,7 @@ export function createTable(host, opts = {}) {
     r.v = .55 + Math.random() * .5; r.next = 1 + Math.random() * 4; r.ev = null; }
   function buildParade(n) {
     P = new T.Scene(); P.background = new T.Color(0x2a2a2a); lights(P); ROOMF[n](P); pRoom = n; runners = [];
-    for (let i = 0; i < 10; i++) { const w = new T.Group(), c = makeChar(i * 31 + 7 + Math.floor(Math.random() * 9999), i);
+    for (let i = 0; i < 10; i++) { const w = new T.Group(), c = makeChar(i * 31 + 7 + Math.floor(Math.random() * 9999), i, { run: true });
       c.rotation.y = Math.PI / 2 - .9; w.add(c); const z = LANES[i % 3] + (Math.random() - .5) * .3, sc = .5;
       w.scale.setScalar(sc); P.add(w); const r = { w, c, z, ph: Math.random() * 7 }; w.position.z = z; respawn(r, true); runners.push(r); }
   }
@@ -283,7 +301,17 @@ export function createTable(host, opts = {}) {
         else if (r.ev === 'hop') { y = Math.sin(k * Math.PI) * 1.1; vx = r.v * 1.5; }
         else if (r.ev === 'roll') { rz = -k * Math.PI * 2; y = Math.sin(k * Math.PI) * .45; vx = r.v * 1.7; }
         if (r.t >= r.d) { r.ev = null; r.next = 1.5 + Math.random() * 5; } }
-      else { r.ph += dt * r.v * 11; y = Math.abs(Math.sin(r.ph)) * .16; sway = Math.sin(r.ph) * .14; }
+      const U = c.userData, fall = r.ev === 'trip' || r.ev === 'slip' || r.ev === 'roll';
+      if (!r.ev) { r.ph += dt * r.v * 9; y = Math.abs(Math.cos(r.ph)) * .1; U.body.rotation.x = .22; // 跑：身體前傾，腳輪流跨、手前後甩
+        const a = Math.sin(r.ph);
+        U.legs[0].rotation.x = a * .95; U.legs[1].rotation.x = -a * .95;
+        U.arms[0].rotation.x = -a * 1.1; U.arms[1].rotation.x = a * 1.1;
+        U.body.rotation.z = Math.sin(r.ph) * .08; }
+      else if (fall) { const f = r.t * 26; // 跌倒：手腳亂揮
+        U.legs[0].rotation.x = Math.sin(f) * 1.1; U.legs[1].rotation.x = Math.sin(f + 2) * 1.1;
+        U.arms[0].rotation.x = -2.2 + Math.sin(f * 1.3) * .8; U.arms[1].rotation.x = -2.2 + Math.sin(f * 1.3 + 1.5) * .8; U.body.rotation.z = 0; U.body.rotation.x = 0; }
+      else if (r.ev === 'spin') { U.arms[0].rotation.x = U.arms[1].rotation.x = -1.4; U.legs[0].rotation.x = Math.sin(r.t * 20) * .5; U.legs[1].rotation.x = -U.legs[0].rotation.x; }
+      else if (r.ev === 'hop') { U.arms[0].rotation.x = U.arms[1].rotation.x = -2.6; U.legs[0].rotation.x = .6; U.legs[1].rotation.x = -.6; }
       r.x += vx * dt; if (r.x > halfW(r.z) + .8) respawn(r);
       w.position.set(r.x, y, r.z); w.rotation.z = rz; c.rotation.x = sway; c.rotation.y = Math.PI / 2 - .9 + spin; }
   }
