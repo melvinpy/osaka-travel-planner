@@ -173,7 +173,7 @@ let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
 const BV3='bigtwo3d.js?v=11';let G3=null,g3st=0,g3key='';
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
- g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
+ g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(root.hidden)return;if(scr=='pick')picker();else if(S&&mode)render()})}
 function roomOf(S){return (mode=='solo'&&soloSeed?soloSeed[0]>>>5:hsh((S.id||'')+'|room'))%3} // 每桌隨機一間房間（遊戲間／車庫／夜市），同一桌大家一樣
 function seatMon(S){ // 每個座位一隻怪：種子同 seatAva，同一桌種類不重複，大家手機看到的一樣
  const used=new Set();return [0,1,2,3].map(i=>{const s=S.seats[i];if(!s)return null;
@@ -208,8 +208,8 @@ let scr='';
 function parade(){ // 大廳背景：隨機一間醜萌怪的亂亂房間（有 3D 才有，沒有就是平面房間）
  if(g3st==2){root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');G3.setMode('parade');$('bd3').hidden=false;const r=root.querySelector('#bdB>.rm');if(r)r.remove()}else{$('bd3').hidden=true;if(!g3st)want3()}}
 function picker(){
- mode=null;S=null;scr='pick';show();$('bdT').textContent='遊戲';$('bdM').textContent='';
- $('bdB').innerHTML=(g3st==2?'':ROOM)+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button></div>'+
+ mode=null;S=null;scr='pick';show();if(!g3st)want3();$('bdT').textContent='遊戲';$('bdM').textContent='';
+ $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button></div>'+
   '<p class="pmore">更多遊戲之後再加。</p></div><p class="pcr">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p>';
  $('bdPick').onclick=pickMode;parade();
 }
@@ -228,13 +228,14 @@ function pickMode(){ // 點大老二：選團員對戰或自己跟電腦玩
 function lobby(){
  scr='lobby';$('bdT').textContent='大老二';$('bdM').textContent='同團牌桌';
  if(!g3st)want3();const hum=S.seats.filter(s=>s&&s.m).length,AV=g3st==-1?seatAva(S):['','','',''];
- $('bdB').innerHTML=(g3st==2?'':ROOM)+'<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?AV[i]+esc(s.n)+(i==S.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
+ $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?AV[i]+esc(s.n)+(i==S.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
   '<p>同團的人在飛行中頁按「遊戲」→「大老二」就會坐進來。人到齊或不想等了就按開始，空位由電腦補上。每人 1000 分起，每局扣 100，贏的拿 300。</p>'+
   '<div class="row"><button type="button" class="pri" id="bdGo">開始</button></div><p class="bmsg" id="bdMsg"></p></div>';
  $('bdGo').onclick=startOnline;parade();
 }
 function table(){
  const me=S.me,mine=S.hand||[],myTurn=S.status=='play'&&S.turn==me;if(!g3st)want3();const on3=g3st==2,AV=on3?['','','','']:seatAva(S);scr='table';if(on3)G3.setMode('table');
+ if(g3st==1){$('bd3').hidden=true;$('bdB').innerHTML='<div class="lob"><p>牌桌準備中…</p></div>';return}
  $('bd3').hidden=!on3;
  $('bdT').textContent='大老二';$('bdM').textContent=mode=='solo'?'跟電腦玩':'同團牌桌';
  const lastAct=i=>{const R=S.log.slice(-3);for(let k=R.length-1;k>=0;k--){if(R[k].s==i)return R[k]}return null};
