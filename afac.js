@@ -99,6 +99,10 @@ const inInset=(f,u,v)=>(FL[LV[f]].boxes||[]).some(b=>b.inset&&pip(u,v,b.poly));
 function isLand(f,u,v){const F=FL[LV[f]];if(!F.all&&inInset(f,u,v))return false;if(!F.all&&!(F.land&&F.land.length))return false;  // 2F 全部是管制區
  return !!F.all||!pip(u,v,F.outline)||pip(u,v,F.land)}  // 建築外面（路邊站牌）也算一般區
 const ZN=(f,p)=>isLand(f,p[1],p[2])?'一般區':'管制區';
+// 三個互相不通的區：g 一般區（1F 大廳、3F 安檢前、4F）、dep 出境管制區（3F 安檢後＋1F 巴士候機室）、arr 入境管制區（2F 到達通道＋1F 海關前）
+function zoneOf(f,u,v){if(isLand(f,u,v))return 'g';if(f==='3F'||(f==='1F'&&inInset(f,u,v)))return 'dep';return 'arr'}
+const ZOUT0={g:'要先過安檢和出境審查',arr:'要先過入境審查和海關',dep:'要先離開出境管制區，回來要重新安檢'},zout=z=>z==='arr'&&st.myF==='1F'?'要先過海關出去':ZOUT0[z];
+const ZNAME={g:'一般區',arr:'入境管制區（下機還沒出海關）',dep:'出境管制區（已過安檢）'};
 function zoneTxt(f){const F=FL[LV[f]];if(F.all)return '';const ps=catPts(f);const a=ps.filter(p=>isLand(f,p[1],p[2])).length;return a&&a<ps.length?'（一般區 '+a+'、管制區 '+(ps.length-a)+'）':(a?'（都在一般區）':'（都在管制區）')}
 function nearest(arr,ref){let b=null,bd=1e9;arr.forEach(p=>{const d=dist(P(p),ref);if(d<bd){bd=d;b=p}});return b}
 function plan(){
@@ -110,19 +114,26 @@ function plan(){
   if(!me)return {k:'same',f:st.myF,t:null,me:null,goal:null,list:here};  // 還沒有位置：不猜哪一個最近，改列兩區各有幾個
   // 有我的位置時，先找同一區（一般區／管制區）的，免得要穿過安檢或審查
   let pool=here;if(me){const z=isLand(st.myF,me[0],me[1]);const same=here.filter(p=>isLand(st.myF,p[1],p[2])===z);if(same.length)pool=same}
-  const t=nearest(pool,ref);return {k:'same',f:st.myF,t,me,goal:P(t),cross:me?isLand(st.myF,me[0],me[1])!==isLand(st.myF,t[1],t[2]):false}}
+  const t=nearest(pool,ref);return {k:'same',f:st.myF,t,me,goal:P(t),cross:me?isLand(st.myF,me[0],me[1])!==isLand(st.myF,t[1],t[2]):false,zm:zoneOf(st.myF,me[0],me[1])}}
  const inBox=(f,p)=>(FL[LV[f]].boxes||[]).some(b=>pip(p[1],p[2],b.poly));
- const conns=FL[LV[st.myF]].pts.filter(p=>(p[0]==='elevator'||p[0]==='escalator')&&!inBox(st.myF,p));
+ // 有自己的位置時只走自己這一區的電梯／手扶梯；一般區的人可以上樓後再過安檢，管制區的人不會被叫去一般區
+ const zm=me?zoneOf(st.myF,me[0],me[1]):null,zOK=(f,p)=>!zm||zoneOf(f,p[1],p[2])===zm,tOK=(f,p)=>!zm||(zm==='g'?zoneOf(f,p[1],p[2])!=='arr':zoneOf(f,p[1],p[2])===zm);
+ const conns=FL[LV[st.myF]].pts.filter(p=>(p[0]==='elevator'||p[0]==='escalator')&&!inBox(st.myF,p)&&zOK(st.myF,p));
  let best=null;
- FL.forEach(fl=>{if(fl.id===st.myF)return;const ts=fl.pts.filter(p=>p[0]===st.cat&&ok(fl.id,p));if(!ts.length)return;
+ FL.forEach(fl=>{if(fl.id===st.myF)return;const ts=fl.pts.filter(p=>p[0]===st.cat&&ok(fl.id,p)&&tOK(fl.id,p));if(!ts.length)return;
   const dl=Math.abs(LV[fl.id]-LV[st.myF]);
-  const up=fl.pts.filter(p=>p[0]==='elevator'||p[0]==='escalator');
+  const up=fl.pts.filter(p=>(p[0]==='elevator'||p[0]==='escalator')&&zOK(fl.id,p));if(!up.length)return;
   conns.forEach(c=>{const cp=P(c),t=nearest(ts,cp);
    const m=up.length?Math.min(...up.map(q=>dist(P(q),cp))):999;   // 樓上／樓下同一個位置也要有電梯或手扶梯
    const cost=dist(ref,cp)+dist(cp,P(t))+dl*60+(m>35?250:0)+(c[0]==='escalator'&&dl>1?40:0);
-   if(!best||cost<best.cost)best={k:'other',f:fl.id,t,c,cost,dl,me,goal:cp}});
+   if(!best||cost<best.cost)best={k:'other',f:fl.id,t,c,cost,dl,me,goal:cp,zm,cross:zm&&zoneOf(fl.id,t[1],t[2])!==zm}});
  });
- return best||{k:'none'};
+ if(best||!zm)return best||{k:'none'};
+ // 自己這一區到不了：告訴他要先出去，有出口（海關、入境審查）的話箭頭指過去
+ const any=FL.some(fl=>fl.pts.some(p=>p[0]===st.cat&&ok(fl.id,p)));if(!any)return {k:'none'};
+ const where=FL.filter(fl=>fl.pts.some(p=>p[0]===st.cat&&ok(fl.id,p)&&zoneOf(fl.id,p[1],p[2])!==zm)).map(fl=>fl.id);
+ let ex=null;if(zm==='arr'){const xs=FL[LV[st.myF]].pts.filter(p=>p[0]==='departure'&&p[3]&&/海關|入境審查/.test(p[3]));if(xs.length)ex=nearest(xs,ref)}
+ return {k:'out',zm,me,where,x:ex,goal:ex?P(ex):null};
 }
 
 // ---------- 立體圖 ----------
@@ -252,6 +263,7 @@ function drawFlat(){
  // 航廈哪邊是停機坪
  const ap=pf(TF.cu,TF.v1+9);cx.font='12px system-ui,sans-serif';cx.fillStyle=mute;cx.textAlign='center';cx.textBaseline='middle';
  cx.save();cx.translate(ap[0],ap[1]);cx.rotate((TF.port?Math.PI/2:0)+st.frot);cx.fillText('停機坪這一側',0,0);cx.restore();
+ if(pl&&pl.k==='out'&&pl.x){const a=pf(pl.x[1],pl.x[2]);ring(a,13,'#ea580c')}
  if(pl&&pl.k==='other'&&f.id===st.myF){const a=pf(pl.c[1],pl.c[2]);ring(a,13,'#ea580c');cx.beginPath();cx.arc(a[0],a[1],6.5,0,7);cx.fillStyle=CC[pl.c[0]].c;cx.fill();cx.font='700 12px system-ui,sans-serif';cx.fillStyle='#ea580c';cx.textAlign='left';cx.textBaseline='middle';cx.fillText((pl.c[0]==='elevator'?'電梯':'手扶梯')+'→'+pl.f,a[0]+16,a[1])}
  if(pl&&pl.t&&pl.f===f.id){const a=pf(pl.t[1],pl.t[2]);ring(a,13,'#ea580c')}
  f.pts.forEach(p=>{
@@ -266,7 +278,7 @@ function drawFlat(){
    else{cx.textAlign='left';cx.textBaseline='middle';cx.fillText(p[3],q[0]+r+3,q[1])}}
  });
  if(st.me&&st.me.f===f.id){const q=pf(st.me.u,st.me.v);
-  if(pl&&pl.me&&pl.goal&&(pl.f===f.id||pl.k==='other')){const g=pf(pl.goal[0],pl.goal[1]);cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(g[0],g[1]);cx.strokeStyle='#2563eb';cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
+  if(pl&&pl.me&&pl.goal&&(pl.f===f.id||pl.k==='other'||pl.k==='out')){const g=pf(pl.goal[0],pl.goal[1]);cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(g[0],g[1]);cx.strokeStyle='#2563eb';cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
   if(st.me.src==='gps'&&st.acc){cx.beginPath();cx.arc(q[0],q[1],Math.max(12,st.acc*TF.s),0,7);cx.fillStyle='rgba(37,99,235,.10)';cx.fill()}
   dot(q,st.head!=null?(st.head-upBrg())*Math.PI/180:null)}
  $('aHint').textContent=f.id+' 平面・點一下放自己・兩指放大或轉動';
@@ -286,22 +298,24 @@ function sayM(){
   const zg=st.myF==='3F'?'一般區（還沒過安檢）':st.myF==='1F'?'一般區（入境大廳和外面）':'一般區',zc=st.myF==='3F'?'管制區（過了安檢和出境審查）':st.myF==='1F'?'管制區（下機還沒出海關）':'管制區';
   const parts=F.all?[pl.list.length+' 個']:[g?zg+' '+g+' 個':'',c?zc+' '+c+' 個':''].filter(Boolean);
   m.innerHTML='你在 <b>'+st.myF+'</b>，這層有'+n+'：'+parts.join('、')+'。開 GPS 或在平面圖上點一下你在哪，就會找同一區最近的。';return}
- if(pl.k==='same'){m.innerHTML='你在 <b>'+st.myF+'</b>，最近的'+n+nm+'就在同一層，在<b>'+ZN(st.myF,pl.t)+'</b>'+(pl.cross?'（要先過'+(isLand(st.myF,pl.me[0],pl.me[1])?'安檢和出境審查':'入境審查')+'）':'')+(pl.me?'，直線約 <b>'+Math.round(dist(pl.me,pl.goal))+' 公尺</b>。':'。還沒有你的位置：開 GPS，或在平面圖上點一下你在哪。');return}
+ if(pl.k==='same'){m.innerHTML='你在 <b>'+st.myF+'</b>，最近的'+n+nm+'就在同一層，在<b>'+ZN(st.myF,pl.t)+'</b>'+(pl.cross?'（'+zout(pl.zm)+'）':'')+(pl.me?'，直線約 <b>'+Math.round(dist(pl.me,pl.goal))+' 公尺</b>。':'。還沒有你的位置：開 GPS，或在平面圖上點一下你在哪。');return}
+ if(pl.k==='out'){const fl=pl.where.join('、');
+  m.innerHTML='你在<b>'+ZNAME[pl.zm]+'</b>，這一區沒有'+n+'。'+(fl?n+'在 '+fl+' 的一般區，':'')+(pl.zm==='arr'?'要先'+(pl.x?'到圈起來的<b>'+pl.x[3]+'</b>'+(pl.me?'（直線約 '+Math.round(dist(pl.me,pl.goal))+' 公尺）':''):'過入境審查和海關')+(st.myF==='2F'?'，過了入境審查下到 1F 出海關':'')+'，到了 1F 入境大廳再找。':'離開出境管制區才去得到，回來要重新排安檢。');return}
  const way=LV[pl.f]>LV[st.myF]?'上':'下',cn=pl.c[0]==='elevator'?'電梯':'手扶梯';
- m.innerHTML=st.myF+' 沒有'+n+'，最近的在 <b>'+pl.f+'</b>'+nm+'（'+ZN(pl.f,pl.t)+'）。先到圈起來的<b>'+cn+'</b>'+(pl.me?'（直線約 '+Math.round(dist(pl.me,pl.goal))+' 公尺）':'')+'，'+way+' '+pl.dl+' 層。到了 '+pl.f+' 之後，在「我在」點 '+pl.f+'。';
+ m.innerHTML=st.myF+' 沒有'+n+'，最近的在 <b>'+pl.f+'</b>'+nm+'（'+ZN(pl.f,pl.t)+'）。先到圈起來的<b>'+cn+'</b>'+(pl.me?'（直線約 '+Math.round(dist(pl.me,pl.goal))+' 公尺）':'')+'，'+way+' '+pl.dl+' 層'+(pl.cross?'，到了再'+zout(pl.zm).replace('要先','')+'':'')+'。到了 '+pl.f+' 之後，在「我在」點 '+pl.f+'。';
 }
 function arrow(){
  const nav=$('aNav'),pl=plan();
- if(!pl||!pl.me||!pl.goal||(pl.k!=='same'&&pl.k!=='other')){nav.hidden=true;return}
+ if(!pl||!pl.me||!pl.goal||(pl.k!=='same'&&pl.k!=='other'&&pl.k!=='out')){nav.hidden=true;return}
  // 按過 ✕：同一個目標就不再出現，換設施、換樓層或換目標才再出現
- const key=st.cat+'|'+st.myF+'|'+pl.f+'|'+(pl.t?pl.t[1]+','+pl.t[2]:pl.c[1]+','+pl.c[2]);if(st.navOff===key){nav.hidden=true;return}nav.dataset.k=key;
+ const key=st.cat+'|'+st.myF+'|'+pl.f+'|'+(pl.k==='out'?'x'+pl.x[1]+','+pl.x[2]:pl.t?pl.t[1]+','+pl.t[2]:pl.c[1]+','+pl.c[2]);if(st.navOff===key){nav.hidden=true;return}nav.dataset.k=key;
  const b=brg(pl.goal[0]-pl.me[0],pl.goal[1]-pl.me[1]);
  let base,how;
  if(st.head!=null){base=st.head;how='箭頭跟著手機方向'}else{if(!TF)TF=flatT();base=upBrg();how='箭頭照平面圖方向（開指南針會跟著手機轉）'}
  $('aArr').style.transform='rotate('+Math.round(b-base)+'deg)';
  const d=Math.round(dist(pl.me,pl.goal));
  $('aDist').textContent='約 '+d+' 公尺';
- $('aTo').textContent=(pl.k==='same'?CC[st.cat].n+(pl.t[3]?' '+pl.t[3]:''):(pl.c[0]==='elevator'?'電梯':'手扶梯')+'（再到 '+pl.f+'）')+'・'+how;
+ $('aTo').textContent=(pl.k==='out'?pl.x[3]+'（先出去）':pl.k==='same'?CC[st.cat].n+(pl.t[3]?' '+pl.t[3]:''):(pl.c[0]==='elevator'?'電梯':'手扶梯')+'（再到 '+pl.f+'）')+'・'+how;
  nav.hidden=false;
 }
 function draw(){
