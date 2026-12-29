@@ -212,7 +212,10 @@ function askLeave(){
  if(!mode||!S){hide();return}
  const q=mode=='solo'?'確定要離開嗎？這局和分數都不會留，下次從 1000 分重新開始。'
   :'確定要離開牌桌嗎？'+(S.status=='play'?'你的位子會由電腦接手。':'')+'再回來時分數從 1000 分重新算。';
- if(confirm(q))leave()}
+ if(root.querySelector('.bask'))return;const box=document.createElement('div');box.className='win bask';box.style.zIndex='5';
+ box.innerHTML='<div><b style="font-size:18px">要離開嗎？</b><p style="margin:0 0 14px;font-size:14px;line-height:1.5">'+esc(q.replace(/^確定要離開(牌桌)?嗎？/,''))+'</p>'+
+  '<div class="row"><button type="button" class="sec" style="color:#2b2118;background:#eee" id="bdNo">繼續玩</button><button type="button" class="pri" id="bdYes">離開</button></div></div>';
+ root.appendChild(box);$('bdNo').onclick=()=>box.remove();$('bdYes').onclick=()=>{box.remove();leave()}}
 $('bdX').onclick=askLeave;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode=='online'&&!root.hidden)tick()});
 addEventListener('popstate',()=>{if(!root.hidden)hide()});
