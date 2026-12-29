@@ -122,9 +122,9 @@ function plan(){
  const inBox=(f,p)=>(FL[LV[f]].boxes||[]).some(b=>pip(p[1],p[2],b.poly));
  // 有自己的位置時只走自己這一區的電梯／手扶梯；一般區的人可以上樓後再過安檢，管制區的人不會被叫去一般區
  const zm=me?zoneOf(st.myF,me[0],me[1]):null,zOK=(f,p)=>!zm||zoneOf(f,p[1],p[2])===zm,tOK=(f,p)=>!zm||(zm==='g'?zoneOf(f,p[1],p[2])!=='arr':zoneOf(f,p[1],p[2])===zm);
- const conns=FL[LV[st.myF]].pts.filter(p=>(p[0]==='elevator'||p[0]==='escalator')&&!inBox(st.myF,p)&&zOK(st.myF,p));
+ const conns=FL[LV[st.myF]].pts.filter(p=>(p[0]==='elevator'||p[0]==='escalator')&&(!inBox(st.myF,p)||(meIn&&inInset(st.myF,p[1],p[2])))&&zOK(st.myF,p));   // 在巴士候機室裡就用候機室自己的電梯
  let best=null;
- FL.forEach(fl=>{if(fl.id===st.myF)return;const ts=fl.pts.filter(p=>p[0]===st.cat&&ok(fl.id,p)&&tOK(fl.id,p));if(!ts.length)return;
+ FL.forEach(fl=>{if(fl.id===st.myF)return;let ts=fl.pts.filter(p=>p[0]===st.cat&&ok(fl.id,p)&&tOK(fl.id,p));if(zm==='g'&&ts.some(p=>zoneOf(fl.id,p[1],p[2])==='g'))ts=ts.filter(p=>zoneOf(fl.id,p[1],p[2])==='g');if(!ts.length)return;   // 一般區的人先找一般區的
   const dl=Math.abs(LV[fl.id]-LV[st.myF]);
   const up=fl.pts.filter(p=>(p[0]==='elevator'||p[0]==='escalator')&&zOK(fl.id,p));if(!up.length)return;
   conns.forEach(c=>{const cp=P(c),t=nearest(ts,cp);
@@ -134,8 +134,8 @@ function plan(){
  });
  if(best||!zm)return best||{k:'none'};
  // 自己這一區到不了：告訴他要先出去，有出口（海關、入境審查）的話箭頭指過去
- const any=FL.some(fl=>fl.pts.some(p=>p[0]===st.cat&&ok(fl.id,p)));if(!any)return {k:'none'};
- const where=FL.filter(fl=>fl.pts.some(p=>p[0]===st.cat&&ok(fl.id,p)&&zoneOf(fl.id,p[1],p[2])!==zm)).map(fl=>fl.id);
+ const any=FL.some(fl=>fl.pts.some(p=>p[0]===st.cat));if(!any)return {k:'none'};
+ const where=FL.filter(fl=>fl.pts.some(p=>p[0]===st.cat&&zoneOf(fl.id,p[1],p[2])!==zm)).map(fl=>fl.id);
  let ex=null;if(zm==='arr'){const xs=FL[LV[st.myF]].pts.filter(p=>p[0]==='departure'&&p[3]&&/海關|入境審查/.test(p[3]));if(xs.length)ex=nearest(xs,ref)}
  return {k:'out',zm,me,where,x:ex,goal:ex?P(ex):null};
 }
