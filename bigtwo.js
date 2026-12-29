@@ -4,14 +4,14 @@
 // 分數（只是遊戲分數，沒有錢）：進牌桌 1000 分，每局每家扣 100，贏的人拿 300；離開就歸零，再進來重新 1000。
 // 牌：0..51，點數 = 牌>>2（0 是 3 … 11 是 A、12 是 2），花色 = 牌&3（0 梅花、1 方塊、2 紅心、3 黑桃）。牌越大數字越大。
 // 規則跟 supabase/020_bigtwo.sql 的 jfw.bd_eval、021 的 jfw.bd_beats 一模一樣：伺服器會再檢查一次。
-// 鐵支、同花順是炸彈，什麼都能壓；其他要同張數才能壓。
+// 不能出三條（三張一樣只能放在葫蘆、鐵支裡）。鐵支、同花順是炸彈，什麼都能壓；其他要同張數才能壓。
 (function(){
 'use strict';
 const F=window.JFW_FLIGHT||{};
 const $=id=>document.getElementById(id);
 const RN=['3','4','5','6','7','8','9','10','J','Q','K','A','2'],SU=['♣','♦','♥','♠'];
-const KN={1:'單張',2:'對子',3:'三條',51:'順子',52:'同花',53:'葫蘆',54:'鐵支',55:'同花順'};
-const ERR={not_bigger:'要比上一手大、張數一樣（鐵支、同花順什麼都能壓）',bad_combo:'這幾張不是合法的牌型',need_c3:'第一手要包含梅花 3',must_play:'現在是你開始，不能過',
+const KN={1:'單張',2:'對子',51:'順子',52:'同花',53:'葫蘆',54:'鐵支',55:'同花順'};
+const ERR={not_bigger:'要比上一手大、張數一樣（鐵支、同花順什麼都能壓）',bad_combo:'這幾張不是合法的牌型（不能出三條）',need_c3:'第一手要包含梅花 3',must_play:'現在是你開始，不能過',
  stale:'牌桌剛有變動，再按一次',not_turn:'還沒輪到你',not_playing:'這局已經結束',bad_cards:'牌不對，重新選一次',gone:'牌桌已經不在了',
  not_seated:'你不在這一桌',too_many:'這團開的牌桌太多了，等一下再試',group_readonly:'這團已經結束，只能看不能玩',network:'連不上網路'};
 
@@ -21,7 +21,7 @@ function ev(c){
  const s=c.slice().sort((a,b)=>a-b),rs=s.map(x=>x>>2),mx=s[n-1];
  if(n==1)return [1,mx];
  if(n==2)return rs[0]==rs[1]?[2,mx]:null;
- if(n==3)return rs[0]==rs[2]?[3,rs[0]]:null;
+ if(n==3)return null; // 這裡的規則不能出三條（三張一樣只能放在葫蘆、鐵支裡）
  if(n!=5)return null;
  const cnt={};rs.forEach(r=>cnt[r]=(cnt[r]||0)+1);
  const ks=Object.keys(cnt).map(Number).sort((a,b)=>a-b),vs=Object.values(cnt).sort((a,b)=>b-a);
@@ -47,7 +47,7 @@ function combos(h,n){
   for(let i=st;i<a.length;i++){cur.push(a[i]);if(n<5&&cur.length>1&&(cur[cur.length-1]>>2)!=(cur[0]>>2)){cur.pop();continue}rec(i+1,cur);cur.pop()}};
  rec(0,[]);return out}
 const cmpE=(x,y)=>{const a=ev(x),b=ev(y);return a[0]-b[0]||a[1]-b[1]};
-function bestMove(h,S,hint){ // 電腦和「提示」用：一次丟掉越多小牌越好、不拆對子三條；有人快出完就出大的擋
+function bestMove(h,S,hint){ // 電腦和「提示」用：一次丟掉越多小牌越好、不拆對子和三張一樣的；有人快出完就出大的擋
  const cnt={};h.forEach(x=>cnt[x>>2]=(cnt[x>>2]||0)+1);
  const opp=(S.counts||[]).filter((k,i)=>i!==S.turn&&k>0),minOpp=opp.length?Math.min.apply(null,opp):13;
  const mean=c=>c.reduce((s,x)=>s+(x>>2),0)/c.length;
@@ -65,7 +65,7 @@ function bestMove(h,S,hint){ // 電腦和「提示」用：一次丟掉越多小
   const bs=ok.filter(c=>BOMB(ev(c)[0])).sort(cmpE);
   const danger=minOpp<=4||BOMB(ev(S.last.c)[0]);
   return bs.length&&(hint||danger)?bs[0]:[]}
- let cs=[1,2,3,5].flatMap(n=>combos(h,n)).filter(c=>!BOMB(ev(c)[0])||c.length==h.length);
+ let cs=[1,2,5].flatMap(n=>combos(h,n)).filter(c=>!BOMB(ev(c)[0])||c.length==h.length);
  if(S.first)cs=cs.filter(c=>c.indexOf(0)>=0);
  if(!cs.length)cs=combos(h,5).filter(c=>!S.first||c.indexOf(0)>=0);
  return best(cs,c=>score(c)+(minOpp==1&&c.length==1?(c[0]==Math.max.apply(null,h)?-20:12):0)+(c.length==h.length?-50:0))}
@@ -171,7 +171,7 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=6';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=7';let G3=null,g3st=0,g3key='';
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
  g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
 function roomOf(S){return (mode=='solo'&&soloSeed?soloSeed[0]>>>5:hsh((S.id||'')+'|room'))%3} // 每桌隨機一間房間（遊戲間／車庫／夜市），同一桌大家一樣

@@ -21,6 +21,10 @@ const G = {
   cap: new T.CapsuleGeometry(1, 1, 8, 16), cone: new T.ConeGeometry(1, 1, 16, 1),
   cyl: new T.CylinderGeometry(1, 1, 1, 32), box: new T.BoxGeometry(1, 1, 1),
 };
+// 兩點之間一根圓棍（手臂、腿用），兩頭圓的
+function limb(g, a, b, r, m) { const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A), L = d.length();
+  const o = mesh(G.cyl, m); o.scale.set(r, L, r); o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); g.add(o);
+  g.add(mesh(G.sphL, m, a, r)); g.add(mesh(G.sphL, m, b, r)); return o; }
 function mesh(g, m, p, s, r) { const o = new T.Mesh(g, m); if (p) o.position.set(...p); if (s != null) typeof s === 'number' ? o.scale.setScalar(s) : o.scale.set(...s); if (r) o.rotation.set(...r); o.castShadow = true; o.receiveShadow = true; return o; }
 
 // 身體花紋：斑點、條紋、補丁或素色
@@ -76,7 +80,10 @@ export function makeChar(seed, type) {
   if (R() < .4) g.add(mesh(G.sph, fur, [(R() - .5) * .5, tall * 1.6, -.1], [.22, .18, .2])); // 頭上一個腫包
   // 短腿（一長一短）
   const LL = [.12 + R() * .06, .12 + R() * .06];
-  for (const s of [-1, 1]) { const L = LL[(s + 1) / 2]; g.add(mesh(G.cap, plain, [s * wide * .55, .14, .28], [L, .13, L], [Math.PI / 2, 0, 0])); g.add(mesh(G.sph, dark, [s * wide * .55, .12, .46], [L * 1.2, L, L * 1.1])); }
+  // 腿：大腿往前、小腿垂到地上、腳掌平放（坐在椅子上的樣子）
+  for (const s of [-1, 1]) { const L = LL[(s + 1) / 2], x = s * wide * .5, kz = wide * .75 + .12;
+    limb(g, [x, .16, wide * .25], [x, .14, kz], L * .7, plain); limb(g, [x, .14, kz], [x * 1.05, -.5, kz + .04], L * .6, plain);
+    g.add(mesh(G.sph, dark, [x * 1.05, -.6, kz + .12], [L * 1.1, L * .55, L * 1.6])); }
   const fz = wide * .9, top = tall * 2, face = new T.Group(); face.position.set(0, tall * 1.15, 0); g.add(face);
   // 臉上一點的 z：貼著身體表面
   const fy = y => y * tall * .85, Z = y => fz * Math.sqrt(Math.max(.05, 1 - ((y * .85 + .15) ** 2)));
@@ -107,11 +114,15 @@ export function makeChar(seed, type) {
   if (acc == 2) { const bc = matte(pk([0xff4f6d, 0x34c0ff, 0xffd23a]), .6); for (const s of [-1, 1]) g.add(mesh(G.cone, bc, [s * .07, tall * .55, fz * .97], [.06, .1, .04], [0, 0, s * Math.PI / 2])); g.add(mesh(G.sph, bc, [0, tall * .55, fz], .035)); }
   if (acc == 3) g.add(mesh(G.cyl, matte(pk([0xffffff, 0xff7a5a, 0x7ad1a0]), .9), [-wide * .55, .14, .38], [.15, .18, .15], [Math.PI / 2, 0, 0]));
   // 手：粗短，在胸前拿牌（牌背朝外）
-  const cards = new T.Group(); cards.position.set(0, tall * .62, fz * .98); g.add(cards);
+  // 雙手捧著一把扇形的牌，紫色牌背朝外（別人看得到）
+  const hy = tall * .55, hz = fz * 1.22, cards = new T.Group(); cards.position.set(0, hy, hz); cards.rotation.x = -.28; g.add(cards);
   const cb = backMat(), cw = matte(0xffffff, .6);
-  for (let i = -1; i <= 1; i++) { const k = new T.Group(); k.rotation.set(-.3, 0, i * .32); k.position.set(i * .04, 0, i * .005);
-    k.add(mesh(new T.BoxGeometry(.2, .28, .012), cw, [0, .12, 0])); k.add(mesh(new T.BoxGeometry(.17, .25, .014), cb, [0, .12, .002])); cards.add(k); }
-  for (const s of [-1, 1]) { g.add(mesh(G.cap, plain, [s * wide * .8, tall * .75, fz * .5], [.09, .14, .09], [1.0, 0, s * .7])); g.add(mesh(G.sph, dark, [s * .13, tall * .64, fz * 1.02], .085)); }
+  for (let i = -2; i <= 2; i++) { const k = new T.Group(); k.rotation.set(0, 0, -i * .26); k.position.set(0, 0, i * .004);
+    k.add(mesh(new T.BoxGeometry(.2, .29, .01), cw, [0, .16, 0])); k.add(mesh(new T.BoxGeometry(.17, .26, .012), cb, [0, .16, .002])); cards.add(k); }
+  for (const s of [-1, 1]) { const hx = s * .1, sh = [s * wide * .86, tall * 1.02, fz * .25];
+    limb(g, sh, [hx * 1.15, hy - .02, hz - .02], .075, plain); // 手臂從肩膀伸到牌下面
+    const paw = mesh(G.sph, plain, [hx, hy + .02, hz + .03], [.08, .07, .06]); g.add(paw); // 手掌包住牌的下緣
+    g.add(mesh(G.sph, plain, [hx * .55, hy + .09, hz + .05], [.035, .05, .03], [0, 0, s * .6])); } // 大拇指壓在牌上
   g.userData = { type, top: top + .3 };
   return g;
 }
