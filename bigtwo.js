@@ -4,14 +4,14 @@
 // 分數（只是遊戲分數，沒有錢）：進牌桌 1000 分，每局每家扣 100，贏的人拿 300；離開就歸零，再進來重新 1000。
 // 牌：0..51，點數 = 牌>>2（0 是 3 … 11 是 A、12 是 2），花色 = 牌&3（0 梅花、1 方塊、2 紅心、3 黑桃）。牌越大數字越大。
 // 規則跟 supabase/020_bigtwo.sql 的 jfw.bd_eval、021 的 jfw.bd_beats 一模一樣：伺服器會再檢查一次。
-// 不能出三條（三張一樣只能放在葫蘆、鐵支裡）。鐵支、同花順是炸彈，什麼都能壓；其他要同張數才能壓。
+// 不能出三條（三張一樣只能放在葫蘆、鐵支裡），也不能出單純的同花（同花順可以）。鐵支、同花順是炸彈，什麼都能壓；其他要同張數才能壓。
 (function(){
 'use strict';
 const F=window.JFW_FLIGHT||{};
 const $=id=>document.getElementById(id);
 const RN=['3','4','5','6','7','8','9','10','J','Q','K','A','2'],SU=['♣','♦','♥','♠'];
-const KN={1:'單張',2:'對子',51:'順子',52:'同花',53:'葫蘆',54:'鐵支',55:'同花順'};
-const ERR={not_bigger:'要比上一手大、張數一樣（鐵支、同花順什麼都能壓）',bad_combo:'這幾張不是合法的牌型（不能出三條）',need_c3:'第一手要包含梅花 3',must_play:'現在是你開始，不能過',
+const KN={1:'單張',2:'對子',51:'順子',53:'葫蘆',54:'鐵支',55:'同花順'};
+const ERR={not_bigger:'要比上一手大、張數一樣（鐵支、同花順什麼都能壓）',bad_combo:'這幾張不是合法的牌型（不能出三條、同花）',need_c3:'第一手要包含梅花 3',must_play:'現在是你開始，不能過',
  stale:'牌桌剛有變動，再按一次',not_turn:'還沒輪到你',not_playing:'這局已經結束',bad_cards:'牌不對，重新選一次',gone:'牌桌已經不在了',
  not_seated:'你不在這一桌',too_many:'這團開的牌桌太多了，等一下再試',group_readonly:'這團已經結束，只能看不能玩',network:'連不上網路'};
 
@@ -29,7 +29,7 @@ function ev(c){
  if(vs[0]==3&&vs[1]==2)return [53,+Object.keys(cnt).find(r=>cnt[r]==3)];
  const fl=new Set(s.map(x=>x&3)).size==1,j=ks.join(',');
  const st=ks.length==5&&((ks[4]-ks[0]==4&&ks[4]<=11)||j=='0,1,2,11,12'||j=='0,1,2,3,12');
- if(fl&&st)return [55,mx];if(fl)return [52,mx];if(st)return [51,mx];return null}
+ if(fl&&st)return [55,mx];if(st)return [51,mx];return null} // 不能出單純的同花（同花順照樣是炸彈）
 const BOMB=k=>k==54||k==55;
 function beats(c,last){const e=ev(c);if(!e)return false;if(!last)return true;const l=ev(last);
  if(BOMB(e[0])&&!BOMB(l[0]))return true;if(BOMB(l[0])&&!BOMB(e[0]))return false;
