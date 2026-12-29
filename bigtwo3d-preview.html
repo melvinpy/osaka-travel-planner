@@ -29,6 +29,8 @@ html,body{margin:0;height:100%;background:#3b2a1d;color:#fff;font-family:-apple-
   <div class="btns"><button>提示</button><button>過</button><button class="pri">出牌</button></div></div>
 </div>
 <div id="line"></div>
+<pre id="err" style="position:fixed;left:0;right:0;top:60px;color:#ffb;font-size:11px;white-space:pre-wrap;z-index:9"></pre>
+<script>addEventListener("error",e=>{document.getElementById("err").textContent+="ERR "+e.message+" @"+e.lineno+"\n"});addEventListener("unhandledrejection",e=>{document.getElementById("err").textContent+="REJ "+(e.reason&&e.reason.stack||e.reason)+"\n"});try{const c=document.createElement("canvas");document.getElementById("err").textContent+="webgl2:"+!!c.getContext("webgl2")+"\n"}catch(x){}</script>
 <script type="module">
 import {createTable,makeChar} from './bigtwo3d.js?v=1';
 const q=new URLSearchParams(location.search),seed=+(q.get('s')||Date.now()%100000);
