@@ -34,7 +34,7 @@ const st={myF:null,me:null,cat:null,view:'3d',flatF:'3F',yaw:-.5,pitch:.95,zoom:
 const css=document.createElement('style');
 css.textContent=
 'body[data-view=afac] #bdFab,body[data-view=afac] #chatFab{display:none!important}'+
-':is(#afac,#afacMap) .ahd{display:flex;align-items:center;gap:8px;margin:2px 0 8px}:is(#afac,#afacMap) .ahd b{font-size:17px}:is(#afac,#afacMap) .atry{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(255,180,0,.18);border:1px solid rgba(255,180,0,.6)}'+
+':is(#afac,#afacMap) .aapt{margin:2px 0 10px}:is(#afac,#afacMap) .asoon{margin:14px 2px;padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);line-height:1.7}:is(#afac,#afacMap) .ahd{display:flex;align-items:center;gap:8px;margin:2px 0 8px}:is(#afac,#afacMap) .ahd b{font-size:17px}:is(#afac,#afacMap) .atry{font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(255,180,0,.18);border:1px solid rgba(255,180,0,.6)}'+
 ':is(#afac,#afacMap) .arow{display:flex;align-items:center;gap:8px;margin:6px 0}:is(#afac,#afacMap) .alab{font-size:14px;color:var(--mute);flex:none;width:3.2em}'+
 ':is(#afac,#afacMap) .seg{display:flex;gap:6px;flex-wrap:wrap}:is(#afac,#afacMap) .seg button{min-height:40px;min-width:52px;padding:0 10px;border-radius:10px;font-weight:700}'+
 ':is(#afac,#afacMap) .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}'+
@@ -60,9 +60,12 @@ document.head.appendChild(css);
 // ---------- 畫面 ----------
 let sec=$('afac');if(!sec){sec=document.createElement('section');sec.id='afac';(document.querySelector('main')||document.body).appendChild(sec)}
 sec.classList.add('navsec');
+// 四個都會區的機場；目前只有福岡做好，其他顯示建構中
+const APTS=[['fuk','福岡・福岡機場 國際線航廈',1],['kix','大阪・關西機場',0],['nrt','東京・成田機場',0],['hnd','東京・羽田機場',0],['oka','沖繩・那霸機場',0]];
 const fbtn=(attr,cur)=>FL.map(f=>'<button type="button" '+attr+'="'+f.id+'" aria-pressed="'+(cur===f.id)+'">'+f.id+'</button>').join('');
 sec.innerHTML=
- '<div class="ahd"><b>福岡機場・國際線航廈</b></div>'+
+ '<label class="pk apg aapt"><span>機場</span><select id="aApt">'+APTS.map(a=>'<option value="'+a[0]+'">'+a[1]+(a[2]?'':'（建構中）')+'</option>').join('')+'</select></label>'+
+ '<div class="asoon" id="aSoon" hidden></div><div id="aBody">'+
  '<div class="arow"><span class="alab">我在</span><div class="seg" id="aMy">'+fbtn('data-my',null)+'</div></div>'+
  '<label class="pk apk apg"><i class="apkdot" id="aDot0"></i><span>要找的設施</span><select id="aCSel0"></select></label>'+
  '<div id="aMsgHome"><div class="amsg" id="aMsg" aria-live="polite"></div>'+
@@ -74,9 +77,10 @@ sec.innerHTML=
  '<label class="pk amc apk"><i class="apkdot" id="aDot"></i><span>要找的設施</span><select id="aCSel"></select></label>'+
  '<div class="acv"><canvas id="aCv" aria-label="航廈樓層圖"></canvas><button type="button" class="areset" id="aReset">重設</button><span class="ahint" id="aHint"></span></div>'+
  '<div class="ambot"><div id="aMsgSlot"></div><div class="aact"><button type="button" id="aGps" aria-pressed="false">📍 用 GPS 定位</button><button type="button" id="aCmp" aria-pressed="false">🧭 開指南針</button></div></div></div>'+
- '<p class="anote">機場室內 GPS 常常偏差幾十公尺，位置和距離只供參考，請以現場指標為準。<br>設施位置是依福岡機場官網樓層圖判讀的約略位置（2026 年 12 月），店家會變動。<br>航廈外框參考 © OpenStreetMap contributors（ODbL）。</p>';
+ '<p class="anote">機場室內 GPS 常常偏差幾十公尺，位置和距離只供參考，請以現場指標為準。<br>設施位置是依福岡機場官網樓層圖判讀的約略位置（2026 年 12 月），店家會變動。<br>航廈外框參考 © OpenStreetMap contributors（ODbL）。</p></div>';
 
-function onSel(e){if(e.target.id==='aCSel'||e.target.id==='aCSel0'){st.cat=e.target.value||null;draw()}}
+function onSel(e){if(e.target.id==='aApt'){const a=APTS.find(x=>x[0]===e.target.value);const ok=!!a[2];if(!ok&&st.open)mapOpen(false);$('aBody').hidden=!ok;const s=$('aSoon');s.hidden=ok;if(!ok)s.innerHTML='<b>'+a[1]+'</b>的設施導航還在建構中。<br>目前可以用的是福岡機場國際線航廈，做好之後會在這裡出現。';return}
+ if(e.target.id==='aCSel'||e.target.id==='aCSel0'){st.cat=e.target.value||null;draw()}}
 const mapWrap=document.createElement('div');mapWrap.id='afacMap';document.body.appendChild(mapWrap);mapWrap.appendChild($('aMap'));mapWrap.addEventListener('click',onClick);mapWrap.addEventListener('change',onSel);sec.addEventListener('change',onSel);
 const cv=$('aCv'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
