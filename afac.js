@@ -28,7 +28,7 @@ FL.forEach(f=>{f.inner=[];if(f.all||!f.land)return;const O=f.outline,n=f.land.le
   let on=false;for(let j=0;j<O.length;j++)if(segD(m,O[j],O[(j+1)%O.length])<0.8){on=true;break}
   if(!on&&Math.hypot(a[0]-b[0],a[1]-b[1])>0.5)f.inner.push([a,b])}});
 
-const st={myF:null,me:null,cat:null,view:'3d',flatF:'3F',yaw:-.5,pitch:.95,zoom:1,fz:1,fpx:0,fpy:0,head:null,watch:null,acc:null,far:null};
+const st={myF:null,me:null,cat:null,view:'3d',flatF:'3F',yaw:-.5,pitch:.95,zoom:1,fz:1,fpx:0,fpy:0,frot:0,head:null,watch:null,acc:null,far:null};
 
 // ---------- 樣式 ----------
 const css=document.createElement('style');
@@ -64,7 +64,7 @@ sec.innerHTML=
  '<div class="amsg" id="aMsg" aria-live="polite"></div>'+
  '<div class="anav" id="aNav" hidden><svg viewBox="0 0 64 64" id="aArr" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M32 6 L48 44 L32 36 L16 44 Z" fill="#2563eb"/></svg><div><b id="aDist"></b><span id="aTo"></span></div></div>'+
  '<div class="aact"><button type="button" id="aGps" aria-pressed="false">📍 用 GPS 定位</button><button type="button" id="aCmp" aria-pressed="false">🧭 開指南針</button></div>'+
- '<p class="anote">用法：先點「我在」幾樓，再點要找的設施。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。按「開指南針」後，藍點會多一個扇形，表示你手機面對的方向（地圖不會轉）。<br>'+
+ '<p class="anote">用法：先點「我在」幾樓，再點要找的設施。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。按「開指南針」後，藍點會多一個扇形，表示你手機面對的方向（地圖不會自己跟著轉）。平面圖可以用兩指轉動，左上角的指南針會一直指北，按「重設」轉回原來方向。<br>'+
  '機場室內 GPS 常常偏差幾十公尺，位置和距離只供參考，請以現場指標為準。設施位置是依福岡機場官網樓層圖判讀的約略位置（2026 年 12 月），店家會變動。航廈外框參考 © OpenStreetMap contributors（ODbL）。</p>';
 
 const cv=$('aCv'),cx=cv.getContext('2d');
@@ -203,10 +203,13 @@ function flatT(){
  return {port,s,cu:(u0+u1)/2,cv:(v0+v1)/2+6,v1};
 }
 let TF=null;
-function pf(u,v){const s=TF.s;let x,y;if(TF.port){x=(v-TF.cv)*s;y=(u-TF.cu)*s}else{x=(u-TF.cu)*s;y=-(v-TF.cv)*s}return [W/2+x+st.fpx,H/2+y+st.fpy]}
-function fp(X,Y){const s=TF.s,x=X-W/2-st.fpx,y=Y-H/2-st.fpy;return TF.port?[y/s+TF.cu,x/s+TF.cv]:[x/s+TF.cu,-y/s+TF.cv]}
+function pf(u,v){const s=TF.s;let x,y;if(TF.port){x=(v-TF.cv)*s;y=(u-TF.cu)*s}else{x=(u-TF.cu)*s;y=-(v-TF.cv)*s}
+ const c=Math.cos(st.frot),n=Math.sin(st.frot);return [W/2+x*c-y*n+st.fpx,H/2+x*n+y*c+st.fpy]}
+function fp(X,Y){const s=TF.s,x0=X-W/2-st.fpx,y0=Y-H/2-st.fpy,c=Math.cos(st.frot),n=Math.sin(st.frot),x=x0*c+y0*n,y=-x0*n+y0*c;return TF.port?[y/s+TF.cu,x/s+TF.cv]:[x/s+TF.cu,-y/s+TF.cv]}
 // 平面圖螢幕「上方」是哪個方位（沒開指南針時，箭頭照地圖方向）
-function upBrg(){return TF&&TF.port?brg(-1,0):brg(0,1)}
+function upBrg(){const c=Math.cos(st.frot),n=Math.sin(st.frot);return !TF||TF.port?brg(-c,-n):brg(-n,c)}
+// 兩指轉動平面圖：以兩指中間為中心轉 da 弧度
+function frot(da,m){const c=Math.cos(da),n=Math.sin(da),x=W/2+st.fpx-m[0],y=H/2+st.fpy-m[1];st.fpx=m[0]-W/2+x*c-y*n;st.fpy=m[1]-H/2+x*n+y*c;st.frot=(st.frot+da)%(2*Math.PI)}
 function drawFlat(){
  TF=flatT();const f=FL[LV[st.flatF]],ink=col('--ink'),mute=col('--mute'),pl=plan();
  zones(f,pf,false);cx.lineWidth=f.id===st.myF?2.2:1.6;cx.strokeStyle=mute;cx.stroke();
@@ -219,7 +222,7 @@ function drawFlat(){
  rose(-upBrg()*Math.PI/180);
  // 航廈哪邊是停機坪
  const ap=pf(TF.cu,TF.v1+9);cx.font='12px system-ui,sans-serif';cx.fillStyle=mute;cx.textAlign='center';cx.textBaseline='middle';
- cx.save();cx.translate(ap[0],ap[1]);if(TF.port)cx.rotate(Math.PI/2);cx.fillText('停機坪這一側',0,0);cx.restore();
+ cx.save();cx.translate(ap[0],ap[1]);cx.rotate((TF.port?Math.PI/2:0)+st.frot);cx.fillText('停機坪這一側',0,0);cx.restore();
  if(pl&&pl.k==='other'&&f.id===st.myF){const a=pf(pl.c[1],pl.c[2]);ring(a,13,'#ea580c');cx.beginPath();cx.arc(a[0],a[1],6.5,0,7);cx.fillStyle=CC[pl.c[0]].c;cx.fill();cx.font='700 12px system-ui,sans-serif';cx.fillStyle='#ea580c';cx.textAlign='left';cx.textBaseline='middle';cx.fillText((pl.c[0]==='elevator'?'電梯':'手扶梯')+'→'+pl.f,a[0]+16,a[1])}
  if(pl&&pl.t&&pl.f===f.id){const a=pf(pl.t[1],pl.t[2]);ring(a,13,'#ea580c')}
  f.pts.forEach(p=>{
@@ -237,7 +240,7 @@ function drawFlat(){
   if(pl&&pl.me&&pl.goal&&(pl.f===f.id||pl.k==='other')){const g=pf(pl.goal[0],pl.goal[1]);cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(g[0],g[1]);cx.strokeStyle='#2563eb';cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
   if(st.me.src==='gps'&&st.acc){cx.beginPath();cx.arc(q[0],q[1],Math.max(12,st.acc*TF.s),0,7);cx.fillStyle='rgba(37,99,235,.10)';cx.fill()}
   dot(q,st.head!=null?(st.head-upBrg())*Math.PI/180:null)}
- $('aHint').textContent=f.id+' 平面・點一下把自己放這裡・兩指放大';
+ $('aHint').textContent=f.id+' 平面・點一下放自己・兩指放大或轉動';
 }
 
 // ---------- 文字和箭頭 ----------
@@ -281,7 +284,7 @@ function draw(){
 }
 
 // ---------- 手指操作 ----------
-const pts=new Map();let g0=null,moved=false,t0=0,d0=null;
+const pts=new Map();let g0=null,ga=null,moved=false,t0=0,d0=null;
 function inPoly(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 function tap(x,y){
  if(st.view=='3d'){
@@ -292,7 +295,7 @@ function tap(x,y){
  }
 }
 function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}const p=xy(e);pts.set(e.pointerId,p);if(pts.size===1){moved=false;t0=Date.now();d0=p}g0=null});
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}const p=xy(e);pts.set(e.pointerId,p);if(pts.size===1){moved=false;t0=Date.now();d0=p}g0=null;ga=null});
 cv.addEventListener('pointermove',e=>{
  if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),p=xy(e),dx=p[0]-o[0],dy=p[1]-o[1];
  if(d0&&Math.hypot(p[0]-d0[0],p[1]-d0[1])>7)moved=true;
@@ -300,15 +303,16 @@ cv.addEventListener('pointermove',e=>{
  if(pts.size===1){if(!moved)return;
   if(st.view=='3d'){st.yaw+=dx*.008;st.pitch=Math.max(.2,Math.min(1.4,st.pitch-dy*.006))}else{st.fpx+=dx;st.fpy+=dy}
   draw();return}
- const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);moved=true;
- if(g0){const k=d/g0;if(st.view=='3d')st.zoom=Math.max(.6,Math.min(5,st.zoom*k));else{const z=Math.max(.8,Math.min(8,st.fz*k)),r=z/st.fz;st.fpx*=r;st.fpy*=r;st.fz=z}draw()}
- g0=d;
+ const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),ang=Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0]);moved=true;
+ if(g0){const k=d/g0;if(st.view=='3d')st.zoom=Math.max(.6,Math.min(5,st.zoom*k));else{const z=Math.max(.8,Math.min(8,st.fz*k)),r=z/st.fz;st.fpx*=r;st.fpy*=r;st.fz=z;
+   if(ga!=null){let da=ang-ga;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;frot(da,[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2])}}draw()}
+ g0=d;ga=ang;
 });
 function up(e){
- if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);pts.delete(e.pointerId);g0=null;
+ if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);pts.delete(e.pointerId);g0=null;ga=null;
  if(!moved&&Date.now()-t0<600&&pts.size===0)tap(p[0],p[1]);
 }
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);g0=null;moved=true});
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);g0=null;ga=null;moved=true});
 cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?1.12:1/1.12;if(st.view=='3d')st.zoom=Math.max(.6,Math.min(5,st.zoom*k));else{const z=Math.max(.8,Math.min(8,st.fz*k)),r=z/st.fz;st.fpx*=r;st.fpy*=r;st.fz=z}draw()},{passive:false});
 
 function openFlat(id){st.view='flat';st.flatF=id;st.fz=1;st.fpx=0;st.fpy=0;draw();if(st.me&&st.me.f===id)center()}
@@ -323,7 +327,7 @@ sec.addEventListener('click',e=>{
  const c=e.target.closest('[data-cat]');if(c){st.cat=st.cat===c.dataset.cat?null:c.dataset.cat;
   // 目標在別層時，平面圖先看「我在」的那層（要去搭的電梯在這層）
   draw();return}
- if(e.target.closest('#aReset')){st.yaw=-.5;st.pitch=.95;st.zoom=1;st.fz=1;st.fpx=0;st.fpy=0;draw();return}
+ if(e.target.closest('#aReset')){st.yaw=-.5;st.pitch=.95;st.zoom=1;st.fz=1;st.fpx=0;st.fpy=0;st.frot=0;draw();return}
  if(e.target.closest('#aGps')){st.watch!=null?stopGps():startGps();return}
  if(e.target.closest('#aCmp')){compass();return}
 });
