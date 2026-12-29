@@ -1,4 +1,4 @@
-// JAPAN FREE Walking：飛行中「遊戲」— 大老二
+// JAPAN FREE Walking：飛行中「遊戲」— 大老二、十三支（十三支的規則和電腦排牌在 shisan.js、伺服器在 supabase/025_shisan.sql）
 // 飛行中頁按「遊戲」才載入。同群組的人按「大老二」就坐進同一桌（Supabase，要有網路）；
 // 沒群組或沒網路時可以自己跟三個電腦玩。
 // 分數（只是遊戲分數，沒有錢）：進牌桌 1000 分，每局每家扣 100，贏的人拿 300；離開就歸零，再進來重新 1000。
@@ -196,7 +196,7 @@ let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
 const BV3='bigtwo3d.js?v=12';let G3=null,g3st=0,g3key='';
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
- g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(root.hidden)return;if(scr=='pick')picker();else if(S&&mode)render()})}
+ g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(game=='ss'&&SS)ssRender();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(root.hidden)return;if(scr=='pick')picker();else if(game=='ss'&&SS)ssRender();else if(S&&mode)render()})}
 function roomOf(S){return (mode=='solo'&&soloSeed?soloSeed[0]>>>5:hsh((S.id||'')+'|room'))%3} // 每桌隨機一間房間（遊戲間／車庫／夜市），同一桌大家一樣
 function seatMon(S){ // 每個座位一隻怪：種子同 seatAva，同一桌種類不重複，大家手機看到的一樣
  const used=new Set();return [0,1,2,3].map(i=>{const s=S.seats[i];if(!s)return null;
@@ -226,27 +226,28 @@ function flight(){const el=$('bdF');const st=F.stat&&F.stat();if(!st){el.hidden=
 
 // ---------- 畫面 ----------
 function show(){root.hidden=false;document.documentElement.style.overflow='hidden';flight();clearInterval(flT);flT=setInterval(flight,2000)}
-function hide(){root.hidden=true;$('bd3').hidden=true;clearInterval(flT);document.documentElement.style.overflow='';stopPoll();clearTimeout(offT);clearTimeout(botT)}
+function hide(){root.hidden=true;$('bd3').hidden=true;if(typeof ssStop=='function')ssStop();clearInterval(flT);document.documentElement.style.overflow='';stopPoll();clearTimeout(offT);clearTimeout(botT)}
 let scr='';
 function parade(){ // 大廳背景：隨機一間醜萌怪的亂亂房間（有 3D 才有，沒有就是平面房間）
  if(g3st==2){root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');G3.setMode('parade');$('bd3').hidden=false;const r=root.querySelector('#bdB>.rm');if(r)r.remove()}else{$('bd3').hidden=true;if(!g3st)want3()}}
 function picker(){
- mode=null;S=null;scr='pick';show();if(!g3st)want3();$('bdT').textContent='遊戲';$('bdM').textContent='';
- $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button></div>'+
+ mode=null;S=null;game=null;ssMode=null;SS=null;scr='pick';show();if(!g3st)want3();$('bdT').textContent='遊戲';$('bdM').textContent='';
+ $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button><button type="button" class="gt" id="bdPick2"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="3" y="9" width="14" height="21" rx="2.5" fill="#fff" transform="rotate(-16 10 20)"/><rect x="13" y="7" width="14" height="21" rx="2.5" fill="#fff" stroke="#999"/><rect x="23" y="9" width="14" height="21" rx="2.5" fill="#fff" stroke="#999" transform="rotate(16 30 20)"/><text x="20" y="23" font-size="10" font-weight="800" text-anchor="middle" fill="#1b1b1b">13</text></svg><b>十三支</b></button></div>'+
   '<p class="pmore">更多遊戲之後再加。</p></div><p class="pcr">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p>';
- $('bdPick').onclick=pickMode;parade();
+ $('bdPick').onclick=()=>pickMode('b2');$('bdPick2').onclick=ssPick;parade();
 }
-function pickMode(){ // 點大老二：選團員對戰或自己跟電腦玩
+function pickMode(kind){ // 點大老二或十三支：選團員對戰或自己跟電腦玩
+ const ss=kind=='ss';
  const G=g(),on=navigator.onLine!==false,ok=G&&on,old=$('bdPm');if(old)old.remove();
  const d=document.createElement('div');d.className='pm';d.id='bdPm';
- d.innerHTML='<div class="pmb"><h3>大老二</h3>'+
+ d.innerHTML='<div class="pmb"><h3>'+(ss?'十三支':'大老二')+'</h3>'+
   '<button type="button" class="gm" id="bdOn"'+(ok?'':' disabled')+'><span><b>團員對戰</b><small>'+(ok?'同團的人按這個就坐進同一桌（4 人，空位由電腦補）':G?'現在沒網路，有網路才能跟團員玩':'加入群組後才能跟團員一起玩')+'</small></span></button>'+
   '<button type="button" class="gm" id="bdSolo"><span><b>自己跟電腦玩</b><small>不用網路，飛航模式也能玩</small></span></button>'+
-  '<p>分數：進牌桌每人 1000 分，每局每家扣 100，贏的人拿 300。只是遊戲分數，沒有錢；按「離開」分數就歸零，再進來重新從 1000 分開始。</p>'+
+  (ss?'<p>每人 13 張排成頭墩 3 張、中墩 5 張、尾墩 5 張（頭 ≤ 中 ≤ 尾），跟每家比三墩。進牌桌 1000 分，每墩 10 分；打槍 ×2、全壘打再 ×2。只是遊戲分數，沒有錢；按「離開」分數就歸零。</p>':'<p>分數：進牌桌每人 1000 分，每局每家扣 100，贏的人拿 300。只是遊戲分數，沒有錢；按「離開」分數就歸零，再進來重新從 1000 分開始。</p>')+
   '<button type="button" class="sec" id="bdPx">取消</button></div>';
  $('bdB').appendChild(d);
  d.onclick=e=>{if(e.target===d)d.remove()};$('bdPx').onclick=()=>d.remove();
- if(ok)$('bdOn').onclick=()=>joinOnline();$('bdSolo').onclick=()=>startSolo();
+ if(ok)$('bdOn').onclick=()=>ss?ssJoin():joinOnline();$('bdSolo').onclick=()=>ss?ssSolo():startSolo();
 }
 function lobby(){
  scr='lobby';$('bdT').textContent='大老二';$('bdM').textContent='同團牌桌';
@@ -293,7 +294,7 @@ function render(){if(!S)return;if(S.status=='wait')lobby();else table()}
 // ---------- 自己跟電腦玩 ----------
 function deal(){const d=[...Array(52).keys()];for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
  return [0,1,2,3].map(i=>d.slice(i*13,i*13+13).sort((a,b)=>a-b))}
-function startSolo(keep){keep=keep===true&&mode=='solo';mode='solo';stopPoll();clearTimeout(offT);const hs=deal(),me=0;show();sel.clear();errMsg='';
+function startSolo(keep){keep=keep===true&&mode=='solo';mode='solo';game='b2';stopPoll();clearTimeout(offT);const hs=deal(),me=0;show();sel.clear();errMsg='';
  const P=keep&&S&&S.seats?S.seats.map(x=>x.p):[1000,1000,1000,1000];if(!keep||!soloSeed)soloSeed=[0,1,2,3].map(()=>Math.floor(Math.random()*4294967296));
  S={status:'play',me,seats:[{n:(g()&&g().nick)||'我'},{bot:true,n:'電腦1'},{bot:true,n:'電腦2'},{bot:true,n:'電腦3'}].map((x,i)=>(x.p=P[i]-100,x)),H:hs,hand:hs[me],
   counts:hs.map(h=>h.length),turn:hs.findIndex(h=>h.indexOf(0)>=0),last:null,passes:0,first:true,winner:null,log:[]};
@@ -308,7 +309,7 @@ function soloBot(){clearTimeout(offT);if(mode!='solo'||S.status!='play'||S.turn=
  offT=setTimeout(()=>{if(mode!='solo'||S.status!='play')return;const s=S.turn;soloApply(s,bestMove(S.H[s],S));render();soloBot()},900)}
 
 // ---------- 同團牌桌 ----------
-async function joinOnline(){mode='online';show();$('bdB').innerHTML='<div class="lob"><p>找牌桌中…</p></div>';
+async function joinOnline(){mode='online';game='b2';show();$('bdB').innerHTML='<div class="lob"><p>找牌桌中…</p></div>';
  try{const v=await rpc('jfw_bd_join',{});S=null;got(v);startPoll()}catch(e){$('bdB').innerHTML='<div class="lob"><p>'+esc(errText(e))+'</p><div class="row"><button type="button" class="sec" id="bdSolo2">改成自己跟電腦玩</button></div></div>';$('bdSolo2').onclick=startSolo}}
 async function startOnline(){if(busy)return;busy=1;try{got(await rpc('jfw_bd_start',{p_table:S.id}))}catch(e){say(errText(e),1)}busy=0}
 function got(v){if(!v)return;if(v.gone){S=null;stopPoll();say('');$('bdB').innerHTML='<div class="lob"><p>這一桌已經散了。</p><div class="row"><button type="button" class="pri" id="bdRe">再找一桌</button></div></div>';$('bdRe').onclick=joinOnline;return}
@@ -337,16 +338,139 @@ async function leave(){
  hide();mode=null;S=null}
 
 function askLeave(){
- if(!mode||!S){hide();return}
- const q=mode=='solo'?'確定要離開嗎？這局和分數都不會留，下次從 1000 分重新開始。'
+ if(game=='ss'){if(!ssMode||!SS){hide();return}}else if(!mode||!S){hide();return}
+ const q=game=='ss'?(ssMode=='solo'?'確定要離開嗎？分數不會留，下次從 1000 分重新開始。':'確定要離開牌桌嗎？'+(SS.status=='arrange'?'你的位子會由電腦接手。':'')+'再回來時分數從 1000 分重新算。'):mode=='solo'?'確定要離開嗎？這局和分數都不會留，下次從 1000 分重新開始。'
   :'確定要離開牌桌嗎？'+(S.status=='play'?'你的位子會由電腦接手。':'')+'再回來時分數從 1000 分重新算。';
  if(root.querySelector('.bask'))return;const box=document.createElement('div');box.className='win bask';box.style.zIndex='5';
  box.innerHTML='<div><b style="font-size:18px">要離開嗎？</b><p style="margin:0 0 14px;font-size:14px;line-height:1.5">'+esc(q.replace(/^確定要離開(牌桌)?嗎？/,''))+'</p>'+
   '<div class="row"><button type="button" class="sec" style="color:#2b2118;background:#eee" id="bdNo">繼續玩</button><button type="button" class="pri" id="bdYes">離開</button></div></div>';
- root.appendChild(box);$('bdNo').onclick=()=>box.remove();$('bdYes').onclick=()=>{box.remove();leave()}}
+ root.appendChild(box);$('bdNo').onclick=()=>box.remove();$('bdYes').onclick=()=>{box.remove();game=='ss'?ssLeave():leave()}}
 $('b2X').onclick=askLeave;
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode=='online'&&!root.hidden)tick()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||root.hidden)return;if(game=='ss'&&ssMode=='online')ssTick();else if(mode=='online')tick()});
 addEventListener('popstate',()=>{if(!root.hidden)hide()});
 
-window.JFW_BIGTWO={open(){if(mode&&S){show();if(mode=='online'){startPoll();tick()}else{render();soloBot()}return}picker()},_ev:ev,_best:bestMove};
+
+// ---------- 十三支（規則和電腦排牌在 shisan.js）----------
+let game=null;const SSV='shisan.js?v=1';
+let SS=null,ssMode=null,ssPoll=null,ssClk=null,ssBotT=null,ssBusy=0,ssRows=[[],[],[]],ssSel=new Set(),ssDl=0,ssSeed=null,ssRound='',ssLast=0,ssG3='';
+const ssCss=document.createElement('style');
+ssCss.textContent='#bdg .ssb{padding-top:4px}#bdg .ssr{display:flex;align-items:center;gap:6px;margin:3px auto;max-width:420px;min-height:62px;border-radius:10px;background:rgba(0,0,0,.22);padding:3px 6px}#bdg .ssr.tg{box-shadow:inset 0 0 0 2px #ffd24a}'+
+ '#bdg .ssr .lb{width:52px;flex:none;font-size:12px;font-weight:700;line-height:1.25}#bdg .ssr .lb small{display:block;font-weight:400;opacity:.9;font-size:11px}#bdg .ssr .cs{display:flex;gap:3px;flex:1}'+
+ '#bdg .ssr .bc,#bdg .ssx .bc{width:38px;height:54px;font-size:14px}#bdg .ssr .sl{width:38px;height:54px;border-radius:6px;border:1.5px dashed rgba(255,255,255,.35);flex:none}#bdg .ssr.bad .lb small{color:#ffd24a}'+
+ '#bdg .ssw{position:absolute;z-index:4;left:0;right:0;bottom:0;top:0;overflow:auto;background:rgba(20,12,6,.72);padding:10px 10px calc(env(safe-area-inset-bottom,0px) + 12px)}#bdg .ssw h3{margin:4px 0 8px;font-size:18px;text-align:center}'+
+ '#bdg .ssp{background:rgba(255,250,240,.96);color:#2b2118;border-radius:14px;padding:8px 10px;margin:0 auto 8px;max-width:460px}#bdg .ssp .hd{display:flex;align-items:center;gap:8px;font-weight:800}#bdg .ssp .hd .d{margin-left:auto;font-size:17px}#bdg .ssp .hd .d.p{color:#1a7f37}#bdg .ssp .hd .d.n{color:#c0392b}'+
+ '#bdg .ssp .tg{font-size:12px;color:#7a4b00;margin:2px 0 4px}#bdg .ssx{display:flex;align-items:center;gap:6px;margin:2px 0}#bdg .ssx .bc{width:30px;height:43px;font-size:12px}#bdg .ssx .cs{display:flex;gap:2px}#bdg .ssx .lb{width:84px;font-size:12px;flex:none}'+
+ '#bdg .ssp.me{box-shadow:0 0 0 3px #ffd24a}#bdg .op .rd{font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.3)}#bdg .op .rd.ok{background:#1a7f37}';
+document.head.appendChild(ssCss);
+function needSS(cb){if(window.JFW_SSS)return cb();const s=document.createElement('script');s.src=SSV;s.onload=cb;
+ s.onerror=()=>{$('bdB').insertAdjacentHTML('beforeend','<div class="pm" id="bdPm"><div class="pmb"><p>十三支沒有載入成功，請連上網路再試一次。</p><button type="button" class="sec" onclick="this.closest(\'.pm\').remove()">好</button></div></div>')};document.body.appendChild(s)}
+const ssSort=a=>a.slice().sort((x,y)=>{const R=window.JFW_SSS;return R.SV(x)-R.SV(y)||(x&3)-(y&3)});
+function ssMon(T){const used=new Set();return [0,1,2,3].map(i=>{const s=T.seats[i];if(!s)return null;
+ const sd=ssMode=='solo'&&ssSeed?ssSeed[i]:hsh((T.id||'')+'|ss|'+i+'|'+(s.bot?'bot':s.n));let t=sd%10;while(used.has(t))t=(t+1)%10;used.add(t);return {seed:sd,type:t}})}
+function ssAva(T){const used=new Set();return [0,1,2,3].map(i=>{const s=T.seats[i];if(!s)return'';
+ const sd=ssMode=='solo'&&ssSeed?ssSeed[i]:hsh((T.id||'')+'|ss|'+i+'|'+(s.bot?'bot':s.n));let sp=sd%8;while(used.has(sp))sp=(sp+1)%8;used.add(sp);return ava(sd,sp)})}
+const ssNm=i=>{const s=SS.seats[i];return s?(s.n||'玩家'):'空位'},ssPts=i=>{const s=SS.seats[i];return s&&s.p!=null?s.p:1000};
+function ssPlace(){if(g3st!=2||!SS||SS.status=='wait')return;root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');
+ const W=root.clientWidth;for(let k=1;k<4;k++){const el=root.querySelector('.op.o'+k);if(!el)continue;const p=G3.screen(k,'head');
+  el.style.left=Math.max(52,Math.min(W-52,p.x))+'px';el.style.top=Math.max(4,p.y-el.offsetHeight+6)+'px'}}
+addEventListener('resize',()=>{if(!root.hidden&&game=='ss'&&g3st==2&&SS&&SS.status!='wait')requestAnimationFrame(ssPlace)});
+function ssPick(){needSS(()=>pickMode('ss'))}
+function ssRender(){if(!SS)return;if(SS.status=='wait')return ssLobby();ssTable()}
+function ssLobby(){
+ scr='lobby';$('bdT').textContent='十三支';$('bdM').textContent='同團牌桌';if(!g3st)want3();
+ const hum=SS.seats.filter(s=>s&&s.m).length,AV=g3st==-1?ssAva(SS):['','','',''];
+ $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+SS.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?AV[i]+esc(s.n)+(i==SS.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
+  '<p>同團的人在飛行中頁按「遊戲」→「十三支」就會坐進來。人到齊或不想等了就按開始，空位由電腦補上。每人 1000 分起，每墩 10 分。</p>'+
+  '<div class="row"><button type="button" class="pri" id="bdGo">開始</button></div><p class="bmsg" id="bdMsg"></p></div>';
+ $('bdGo').onclick=ssStartOnline;parade()}
+function ssNewRound(){const k=(SS.hand||[]).join(',');if(k!==ssRound){ssRound=k;ssRows=[[],[],[]];ssSel.clear();errMsg=''}}
+function ssPool(){const used=new Set(ssRows.flat());return ssSort((SS.hand||[]).filter(c=>!used.has(c)))}
+const CAP=[3,5,5],RNM=['頭墩','中墩','尾墩'];
+function ssAutoLast(){ // 兩墩排滿了，剩下的自動放進最後一墩
+ const pool=ssPool(),open=[0,1,2].filter(r=>ssRows[r].length<CAP[r]);
+ if(open.length==1&&pool.length==CAP[open[0]]-ssRows[open[0]].length)ssRows[open[0]]=ssRows[open[0]].concat(pool)}
+function ssFull(){return ssRows.every((r,i)=>r.length==CAP[i])}
+function ssTable(){
+ const R=window.JFW_SSS,me=SS.me,on3=g3st==2;if(!g3st)want3();scr='table';
+ if(g3st==1){$('bd3').hidden=true;$('bdB').innerHTML='<div class="lob"><p>牌桌準備中…</p></div>';return}
+ $('bd3').hidden=!on3;if(on3){G3.setMode('table');const M=ssMon(SS),L=[0,1,2,3].map(k=>M[(me+k)%4]),key=JSON.stringify(L)+'|'+SS.id;
+  if(key!==ssG3){ssG3=key;if(G3.setRoom)G3.setRoom((ssMode=='solo'&&ssSeed?ssSeed[0]>>>5:hsh((SS.id||'')+'|ssroom'))%3);G3.setChars(L)}G3.setActive(-1)}
+ $('bdT').textContent='十三支';$('bdM').textContent=ssMode=='solo'?'跟電腦玩':'同團牌桌';
+ const AV=on3?['','','','']:ssAva(SS),rd=SS.ready||[];
+ const op=(k)=>{const i=(me+k)%4;return '<div class="op o'+k+(on3?' p3':'')+'">'+AV[i]+'<div class="nm">'+esc(ssNm(i))+'</div><div class="pt">'+ssPts(i)+' 分</div>'+
+  (SS.status=='arrange'?'<div class="rd'+(rd[i]?' ok':'')+'">'+(rd[i]?'排好了':'排牌中…')+'</div>':'')+'</div>'};
+ let low='';
+ const mineDone=SS.status=='arrange'&&SS.mine;
+ if(SS.status=='arrange'&&!mineDone){ssNewRound();
+  const full=ssFull(),fo=full&&R.foul(ssRows),row=r=>{const cs=ssSort(ssRows[r]),nm=ssRows[r].length==CAP[r]?R.name(ssRows[r]):'';
+   return '<div class="ssr'+(fo?' bad':'')+'" data-r="'+r+'"><span class="lb">'+RNM[r]+'<small>'+(nm||CAP[r]+' 張')+'</small></span><div class="cs">'+cs.map(c=>card(c)).join('')+'<i class="sl"></i>'.repeat(CAP[r]-cs.length)+'</div></div>'};
+  const pool=ssPool(),W=Math.min(root.clientWidth-16,520),n=pool.length,cw=46,step=n>1?Math.min(cw+4,(W-cw)/(n-1)):0,tot=n?cw+step*(n-1):0;
+  low='<div class="bme ssb"><div class="myn"><b>把牌排成三墩</b> · <span id="ssClk"></span> · <span class="pt">'+ssPts(me)+' 分</span></div>'+
+   '<div class="bmsg'+(fo?' w':'')+'" id="bdMsg">'+(fo?'這樣排會倒水（頭墩要 ≤ 中墩 ≤ 尾墩），每墩都算輸':n?'點選下面的牌，再點要放的那一墩；點墩裡的牌可以拿回來':'排好了就按確定')+'</div>'+
+   row(0)+row(1)+row(2)+
+   '<div class="hand" id="bdH" style="width:'+tot+'px;height:'+(n?84:0)+'px">'+pool.map((c,i)=>card(c,ssSel.has(c)?'sel':'').replace('class="bc','style="left:'+(i*step)+'px" class="bc')).join('')+'</div>'+
+   '<div class="btns"><button type="button" class="sec" id="ssAuto">幫我排</button><button type="button" class="sec" id="ssClr">清空</button><button type="button" class="pri" id="ssGo"'+(full?'':' disabled')+'>確定</button></div></div>';
+ }else if(SS.status=='arrange'){
+  const m=SS.mine;low='<div class="bme ssb"><div class="myn"><b>你排好了</b> · 等其他人 <span id="ssClk"></span></div>'+
+   [['f',0],['m',1],['b',2]].map(([k,r])=>'<div class="ssr"><span class="lb">'+RNM[r]+'<small>'+R.name(m[k])+'</small></span><div class="cs">'+ssSort(m[k]).map(c=>card(c)).join('')+'</div></div>').join('')+'<div class="bmsg" id="bdMsg"></div></div>';
+ }
+ $('bdB').innerHTML=(on3?'':ROOM+TBL)+op(1)+op(2)+op(3)+low+(SS.status=='done'?ssResult():'');
+ if(on3)ssPlace();
+ const H=$('bdH');if(H)H.onclick=e=>{const b=e.target.closest('.bc');if(!b)return;const c=+b.dataset.c;ssSel.has(c)?ssSel.delete(c):ssSel.add(c);b.classList.toggle('sel')};
+ root.querySelectorAll('.ssr[data-r]').forEach(el=>el.onclick=e=>{const r=+el.dataset.r,b=e.target.closest('.bc');
+  if(b){ssRows[r]=ssRows[r].filter(c=>c!=+b.dataset.c);ssTable();return}
+  const pick=ssSort([...ssSel]);if(!pick.length){say('先點選下面要放進'+RNM[r]+'的牌',1);return}
+  const room=CAP[r]-ssRows[r].length;if(pick.length>room){say(RNM[r]+'只能放 '+CAP[r]+' 張，還有 '+room+' 個空位',1);return}
+  ssRows[r]=ssRows[r].concat(pick);ssSel.clear();errMsg='';ssAutoLast();ssTable()});
+ if($('ssAuto'))$('ssAuto').onclick=()=>{ssRows=R.arrange(SS.hand);ssSel.clear();ssTable()};
+ if($('ssClr'))$('ssClr').onclick=()=>{ssRows=[[],[],[]];ssSel.clear();ssTable()};
+ if($('ssGo'))$('ssGo').onclick=()=>{if(!ssFull())return;if(R.foul(ssRows)&&!$('ssAsk'))return ssAskFoul();ssSubmit(ssRows)};
+ if(SS.status=='done'){$('bdAgain').onclick=()=>ssMode=='solo'?ssSolo(true):ssStartOnline();$('bdLeave2').onclick=askLeave}
+ ssClock()}
+function ssAskFoul(){const box=document.createElement('div');box.className='win bask';box.id='ssAsk';box.style.zIndex='5';
+ box.innerHTML='<div><b style="font-size:18px">會倒水喔</b><p style="margin:0 0 14px;font-size:14px;line-height:1.5">頭墩要 ≤ 中墩 ≤ 尾墩。倒水的話三墩都算輸，而且當作被每家打槍。</p><div class="row"><button type="button" class="sec" style="color:#2b2118;background:#eee" id="ssNo">重排</button><button type="button" class="pri" id="ssYes">照這樣交</button></div></div>';
+ root.appendChild(box);$('ssNo').onclick=()=>box.remove();$('ssYes').onclick=()=>{box.remove();ssSubmit(ssRows)}}
+function ssResult(){const R=window.JFW_SSS,res=SS.result,me=SS.me,A=SS.arr,order=[0,1,2,3].map(k=>(me+k)%4);
+ const tag=i=>{const t=[];if(res.special[i])t.push('特殊牌型「'+res.special[i]+'」');if(res.foul[i])t.push('倒水');if(res.homerun[i])t.push('全壘打！');
+  const sh=[0,1,2,3].filter(j=>res.shot[i][j]&&!res.homerun[i]).map(j=>ssNm(j));if(sh.length)t.push('打槍 '+sh.map(esc).join('、'));return t.join(' · ')};
+ const rows=i=>[['f',0],['m',1],['b',2]].map(([k,r])=>'<div class="ssx"><span class="lb">'+RNM[r]+' '+R.name(A[i][k])+'</span><div class="cs">'+ssSort(A[i][k]).map(c=>card(c)).join('')+'</div></div>').join('');
+ return '<div class="ssw"><h3>比牌結果</h3>'+order.map(i=>{const d=res.delta[i];return '<div class="ssp'+(i==me?' me':'')+'"><div class="hd">'+esc(ssNm(i))+(i==me?'（你）':'')+
+  '<span class="d '+(d>0?'p':d<0?'n':'')+'">'+(d>0?'+':'')+d+'</span></div><div class="tg">'+tag(i)+' · 現在 '+ssPts(i)+' 分</div>'+rows(i)+'</div>'}).join('')+
+  '<div class="row" style="display:flex;gap:8px;justify-content:center;max-width:460px;margin:0 auto"><button type="button" class="pri" id="bdAgain" style="flex:1">再來一局</button><button type="button" class="sec" id="bdLeave2" style="flex:1">離開</button></div></div>'}
+function ssClock(){clearInterval(ssClk);const el=()=>$('ssClk');if(!SS||SS.status!='arrange'||!el())return;
+ const t=()=>{const s=Math.max(0,Math.ceil((ssDl-Date.now())/1000)),e=el();if(e)e.textContent='剩 '+s+' 秒';
+  if(s<=0&&!SS.mine&&!ssBusy){clearInterval(ssClk);const R=window.JFW_SSS;ssSubmit(ssFull()&&!R.foul(ssRows)?ssRows:R.arrange(SS.hand))}};
+ t();ssClk=setInterval(t,1000)}
+const ssObj=a=>({f:ssSort(a[0]),m:ssSort(a[1]),b:ssSort(a[2])});
+async function ssSubmit(a){a=[a[0].slice(),a[1].slice(),a[2].slice()];
+ if(ssMode=='solo'){SS.arr[SS.me]=ssObj(a);SS.mine=SS.arr[SS.me];SS.ready[SS.me]=true;ssSoloFinish();return}
+ if(ssBusy)return;ssBusy=1;try{ssGot(await rpc('jfw_ss_set',{p_table:SS.id,p_seat:SS.me,p_front:a[0],p_mid:a[1],p_back:a[2]}))}catch(e){say(errText(e),1)}ssBusy=0}
+// 自己跟電腦玩
+function ssSolo(keep){keep=keep===true&&ssMode=='solo'&&SS;game='ss';ssMode='solo';ssStop();show();errMsg='';const R=window.JFW_SSS,hs=deal();
+ const P=keep?SS.seats.map(x=>x.p):[1000,1000,1000,1000];if(!keep||!ssSeed)ssSeed=[0,1,2,3].map(()=>Math.floor(Math.random()*4294967296));
+ SS={status:'arrange',me:0,seats:[{n:(g()&&g().nick)||'我'},{bot:true,n:'電腦1'},{bot:true,n:'電腦2'},{bot:true,n:'電腦3'}].map((x,i)=>(x.p=P[i],x)),
+  hands:hs,hand:hs[0],arr:[null,null,null,null],ready:[false,false,false,false],mine:null,result:null};
+ ssDl=Date.now()+60000;ssRender();
+ [1,2,3].forEach((i,n)=>setTimeout(()=>{if(!SS||ssMode!='solo'||SS.hands!==hs)return;SS.arr[i]=ssObj(R.arrange(hs[i]));SS.ready[i]=true;if(!SS.mine)ssTable();else ssSoloFinish()},1500+n*1200+Math.random()*2500))}
+function ssSoloFinish(){if(!SS.arr.every(x=>x)){ssTable();return}const R=window.JFW_SSS;
+ const sc=R.score(SS.arr.map(a=>[a.f,a.m,a.b]),SS.hands);SS.result=sc;SS.status='done';SS.seats.forEach((s,i)=>s.p+=sc.delta[i]);clearInterval(ssClk);ssTable()}
+// 同團牌桌
+async function ssJoin(){game='ss';ssMode='online';show();$('bdB').innerHTML='<div class="lob"><p>找牌桌中…</p></div>';
+ try{const v=await rpc('jfw_ss_join',{});SS=null;ssGot(v);ssStartPoll()}catch(e){$('bdB').innerHTML='<div class="lob"><p>'+esc(errText(e))+'</p><div class="row"><button type="button" class="sec" id="bdSolo2">改成自己跟電腦玩</button></div></div>';$('bdSolo2').onclick=()=>ssSolo()}}
+async function ssStartOnline(){if(ssBusy)return;ssBusy=1;try{ssGot(await rpc('jfw_ss_start',{p_table:SS.id}))}catch(e){say(errText(e),1)}ssBusy=0}
+function ssGot(v){if(!v)return;if(v.gone){SS=null;ssStop();$('bdB').innerHTML='<div class="lob"><p>這一桌已經散了。</p><div class="row"><button type="button" class="pri" id="bdRe">再找一桌</button></div></div>';$('bdRe').onclick=ssJoin;return}
+ if(v.same)return;const ch=!SS||v.ver!==SS.ver;SS=v;if(SS.left!=null)ssDl=Date.now()+SS.left*1000;if(ch){ssLast=Date.now()}
+ if(!$('ssAsk'))ssRender();ssBotDuty()}
+async function ssTick(){if(ssMode!='online'||!SS||root.hidden||document.hidden)return;try{ssGot(await rpc('jfw_ss_state',{p_table:SS.id,p_ver:SS.ver}))}catch(e){}}
+function ssStartPoll(){clearInterval(ssPoll);ssPoll=setInterval(ssTick,1500)}
+function ssStop(){clearInterval(ssPoll);ssPoll=null;clearInterval(ssClk);clearTimeout(ssBotT)}
+function ssBotDuty(){ // 電腦的牌、還有時間到還沒排的人：由座位最前面的真人代排；他不在就由別人等 6 秒後代排
+ clearTimeout(ssBotT);if(ssMode!='online'||!SS||SS.status!='arrange'||!SS.bots)return;const ks=Object.keys(SS.bots);if(!ks.length)return;
+ const humans=SS.seats.map((s,i)=>s&&s.m?i:-1).filter(i=>i>=0),lead=humans[0]==SS.me,wait=lead?700:Math.max(0,6000-(Date.now()-ssLast));
+ ssBotT=setTimeout(async()=>{if(!SS||SS.status!='arrange'||ssBusy)return;const R=window.JFW_SSS;ssBusy=1;
+  for(const k of ks){const h=SS.bots[k];if(!h)continue;const a=R.arrange(h);try{ssGot(await F.frpc('jfw_ss_set',{p_group_id:g().id,p_member_token:g().token,p_table:SS.id,p_seat:+k,p_front:a[0],p_mid:a[1],p_back:a[2]}))}catch(e){}}
+  ssBusy=0},wait+50)}
+async function ssLeave(){ssStop();if(ssMode=='online'&&SS&&SS.id){try{await rpc('jfw_ss_leave',{p_table:SS.id})}catch(e){}}hide();ssMode=null;SS=null;game=null}
+
+window.JFW_BIGTWO={open(){if(game=='ss'&&ssMode&&SS){show();if(ssMode=='online'){ssStartPoll();ssTick()}else ssRender();return}if(game=='b2'&&mode&&S){show();if(mode=='online'){startPoll();tick()}else{render();soloBot()}return}picker()},_ev:ev,_best:bestMove};
 })();
