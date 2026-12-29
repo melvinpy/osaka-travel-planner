@@ -1,6 +1,7 @@
 // JAPAN FREE Walking：飛行中（用手機 GPS 看高度、速度、位置；飛航模式也能用）
 // 地圖不用網路：台灣到日本的海岸線內建在這支檔案（Natural Earth 公共領域資料，簡化過）。
 // 網頁開過一次就由 sw.js 存進手機，之後沒網路也打得開。
+// 角色版權：招財貓機長、10 隻醜萌怪（大老二）和牌桌房間的設計 © 2026 melvinpy，保留所有權利。不在 LICENSE 的非商業授權範圍內，未經作者書面同意，任何人不得使用、複製、修改或改作。詳見 NOTICE.md。
 (function(){
 'use strict';
 const $=i=>document.getElementById(i);
@@ -297,7 +298,7 @@ const EMOJ=Object.fromEntries(EMO.map(e=>[e[0],e[1]]));
 async function frpc(fn,args){const h={'Content-Type':'application/json',apikey:SKEY};if(/^eyJ/.test(SKEY))h.Authorization='Bearer '+SKEY;
  const r=await fetch(SURL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});const tx=await r.text();let d=null;try{d=tx?JSON.parse(tx):null}catch(e){}
  if(!r.ok)throw new Error(d&&d.message||'network');return d}
-const BV='bigtwo.js?v=11';let bvBusy=0;
+const BV='bigtwo.js?v=12';let bvBusy=0;
 function fstat(){const tot=hav(O(),D()),r={o:AP[ST.o][0],d:AP[ST.d][0],tot,on:!!pos,demo:!!demo};
  if(pos){r.rem=hav(pos,D());r.pct=Math.max(0,Math.min(1,1-r.rem/tot));r.eta=spd&&spd>40?Math.round(r.rem/(spd*3.6)*60):null}return r}
 window.JFW_FLIGHT={grp,frpc,PIL,stat:fstat};

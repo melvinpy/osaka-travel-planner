@@ -196,7 +196,7 @@ function picker(){
  $('bdB').innerHTML=ROOM+'<div class="pick"><button type="button" class="gm" id="bdPick"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><span><b>大老二</b><small>'+
   (G&&on?'同團的人按這個就坐進同一桌（4 人，空位由電腦補）':'自己跟三個電腦玩'+(G?'（現在沒網路）':'（加入群組後可以跟團員一起玩）'))+'</small></span></button>'+
   (G&&on?'<button type="button" class="gm" id="bdSolo"><span><b>自己跟電腦玩</b><small>不用網路，飛航模式也能玩</small></span></button>':'')+
-  '<p style="opacity:.9;font-size:13px;line-height:1.55">分數：進牌桌每人 1000 分，每局每家扣 100，贏的人拿 300。只是遊戲分數，沒有錢；按「離開」分數就歸零，再進來重新從 1000 分開始。</p><p style="opacity:.75;font-size:13px">更多遊戲之後再加。</p></div>';
+  '<p style="opacity:.9;font-size:13px;line-height:1.55">分數：進牌桌每人 1000 分，每局每家扣 100，贏的人拿 300。只是遊戲分數，沒有錢；按「離開」分數就歸零，再進來重新從 1000 分開始。</p><p style="opacity:.75;font-size:13px">更多遊戲之後再加。</p><p style="opacity:.6;font-size:11px;margin-top:14px">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p></div>';
  $('bdPick').onclick=()=>{if(G&&on)joinOnline();else startSolo()};
  if($('bdSolo'))$('bdSolo').onclick=()=>startSolo();
 }
