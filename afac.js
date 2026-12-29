@@ -329,7 +329,8 @@ function tap(x,y){
  if(st.view=='3d'){
   for(let i=FL.length-1;i>=0;i--){const poly=FL[i].outline.map(p=>pr3(p[0],p[1],i));if(inPoly(x,y,poly)){openFlat(FL[i].id);return}}
  }else{
-  const [u,v]=fp(x,y);st.me={f:st.flatF,u,v,src:'tap'};st.myF=st.flatF;st.acc=null;
+  const [u,v]=fp(x,y);st.me={f:st.flatF,u,v,src:'tap'};st.navOff=null;   // 自己重新放位置＝要看導航，之前按過 ✕ 也要再出現
+  st.myF=st.flatF;st.acc=null;
   if(st.watch!=null)stopGps();draw();
  }
 }
@@ -382,7 +383,7 @@ sec.addEventListener('click',onClick);
 
 // ---------- GPS ----------
 function stopGps(){if(st.watch!=null)navigator.geolocation.clearWatch(st.watch);st.watch=null;$('aGps').setAttribute('aria-pressed','false');$('aGps').textContent='📍 用 GPS 定位'}
-function startGps(){
+function startGps(){st.navOff=null;
  if(!navigator.geolocation){$('aMsg').textContent='這支手機的瀏覽器不能定位。可以在平面圖上點一下，把自己放上去。';return}
  $('aGps').setAttribute('aria-pressed','true');$('aGps').textContent='📍 定位中（再按停止）';
  st.watch=navigator.geolocation.watchPosition(p=>{
