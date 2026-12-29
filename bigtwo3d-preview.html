@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>大老二 3D 樣圖</title>
+<style>
+html,body{margin:0;height:100%;background:#3b2a1d;color:#fff;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+.bh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(28,16,8,.7);z-index:3}
+.bh b{font-size:17px}.bh small{opacity:.8;font-size:12px;flex:1}.bh button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;min-height:36px;padding:0 12px;font:inherit;font-weight:700}
+.bfl{background:rgba(0,0,0,.35);border-radius:10px;padding:5px 8px;font-size:11.5px;line-height:1.25}.bfl i{font-style:normal;font-weight:700;display:block}
+#v{flex:1;position:relative;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;text-align:center;pointer-events:none}
+.tag .nm{font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(40,24,12,.7)}.tag.on .nm{background:#ffd24a;color:#3a2a05}
+.tag .pt{font-size:12px;color:#ffe9a6;font-weight:700;text-shadow:0 1px 2px #000}
+.tag .bk{display:flex;align-items:center;gap:4px;font-weight:700;text-shadow:0 1px 2px #000}.tag .bk i{display:block;width:16px;height:23px;border-radius:3px;background:repeating-linear-gradient(45deg,#c81e18 0 3px,#e6261f 3px 6px);border:1.5px solid #fff}
+.ctr{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.cs{display:flex;gap:3px}.who{font-size:13px;text-shadow:0 1px 3px #000}
+.bc{width:46px;height:66px;border-radius:6px;background:#fff;color:#1b1b1b;box-shadow:0 2px 5px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:17px;line-height:1}.bc.r{color:#d0021b}.bc span{font-size:1.15em;margin-top:2px}
+.bme{padding:6px 8px 10px;background:linear-gradient(rgba(40,24,12,.6),rgba(40,24,12,.95));z-index:3}
+.myn{font-size:13px;text-align:center;margin-bottom:6px}.myn b{background:#ffd24a;color:#3a2a05;padding:1px 8px;border-radius:999px}
+.hand{display:flex;justify-content:center}.hand .bc{margin-left:-12px}.hand .bc:first-child{margin-left:0}
+.btns{display:flex;gap:8px;margin-top:8px}.btns button{flex:1;min-height:42px;border-radius:12px;border:0;font:inherit;font-weight:700;background:rgba(255,255,255,.18);color:#fff}.btns .pri{background:#ffd24a;color:#3a2a05}
+#line{position:fixed;inset:0;display:none}
+</style></head><body>
+<div id="app">
+ <div class="bh"><div class="bfl"><i>✈ 桃園 → 福岡</i>還沒起飛 · 全程 1,300 km</div><b>大老二</b><small>跟電腦玩</small><button>離開</button></div>
+ <div id="v"></div>
+ <div class="bme"><div class="myn"><b>輪到你</b> 900 分</div>
+  <div class="hand"><div class="bc r">7<span>♥</span></div><div class="bc">9<span>♣</span></div><div class="bc r">10<span>♦</span></div><div class="bc r">10<span>♥</span></div><div class="bc r">J<span>♥</span></div><div class="bc">Q<span>♣</span></div><div class="bc r">Q<span>♦</span></div><div class="bc">A<span>♠</span></div><div class="bc">2<span>♠</span></div></div>
+  <div class="btns"><button>提示</button><button>過</button><button class="pri">出牌</button></div></div>
+</div>
+<div id="line"></div>
+<script type="module">
+import {createTable,makeChar} from './bigtwo3d.js?v=1';
+const q=new URLSearchParams(location.search),seed=+(q.get('s')||Date.now()%100000);
+const sps=[...Array(8).keys()].sort((a,b)=>((a*7919+seed)%97)-((b*7919+seed)%97));
+const tb=createTable(document.getElementById('v'));
+tb.setChars([null,{seed:seed+1,sp:sps[0]},{seed:seed+2,sp:sps[1]},{seed:seed+3,sp:sps[2]}]);tb.setActive(1);
+const V=document.getElementById('v'),names=['','電腦1','電腦2','電腦3'];
+const tags=[1,2,3].map(k=>{const d=document.createElement('div');d.className='tag'+(k==1?' on':'');d.innerHTML='<div class="nm">'+names[k]+'</div><div class="pt">900 分</div><div class="bk"><i></i>'+(k==2?11:13)+'</div>';V.appendChild(d);return [k,d]});
+const ctr=document.createElement('div');ctr.className='ctr';ctr.innerHTML='<div class="cs"><div class="bc">K<span>♣</span></div><div class="bc r">K<span>♥</span></div></div><div class="who">電腦2 出的對子</div>';V.appendChild(ctr);
+function place(){for(const [k,d] of tags){const p=tb.screen(k,k==2?'head':'foot');d.style.left=p.x+'px';d.style.top=(k==2?p.y-58:p.y+4)+'px'}const c=tb.screen(0,'center');ctr.style.left=c.x+'px';ctr.style.top=c.y+'px'}
+setInterval(place,300);setTimeout(place,50);
+if(q.get('lineup')){document.getElementById('app').style.display='none';const L=document.getElementById('line');L.style.display='block';
+ const T=await import('./vendor/three.module.min.js');const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(2);r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping;r.outputColorSpace=T.SRGBColorSpace;L.appendChild(r.domElement);
+ const S=new T.Scene();S.background=new T.Color(0xf3e3cc);S.add(new T.HemisphereLight(0xfff1dc,0x8a6a50,1.6));const dl=new T.DirectionalLight(0xffe8c8,2.2);dl.position.set(2,6,6);dl.castShadow=true;S.add(dl);
+ const fl=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({color:0xe9d2b0}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.add(fl);
+ for(let i=0;i<8;i++){const c=makeChar(seed+i*31,i);c.position.set((i%2)*2.2-1.1,0,Math.floor(i/2)*2.1-3.2);S.add(c)}
+ const cam=new T.PerspectiveCamera(30,innerWidth/innerHeight,.1,100);cam.position.set(0,9,15);cam.lookAt(0,.5,-.2);r.render(S,cam);}
+</script>
+</body></html>
