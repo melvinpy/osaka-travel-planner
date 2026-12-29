@@ -1,147 +1,172 @@
-// 大老二 3D 牌桌：暖色房間、圓木桌、四張椅子、坐在椅子上的絨毛角色。
+// 大老二 3D 牌桌（醜萌版）：亂亂的房間、有桌腳的木桌、從自己座位看過去。
+// 角色全是原創的醜萌怪：怪眼、大嘴、牙齒、花紋，隨機配。
 // three.js（MIT）放在 vendor/，不用網路；第一次打開遊戲才載入。
 import * as T from './vendor/three.module.min.js';
 
-const SPN = ['貓', '狗', '熊', '兔', '貓熊', '狐狸', '倉鼠', '綿羊'];
-const PAL = [0xf6e7d2, 0xeed2ae, 0xd9a877, 0xb88a66, 0xcfc8c0, 0xfffaf2, 0xf7cdb3, 0xe9c9a3, 0xf3d9e0, 0xd8e4f0];
-const ACC = [0xff7a7a, 0xffc24a, 0x7fb6ff, 0x7fd1a6, 0xff9fc6, 0xb69cff];
+export const SPECIES = ['獨眼怪', '大嘴怪', '三眼怪', '大小眼怪', '大鼻怪', '刺毛怪', '觸角怪', '香菇怪', '眼柱怪', '長牙怪'];
+const BODY = [0xe0a530, 0x9cc94a, 0x3fa7a0, 0x8b6bb8, 0xe88b7a, 0x7f93a8, 0x9a944a, 0xc0603e, 0xc79aa6, 0x5d8fd6, 0xd4c25a];
+const PAT = ['#3b2a20', '#f6efe0', '#2c4a7a', '#7a2f5c', '#e8d24a', '#2f6b3a'];
 
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const lighten = (c, k) => new T.Color(c).lerp(new T.Color(0xffffff), k);
+const hex = c => '#' + new T.Color(c).getHexString();
 
-// 絨毛材質：sheen 讓表面像短毛布
-function plush(c) { return new T.MeshPhysicalMaterial({ color: c, roughness: .92, sheen: 1, sheenRoughness: .55, sheenColor: lighten(c, .55) }); }
-function matte(c, r = .7) { return new T.MeshStandardMaterial({ color: c, roughness: r }); }
+function canvasTex(w, h, draw) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }
+function fuzz(c, map) { return new T.MeshPhysicalMaterial({ color: map ? 0xffffff : c, map: map || null, roughness: .95, sheen: 1, sheenRoughness: .6, sheenColor: new T.Color(c).lerp(new T.Color(0xffffff), .5) }); }
+function matte(c, r = .7, extra) { return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r }, extra || {})); }
 
 const G = {
-  sph: new T.SphereGeometry(1, 32, 24),
-  sphL: new T.SphereGeometry(1, 16, 12),
-  cap: new T.CapsuleGeometry(1, 1, 8, 16),
-  cone: new T.ConeGeometry(1, 1, 24, 1),
-  cyl: new T.CylinderGeometry(1, 1, 1, 40),
-  tor: new T.TorusGeometry(1, .18, 10, 24, Math.PI),
+  sph: new T.SphereGeometry(1, 32, 24), sphL: new T.SphereGeometry(1, 16, 12),
+  hemi: new T.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+  cap: new T.CapsuleGeometry(1, 1, 8, 16), cone: new T.ConeGeometry(1, 1, 16, 1),
+  cyl: new T.CylinderGeometry(1, 1, 1, 32), box: new T.BoxGeometry(1, 1, 1),
 };
-function mesh(g, m, p, s, r) { const o = new T.Mesh(g, m); if (p) o.position.set(...p); if (s) typeof s === 'number' ? o.scale.setScalar(s) : o.scale.set(...s); if (r) o.rotation.set(...r); o.castShadow = true; o.receiveShadow = true; return o; }
+function mesh(g, m, p, s, r) { const o = new T.Mesh(g, m); if (p) o.position.set(...p); if (s != null) typeof s === 'number' ? o.scale.setScalar(s) : o.scale.set(...s); if (r) o.rotation.set(...r); o.castShadow = true; o.receiveShadow = true; return o; }
 
-// ---------- 角色 ----------
-// 頭大身體小（Q 版），坐姿，兩手在胸前拿三張牌
-export function makeChar(seed, sp) {
-  const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
-  let c = pk(PAL);
-  if (sp == 1 || sp == 2) c = pk([0xd9a877, 0xb88a66, 0xeed2ae, 0xe9c9a3]);
-  if (sp == 4) c = 0xfffaf2;
-  if (sp == 5) c = pk([0xf2a26b, 0xeb9460]);
-  if (sp == 6) c = pk([0xf7cdb3, 0xf2c79a, 0xe9c9a3]);
-  if (sp == 7) c = pk([0xf7cdb3, 0xf0dcc8]);
-  const fur = plush(c), cream = plush(0xfff6ea), dark = plush(0x3a3430), pink = matte(0xffa3b5, .8);
-  const ink = new T.MeshStandardMaterial({ color: 0x241a16, roughness: .25, metalness: 0 });
-  const shine = new T.MeshBasicMaterial({ color: 0xffffff });
-  const blush = new T.MeshBasicMaterial({ color: 0xff8fa3, transparent: true, opacity: .45, depthWrite: false });
-  const acc = pk(ACC), accM = plush(acc), eyeK = Math.floor(R() * 3), accK = Math.floor(R() * 4);
-  const limb = sp == 4 ? dark : fur;
-  const g = new T.Group();
+// 身體花紋：斑點、條紋、補丁或素色
+function patternTex(R, base) {
+  const kind = Math.floor(R() * 4), pc = PAT[Math.floor(R() * PAT.length)];
+  return canvasTex(256, 128, (x, w, h) => {
+    x.fillStyle = hex(base); x.fillRect(0, 0, w, h);
+    x.fillStyle = pc;
+    if (kind == 0) for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(R() * w, R() * h, 4 + R() * 9, 0, 7); x.fill(); }
+    if (kind == 1) for (let i = 0; i < 9; i++) x.fillRect(0, i * 15 + 4, w, 6);
+    if (kind == 2) for (let i = 0; i < 6; i++) { x.fillStyle = PAT[Math.floor(R() * PAT.length)]; x.fillRect(R() * w, R() * h, 14 + R() * 30, 12 + R() * 22); }
+  });
+}
 
-  // 身體（坐著，稍微圓胖）
-  g.add(mesh(G.sph, fur, [0, .42, 0], [.42, .4, .38]));
-  if (sp == 5 || sp == 6 || sp == 3) g.add(mesh(G.sph, cream, [0, .4, .2], [.27, .27, .2]));
-  if (sp == 7) for (const [x, y, z] of [[-.25, .45, .05], [.25, .45, .05], [0, .55, .12], [-.15, .3, .2], [.15, .3, .2], [0, .62, -.1]]) g.add(mesh(G.sph, plush(0xfffbf2), [x, y, z], .2));
-  // 腿往前伸、腳底
-  for (const s of [-1, 1]) {
-    g.add(mesh(G.cap, limb, [s * .2, .14, .24], [.12, .12, .12], [Math.PI / 2, 0, 0]));
-    g.add(mesh(G.sph, sp == 4 ? dark : fur, [s * .21, .14, .4], [.14, .13, .1]));
-    g.add(mesh(G.sph, sp == 4 ? plush(0x5a524c) : pink, [s * .21, .14, .49], [.07, .07, .02]));
-  }
-  // 頭
-  const head = new T.Group(); head.position.set(0, 1.02, 0); g.add(head);
-  head.add(mesh(G.sph, fur, [0, 0, 0], [.56, .5, .52]));
-  // 耳朵
-  if (sp == 0 || sp == 5) for (const s of [-1, 1]) {
-    const e = mesh(G.cone, fur, [s * .3, .44, -.02], [.17, .3, .13], [0, 0, -s * .38]); head.add(e);
-    head.add(mesh(G.cone, sp == 5 ? cream : pink, [s * .3, .42, .04], [.1, .2, .06], [0, 0, -s * .38]));
-  }
-  if (sp == 2 || sp == 4) for (const s of [-1, 1]) { head.add(mesh(G.sph, sp == 4 ? dark : fur, [s * .38, .36, -.05], [.17, .17, .1])); if (sp == 2) head.add(mesh(G.sph, cream, [s * .38, .36, .03], [.09, .09, .04])); }
-  if (sp == 3) for (const s of [-1, 1]) { head.add(mesh(G.cap, fur, [s * .17, .72, -.05], [.1, .26, .08], [0, 0, -s * .14])); head.add(mesh(G.cap, pink, [s * .17, .72, .02], [.05, .2, .03], [0, 0, -s * .14])); }
-  if (sp == 1) for (const s of [-1, 1]) head.add(mesh(G.sph, plush(new T.Color(c).multiplyScalar(.72)), [s * .5, .02, .02], [.13, .3, .16], [0, 0, s * .25]));
-  if (sp == 6) for (const s of [-1, 1]) { head.add(mesh(G.sph, fur, [s * .33, .4, 0], [.12, .12, .07])); head.add(mesh(G.sph, pink, [s * .33, .4, .05], [.07, .07, .03])); }
-  if (sp == 7) for (const [x, y] of [[-.38, .28], [-.2, .43], [0, .48], [.2, .43], [.38, .28], [-.48, .05], [.48, .05]]) head.add(mesh(G.sph, plush(0xfffbf2), [x, y, -.02], .17));
-  // 臉部的淺色口鼻
-  if (sp == 1 || sp == 2 || sp == 5) head.add(mesh(G.sph, cream, [0, -.14, .38], [.2, .14, .14]));
-  if (sp == 6) for (const s of [-1, 1]) head.add(mesh(G.sph, cream, [s * .26, -.12, .34], [.17, .14, .14]));
-  if (sp == 4) for (const s of [-1, 1]) head.add(mesh(G.sph, dark, [s * .2, .0, .45], [.12, .15, .06], [0, 0, s * .5]));
-  // 眼睛：大圓眼（有亮點）、笑眼、瞇眼
-  for (const s of [-1, 1]) {
-    if (eyeK == 0) {
-      head.add(mesh(G.sphL, ink, [s * .2, .0, .46], [.09, .11, .05]));
-      head.add(mesh(G.sphL, shine, [s * .2 + .03, .04, .505], [.032, .036, .012]));
-      head.add(mesh(G.sphL, shine, [s * .2 - .025, -.045, .505], [.014, .016, .01]));
-    } else {
-      const t = mesh(G.tor, ink, [s * .19, .02, .49], [.07, .07, .07], [0, 0, eyeK == 1 ? 0 : Math.PI]); head.add(t);
-    }
-    head.add(mesh(G.sphL, blush, [s * .32, -.12, .4], [.1, .06, .03], [0, s * .5, 0]));
-  }
-  head.add(mesh(G.sphL, sp == 0 || sp == 3 || sp == 6 || sp == 7 ? pink : ink, [0, -.1, .52], [.045, .035, .03]));
-  head.add(mesh(G.tor, ink, [0, -.17, .5], [.04, .04, .04], [0, 0, Math.PI]));
-  // 配件
-  if (accK == 1) g.add(mesh(new T.TorusGeometry(.34, .08, 12, 32), accM, [0, .74, 0], [1, 1, .9], [Math.PI / 2, 0, 0]));
-  if (accK == 2) { head.add(mesh(new T.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), accM, [0, .2, -.02], [.55, .42, .53], [-.18, 0, 0])); head.add(mesh(G.cyl, plush(0xffffff), [0, .2, -.02], [.56, .07, .54], [-.18, 0, 0])); head.add(mesh(G.sph, plush(0xffffff), [0, .63, -.1], .1)); }
-  if (accK == 3) { for (const s of [-1, 1]) head.add(mesh(G.cone, accM, [.28 + s * .09, .42, .1], [.07, .13, .05], [0, 0, s * Math.PI / 2])); head.add(mesh(G.sph, accM, [.28, .42, .1], .045)); }
-  // 手臂往前，拿牌
-  const cards = new T.Group(); cards.position.set(0, .46, .5); g.add(cards);
-  const cb = new T.MeshStandardMaterial({ color: 0xe6261f, roughness: .6 }), cw = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .6 });
-  for (let i = -1; i <= 1; i++) { const k = new T.Group(); k.rotation.set(-.25, 0, i * .32); k.position.set(i * .04, 0, i * .005);
-    k.add(mesh(new T.BoxGeometry(.2, .28, .012), cw, [0, .12, 0])); k.add(mesh(new T.BoxGeometry(.17, .25, .014), cb, [0, .12, .002])); cards.add(k); }
-  for (const s of [-1, 1]) { g.add(mesh(G.cap, limb, [s * .24, .56, .3], [.1, .12, .1], [1.25, 0, s * .45])); g.add(mesh(G.sph, limb, [s * .14, .5, .5], [.1, .1, .1])); }
-  g.userData = { head, sp };
+// 一顆眼睛：白眼球＋亂看的黑眼珠＋下垂的眼皮
+function eye(par, x, y, z, r, R, lidM, opts = {}) {
+  const g = new T.Group(); g.position.set(x, y, z); par.add(g);
+  g.add(mesh(G.sph, matte(0xfbf7ee, .25), [0, 0, 0], r));
+  const a = R() * Math.PI * 2, d = r * (.25 + R() * .3);
+  g.add(mesh(G.sphL, matte(0x15100c, .15), [Math.cos(a) * d, Math.sin(a) * d * .7, r * .82], [r * .42, r * .42, r * .25]));
+  g.add(mesh(G.sphL, new T.MeshBasicMaterial({ color: 0xffffff }), [Math.cos(a) * d + r * .12, Math.sin(a) * d * .7 + r * .14, r * .98], r * .1));
+  if (!opts.noLid) g.add(mesh(G.hemi, lidM, [0, 0, 0], r * 1.08, [-.55 - R() * .5, 0, (R() - .5) * .5]));
+  return g;
+}
+// 嘴巴：深色嘴洞＋方方的牙，有時候吐舌頭
+function mouth(par, y, z, w, R, opts = {}) {
+  const g = new T.Group(); g.position.set(0, y, z); g.rotation.z = (R() - .5) * .25; par.add(g);
+  g.add(mesh(G.sph, matte(0x4a1a1a, .6), [0, 0, 0], [w, w * (opts.open || .38), .08]));
+  const tw = matte(0xfffbea, .3), n = opts.teeth != null ? opts.teeth : 1 + Math.floor(R() * 4);
+  for (let i = 0; i < n; i++) { const tx = (i - (n - 1) / 2) * w * .42 + (R() - .5) * .03; g.add(mesh(G.box, tw, [tx, w * .2, .07], [w * .3, w * (.28 + R() * .18), .06], [0, 0, (R() - .5) * .3])); }
+  if (opts.under) g.add(mesh(G.box, tw, [w * .35, -w * .12, .08], [w * .24, w * .5, .06]));
+  if (opts.tongue || R() < .25) g.add(mesh(G.sph, matte(0xe8707e, .5), [w * .15, -w * .32, .06], [w * .32, w * .22, .08]));
   return g;
 }
 
-// ---------- 家具 ----------
-function canvasTex(w, h, draw) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }
-function floorTex() { return canvasTex(512, 512, (x, w, h) => { const n = 8, pw = w / n; for (let i = 0; i < n; i++) { const l = 52 + ((i * 37) % 9); x.fillStyle = `hsl(28,42%,${l}%)`; x.fillRect(i * pw, 0, pw, h); x.fillStyle = 'rgba(60,35,15,.35)'; x.fillRect(i * pw, 0, 2, h); const cut = ((i * 173) % 400) + 40; x.fillRect(i * pw, cut, pw, 2); for (let k = 0; k < 14; k++) { x.strokeStyle = 'rgba(90,55,25,.08)'; x.beginPath(); const xx = i * pw + Math.random() * pw; x.moveTo(xx, 0); x.lineTo(xx + (Math.random() - .5) * 8, h); x.stroke(); } } }); }
-function rugTex() { return canvasTex(512, 512, (x, w) => { const c = w / 2; const rings = [[250, '#e9d8bb'], [236, '#c9a57a'], [228, '#ecdcc2'], [160, '#e3cfae'], [154, '#ecdcc2']]; for (const [r, col] of rings) { x.fillStyle = col; x.beginPath(); x.arc(c, c, r, 0, 7); x.fill(); } }); }
-function feltTex() { return canvasTex(512, 512, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 20, w / 2, w / 2, w / 2); g.addColorStop(0, '#3fae76'); g.addColorStop(1, '#1f7a4c'); x.fillStyle = g; x.fillRect(0, 0, w, w); x.strokeStyle = 'rgba(255,240,200,.35)'; x.lineWidth = 6; x.beginPath(); x.arc(w / 2, w / 2, w / 2 - 34, 0, 7); x.stroke(); }); }
+export function makeChar(seed, type) {
+  const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
+  const base = pk(BODY), map = patternTex(R, base);
+  const fur = fuzz(base, map), plain = fuzz(base), dark = fuzz(new T.Color(base).multiplyScalar(.7).getHex());
+  const g = new T.Group();
+  // 豆子形身體（頭身一體），有時候歪一邊
+  const tall = .7 + R() * .25, wide = .55 + R() * .15;
+  g.add(mesh(G.sph, fur, [0, tall, 0], [wide, tall, wide * .9], [0, 0, (R() - .5) * .15]));
+  if (R() < .4) g.add(mesh(G.sph, fur, [(R() - .5) * .5, tall * 1.6, -.1], [.22, .18, .2])); // 頭上一個腫包
+  // 短腿（一長一短）
+  for (const s of [-1, 1]) { const L = .12 + R() * .06; g.add(mesh(G.cap, plain, [s * wide * .55, .14, .28], [L, .13, L], [Math.PI / 2, 0, 0])); g.add(mesh(G.sph, dark, [s * wide * .55, .12, .46], [L * 1.2, L, L * 1.1])); }
+  const fz = wide * .9, top = tall * 2, face = new T.Group(); face.position.set(0, tall * 1.15, 0); g.add(face);
+  // 臉上一點的 z：貼著身體表面
+  const fy = y => y * tall * .85, Z = y => fz * Math.sqrt(Math.max(.05, 1 - ((y * .85 + .15) ** 2)));
+  const lid = plain;
+  if (type == 0) { eye(face, 0, fy(.3), Z(.3) * .85, .26, R, lid); mouth(face, fy(-.3), Z(-.3), .2, R, { teeth: 1 }); }
+  if (type == 1) { eye(face, -.26, fy(.42), Z(.42) * .92, .09, R, lid); eye(face, .27, fy(.45), Z(.45) * .92, .08, R, lid); mouth(face, fy(-.08), Z(-.08), .42, R, { open: .5, teeth: 4 }); }
+  if (type == 2) { eye(face, -.24, fy(.3), Z(.3) * .9, .1, R, lid); eye(face, 0, fy(.45), Z(.45) * .9, .14, R, lid); eye(face, .25, fy(.28), Z(.28) * .9, .08, R, lid); mouth(face, fy(-.22), Z(-.22), .22, R, {}); }
+  if (type == 3) { eye(face, -.2, fy(.3), Z(.3) * .9, .17, R, lid, { noLid: true }); eye(face, .22, fy(.38), Z(.38) * .9, .08, R, lid); mouth(face, fy(-.22), Z(-.22), .24, R, { tongue: true, teeth: 2 }); }
+  if (type == 4) { eye(face, -.18, fy(.42), Z(.42) * .9, .09, R, lid); eye(face, .18, fy(.42), Z(.42) * .9, .09, R, lid); face.add(mesh(G.sph, fuzz(0xe07a6a), [0, fy(.12), Z(.12) * 1.02], [.17, .14, .15])); mouth(face, fy(-.25), Z(-.25), .2, R, { teeth: 2 }); }
+  if (type == 5) { eye(face, -.2, fy(.32), Z(.32) * .9, .11, R, lid); eye(face, .2, fy(.32), Z(.32) * .9, .11, R, lid); mouth(face, fy(-.2), Z(-.2), .22, R, { teeth: 2, open: .3 });
+    for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 2.2, h = .2 + R() * .15; g.add(mesh(G.cone, dark, [Math.sin(a) * wide * .6, top - .04 - Math.abs(a) * .12, -.05], [.07, h, .07], [(R() - .5) * .4, 0, -a * .6])); } }
+  if (type == 6) { eye(face, -.2, fy(.34), Z(.34) * .9, .12, R, lid); eye(face, .18, fy(.3), Z(.3) * .9, .1, R, lid); mouth(face, fy(-.22), Z(-.22), .26, R, { under: true, teeth: 1 });
+    const bc = matte(pk([0xff5a5a, 0xffd23a, 0x6ad1ff, 0xb3ff6a]), .4);
+    for (const s of [-1, 1]) { const tilt = s * (.3 + R() * .3); g.add(mesh(G.cyl, matte(0x2a2420), [s * .12, top + .12, 0], [.018, .4, .018], [0, 0, -tilt])); g.add(mesh(G.sph, bc, [s * .12 + Math.sin(tilt) * .2, top + .12 + Math.cos(tilt) * .2, 0], .07)); } }
+  if (type == 7) { eye(face, -.18, fy(.22), Z(.22) * .9, .1, R, lid); eye(face, .2, fy(.24), Z(.24) * .9, .1, R, lid); mouth(face, fy(-.28), Z(-.28), .2, R, { teeth: 2 });
+    const capM = matte(pk([0xd83a2a, 0x8b5a3a, 0x7a4fb0]), .7); g.add(mesh(G.hemi, capM, [0, top - .22, 0], [wide * 1.3, .45, wide * 1.2], [0, 0, (R() - .5) * .3]));
+    for (let i = 0; i < 6; i++) { const a = R() * Math.PI * 2, rr = .3 + R() * .5; g.add(mesh(G.sphL, matte(0xfff6e0), [Math.cos(a) * wide * 1.3 * rr, top - .22 + .45 * Math.sqrt(1 - rr * rr), Math.sin(a) * wide * 1.2 * rr], [.08, .03, .08])); } }
+  if (type == 8) { for (const s of [-1, 1]) { const h = .22 + R() * .15; g.add(mesh(G.cyl, plain, [s * .2, top + h / 2 - .08, .05], [.045, h, .045], [0, 0, -s * .25])); eye(g, s * (.2 + h * .25), top + h - .06, .08, .11, R, lid); }
+    mouth(face, fy(.05), Z(.05), .3, R, { open: .45, teeth: 3 }); }
+  if (type == 9) { eye(face, -.2, fy(.4), Z(.4) * .9, .1, R, lid); eye(face, .2, fy(.36), Z(.36) * .9, .12, R, lid);
+    const m = mouth(face, fy(-.1), Z(-.1), .28, R, { teeth: 0, open: .22 }); const tw = matte(0xfffbea, .3);
+    for (const s of [-1, 1]) m.add(mesh(G.cone, tw, [s * .16, -.13, .06], [.05, .2, .05], [Math.PI, 0, 0])); }
+  // 歪歪的耳朵（隨機有沒有）
+  if (type != 5 && type != 7 && type != 8 && R() < .55) for (const s of [-1, 1]) g.add(mesh(G.sph, dark, [s * wide * .95, tall * 1.45, -.05], [.08 + R() * .06, .16 + R() * .1, .06], [0, 0, s * (.3 + R() * .8)]));
+  // 小配件：OK 繃、領結、一隻襪子
+  const acc = Math.floor(R() * 4);
+  if (acc == 1) g.add(mesh(G.box, matte(0xf0c79a, .8), [wide * .4, tall * 1.6, fz * .6], [.18, .06, .02], [-.5, .3, .6]));
+  if (acc == 2) { const bc = matte(pk([0xff4f6d, 0x34c0ff, 0xffd23a]), .6); for (const s of [-1, 1]) g.add(mesh(G.cone, bc, [s * .07, tall * .55, fz * .97], [.06, .1, .04], [0, 0, s * Math.PI / 2])); g.add(mesh(G.sph, bc, [0, tall * .55, fz], .035)); }
+  if (acc == 3) g.add(mesh(G.cyl, matte(pk([0xffffff, 0xff7a5a, 0x7ad1a0]), .9), [-wide * .55, .14, .38], [.15, .18, .15], [Math.PI / 2, 0, 0]));
+  // 手：粗短，在胸前拿牌（紅色牌背朝外）
+  const cards = new T.Group(); cards.position.set(0, tall * .62, fz * .98); g.add(cards);
+  const cb = matte(0xe6261f, .6), cw = matte(0xffffff, .6);
+  for (let i = -1; i <= 1; i++) { const k = new T.Group(); k.rotation.set(-.3, 0, i * .32); k.position.set(i * .04, 0, i * .005);
+    k.add(mesh(new T.BoxGeometry(.2, .28, .012), cw, [0, .12, 0])); k.add(mesh(new T.BoxGeometry(.17, .25, .014), cb, [0, .12, .002])); cards.add(k); }
+  for (const s of [-1, 1]) { g.add(mesh(G.cap, plain, [s * wide * .8, tall * .75, fz * .5], [.09, .14, .09], [1.0, 0, s * .7])); g.add(mesh(G.sph, dark, [s * .13, tall * .64, fz * 1.02], .085)); }
+  g.userData = { type, top: top + .3 };
+  return g;
+}
+
+// ---------- 房間 ----------
+function tilesTex() { return canvasTex(256, 256, (x, w) => { const n = 4, s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { x.fillStyle = (i + j) % 2 ? '#e9c46a' : '#f4ead2'; x.fillRect(i * s, j * s, s, s); } x.fillStyle = 'rgba(80,50,20,.12)'; for (let k = 0; k < 18; k++) { x.beginPath(); x.arc((k * 53) % w, (k * 97) % w, 6 + (k % 5) * 3, 0, 7); x.fill(); } }); }
+function rugTex() { return canvasTex(256, 256, (x, w) => { x.fillStyle = '#e8743b'; x.beginPath(); x.arc(w / 2, w / 2, w / 2, 0, 7); x.fill(); x.fillStyle = '#7a4fb0'; for (const [a, b, r] of [[.3, .3, 30], [.7, .4, 22], [.45, .75, 36], [.2, .62, 16], [.75, .72, 18]]) { x.beginPath(); x.arc(w * a, w * b, r, 0, 7); x.fill(); } x.strokeStyle = '#ffd23a'; x.lineWidth = 6; x.beginPath(); x.moveTo(20, 128); x.lineTo(60, 100); x.lineTo(100, 150); x.lineTo(140, 100); x.lineTo(180, 150); x.lineTo(236, 110); x.stroke(); }); }
+function feltTex() { return canvasTex(256, 256, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 10, w / 2, w / 2, w / 2); g.addColorStop(0, '#3a9a62'); g.addColorStop(1, '#1d6b40'); x.fillStyle = g; x.fillRect(0, 0, w, w); x.strokeStyle = 'rgba(70,40,15,.35)'; x.lineWidth = 3; x.beginPath(); x.arc(w * .26, w * .3, 16, 0, 7); x.stroke(); x.beginPath(); x.arc(w * .3, w * .28, 15, 0, 7); x.stroke(); }); }
+function posterTex(kind) { return canvasTex(128, 160, (x, w, h) => {
+  x.fillStyle = ['#ff5a7a', '#34c0ff', '#ffd23a', '#9be36a'][kind % 4]; x.fillRect(0, 0, w, h);
+  if (kind % 3 == 0) { x.fillStyle = '#ffffff'; x.beginPath(); x.arc(64, 70, 40, 0, 7); x.fill(); x.fillStyle = '#1b1b1b'; x.beginPath(); x.arc(74, 76, 16, 0, 7); x.fill(); }
+  if (kind % 3 == 1) { x.strokeStyle = '#1b1b1b'; x.lineWidth = 8; x.beginPath(); x.moveTo(10, 40); x.lineTo(40, 80); x.lineTo(64, 30); x.lineTo(90, 90); x.lineTo(118, 50); x.stroke(); x.fillStyle = '#1b1b1b'; x.fillRect(20, 120, 88, 14); }
+  if (kind % 3 == 2) { for (let i = 0; i < 5; i++) { x.fillStyle = ['#1b1b1b', '#ffffff', '#ff5a7a'][i % 3]; x.beginPath(); x.arc(20 + i * 22, 40 + (i % 2) * 50, 14, 0, 7); x.fill(); } x.fillStyle = '#1b1b1b'; x.fillRect(10, 130, 108, 8); }
+}); }
 
 function table() {
-  const g = new T.Group(), wood = matte(0xa86f43, .55), woodD = matte(0x7a4a2a, .6);
-  g.add(mesh(G.cyl, wood, [0, .98, 0], [1.78, .14, 1.78]));
-  const rim = mesh(new T.TorusGeometry(1.75, .1, 16, 80), wood, [0, 1.05, 0], 1, [Math.PI / 2, 0, 0]); g.add(rim);
-  const felt = mesh(new T.CircleGeometry(1.6, 64), new T.MeshStandardMaterial({ map: feltTex(), roughness: 1 }), [0, 1.056, 0], 1, [-Math.PI / 2, 0, 0]); g.add(felt);
-  g.add(mesh(G.cyl, woodD, [0, .5, 0], [.28, .9, .28]));
-  g.add(mesh(G.cyl, woodD, [0, .05, 0], [.9, .1, .9]));
+  const g = new T.Group(), wood = matte(0xa8703f, .55), woodD = matte(0x6e4527, .6);
+  g.add(mesh(G.cyl, wood, [0, 1.02, 0], [1.3, .12, 1.3]));
+  g.add(mesh(new T.TorusGeometry(1.28, .07, 12, 64), wood, [0, 1.08, 0], 1, [Math.PI / 2, 0, 0]));
+  const felt = mesh(new T.CircleGeometry(1.17, 64), matte(0xffffff, 1, { map: feltTex() }), [0, 1.085, 0], 1, [-Math.PI / 2, 0, 0]); felt.castShadow = false; g.add(felt);
+  // 四支桌腳，有一支短了墊一本書
+  for (const [x, z, i] of [[-.8, -.8, 0], [.8, -.8, 1], [-.8, .8, 2], [.8, .8, 3]]) {
+    const short = i == 1, L = short ? .82 : .96; g.add(mesh(G.cyl, woodD, [x, L / 2 + (short ? .14 : 0), z], [.08, L, .08]));
+    if (short) { g.add(mesh(G.box, matte(0x3a6ad1, .7), [x, .07, z], [.42, .14, .32], [0, .3, 0])); g.add(mesh(G.box, matte(0xfff2d6, .9), [x + .01, .07, z], [.38, .1, .3], [0, .3, 0])); }
+  }
+  // 桌上的馬克杯和零食袋
+  const mug = new T.Group(); mug.position.set(-.85, 1.08, -.45); g.add(mug);
+  mug.add(mesh(G.cyl, matte(0xffd23a, .4), [0, .13, 0], [.11, .26, .11])); mug.add(mesh(new T.TorusGeometry(.07, .022, 8, 16), matte(0xffd23a, .4), [.13, .14, 0], 1, [0, 0, Math.PI / 2]));
+  g.add(mesh(G.sph, matte(0x34c0ff, .35, { metalness: .3 }), [.8, 1.15, -.55], [.24, .08, .18], [0, .6, .2]));
   return g;
 }
-function chair(cushion) {
-  const g = new T.Group(), wood = matte(0xc08a5a, .55);
-  g.add(mesh(G.cyl, wood, [0, .62, 0], [.62, .1, .58]));
-  g.add(mesh(G.sph, plush(cushion), [0, .7, 0], [.56, .1, .52]));
-  for (const [x, z] of [[-.4, -.38], [.4, -.38], [-.4, .38], [.4, .38]]) g.add(mesh(G.cyl, wood, [x, .3, z], [.05, .6, .05]));
-  const back = mesh(G.cap, wood, [0, 1.25, -.5], [.12, .5, .12], [0, 0, Math.PI / 2]); back.scale.set(.18, .55, .1); g.add(back);
-  for (const x of [-.42, .42]) g.add(mesh(G.cyl, wood, [x, 1, -.5], [.045, .8, .045]));
+function chair(c) {
+  const g = new T.Group(), m = matte(c, .55), leg = matte(0x3b2a20, .5);
+  g.add(mesh(G.box, m, [0, .6, 0], [.85, .1, .8]));
+  for (const [x, z] of [[-.36, -.33], [.36, -.33], [-.36, .33], [.36, .33]]) g.add(mesh(G.cyl, leg, [x, .3, z], [.04, .6, .04]));
+  g.add(mesh(G.box, m, [0, 1.25, -.38], [.85, .5, .08]));
+  for (const x of [-.36, .36]) g.add(mesh(G.cyl, leg, [x, .95, -.38], [.035, .7, .035]));
   return g;
 }
-function plant() {
-  const g = new T.Group();
-  g.add(mesh(G.cyl, matte(0xe6d6c0), [0, .35, 0], [.38, .7, .38]));
-  g.add(mesh(G.cyl, matte(0x4a3424), [0, .71, 0], [.34, .02, .34]));
-  const leaf = plush(0x5c9a52), leaf2 = plush(0x7bb86a), R = rng(7);
-  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, h = .9 + R() * 1.1, r = .2 + R() * .35;
-    g.add(mesh(G.sph, i % 2 ? leaf : leaf2, [Math.cos(a) * r, h, Math.sin(a) * r], [.26, .1, .14], [R() * .6, a, .5])); }
-  g.add(mesh(G.cyl, matte(0x4f7a3f), [0, 1, 0], [.03, .7, .03]));
-  return g;
-}
-function lamp(scene) {
-  const g = new T.Group();
-  g.add(mesh(G.cyl, matte(0x5a4130), [0, .04, 0], [.35, .08, .35]));
-  g.add(mesh(G.cyl, matte(0x5a4130), [0, 1.4, 0], [.035, 2.8, .035]));
-  const shade = mesh(new T.CylinderGeometry(.32, .52, .55, 32, 1, true), new T.MeshStandardMaterial({ color: 0xfff1d0, emissive: 0xffd48a, emissiveIntensity: .9, side: T.DoubleSide, roughness: 1 }), [0, 2.85, 0]);
-  shade.castShadow = false; g.add(shade);
-  const pl = new T.PointLight(0xffc27a, 6, 9, 1.6); pl.position.set(0, 2.75, 0); g.add(pl);
-  return g;
+function room(S) {
+  const tt = tilesTex(); tt.wrapS = tt.wrapT = T.RepeatWrapping; tt.repeat.set(6, 6);
+  const floor = mesh(new T.PlaneGeometry(24, 24), matte(0xffffff, .85, { map: tt }), [0, 0, 0], 1, [-Math.PI / 2, 0, 0]); floor.castShadow = false; S.add(floor);
+  const rug = mesh(new T.CircleGeometry(3.4, 48), matte(0xffffff, 1, { map: rugTex() }), [.2, .01, -.3], [1.15, 1, 1], [-Math.PI / 2, 0, .3]); rug.castShadow = false; S.add(rug);
+  const wall = (c, p, r) => { const w = mesh(new T.PlaneGeometry(24, 9), matte(c, 1), p, 1, r); w.castShadow = false; S.add(w); };
+  wall(0x2f8f8a, [0, 4.5, -5]); wall(0xe06a8a, [-5, 4.5, 0], [0, Math.PI / 2, 0]); wall(0xf2b33d, [5, 4.5, 0], [0, -Math.PI / 2, 0]);
+  // 歪歪的海報
+  [[-2.4, 2.9, .12, 0], [-.6, 3.4, -.08, 1], [1.5, 2.8, .2, 2], [3.4, 3.3, -.15, 3]].forEach(([x, y, r, k]) => { const p = mesh(new T.PlaneGeometry(1.1, 1.4), matte(0xffffff, .9, { map: posterTex(k) }), [x, y, -4.97], 1, [0, 0, r]); p.castShadow = false; S.add(p); });
+  // 一串彩色燈泡
+  const cols = [0xff5a5a, 0xffd23a, 0x6ad1ff, 0x9be36a, 0xff8ad8];
+  for (let i = 0; i < 14; i++) { const x = -4.4 + i * .68, y = 4.3 - Math.sin(i / 13 * Math.PI) * .6;
+    S.add(mesh(G.sphL, new T.MeshStandardMaterial({ color: cols[i % 5], emissive: cols[i % 5], emissiveIntensity: 1.4 }), [x, y, -4.85], .09)); }
+  // 角落：交通錐、紙箱、懶骨頭
+  const cone = new T.Group(); cone.position.set(-3.9, 0, -3.6); S.add(cone);
+  cone.add(mesh(G.cone, matte(0xff6a1a, .5), [0, .45, 0], [.32, .9, .32])); cone.add(mesh(G.cyl, matte(0xffffff, .5), [0, .5, 0], [.17, .12, .17])); cone.add(mesh(G.box, matte(0xff6a1a, .5), [0, .03, 0], [.75, .06, .75]));
+  for (const [x, y, z, r] of [[3.7, .3, -3.9, .2], [3.85, .85, -3.85, -.15], [3.1, .3, -4.2, .5]]) S.add(mesh(G.box, matte(0xc99a5e, .9), [x, y, z], [.7, .55, .6], [0, r, 0]));
+  S.add(mesh(G.sph, fuzz(0x7a4fb0), [-3.8, .45, -1.4], [.9, .5, .85], [0, 0, .1]));
+  // 吊在桌子上方的燈泡
+  S.add(mesh(G.cyl, matte(0x1b1b1b), [0, 5.2, 0], [.01, 2.4, .01]));
+  S.add(mesh(G.sph, new T.MeshStandardMaterial({ color: 0xfff1c0, emissive: 0xffd27a, emissiveIntensity: 2 }), [0, 3.95, 0], .14));
+  const bulb = new T.PointLight(0xffc982, 14, 10, 1.4); bulb.position.set(0, 3.2, 0); S.add(bulb);
 }
 
 // ---------- 場景 ----------
-// 座位：k=0 是自己（靠鏡頭，不畫），1 右、2 對面、3 左
-const SEAT = [[0, 2.45], [2.45, 0], [0, -2.45], [-2.45, 0]];
+// 座位：k=0 是自己（靠鏡頭，只看得到背影），1 右、2 對面、3 左
+const SEAT = [[0, 2.0], [1.52, -.85], [0, -1.85], [-1.52, -.85]];
+const CHAIR = [0xff5a7a, 0x34c0ff, 0x9be36a, 0xffd23a];
 export function createTable(host) {
   const R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -149,61 +174,40 @@ export function createTable(host) {
   R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = T.SRGBColorSpace;
   R.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
   host.appendChild(R.domElement);
-  const S = new T.Scene(); S.background = new T.Color(0x3b2a1d); 
-  const cam = new T.PerspectiveCamera(36, 1, .1, 60);
-
-  S.add(new T.HemisphereLight(0xfff1dc, 0x6b4a30, 1.5));
-  const sun = new T.DirectionalLight(0xffe2b8, 2.2); sun.position.set(3, 9, 5); sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024); sun.shadow.camera.left = -6; sun.shadow.camera.right = 6; sun.shadow.camera.top = 6; sun.shadow.camera.bottom = -6; sun.shadow.radius = 6; sun.shadow.bias = -.0005;
+  const S = new T.Scene(); S.background = new T.Color(0x2a2a2a);
+  const cam = new T.PerspectiveCamera(56, 1, .1, 60);
+  S.add(new T.HemisphereLight(0xfff4e0, 0x5a4636, 1.4));
+  const sun = new T.DirectionalLight(0xffe2b8, 1.8); sun.position.set(2.5, 8, 4); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sun.shadow.radius = 5; sun.shadow.bias = -.0005;
   S.add(sun);
-  const top = new T.SpotLight(0xffe0b0, 30, 14, .7, .6, 1.4); top.position.set(0, 7, 0); top.target.position.set(0, 1, 0); S.add(top, top.target);
+  room(S); S.add(table());
+  for (let k = 0; k < 4; k++) { const ch = chair(CHAIR[k]); ch.position.set(SEAT[k][0] * 1.08, 0, SEAT[k][1] * 1.08); ch.lookAt(0, 0, 0); S.add(ch); }
 
-  const ft = floorTex(); ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(4, 4);
-  const floor = mesh(new T.PlaneGeometry(30, 30), new T.MeshStandardMaterial({ map: ft, roughness: .8 }), [0, 0, 0], 1, [-Math.PI / 2, 0, 0]); floor.castShadow = false; S.add(floor);
-  const rug = mesh(new T.CircleGeometry(4.2, 64), new T.MeshStandardMaterial({ map: rugTex(), roughness: 1 }), [0, .01, 0], 1, [-Math.PI / 2, 0, 0]); rug.castShadow = false; S.add(rug);
-  const wall = mesh(new T.PlaneGeometry(30, 8), matte(0xc9a88a, 1), [0, 4, -6.5]); wall.castShadow = false; S.add(wall);
-  S.add(mesh(new T.BoxGeometry(30, .4, .12), matte(0x8a6244), [0, .2, -6.44]));
-  // 窗戶：夜空和星星
-  const win = new T.Group(); win.position.set(0, 2.05, -6.45); S.add(win);
-  win.add(mesh(new T.BoxGeometry(3.4, 2.2, .1), matte(0xb07d52, .6), [0, 0, 0]));
-  const sky = canvasTex(256, 160, (x, w, h) => { const g = x.createRadialGradient(w * .7, h * .3, 4, w * .5, h * .5, w * .7); g.addColorStop(0, '#3a5a9a'); g.addColorStop(1, '#16223f'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#fff3c4'; x.beginPath(); x.arc(w * .75, h * .3, 16, 0, 7); x.fill(); x.fillStyle = '#2a3c6a'; x.beginPath(); x.arc(w * .79, h * .26, 14, 0, 7); x.fill(); x.fillStyle = '#ffffff'; for (const [a, b] of [[.1, .2], [.25, .5], [.4, .15], [.55, .6], [.15, .75], [.9, .7], [.62, .35], [.33, .85]]) { x.beginPath(); x.arc(w * a, h * b, 2, 0, 7); x.fill(); } });
-  const pane = mesh(new T.PlaneGeometry(3.1, 1.9), new T.MeshBasicMaterial({ map: sky }), [0, 0, .06]); pane.castShadow = false; win.add(pane);
-  win.add(mesh(new T.BoxGeometry(.08, 1.9, .06), matte(0xb07d52, .6), [0, 0, .08]));
-  win.add(mesh(new T.BoxGeometry(3.1, .08, .06), matte(0xb07d52, .6), [0, 0, .08]));
-  for (const sx of [-1, 1]) win.add(mesh(G.cap, plush(0xf2d9b8), [sx * 1.75, -.1, .2], [.28, .95, .12]));
-  const p = plant(); p.position.set(-4.4, 0, -4.6); S.add(p);
-  const l = lamp(S); l.position.set(4.5, 0, -4.8); S.add(l);
-  S.add(table());
-
-  const chairs = [], chars = [null, null, null, null];
-  const cush = [0xff9fb0, 0x9fc8ff, 0xffd27a, 0xa9e0b8];
-  for (let k = 1; k < 4; k++) { const ch = chair(cush[k]); ch.position.set(SEAT[k][0], 0, SEAT[k][1]); ch.lookAt(0, 0, 0); chairs[k] = ch; S.add(ch); }
-
+  const chars = [null, null, null, null];
   let W = 1, H = 1, active = -1, raf = 0, last = 0, alive = true;
+  const view = { y: 4.5, z: 3.5, ty: .9, tz: -.95 };
   function fit() {
     W = host.clientWidth || 1; H = host.clientHeight || 1; R.setSize(W, H, false); cam.aspect = W / H;
-    // 讓整張桌子和兩側角色剛好塞進寬度
-    const need = 6.3, vf = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(cam.fov) / 2) * 1); const hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
-    const d = Math.max(need / 2 / Math.tan(hf / 2), 7);
-    const el = T.MathUtils.degToRad(45);
-    cam.position.set(0, 1 + d * Math.sin(el), d * Math.cos(el) + .3); cam.lookAt(0, .8, .95); cam.updateProjectionMatrix();
+    // 鏡頭在自己座位後上方：近的是自己的椅背和背影，桌子和其他人在前面
+    cam.fov = cam.aspect > .8 ? 52 : 66;
+    cam.position.set(0, view.y, view.z); cam.lookAt(0, view.ty, view.tz); cam.updateProjectionMatrix();
     draw(performance.now());
   }
-  function setChars(list) { // list[k] = {seed, sp} 或 null，k 跟 SEAT 一樣
-    for (let k = 1; k < 4; k++) {
+  function setChars(list) { // list[k] = {seed, type}；k=0 是自己
+    for (let k = 0; k < 4; k++) {
       if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
       const v = list[k]; if (!v) continue;
-      const c = makeChar(v.seed, v.sp); c.position.set(SEAT[k][0] * .97, .66, SEAT[k][1] * .97);
-      c.lookAt(0, .66, 3.2); c.scale.setScalar(1.4); chars[k] = c; S.add(c);
+      const c = makeChar(v.seed, v.type); c.position.set(SEAT[k][0] * 1.08, .66, SEAT[k][1] * 1.08);
+      c.lookAt(0, .66, 0); if (k == 1 || k == 3) c.rotateY(k == 1 ? .3 : -.3); // 兩邊的稍微轉向鏡頭
+      c.scale.setScalar(k ? 1.12 : 1.0); c.userData.sc = k ? 1.12 : 1.0; chars[k] = c; S.add(c);
     }
     draw(performance.now());
   }
   function draw(t) {
-    for (let k = 1; k < 4; k++) { const c = chars[k]; if (!c) continue;
+    for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue;
       const on = k === active, ph = t / 1000 * (on ? 5 : 1.6) + k * 1.3;
-      c.position.y = .66 + (on ? Math.abs(Math.sin(ph)) * .14 : 0);
-      c.userData.head.rotation.z = Math.sin(ph * .5) * (on ? .12 : .05);
-      c.scale.y = 1.4 * (1 + Math.sin(ph) * .015);
+      c.position.y = .66 + (on ? Math.abs(Math.sin(ph)) * .12 : 0);
+      c.scale.y = c.userData.sc * (1 + Math.sin(ph) * .02);
     }
     R.render(S, cam);
   }
@@ -212,11 +216,10 @@ export function createTable(host) {
   const ro = new ResizeObserver(fit); ro.observe(host); fit();
   // 3D 位置換成畫面座標（給 HTML 名牌用）
   function screen(k, part) { const v = new T.Vector3(); const c = chars[k];
-    if (part === 'head' && c) { c.userData.head.getWorldPosition(v); v.y += .75; } else if (part === 'center') v.set(0, 1.06, 0); else v.set(SEAT[k][0] * 1.02, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.02);
+    if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, 1.09, -.1); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
     v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
   return {
-    setChars, screen, setActive(k) { active = k; },
+    setChars, screen, setActive(k) { active = k; }, view, refit: fit,
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); R.domElement.remove(); },
   };
 }
-export const SPECIES = SPN;
