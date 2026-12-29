@@ -4,8 +4,8 @@
 // 角色版權：招財貓機長、10 隻醜萌怪（大老二）和牌桌房間的設計 © 2026 melvinpy，保留所有權利。不在 LICENSE 的非商業授權範圍內，未經作者書面同意，任何人不得使用、複製、修改或改作。詳見 NOTICE.md。
 import * as T from './vendor/three.module.min.js';
 
-export const SPECIES = ['獨眼怪', '大嘴怪', '三眼怪', '大小眼怪', '大鼻怪', '刺毛怪', '觸角怪', '香菇怪', '眼柱怪', '長牙怪'];
-const BODY = [0xe0a530, 0x9cc94a, 0x3fa7a0, 0x8b6bb8, 0xe88b7a, 0x7f93a8, 0x9a944a, 0xc0603e, 0xc79aa6, 0x5d8fd6, 0xd4c25a];
+export const SPECIES = ['獨眼怪', '大嘴怪', '三眼怪', '圓眼怪', '吐舌怪', '刺毛怪', '觸角怪', '香菇怪', '眼柱怪', '長牙怪'];
+const BODY = [0xffb627, 0x7ed957, 0x2ec4b6, 0x9b5de5, 0xff6f91, 0x4ea8ff, 0xff8c42, 0xf15bb5, 0x00bbf9, 0xe9d85a]; // 亮一點、彩度高，花紋才對比得出來
 const PAT = ['#3b2a20', '#f6efe0', '#2c4a7a', '#7a2f5c', '#e8d24a', '#2f6b3a'];
 
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -27,34 +27,35 @@ function limb(g, a, b, r, m) { const A = new T.Vector3(...a), B = new T.Vector3(
   g.add(mesh(G.sphL, m, a, r)); g.add(mesh(G.sphL, m, b, r)); return o; }
 function mesh(g, m, p, s, r) { const o = new T.Mesh(g, m); if (p) o.position.set(...p); if (s != null) typeof s === 'number' ? o.scale.setScalar(s) : o.scale.set(...s); if (r) o.rotation.set(...r); o.castShadow = true; o.receiveShadow = true; return o; }
 
-// 身上的花紋：斑馬紋（彎彎的直條）、豹紋（一圈一圈的斑點）、亂點點、補丁；不再用一圈一圈的橫條紋
+// 身上的花紋：對比清楚的圖案（黑色斑馬紋、白色大圓點、上下兩色），不做細碎斑點，免得看起來像皮膚病
+const DOT = ['#fff6e6', '#1d1b22', '#ffe14d', '#ff4f6d', '#3a86ff'];
 function patternTex(R, base) {
-  const kind = [0, 1, 0, 1, 0, 1, 2, 3][Math.floor(R() * 8)], dk = hex(new T.Color(base).multiplyScalar(.32).getHex()), mid = hex(new T.Color(base).lerp(new T.Color(0xc98a3a), .55).getHex());
+  const kind = [0, 0, 0, 1, 1, 1, 2, 2][Math.floor(R() * 8)];
+  let c2 = DOT[Math.floor(R() * DOT.length)]; if (Math.abs(new T.Color(c2).getHSL({}).l - new T.Color(base).getHSL({}).l) < .25) c2 = '#1d1b22';
   return canvasTex(256, 128, (x, w, h) => {
     x.fillStyle = hex(base); x.fillRect(0, 0, w, h);
-    if (kind == 0) { // 斑馬紋：一條條彎曲、粗細不一的直條
-      x.fillStyle = dk; const n = 9 + Math.floor(R() * 4);
-      for (let j = 0; j < n; j++) { const x0 = (j + R() * .4) * w / n, amp = 4 + R() * 7, fq = .05 + R() * .05, ph = R() * 7, th = 2.5 + R() * 3, cut = R() < .4 ? h * (.3 + R() * .5) : h;
-        for (let t = 0; t < cut; t += 2) { x.beginPath(); x.arc(x0 + Math.sin(t * fq + ph) * amp, t, th * (.6 + .4 * Math.sin(Math.PI * t / h) + .2), 0, 7); x.fill(); } } }
-    if (kind == 1) { // 豹紋：深色斷斷續續的圈圈，中間比底色深一點
-      const n = 42 + Math.floor(R() * 12);
-      for (let i = 0; i < n; i++) { const cx = R() * w, cy = R() * h, rr = 5 + R() * 3;
-        x.fillStyle = mid; x.beginPath(); x.arc(cx, cy, rr * .8, 0, 7); x.fill();
-        x.fillStyle = dk; const m = 5 + Math.floor(R() * 3), a0 = R() * 7;
-        for (let k = 0; k < m; k++) { if (R() < .2) continue; const a = a0 + k / m * Math.PI * 2; x.beginPath(); x.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .85, 2 + R() * 1.2, 0, 7); x.fill(); } } }
-    if (kind == 2) { x.fillStyle = PAT[Math.floor(R() * PAT.length)]; for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(R() * w, R() * h, 4 + R() * 9, 0, 7); x.fill(); } } // 亂點點
-    if (kind == 3) for (let i = 0; i < 6; i++) { x.fillStyle = PAT[Math.floor(R() * PAT.length)]; x.fillRect(R() * w, R() * h, 14 + R() * 30, 12 + R() * 22); } // 補丁
+    if (kind == 0) { // 斑馬紋：黑色粗直條，彎彎的，大概 7 條
+      x.fillStyle = '#1d1b22'; const n = 7;
+      for (let j = 0; j < n; j++) { const x0 = (j + .5) * w / n + (R() - .5) * 6, amp = 4 + R() * 5, fq = .05 + R() * .03, ph = R() * 7, th = 6 + R() * 3;
+        const t0 = h * .22, t1 = h * .9; for (let t = t0; t < t1; t += 2) { x.beginPath(); x.arc(x0 + Math.sin(t * fq + ph) * amp, t, th * (.35 + .65 * Math.sin(Math.PI * (t - t0) / (t1 - t0))), 0, 7); x.fill(); } } } // 頭頂不畫，免得條紋擠成西瓜
+    if (kind == 1) { // 大圓點：排得整齊、顏色跟身體對比
+      x.fillStyle = c2; const cols = 6;
+      for (let r = 0; r < 3; r++) for (let c = 0; c < cols; c++) { x.beginPath(); x.arc((c + (r % 2) * .5 + .25) * w / cols, 42 + r * 30, 10 + R() * 3, 0, 7); x.fill(); } }
+    if (kind == 2) { // 上下兩色：頭頂一塊不同顏色，邊緣是乾淨的波浪
+      x.fillStyle = c2; x.fillRect(0, 0, w, h * .3);
+      for (let i = 0; i <= w; i += 4) { x.beginPath(); x.arc(i, h * .3 + Math.sin(i / w * Math.PI * 8) * 5, 5, 0, 7); x.fill(); } }
   });
 }
 
 // 一顆眼睛：白眼球＋亂看的黑眼珠＋下垂的眼皮
+let EYE = { a: 0, d: .3, lx: -.7, lz: 0 }; // 同一隻怪的眼睛看同一個方向、眼皮一樣高
 function eye(par, x, y, z, r, R, lidM, opts = {}) {
   const g = new T.Group(); g.position.set(x, y, z); par.add(g);
   g.add(mesh(G.sph, matte(0xfbf7ee, .25), [0, 0, 0], r));
-  const a = R() * Math.PI * 2, d = r * (.25 + R() * .3);
+  const a = EYE.a, d = r * EYE.d;
   g.add(mesh(G.sphL, matte(0x15100c, .15), [Math.cos(a) * d, Math.sin(a) * d * .7, r * .82], [r * .42, r * .42, r * .25]));
   g.add(mesh(G.sphL, new T.MeshBasicMaterial({ color: 0xffffff }), [Math.cos(a) * d + r * .12, Math.sin(a) * d * .7 + r * .14, r * .98], r * .1));
-  if (!opts.noLid) g.add(mesh(G.hemi, lidM, [0, 0, 0], r * 1.08, [-.55 - R() * .5, 0, (R() - .5) * .5]));
+  if (!opts.noLid) g.add(mesh(G.hemi, lidM, [0, 0, 0], r * 1.08, [EYE.lx, 0, Math.sign(x || 1) * EYE.lz]));
   return g;
 }
 // 嘴巴：深色嘴洞＋方方的牙，有時候吐舌頭
@@ -79,13 +80,13 @@ function backMat() { if (BACK) return BACK; const t = canvasTex(64, 96, (x, w, h
   BACK = matte(0xffffff, .6, { map: t }); return BACK; }
 export function makeChar(seed, type) {
   const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
+  EYE = { a: R() * Math.PI * 2, d: .25 + R() * .25, lx: -.55 - R() * .4, lz: R() * .2 };
   const base = pk(BODY), map = patternTex(R, base);
   const fur = fuzz(base, map), plain = fuzz(base), dark = fuzz(new T.Color(base).multiplyScalar(.7).getHex());
   const g = new T.Group();
   // 豆子形身體（頭身一體），有時候歪一邊
   const tall = .7 + R() * .25, wide = .55 + R() * .15;
   g.add(mesh(G.sph, fur, [0, tall, 0], [wide, tall, wide * .9], [0, 0, (R() - .5) * .15]));
-  if (R() < .4) g.add(mesh(G.sph, fur, [(R() - .5) * .5, tall * 1.6, -.1], [.22, .18, .2])); // 頭上一個腫包
   // 短腿（一長一短）
   const LL = [.12 + R() * .06, .12 + R() * .06];
   // 腿：短胖、像青蛙一樣蹲在椅子上，兩個膝蓋往兩邊翹高，腳丫子踩在椅子前緣，從哪個角度（對面也是）都看得到
@@ -98,25 +99,25 @@ export function makeChar(seed, type) {
   const fy = y => y * tall * .85, Z = y => fz * Math.sqrt(Math.max(.05, 1 - ((y * .85 + .15) ** 2)));
   const lid = plain;
   if (type == 0) { eye(face, 0, fy(.3), Z(.3) * .85, .26, R, lid); mouth(face, fy(-.3), Z(-.3), .2, R, { teeth: 1 }); }
-  if (type == 1) { eye(face, -.26, fy(.42), Z(.42) * .92, .09, R, lid); eye(face, .27, fy(.45), Z(.45) * .92, .08, R, lid); mouth(face, fy(-.08), Z(-.08), .42, R, { open: .5, teeth: 4 }); }
-  if (type == 2) { eye(face, -.24, fy(.3), Z(.3) * .9, .1, R, lid); eye(face, 0, fy(.45), Z(.45) * .9, .14, R, lid); eye(face, .25, fy(.28), Z(.28) * .9, .08, R, lid); mouth(face, fy(-.22), Z(-.22), .22, R, {}); }
-  if (type == 3) { eye(face, -.2, fy(.3), Z(.3) * .9, .17, R, lid, { noLid: true }); eye(face, .22, fy(.38), Z(.38) * .9, .08, R, lid); mouth(face, fy(-.22), Z(-.22), .24, R, { tongue: true, teeth: 2 }); }
-  if (type == 4) { eye(face, -.18, fy(.42), Z(.42) * .9, .09, R, lid); eye(face, .18, fy(.42), Z(.42) * .9, .09, R, lid); face.add(mesh(G.sph, fuzz(0xe07a6a), [0, fy(.12), Z(.12) * 1.02], [.17, .14, .15])); mouth(face, fy(-.25), Z(-.25), .2, R, { teeth: 2 }); }
+  if (type == 1) { eye(face, -.26, fy(.43), Z(.43) * .92, .09, R, lid); eye(face, .26, fy(.43), Z(.43) * .92, .09, R, lid); mouth(face, fy(-.08), Z(-.08), .42, R, { open: .5, teeth: 4 }); }
+  if (type == 2) { eye(face, -.24, fy(.3), Z(.3) * .9, .1, R, lid); eye(face, 0, fy(.46), Z(.46) * .9, .1, R, lid); eye(face, .24, fy(.3), Z(.3) * .9, .1, R, lid); mouth(face, fy(-.22), Z(-.22), .22, R, {}); }
+  if (type == 3) { eye(face, -.2, fy(.33), Z(.33) * .9, .14, R, lid, { noLid: true }); eye(face, .2, fy(.33), Z(.33) * .9, .14, R, lid, { noLid: true }); mouth(face, fy(-.24), Z(-.24), .22, R, { teeth: 2 }); }
+  if (type == 4) { eye(face, -.18, fy(.4), Z(.4) * .9, .1, R, lid); eye(face, .18, fy(.4), Z(.4) * .9, .1, R, lid); mouth(face, fy(-.1), Z(-.1), .3, R, { tongue: true, open: .5, teeth: 2 }); } // 吐舌怪（不做鼻子）
   if (type == 5) { eye(face, -.2, fy(.32), Z(.32) * .9, .11, R, lid); eye(face, .2, fy(.32), Z(.32) * .9, .11, R, lid); mouth(face, fy(-.2), Z(-.2), .22, R, { teeth: 2, open: .3 });
     for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 2.2, h = .2 + R() * .15; g.add(mesh(G.cone, dark, [Math.sin(a) * wide * .6, top - .04 - Math.abs(a) * .12, -.05], [.07, h, .07], [(R() - .5) * .4, 0, -a * .6])); } }
-  if (type == 6) { eye(face, -.2, fy(.34), Z(.34) * .9, .12, R, lid); eye(face, .18, fy(.3), Z(.3) * .9, .1, R, lid); mouth(face, fy(-.22), Z(-.22), .26, R, { under: true, teeth: 1 });
+  if (type == 6) { eye(face, -.19, fy(.32), Z(.32) * .9, .11, R, lid); eye(face, .19, fy(.32), Z(.32) * .9, .11, R, lid); mouth(face, fy(-.22), Z(-.22), .26, R, { under: true, teeth: 1 });
     const bc = matte(pk([0xff5a5a, 0xffd23a, 0x6ad1ff, 0xb3ff6a]), .4);
     for (const s of [-1, 1]) { const tilt = s * (.3 + R() * .3); g.add(mesh(G.cyl, matte(0x2a2420), [s * .12, top + .12, 0], [.018, .4, .018], [0, 0, -tilt])); g.add(mesh(G.sph, bc, [s * .12 + Math.sin(tilt) * .2, top + .12 + Math.cos(tilt) * .2, 0], .07)); } }
-  if (type == 7) { eye(face, -.18, fy(.22), Z(.22) * .9, .1, R, lid); eye(face, .2, fy(.24), Z(.24) * .9, .1, R, lid); mouth(face, fy(-.28), Z(-.28), .2, R, { teeth: 2 });
+  if (type == 7) { eye(face, -.19, fy(.23), Z(.23) * .9, .1, R, lid); eye(face, .19, fy(.23), Z(.23) * .9, .1, R, lid); mouth(face, fy(-.28), Z(-.28), .2, R, { teeth: 2 });
     const capM = matte(pk([0xd83a2a, 0x8b5a3a, 0x7a4fb0]), .7); g.add(mesh(G.hemi, capM, [0, top - .22, 0], [wide * 1.3, .45, wide * 1.2], [0, 0, (R() - .5) * .3]));
     for (let i = 0; i < 6; i++) { const a = R() * Math.PI * 2, rr = .3 + R() * .5; g.add(mesh(G.sphL, matte(0xfff6e0), [Math.cos(a) * wide * 1.3 * rr, top - .22 + .45 * Math.sqrt(1 - rr * rr), Math.sin(a) * wide * 1.2 * rr], [.08, .03, .08])); } }
-  if (type == 8) { for (const s of [-1, 1]) { const h = .22 + R() * .15; g.add(mesh(G.cyl, plain, [s * .2, top + h / 2 - .08, .05], [.045, h, .045], [0, 0, -s * .25])); eye(g, s * (.2 + h * .25), top + h - .06, .08, .11, R, lid); }
+  if (type == 8) { const h = .22 + R() * .15; for (const s of [-1, 1]) { g.add(mesh(G.cyl, plain, [s * .2, top + h / 2 - .08, .05], [.045, h, .045], [0, 0, -s * .25])); eye(g, s * (.2 + h * .25), top + h - .06, .08, .11, R, lid); }
     mouth(face, fy(.05), Z(.05), .3, R, { open: .45, teeth: 3 }); }
-  if (type == 9) { eye(face, -.2, fy(.4), Z(.4) * .9, .1, R, lid); eye(face, .2, fy(.36), Z(.36) * .9, .12, R, lid);
+  if (type == 9) { eye(face, -.2, fy(.38), Z(.38) * .9, .11, R, lid); eye(face, .2, fy(.38), Z(.38) * .9, .11, R, lid);
     const m = mouth(face, fy(-.1), Z(-.1), .28, R, { teeth: 0, open: .22 }); const tw = matte(0xfffbea, .3);
     for (const s of [-1, 1]) m.add(mesh(G.cone, tw, [s * .16, -.13, .06], [.05, .2, .05], [Math.PI, 0, 0])); }
   // 歪歪的耳朵（隨機有沒有）
-  if (type != 5 && type != 7 && type != 8 && R() < .55) for (const s of [-1, 1]) g.add(mesh(G.sph, dark, [s * wide * .95, tall * 1.45, -.05], [.08 + R() * .06, .16 + R() * .1, .06], [0, 0, s * (.3 + R() * .8)]));
+  if (type != 5 && type != 7 && type != 8 && R() < .55) { const ew = .08 + R() * .06, eh = .16 + R() * .1, et = .3 + R() * .8; for (const s of [-1, 1]) g.add(mesh(G.sph, dark, [s * wide * .95, tall * 1.45, -.05], [ew, eh, .06], [0, 0, s * et])); } // 兩邊耳朵一樣
   // 小配件：OK 繃、領結、一隻襪子
   const acc = Math.floor(R() * 4);
   if (acc == 1) g.add(mesh(G.box, matte(0xf0c79a, .8), [wide * .4, tall * 1.6, fz * .6], [.18, .06, .02], [-.5, .3, .6]));
