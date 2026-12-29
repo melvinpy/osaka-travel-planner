@@ -27,15 +27,23 @@ function limb(g, a, b, r, m) { const A = new T.Vector3(...a), B = new T.Vector3(
   g.add(mesh(G.sphL, m, a, r)); g.add(mesh(G.sphL, m, b, r)); return o; }
 function mesh(g, m, p, s, r) { const o = new T.Mesh(g, m); if (p) o.position.set(...p); if (s != null) typeof s === 'number' ? o.scale.setScalar(s) : o.scale.set(...s); if (r) o.rotation.set(...r); o.castShadow = true; o.receiveShadow = true; return o; }
 
-// 身體花紋：斑點、條紋、補丁或素色
+// 身上的花紋：斑馬紋（彎彎的直條）、豹紋（一圈一圈的斑點）、亂點點、補丁；不再用一圈一圈的橫條紋
 function patternTex(R, base) {
-  const kind = Math.floor(R() * 4), pc = PAT[Math.floor(R() * PAT.length)];
+  const kind = [0, 1, 0, 1, 0, 1, 2, 3][Math.floor(R() * 8)], dk = hex(new T.Color(base).multiplyScalar(.32).getHex()), mid = hex(new T.Color(base).lerp(new T.Color(0xc98a3a), .55).getHex());
   return canvasTex(256, 128, (x, w, h) => {
     x.fillStyle = hex(base); x.fillRect(0, 0, w, h);
-    x.fillStyle = pc;
-    if (kind == 0) for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(R() * w, R() * h, 4 + R() * 9, 0, 7); x.fill(); }
-    if (kind == 1) for (let i = 0; i < 9; i++) x.fillRect(0, i * 15 + 4, w, 6);
-    if (kind == 2) for (let i = 0; i < 6; i++) { x.fillStyle = PAT[Math.floor(R() * PAT.length)]; x.fillRect(R() * w, R() * h, 14 + R() * 30, 12 + R() * 22); }
+    if (kind == 0) { // 斑馬紋：一條條彎曲、粗細不一的直條
+      x.fillStyle = dk; const n = 9 + Math.floor(R() * 4);
+      for (let j = 0; j < n; j++) { const x0 = (j + R() * .4) * w / n, amp = 4 + R() * 7, fq = .05 + R() * .05, ph = R() * 7, th = 2.5 + R() * 3, cut = R() < .4 ? h * (.3 + R() * .5) : h;
+        for (let t = 0; t < cut; t += 2) { x.beginPath(); x.arc(x0 + Math.sin(t * fq + ph) * amp, t, th * (.6 + .4 * Math.sin(Math.PI * t / h) + .2), 0, 7); x.fill(); } } }
+    if (kind == 1) { // 豹紋：深色斷斷續續的圈圈，中間比底色深一點
+      const n = 42 + Math.floor(R() * 12);
+      for (let i = 0; i < n; i++) { const cx = R() * w, cy = R() * h, rr = 5 + R() * 3;
+        x.fillStyle = mid; x.beginPath(); x.arc(cx, cy, rr * .8, 0, 7); x.fill();
+        x.fillStyle = dk; const m = 5 + Math.floor(R() * 3), a0 = R() * 7;
+        for (let k = 0; k < m; k++) { if (R() < .2) continue; const a = a0 + k / m * Math.PI * 2; x.beginPath(); x.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .85, 2 + R() * 1.2, 0, 7); x.fill(); } } }
+    if (kind == 2) { x.fillStyle = PAT[Math.floor(R() * PAT.length)]; for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(R() * w, R() * h, 4 + R() * 9, 0, 7); x.fill(); } } // 亂點點
+    if (kind == 3) for (let i = 0; i < 6; i++) { x.fillStyle = PAT[Math.floor(R() * PAT.length)]; x.fillRect(R() * w, R() * h, 14 + R() * 30, 12 + R() * 22); } // 補丁
   });
 }
 
