@@ -144,7 +144,7 @@ function draw3d(){
 function zones(f,map,mine){
  const path=pts=>{cx.beginPath();pts.forEach((p,k)=>{const q=map(p[0],p[1]);k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath()};
  path(f.outline);cx.fillStyle=f.all?'rgba(148,163,184,.20)':'rgba(236,72,153,.16)';cx.fill();
- if(!f.all){path(f.land);cx.fillStyle='rgba(148,163,184,.22)';cx.fill();
+ if(!f.all){path(f.land);cx.fillStyle=col('--panel');cx.fill();cx.fillStyle='rgba(148,163,184,.28)';cx.fill();
   cx.setLineDash([7,4]);cx.lineWidth=2;cx.strokeStyle='#dc2626';cx.stroke();cx.setLineDash([])}
  if(mine){path(f.outline);cx.fillStyle='rgba(37,99,235,.10)';cx.fill()}
  path(f.outline);
