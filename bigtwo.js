@@ -89,7 +89,7 @@ css.textContent=
 document.head.appendChild(css);
 
 const root=document.createElement('div');root.id='bdg';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','遊戲');
-root.innerHTML='<div class="bh"><div class="bfl" id="bdF"></div><b id="bdT">遊戲</b><small id="bdM"></small><button type="button" id="bdX">離開</button></div><div class="bb" id="bdB"></div>';
+root.innerHTML='<div class="bh"><div class="bfl" id="bdF"></div><b id="bdT">遊戲</b><small id="bdM"></small><button type="button" id="b2X">離開</button></div><div class="bb" id="bdB"></div>';
 document.body.appendChild(root);
 
 const card=(c,cls)=>'<div class="bc'+((c&3)==1||(c&3)==2?' r':'')+(cls?' '+cls:'')+'" data-c="'+c+'">'+RN[c>>2]+'<span>'+SU[c&3]+'</span></div>';
@@ -216,7 +216,7 @@ function askLeave(){
  box.innerHTML='<div><b style="font-size:18px">要離開嗎？</b><p style="margin:0 0 14px;font-size:14px;line-height:1.5">'+esc(q.replace(/^確定要離開(牌桌)?嗎？/,''))+'</p>'+
   '<div class="row"><button type="button" class="sec" style="color:#2b2118;background:#eee" id="bdNo">繼續玩</button><button type="button" class="pri" id="bdYes">離開</button></div></div>';
  root.appendChild(box);$('bdNo').onclick=()=>box.remove();$('bdYes').onclick=()=>{box.remove();leave()}}
-$('bdX').onclick=askLeave;
+$('b2X').onclick=askLeave;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mode=='online'&&!root.hidden)tick()});
 addEventListener('popstate',()=>{if(!root.hidden)hide()});
 
