@@ -48,28 +48,50 @@ function combos(h,n){
   for(let i=st;i<a.length;i++){cur.push(a[i]);if(n<5&&cur.length>1&&(cur[cur.length-1]>>2)!=(cur[0]>>2)){cur.pop();continue}rec(i+1,cur);cur.pop()}};
  rec(0,[]);return out}
 const cmpE=(x,y)=>{const a=ev(x),b=ev(y);return a[0]-b[0]||a[1]-b[1]};
-function bestMove(h,S,hint){ // 電腦和「提示」用：一次丟掉越多小牌越好、不拆對子和三張一樣的；有人快出完就出大的擋
- const cnt={};h.forEach(x=>cnt[x>>2]=(cnt[x>>2]||0)+1);
+function plan(h,memo){ // 把整手牌分成順子、葫蘆、鐵支、同花順、對子、單張，找「出最少手」的分法
+ const key=h.slice().sort((a,b)=>a-b).join(',');if(memo&&memo.has(key))return memo.get(key);
+ const left=hh=>{const c={};hh.forEach(x=>c[x>>2]=(c[x>>2]||0)+1);let g=0,pen=0;
+  for(const r in c){const k=c[r];const p=k>>1,s=k&1;g+=p+s;if(s)pen+=Math.max(0,9-r)*0.35}return {g,pen}};
+ let best=null;const seen=new Set();
+ const rec=(hh,used,n5,depth)=>{const L=left(hh);const cost=10*(n5+L.g)+L.pen-used*0;
+  if(!best||cost<best.cost)best={cost,g:n5+L.g};if(depth>=2||hh.length<5)return;
+  const cs=combos(hh,5);const sig=new Set();
+  for(const c of cs){const e=ev(c);const s=(e[0]==55?'f':'')+c.map(x=>x>>2).sort((a,b)=>a-b).join('.');if(sig.has(s))continue;sig.add(s);
+   rec(hh.filter(x=>!c.includes(x)),used,n5+1,depth+1)}};
+ rec(h,0,0,0);if(memo)memo.set(key,best);return best}
+function bestMove(h,S,hint){ // 電腦和「提示」用：先把整手牌分好組合，出了之後剩下的牌最好收、2 和炸彈留著控場；有人快出完就出大的擋
+ const memo=new Map();
  const opp=(S.counts||[]).filter((k,i)=>i!==S.turn&&k>0),minOpp=opp.length?Math.min.apply(null,opp):13;
- const mean=c=>c.reduce((s,x)=>s+(x>>2),0)/c.length;
- const brk=c=>{const u={};c.forEach(x=>u[x>>2]=(u[x>>2]||0)+1);let b=0;for(const r in u)if(u[r]<cnt[r])b++;return b};
- const score=c=>mean(c)-5*(c.length-1)+3*brk(c)-(c.length==5?3:0)+Math.random()*1.5; // 張數越多越好、拆牌扣分、加一點隨機
- const best=(cs,f)=>{let m=null,v=1e9;for(const c of cs){const s=f(c);if(s<v){v=s;m=c}}return m};
+ const top=c=>Math.max.apply(null,c)>>2;
+ const cur=plan(h,memo);
+ const after=c=>{const r=h.filter(x=>!c.includes(x));return r.length?plan(r,memo):{cost:-30,g:0}};
  if(S.last){const n=S.last.c.length;const ok=combos(h,n).filter(c=>beats(c,S.last.c));
   const nb=ok.filter(c=>!BOMB(ev(c)[0]));
   if(nb.length){
-   if(minOpp<=2)return best(nb,c=>-ev(c)[0]*100-ev(c)[1]); // 有人快出完：出最大的擋
-   const m=best(nb,score);
-   if(!hint&&minOpp>=7&&mean(m)>=11&&h.length>4)return []; // 大家牌還多：先不拿 A、2 去壓
+   if(minOpp<=2)return nb.slice().sort((a,b)=>cmpE(b,a))[0]; // 有人快出完：出最大的擋
+   let m=null,v=1e9;
+   for(const c of nb){const a=after(c);const s=a.cost+top(c)*0.6+(top(c)>=11&&minOpp>=6?4:0);if(s<v){v=s;m=c}}
+   const a=after(m);
+   if(!hint){
+    if(a.g>=cur.g&&a.cost>cur.cost-4&&minOpp>=4)return []; // 要拆好組合才壓得過：先過
+    if(minOpp>=7&&top(m)>=11&&h.length>5&&a.g>=cur.g-0)return []; // 大家牌還多：先不拿 A、2 去壓
+   }
    return m}
-  // 壓不過：炸彈（提示一定給看；電腦等有人快出完或對方也是炸彈才用）
   const bs=ok.filter(c=>BOMB(ev(c)[0])).sort(cmpE);
   const danger=minOpp<=4||BOMB(ev(S.last.c)[0]);
   return bs.length&&(hint||danger)?bs[0]:[]}
- let cs=[1,2,5].flatMap(n=>combos(h,n)).filter(c=>!BOMB(ev(c)[0])||c.length==h.length);
+ // 自己開頭：從分好的組合裡挑，先出張數多、點數小的，2 和炸彈留到後面
+ let cs=[1,2,5].flatMap(n=>combos(h,n));
  if(S.first)cs=cs.filter(c=>c.indexOf(0)>=0);
- if(!cs.length)cs=combos(h,5).filter(c=>!S.first||c.indexOf(0)>=0);
- return best(cs,c=>score(c)+(minOpp==1&&c.length==1?(c[0]==Math.max.apply(null,h)?-20:12):0)+(c.length==h.length?-50:0))}
+ let m=null,v=1e9;
+ for(const c of cs){if(c.length==h.length)return c;
+  const a=after(c),e=ev(c);let s=a.cost+top(c)*0.5-c.length*6;
+  if(BOMB(e[0]))s+=12;
+  if(top(c)==12&&a.g>1)s+=6;
+  if(minOpp==1&&c.length==1&&c[0]!=Math.max.apply(null,h))s+=25;
+  if(minOpp==2&&c.length==2)s+=8;
+  if(s<v){v=s;m=c}}
+ return m}
 
 // ---------- 樣式 ----------
 const css=document.createElement('style');
