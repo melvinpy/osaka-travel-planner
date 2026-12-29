@@ -231,7 +231,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'自訂地點',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.29-39';
+const VERSION='v2026.12.29-40';
 // 標題下方動畫：手機時間晚上 6 點到早上 6 點用夜晚版。網址加 ?night=1 可先看夜晚版，?night=0 看白天版，?ufo=1 讓 UFO 一直飛（預覽用）
 (function(){const sky=document.querySelector('.jp-sky');if(!sky)return;const f=new URLSearchParams(location.search).get('night');
  if(new URLSearchParams(location.search).get('ufo')==='1')sky.classList.add('ufo-demo');
@@ -512,7 +512,7 @@ window.JFW_MAP={open:openMap,close:closeMap};
 <script src="chat.js?v=29"></script>
 <script src="budget.js?v=13"></script>
 <script src="diary.js?v=12"></script>
-<script src="flight.js?v=43"></script>
+<script src="flight.js?v=44"></script>
 <script src="nav.js?v=7"></script>
 <script>
 // 機場設施導航：第一次打開才載入 afac.js；網頁載入後先在背景存進手機，飛航模式也能開
