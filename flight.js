@@ -297,8 +297,10 @@ const EMOJ=Object.fromEntries(EMO.map(e=>[e[0],e[1]]));
 async function frpc(fn,args){const h={'Content-Type':'application/json',apikey:SKEY};if(/^eyJ/.test(SKEY))h.Authorization='Bearer '+SKEY;
  const r=await fetch(SURL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});const tx=await r.text();let d=null;try{d=tx?JSON.parse(tx):null}catch(e){}
  if(!r.ok)throw new Error(d&&d.message||'network');return d}
-const BV='bigtwo.js?v=4';let bvBusy=0;
-window.JFW_FLIGHT={grp,frpc,PIL};
+const BV='bigtwo.js?v=5';let bvBusy=0;
+function fstat(){const tot=hav(O(),D()),r={o:AP[ST.o][0],d:AP[ST.d][0],tot,on:!!pos,demo:!!demo};
+ if(pos){r.rem=hav(pos,D());r.pct=Math.max(0,Math.min(1,1-r.rem/tot));r.eta=spd&&spd>40?Math.round(r.rem/(spd*3.6)*60):null}return r}
+window.JFW_FLIGHT={grp,frpc,PIL,stat:fstat};
 $('fGame').onclick=()=>{if(window.JFW_BIGTWO){window.JFW_BIGTWO.open();return}if(bvBusy)return;bvBusy=1;const s=document.createElement('script');s.src=BV;
  s.onload=()=>{bvBusy=0;window.JFW_BIGTWO&&window.JFW_BIGTWO.open()};s.onerror=()=>{bvBusy=0;msg('遊戲沒有載入成功，請連上網路再試一次。',1)};document.body.appendChild(s)};
 function crewSync(){
