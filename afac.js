@@ -334,10 +334,11 @@ function tap(x,y){
  }
 }
 function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(x){}const p=xy(e);pts.set(e.pointerId,p);if(pts.size===1){moved=false;t0=Date.now();d0=p}g0=null;ga=null});
+// iPhone 偶爾漏掉手指放開的事件，舊的手指一直留著，之後每次點都被當成兩指 → 點不到。新的一次觸控（第一根手指）就先清掉
+cv.addEventListener('pointerdown',e=>{if(e.isPrimary||e.pointerType==='mouse')pts.clear();try{cv.setPointerCapture(e.pointerId)}catch(x){}const p=xy(e);pts.set(e.pointerId,p);if(pts.size===1){moved=false;t0=Date.now();d0=p}g0=null;ga=null});
 cv.addEventListener('pointermove',e=>{
  if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),p=xy(e),dx=p[0]-o[0],dy=p[1]-o[1];
- if(d0&&Math.hypot(p[0]-d0[0],p[1]-d0[1])>7)moved=true;
+ if(d0&&Math.hypot(p[0]-d0[0],p[1]-d0[1])>(e.pointerType==='mouse'?6:14))moved=true;   // 手指點一下常會晃幾點，觸控放寬
  pts.set(e.pointerId,p);
  if(pts.size===1){if(!moved)return;
   if(st.view=='3d'){st.yaw+=dx*.008;st.pitch=Math.max(.2,Math.min(1.4,st.pitch-dy*.006))}else{st.fpx+=dx;st.fpy+=dy}
@@ -349,9 +350,9 @@ cv.addEventListener('pointermove',e=>{
 });
 function up(e){
  if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);pts.delete(e.pointerId);g0=null;ga=null;
- if(!moved&&Date.now()-t0<600&&pts.size===0)tap(p[0],p[1]);
+ if(!moved&&Date.now()-t0<900&&pts.size===0)tap(p[0],p[1]);
 }
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);g0=null;ga=null;moved=true});
+cv.addEventListener('pointerup',up);cv.addEventListener('lostpointercapture',e=>{if(pts.has(e.pointerId))up(e)});cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);g0=null;ga=null;moved=true});
 cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaY<0?1.12:1/1.12;if(st.view=='3d')st.zoom=Math.max(.6,Math.min(5,st.zoom*k));else{const z=Math.max(.8,Math.min(8,st.fz*k)),r=z/st.fz;st.fpx*=r;st.fpy*=r;st.fz=z}draw()},{passive:false});
 
 function mapOpen(on){if(st.open===on)return;st.open=on;const m=$('aMap');m.hidden=!on;document.documentElement.style.overflow=on?'hidden':'';
