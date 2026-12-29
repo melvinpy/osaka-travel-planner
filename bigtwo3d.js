@@ -80,10 +80,11 @@ export function makeChar(seed, type) {
   if (R() < .4) g.add(mesh(G.sph, fur, [(R() - .5) * .5, tall * 1.6, -.1], [.22, .18, .2])); // 頭上一個腫包
   // 短腿（一長一短）
   const LL = [.12 + R() * .06, .12 + R() * .06];
-  // 腿：大腿往前、小腿垂到地上、腳掌平放（坐在椅子上的樣子）
-  for (const s of [-1, 1]) { const L = LL[(s + 1) / 2], x = s * wide * .5, kz = wide * .75 + .12;
-    limb(g, [x, .16, wide * .25], [x, .14, kz], L * .7, plain); limb(g, [x, .14, kz], [x * 1.05, -.5, kz + .04], L * .6, plain);
-    g.add(mesh(G.sph, dark, [x * 1.05, -.6, kz + .12], [L * 1.1, L * .55, L * 1.6])); }
+  // 腿：短胖、像青蛙一樣蹲在椅子上，兩個膝蓋往兩邊翹高，腳丫子踩在椅子前緣，從哪個角度（對面也是）都看得到
+  for (const s of [-1, 1]) { const L = LL[(s + 1) / 2], th = .11 + L * .25;
+    const hip = [s * wide * .42, .14, wide * .3], knee = [s * wide * 1.02, .58, wide * .72], ank = [s * wide * 1.08, .05, wide * 1.0];
+    limb(g, hip, knee, th, plain); limb(g, knee, ank, th * .85, plain);
+    g.add(mesh(G.sph, dark, [s * wide * 1.12, -.02, wide * 1.12], [th * 1.25, th * .7, th * 1.7], [0, s * .4, 0])); }
   const fz = wide * .9, top = tall * 2, face = new T.Group(); face.position.set(0, tall * 1.15, 0); g.add(face);
   // 臉上一點的 z：貼著身體表面
   const fy = y => y * tall * .85, Z = y => fz * Math.sqrt(Math.max(.05, 1 - ((y * .85 + .15) ** 2)));
@@ -119,10 +120,11 @@ export function makeChar(seed, type) {
   const cb = backMat(), cw = matte(0xffffff, .6);
   for (let i = -2; i <= 2; i++) { const k = new T.Group(); k.rotation.set(0, 0, -i * .26); k.position.set(0, 0, i * .004);
     k.add(mesh(new T.BoxGeometry(.2, .29, .01), cw, [0, .16, 0])); k.add(mesh(new T.BoxGeometry(.17, .26, .012), cb, [0, .16, .002])); cards.add(k); }
-  for (const s of [-1, 1]) { const hx = s * .1, sh = [s * wide * .86, tall * 1.02, fz * .25];
-    limb(g, sh, [hx * 1.15, hy - .02, hz - .02], .075, plain); // 手臂從肩膀伸到牌下面
-    const paw = mesh(G.sph, plain, [hx, hy + .02, hz + .03], [.08, .07, .06]); g.add(paw); // 手掌包住牌的下緣
-    g.add(mesh(G.sph, plain, [hx * .55, hy + .09, hz + .05], [.035, .05, .03], [0, 0, s * .6])); } // 大拇指壓在牌上
+  // 手：從身體兩側伸出來，兩隻手掌一左一右夾住整把牌，大拇指壓在牌背上
+  for (const s of [-1, 1]) { const px = s * .19, py = hy + .1, pz = hz + .01;
+    limb(g, [s * wide * .9, tall * .85, fz * .2], [s * .24, py - .02, pz - .05], .085, plain);
+    g.add(mesh(G.sph, plain, [px, py, pz], [.07, .09, .065], [0, 0, s * .25]));
+    g.add(mesh(G.sph, plain, [s * .13, py + .04, pz + .05], [.03, .05, .028], [0, 0, -s * .5])); }
   g.userData = { type, top: top + .3 };
   return g;
 }
