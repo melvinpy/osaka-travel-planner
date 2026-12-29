@@ -6,7 +6,7 @@
 'use strict';
 if(window.JFW_AFAC)return;
 const $=i=>document.getElementById(i);
-const D={"origin":{"lon":130.444,"lat":33.585,"nx":-127.532,"ny":383.093,"ang":-60.44057,"lat0":33.585},"floors":[{"id":"1F","outline":[[53.7,1.3],[204.0,1.3],[204.0,-54.9],[523.4,-54.9],[523.4,-163.5],[337.3,-163.5],[337.3,-132.8],[173.0,-132.8],[173.0,-95.5],[138.4,-95.5],[138.4,-83.6],[97.8,-83.6],[97.8,-54.9],[53.7,-54.9]],"land":[[314.9,-94.7],[523.4,-94.7],[523.4,-163.5],[337.3,-163.5],[337.3,-132.8],[314.9,-132.8]],"pts":[["gate",77.8,-10.4,"巴士505"],["gate",100.5,-10.4,"巴士504"],["gate",123.5,-10.4,"巴士503"],["gate",146.7,-10.4,"巴士502"],["gate",167.9,-10.4,"巴士501"],["toilet",100.8,-34.4],["toilet",266.9,-90.4],["toilet",383.1,-104.9],["toilet",490.9,-79.1],["toilet",495.0,-102.0],["smoking",91.3,-34.0],["escalator",174.8,-28.4],["escalator",272.9,-76.6],["escalator",364.5,-115.2],["escalator",416.4,-120.1],["escalator",467.2,-115.2],["elevator",181.6,-28.4],["elevator",272.9,-81.1],["elevator",420.7,-129.1],["elevator",439.1,-129.1],["shop",308.7,-88.1],["shop",387.8,-155.3],["shop",464.7,-102.0],["shop",456.7,-144.7],["shop",376.5,-110.2],["departure",427.3,-89.7,"入境出口"],["info",432.0,-142.2],["luggage",392.1,-107.0],["luggage",506.4,-117.4],["luggage",394.5,-163.1],["luggage",456.5,-163.5],["money",414.0,-96.9],["money",406.0,-125.8],["money",415.0,-154.3],["money",413.2,-163.1],["money",448.5,-150.2],["restaurant",428.9,-157.4],["restaurant",465.7,-159.4]]},{"id":"2F","outline":[[19.1,9.1],[677.6,9.1],[677.6,-7.7],[523.0,-7.7],[523.0,-120.9],[212.3,-120.9],[212.3,-69.2],[165.8,-69.2],[165.8,-7.7],[19.1,-7.7]],"land":[[359.1,-115.2],[359.1,-96.5],[416.9,-96.5],[416.9,-115.2]],"pts":[["escalator",29.2,9.1],["escalator",45.6,9.1],["escalator",74.9,9.1],["escalator",111.2,9.1],["escalator",137.2,9.1],["escalator",192.1,-0.6],["escalator",235.0,-11.2],["escalator",267.2,-0.6],["escalator",335.8,-0.6],["escalator",381.0,-0.6],["escalator",526.3,-0.8],["escalator",557.2,-0.8],["escalator",272.9,-65.1],["escalator",364.3,-103.7],["escalator",413.4,-103.7],["elevator",29.2,4.4],["elevator",45.6,4.4],["elevator",74.9,4.4],["elevator",111.2,4.4],["elevator",137.2,4.4],["elevator",207.9,-0.6],["elevator",300.0,-0.6],["elevator",357.3,-0.6],["elevator",542.0,-0.8],["elevator",272.9,-69.4],["toilet",133.6,-7.1],["toilet",225.4,-16.6],["toilet",390.0,-9.8],["toilet",463.9,-10.8],["departure",279.7,-48.9,"入境審查"]]},{"id":"3F","outline":[[-1.2,-0.4],[407.8,-5.9],[410.9,16.9],[453.9,16.9],[456.9,-6.5],[558.2,-7.7],[558.2,-56.9],[524.4,-56.9],[524.4,-132.0],[195.6,-132.0],[141.9,-93.8],[141.9,-29.3],[-1.2,-29.3]],"land":[[334.0,-46.3],[527.1,-46.3],[527.1,-56.9],[524.4,-56.9],[524.4,-132.0],[334.0,-132.0]],"pts":[["toilet",34.4,-25.4],["toilet",82.7,-25.4],["toilet",149.5,-30.7],["toilet",299.4,-26.6],["toilet",323.0,-27.4],["toilet",397.8,-32.3],["toilet",392.1,-57.3],["toilet",464.5,-59.0],["toilet",510.3,-60.6],["elevator",29.6,-9.4],["elevator",45.3,-9.4],["elevator",75.2,-7.2],["elevator",110.9,-7.3],["elevator",137.2,-7.3],["elevator",208.2,-11.8],["elevator",220.7,-28.2],["elevator",329.2,-11.8],["elevator",356.9,-11.8],["elevator",438.6,-3.6],["elevator",541.8,-12.2],["elevator",420.7,-129.5],["elevator",439.1,-129.5],["escalator",29.2,-5.1],["escalator",45.7,-5.1],["escalator",110.9,-2.8],["escalator",137.2,-2.8],["escalator",192.1,-12.2],["escalator",235.0,-28.2],["escalator",297.0,-12.2],["escalator",335.6,-11.8],["escalator",380.6,-12.2],["escalator",526.3,-12.2],["escalator",557.2,-12.2],["escalator",437.5,-73.3],["escalator",442.0,-73.3],["escalator",413.4,-119.7],["escalator",413.4,-124.2],["escalator",447.7,-119.3],["restaurant",89.2,-2.8],["restaurant",165.8,-47.9],["restaurant",148.9,-53.5],["restaurant",158.4,-62.7],["restaurant",187.0,-66.0],["restaurant",147.7,-74.0],["restaurant",163.4,-75.6],["restaurant",175.1,-80.6],["restaurant",185.8,-81.5],["restaurant",371.5,-70.1],["restaurant",395.0,-68.8],["restaurant",519.7,-34.0],["shop",116.7,-24.1],["shop",37.0,-23.3],["shop",230.2,-36.4],["shop",263.4,-72.4],["shop",223.1,-106.1],["shop",429.7,9.1],["shop",401.9,-11.0],["shop",351.8,-32.3],["shop",361.4,-32.3],["shop",372.3,-32.3],["shop",415.7,-32.3],["shop",422.4,-32.3],["shop",428.9,-32.3],["shop",442.7,-32.3],["shop",457.5,-10.9],["shop",457.5,-32.3],["shop",463.3,-32.3],["shop",469.0,-32.3],["shop",474.7,-32.3],["shop",500.9,-32.3],["shop",469.0,-70.1],["shop",479.6,-70.1],["shop",491.9,-70.1],["smoking",138.4,-24.1],["smoking",523.0,-124.2],["info",395.4,-124.6],["luggage",424.7,-77.0],["money",217.1,-15.9],["money",472.9,-15.9],["money",511.1,-68.8],["money",518.1,-68.8],["departure",331.4,-87.7],["checkin",355.7,-98.8,"A/B"],["checkin",377.8,-98.8,"C/D"],["checkin",399.5,-98.8,"E/F"],["checkin",458.0,-98.8,"G/H"],["checkin",477.2,-98.8,"J/K"],["checkin",499.3,-98.8,"L/M"],["checkin",430.4,-97.9,"自助托運"],["gate",22.1,-10.2,"50A"],["gate",52.5,-10.2,"50B"],["gate",66.8,-10.2,"51A"],["gate",116.9,-10.2,"51B"],["gate",130.0,-10.2,"52A"],["gate",199.8,-10.2,"52B"],["gate",314.9,-10.2,"53"],["gate",346.3,-10.2,"54"],["gate",367.5,-10.2,"55"],["gate",532.8,-10.2,"56"],["gate",549.8,-10.2,"57"]]},{"id":"4F","outline":[[313.7,-3.0],[402.2,-3.0],[399.7,23.4],[446.0,23.4],[442.9,-3.0],[520.6,-3.0],[520.6,-32.5],[436.5,-32.5],[430.2,-83.7],[415.3,-83.7],[406.4,-32.5],[313.7,-32.5]],"land":[[313.7,-3.0],[402.2,-3.0],[399.7,23.4],[446.0,23.4],[442.9,-3.0],[520.6,-3.0],[520.6,-32.5],[436.5,-32.5],[430.2,-83.7],[415.3,-83.7],[406.4,-32.5],[313.7,-32.5]],"all":1,"pts":[["toilet",330.4,-26.5],["toilet",356.6,-26.5],["toilet",484.1,-26.5],["toilet",502.8,-26.5],["elevator",431.1,2.4],["elevator",417.2,-71.3],["escalator",430.2,-71.3],["escalator",434.9,-71.3],["shop",376.6,-18.2],["shop",429.8,-27.4]]}]};
+const D={"origin":{"lon":130.444,"lat":33.585,"nx":-127.532,"ny":383.093,"ang":-60.44057,"lat0":33.585},"floors":[{"id":"1F","outline":[[53.7,1.3],[204.0,1.3],[204.0,-54.9],[523.4,-54.9],[523.4,-163.5],[337.3,-163.5],[337.3,-132.8],[173.0,-132.8],[173.0,-95.5],[138.4,-95.5],[138.4,-83.6],[97.8,-83.6],[97.8,-54.9],[53.7,-54.9]],"land":[[314.9,-94.7],[523.4,-94.7],[523.4,-163.5],[337.3,-163.5],[337.3,-132.8],[314.9,-132.8]],"pts":[["gate",77.8,-10.4,"巴士505"],["gate",100.5,-10.4,"巴士504"],["gate",123.5,-10.4,"巴士503"],["gate",146.7,-10.4,"巴士502"],["gate",167.9,-10.4,"巴士501"],["toilet",100.8,-34.4],["toilet",266.9,-90.4],["toilet",383.1,-104.9],["toilet",490.9,-79.1],["toilet",495.0,-102.0],["smoking",91.3,-34.0],["escalator",174.8,-28.4],["escalator",272.9,-76.6],["escalator",364.5,-115.2],["escalator",416.4,-120.1],["escalator",467.2,-115.2],["elevator",181.6,-28.4],["elevator",272.9,-81.1],["elevator",420.7,-129.1],["elevator",439.1,-129.1],["shop",308.7,-88.1],["shop",387.8,-155.3],["shop",464.7,-102.0],["shop",456.7,-144.7],["shop",376.5,-110.2],["departure",427.3,-89.7,"海關・入境出口"],["info",432.0,-142.2],["luggage",392.1,-107.0],["luggage",506.4,-117.4],["luggage",394.5,-163.1],["luggage",456.5,-163.5],["money",414.0,-96.9],["money",406.0,-125.8],["money",415.0,-154.3],["money",413.2,-163.1],["money",448.5,-150.2],["restaurant",428.9,-157.4],["restaurant",465.7,-159.4]]},{"id":"2F","outline":[[19.1,9.1],[677.6,9.1],[677.6,-7.7],[523.0,-7.7],[523.0,-120.9],[212.3,-120.9],[212.3,-69.2],[165.8,-69.2],[165.8,-7.7],[19.1,-7.7]],"land":[],"boxes":[{"label":"1F↔3F 手扶梯（2F 不能進出）","poly":[[359.1,-96.5],[416.9,-96.5],[416.9,-115.2],[359.1,-115.2]]}],"pts":[["escalator",29.2,9.1],["escalator",45.6,9.1],["escalator",74.9,9.1],["escalator",111.2,9.1],["escalator",137.2,9.1],["escalator",192.1,-0.6],["escalator",235.0,-11.2],["escalator",267.2,-0.6],["escalator",335.8,-0.6],["escalator",381.0,-0.6],["escalator",526.3,-0.8],["escalator",557.2,-0.8],["escalator",272.9,-65.1],["escalator",364.3,-103.7],["escalator",413.4,-103.7],["elevator",29.2,4.4],["elevator",45.6,4.4],["elevator",74.9,4.4],["elevator",111.2,4.4],["elevator",137.2,4.4],["elevator",207.9,-0.6],["elevator",300.0,-0.6],["elevator",357.3,-0.6],["elevator",542.0,-0.8],["elevator",272.9,-69.4],["toilet",133.6,-7.1],["toilet",225.4,-16.6],["toilet",390.0,-9.8],["toilet",463.9,-10.8],["departure",279.7,-48.9,"入境審查"],["departure",299.1,-12.9,"轉機通道"]]},{"id":"3F","outline":[[-1.2,-0.4],[407.8,-5.9],[410.9,16.9],[453.9,16.9],[456.9,-6.5],[558.2,-7.7],[558.2,-56.9],[524.4,-56.9],[524.4,-132.0],[195.6,-132.0],[141.9,-93.8],[141.9,-29.3],[-1.2,-29.3]],"land":[[334.0,-46.3],[527.1,-46.3],[527.1,-56.9],[524.4,-56.9],[524.4,-132.0],[334.0,-132.0]],"pts":[["toilet",34.4,-25.4],["toilet",82.7,-25.4],["toilet",149.5,-30.7],["toilet",299.4,-26.6],["toilet",323.0,-27.4],["toilet",397.8,-32.3],["toilet",392.1,-57.3],["toilet",464.5,-59.0],["toilet",510.3,-60.6],["elevator",29.6,-9.4],["elevator",45.3,-9.4],["elevator",75.2,-7.2],["elevator",110.9,-7.3],["elevator",137.2,-7.3],["elevator",208.2,-11.8],["elevator",220.7,-28.2],["elevator",329.2,-11.8],["elevator",356.9,-11.8],["elevator",438.6,-3.6],["elevator",541.8,-12.2],["elevator",420.7,-129.5],["elevator",439.1,-129.5],["escalator",29.2,-5.1],["escalator",45.7,-5.1],["escalator",110.9,-2.8],["escalator",137.2,-2.8],["escalator",192.1,-12.2],["escalator",235.0,-28.2],["escalator",297.0,-12.2],["escalator",335.6,-11.8],["escalator",380.6,-12.2],["escalator",526.3,-12.2],["escalator",557.2,-12.2],["escalator",437.5,-73.3],["escalator",442.0,-73.3],["escalator",413.4,-119.7],["escalator",413.4,-124.2],["escalator",447.7,-119.3],["restaurant",89.2,-2.8],["restaurant",165.8,-47.9],["restaurant",148.9,-53.5],["restaurant",158.4,-62.7],["restaurant",187.0,-66.0],["restaurant",147.7,-74.0],["restaurant",163.4,-75.6],["restaurant",175.1,-80.6],["restaurant",185.8,-81.5],["restaurant",371.5,-70.1],["restaurant",395.0,-68.8],["restaurant",519.7,-34.0],["shop",116.7,-24.1],["shop",37.0,-23.3],["shop",230.2,-36.4],["shop",263.4,-72.4],["shop",223.1,-106.1],["shop",429.7,9.1],["shop",401.9,-11.0],["shop",351.8,-32.3],["shop",361.4,-32.3],["shop",372.3,-32.3],["shop",415.7,-32.3],["shop",422.4,-32.3],["shop",428.9,-32.3],["shop",442.7,-32.3],["shop",457.5,-10.9],["shop",457.5,-32.3],["shop",463.3,-32.3],["shop",469.0,-32.3],["shop",474.7,-32.3],["shop",500.9,-32.3],["shop",469.0,-70.1],["shop",479.6,-70.1],["shop",491.9,-70.1],["smoking",138.4,-24.1],["smoking",523.0,-124.2],["info",395.4,-124.6],["luggage",424.7,-77.0],["money",217.1,-15.9],["money",472.9,-15.9],["money",511.1,-68.8],["money",518.1,-68.8],["departure",331.4,-87.7,"安檢・出境審查"],["checkin",355.7,-98.8,"A/B"],["checkin",377.8,-98.8,"C/D"],["checkin",399.5,-98.8,"E/F"],["checkin",458.0,-98.8,"G/H"],["checkin",477.2,-98.8,"J/K"],["checkin",499.3,-98.8,"L/M"],["checkin",430.4,-97.9,"自助托運"],["gate",22.1,-10.2,"50A"],["gate",52.5,-10.2,"50B"],["gate",66.8,-10.2,"51A"],["gate",116.9,-10.2,"51B"],["gate",130.0,-10.2,"52A"],["gate",199.8,-10.2,"52B"],["gate",314.9,-10.2,"53"],["gate",346.3,-10.2,"54"],["gate",367.5,-10.2,"55"],["gate",532.8,-10.2,"56"],["gate",549.8,-10.2,"57"]]},{"id":"4F","outline":[[313.7,-3.0],[402.2,-3.0],[399.7,23.4],[446.0,23.4],[442.9,-3.0],[520.6,-3.0],[520.6,-32.5],[436.5,-32.5],[430.2,-83.7],[415.3,-83.7],[406.4,-32.5],[313.7,-32.5]],"land":[[313.7,-3.0],[402.2,-3.0],[399.7,23.4],[446.0,23.4],[442.9,-3.0],[520.6,-3.0],[520.6,-32.5],[436.5,-32.5],[430.2,-83.7],[415.3,-83.7],[406.4,-32.5],[313.7,-32.5]],"all":1,"pts":[["toilet",330.4,-26.5],["toilet",356.6,-26.5],["toilet",484.1,-26.5],["toilet",502.8,-26.5],["elevator",431.1,2.4],["elevator",417.2,-71.3],["escalator",430.2,-71.3],["escalator",434.9,-71.3],["shop",376.6,-18.2],["shop",429.8,-27.4]]}]};
 const CAT=[['toilet','廁所','#db2777'],['elevator','電梯','#2563eb'],['escalator','手扶梯','#0891b2'],['restaurant','餐廳','#ea580c'],['shop','商店','#9333ea'],['smoking','吸菸區','#64748b'],['info','詢問處','#16a34a'],['luggage','置物櫃／行李寄放','#a16207'],['money','ATM／換錢','#ca8a04'],['departure','出入境閘口','#dc2626'],['checkin','報到櫃台','#0f766e'],['gate','登機口','#1d4ed8']];
 const CC={};CAT.forEach(c=>CC[c[0]]={n:c[1],c:c[2]});
 const FL=D.floors,LV={};FL.forEach((f,i)=>LV[f.id]=i);
@@ -60,11 +60,11 @@ sec.innerHTML=
  '<div class="arow"><span class="alab">看</span><div class="seg" id="aView"><button type="button" data-view3d aria-pressed="true">立體</button>'+fbtn('data-flat',null)+'</div></div>'+
  '<div class="acat" id="aCat" role="group" aria-label="要找的設施">'+CAT.map(c=>'<button type="button" data-cat="'+c[0]+'" aria-pressed="false"><i style="background:'+c[2]+'"></i>'+c[1]+'</button>').join('')+'</div>'+
  '<div class="acv"><canvas id="aCv" aria-label="航廈樓層圖"></canvas><button type="button" class="areset" id="aReset">重設</button><span class="ahint" id="aHint"></span></div>'+
- '<div class="aleg"><span><i style="background:rgba(148,163,184,.45)"></i>一般區（誰都能進）</span><span><i style="background:rgba(236,72,153,.35)"></i>管制區（過了安檢、出境審查，或下機還沒入境）</span><span><b style="color:#dc2626">- - -</b> 管制區分界（只能從安檢、出入境審查、入境出口通過）</span></div>'+
+ '<div class="aleg"><span><i style="background:rgba(148,163,184,.45)"></i>一般區（誰都能進）</span><span><i style="background:rgba(236,72,153,.35)"></i>管制區（過了安檢、出境審查，或下機還沒入境）</span><span><b style="color:#dc2626">- - -</b> 紅虛線：一般區和管制區的分界</span><span><b style="color:#dc2626">◆</b> 通過點（安檢・出境審查、入境審查、海關・入境出口、轉機通道）</span><span><b style="color:#2563eb">▢</b> 藍框：設施空間，這層不能進出</span><span><b style="color:#64748b">—</b> 灰線：外牆</span></div>'+
  '<div class="amsg" id="aMsg" aria-live="polite"></div>'+
  '<div class="anav" id="aNav" hidden><svg viewBox="0 0 64 64" id="aArr" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M32 6 L48 44 L32 36 L16 44 Z" fill="#2563eb"/></svg><div><b id="aDist"></b><span id="aTo"></span></div></div>'+
  '<div class="aact"><button type="button" id="aGps" aria-pressed="false">📍 用 GPS 定位</button><button type="button" id="aCmp" aria-pressed="false">🧭 開指南針</button></div>'+
- '<p class="anote">用法：先點「我在」幾樓，再點要找的設施。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。<br>'+
+ '<p class="anote">用法：先點「我在」幾樓，再點要找的設施。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。按「開指南針」後，藍點會多一個扇形，表示你手機面對的方向（地圖不會轉）。<br>'+
  '機場室內 GPS 常常偏差幾十公尺，位置和距離只供參考，請以現場指標為準。設施位置是依福岡機場官網樓層圖判讀的約略位置（2026 年 12 月），店家會變動。航廈外框參考 © OpenStreetMap contributors（ODbL）。</p>';
 
 const cv=$('aCv'),cx=cv.getContext('2d');
@@ -97,7 +97,8 @@ function plan(){
   // 有我的位置時，先找同一區（一般區／管制區）的，免得要穿過安檢或審查
   let pool=here;if(me){const z=isLand(st.myF,me[0],me[1]);const same=here.filter(p=>isLand(st.myF,p[1],p[2])===z);if(same.length)pool=same}
   const t=nearest(pool,ref);return {k:'same',f:st.myF,t,me,goal:P(t),cross:me?isLand(st.myF,me[0],me[1])!==isLand(st.myF,t[1],t[2]):false}}
- const conns=FL[LV[st.myF]].pts.filter(p=>p[0]==='elevator'||p[0]==='escalator');
+ const inBox=(f,p)=>(FL[LV[f]].boxes||[]).some(b=>pip(p[1],p[2],b.poly));
+ const conns=FL[LV[st.myF]].pts.filter(p=>(p[0]==='elevator'||p[0]==='escalator')&&!inBox(st.myF,p));
  let best=null;
  FL.forEach(fl=>{if(fl.id===st.myF)return;const ts=fl.pts.filter(p=>p[0]===st.cat);if(!ts.length)return;
   const dl=Math.abs(LV[fl.id]-LV[st.myF]);
@@ -134,6 +135,7 @@ function draw3d(){
   cx.font='700 14px system-ui,sans-serif';cx.fillStyle=mine?'#2563eb':ink;cx.textAlign='right';cx.textBaseline='middle';cx.fillText(f.id+(mine?' 我在這':''),L[0]-4,L[1]);
   // 設施點
   f.pts.forEach(p=>{
+   if(p[0]==='departure'){cross(pr3(p[1],p[2],i),st.cat==='departure'?5:3.5,'');return}
    if(st.cat&&p[0]!==st.cat)return;
    const q=pr3(p[1],p[2],i),on=!!st.cat;
    const bus=p[3]&&p[3].startsWith('巴士');cx.beginPath();cx.arc(q[0],q[1],on?4.5:1.8,0,7);cx.fillStyle=bus?'#fff':CC[p[0]].c;cx.globalAlpha=on?1:.55;cx.fill();cx.globalAlpha=1;
@@ -142,7 +144,9 @@ function draw3d(){
   if(pl&&pl.t&&pl.f===f.id){const q=pr3(pl.t[1],pl.t[2],i);ring(q,10,'#ea580c')}
   if(pl&&pl.k==='other'&&mine){const q=pr3(pl.c[1],pl.c[2],i);ring(q,10,'#ea580c');cx.beginPath();cx.arc(q[0],q[1],4.5,0,7);cx.fillStyle=CC[pl.c[0]].c;cx.fill();
    const q2=pr3(pl.c[1],pl.c[2],LV[pl.f]);cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(q2[0],q2[1]);cx.strokeStyle='#ea580c';cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
-  if(st.me&&st.me.f===f.id)dot(pr3(st.me.u,st.me.v,i));
+  if(st.me&&st.me.f===f.id){const a=pr3(st.me.u,st.me.v,i);let ang=null;
+   if(st.head!=null){const h=st.head*Math.PI/180,e=Math.sin(h),n=Math.cos(h),b=pr3(st.me.u+(e*UX+n*UY)*20,st.me.v+(-e*UY+n*UX)*20,i);ang=Math.atan2(b[0]-a[0],-(b[1]-a[1]))}
+   dot(a,ang)}
  });
  {const a=pr3(CU,CV,0),b=pr3(CU+UY*60,CV+UX*60,0);rose(Math.atan2(b[0]-a[0],-(b[1]-a[1])))}
  $('aHint').textContent='手指拖曳轉動・兩指放大・點一層看平面';
@@ -150,12 +154,17 @@ function draw3d(){
 function zones(f,map,mine){
  const path=pts=>{cx.beginPath();pts.forEach((p,k)=>{const q=map(p[0],p[1]);k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath()};
  path(f.outline);cx.fillStyle=f.all?'rgba(148,163,184,.20)':'rgba(236,72,153,.16)';cx.fill();
- if(!f.all){path(f.land);cx.fillStyle=col('--panel');cx.fill();cx.fillStyle='rgba(148,163,184,.28)';cx.fill();
+ if(!f.all&&f.land.length){path(f.land);cx.fillStyle=col('--panel');cx.fill();cx.fillStyle='rgba(148,163,184,.28)';cx.fill();
   cx.beginPath();f.inner.forEach(([a,b])=>{const p=map(a[0],a[1]),q=map(b[0],b[1]);cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1])});
   cx.setLineDash([7,4]);cx.lineWidth=2;cx.strokeStyle='#dc2626';cx.stroke();cx.setLineDash([])}
+ // 藍框：是設施空間，這一層不能進出（例如 2F 中間 1F↔3F 的手扶梯）
+ (f.boxes||[]).forEach(b=>{path(b.poly);cx.fillStyle='rgba(37,99,235,.10)';cx.fill();cx.lineWidth=2;cx.strokeStyle='#2563eb';cx.stroke()});
  if(mine){path(f.outline);cx.fillStyle='rgba(37,99,235,.10)';cx.fill()}
  path(f.outline);
 }
+// 通過點（安檢・出境審查、入境審查、海關・入境出口、轉機通道）：紅色菱形
+function cross(q,r,name){cx.save();cx.translate(q[0],q[1]);cx.rotate(Math.PI/4);cx.fillStyle='#dc2626';cx.fillRect(-r,-r,2*r,2*r);cx.lineWidth=1.5;cx.strokeStyle='#fff';cx.strokeRect(-r,-r,2*r,2*r);cx.restore();
+ if(name){cx.font='700 12px system-ui,sans-serif';cx.lineWidth=3;cx.strokeStyle='rgba(255,255,255,.9)';cx.textAlign='left';cx.textBaseline='middle';cx.strokeText(name,q[0]+r+5,q[1]);cx.fillStyle='#b91c1c';cx.fillText(name,q[0]+r+5,q[1])}}
 function ring(q,r,c){cx.beginPath();cx.arc(q[0],q[1],r,0,7);cx.lineWidth=2.5;cx.strokeStyle=c;cx.stroke()}
 // 指南針：ang 是螢幕上「北」的方向（從正上方順時針，弧度）
 function rose(ang){
@@ -169,7 +178,12 @@ function rose(ang){
  cx.font='800 12px system-ui,sans-serif';cx.fillStyle='#dc2626';cx.textAlign='center';cx.textBaseline='middle';
  cx.fillText('北',X+(R+9)*Math.sin(ang),Y-(R+9)*Math.cos(ang));
 }
-function dot(q){cx.beginPath();cx.arc(q[0],q[1],11,0,7);cx.fillStyle='rgba(37,99,235,.22)';cx.fill();cx.beginPath();cx.arc(q[0],q[1],6,0,7);cx.fillStyle='#2563eb';cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke()}
+// 藍點；ang 有值時加一個扇形，表示手機（人）面對的方向（螢幕上從正上方順時針，弧度）
+function dot(q,ang){
+ if(ang!=null){const R=34,w=.45;cx.beginPath();cx.moveTo(q[0],q[1]);cx.arc(q[0],q[1],R,ang-Math.PI/2-w,ang-Math.PI/2+w);cx.closePath();
+  const g=cx.createRadialGradient(q[0],q[1],4,q[0],q[1],R);g.addColorStop(0,'rgba(37,99,235,.55)');g.addColorStop(1,'rgba(37,99,235,0)');cx.fillStyle=g;cx.fill()}
+ dot0(q)}
+function dot0(q){cx.beginPath();cx.arc(q[0],q[1],11,0,7);cx.fillStyle='rgba(37,99,235,.22)';cx.fill();cx.beginPath();cx.arc(q[0],q[1],6,0,7);cx.fillStyle='#2563eb';cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke()}
 
 // ---------- 平面圖 ----------
 // 直的手機：航廈長邊直放（北在上面附近）；橫的：長邊橫放
@@ -188,7 +202,10 @@ function upBrg(){return TF&&TF.port?brg(-1,0):brg(0,1)}
 function drawFlat(){
  TF=flatT();const f=FL[LV[st.flatF]],ink=col('--ink'),mute=col('--mute'),pl=plan();
  zones(f,pf,false);cx.lineWidth=1.6;cx.strokeStyle=f.id===st.myF?'#2563eb':mute;cx.stroke();
- if(!f.all){let su=0,sv=0;f.land.forEach(p=>{su+=p[0];sv+=p[1]});const q=pf(su/f.land.length,sv/f.land.length);
+ (f.boxes||[]).forEach(b=>{let su=0,sv=0;b.poly.forEach(p=>{su+=p[0];sv+=p[1]});const q=pf(su/b.poly.length,sv/b.poly.length);
+  cx.font='700 11px system-ui,sans-serif';cx.fillStyle='#1d4ed8';cx.textAlign='center';cx.textBaseline='bottom';
+  cx.save();cx.translate(q[0],q[1]);if(TF.port)cx.rotate(Math.PI/2);const L=b.label.split('（');cx.fillText(L[0],0,-2);cx.textBaseline='top';if(L[1])cx.fillText('（'+L[1],0,2);cx.restore()});
+ if(!f.all&&f.land.length){let su=0,sv=0;f.land.forEach(p=>{su+=p[0];sv+=p[1]});const q=pf(su/f.land.length,sv/f.land.length);
   cx.font='700 12px system-ui,sans-serif';cx.fillStyle='rgba(71,85,105,.9)';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('一般區',q[0],q[1])}
  rose(-upBrg()*Math.PI/180);
  // 航廈哪邊是停機坪
@@ -197,6 +214,7 @@ function drawFlat(){
  if(pl&&pl.k==='other'&&f.id===st.myF){const a=pf(pl.c[1],pl.c[2]);ring(a,13,'#ea580c');cx.beginPath();cx.arc(a[0],a[1],6.5,0,7);cx.fillStyle=CC[pl.c[0]].c;cx.fill();cx.font='700 12px system-ui,sans-serif';cx.fillStyle='#ea580c';cx.textAlign='left';cx.textBaseline='middle';cx.fillText((pl.c[0]==='elevator'?'電梯':'手扶梯')+'→'+pl.f,a[0]+16,a[1])}
  if(pl&&pl.t&&pl.f===f.id){const a=pf(pl.t[1],pl.t[2]);ring(a,13,'#ea580c')}
  f.pts.forEach(p=>{
+  if(p[0]==='departure'){cross(pf(p[1],p[2]),st.cat==='departure'?7:5.5,p[3]);return}
   const on=!st.cat||p[0]===st.cat;if(!on&&st.cat)return;
   const q=pf(p[1],p[2]),r=st.cat?6.5:4;
   const bus=p[3]&&p[3].startsWith('巴士');cx.beginPath();cx.arc(q[0],q[1],r,0,7);cx.fillStyle=bus?'#fff':CC[p[0]].c;cx.fill();cx.lineWidth=bus?2:1.2;cx.strokeStyle=bus?CC[p[0]].c:'#fff';cx.stroke();
@@ -205,7 +223,7 @@ function drawFlat(){
  if(st.me&&st.me.f===f.id){const q=pf(st.me.u,st.me.v);
   if(pl&&pl.me&&pl.goal&&(pl.f===f.id||pl.k==='other')){const g=pf(pl.goal[0],pl.goal[1]);cx.setLineDash([6,5]);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(g[0],g[1]);cx.strokeStyle='#2563eb';cx.lineWidth=2;cx.stroke();cx.setLineDash([])}
   if(st.me.src==='gps'&&st.acc){cx.beginPath();cx.arc(q[0],q[1],Math.max(12,st.acc*TF.s),0,7);cx.fillStyle='rgba(37,99,235,.10)';cx.fill()}
-  dot(q)}
+  dot(q,st.head!=null?(st.head-upBrg())*Math.PI/180:null)}
  $('aHint').textContent=f.id+' 平面・點一下把自己放這裡・兩指放大';
 }
 
@@ -317,6 +335,7 @@ function onOri(e){
  if(h==null)return;
  const so=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(window.orientation||0);
  st.head=((h+so)%360+360)%360;arrow();
+ if(st.me&&!st.raf)st.raf=requestAnimationFrame(()=>{st.raf=0;if(document.body.dataset.view==='afac')draw()});
 }
 async function compass(){
  if(st.cmp){window.removeEventListener('deviceorientationabsolute',onOri);window.removeEventListener('deviceorientation',onOri);st.cmp=false;st.head=null;$('aCmp').setAttribute('aria-pressed','false');$('aCmp').textContent='🧭 開指南針';arrow();return}
