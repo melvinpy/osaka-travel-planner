@@ -78,7 +78,10 @@ function backMat() { if (BACK) return BACK; const t = canvasTex(64, 96, (x, w, h
   x.fillStyle = '#ffffff'; x.beginPath(); x.arc(32, 43, 9, 0, 7); x.fill(); x.fillStyle = '#1b1b1b'; x.beginPath(); x.arc(34, 45, 4, 0, 7); x.fill();
   x.fillStyle = '#3a1a10'; x.fillRect(22, 55, 20, 6); x.fillStyle = '#ffffff'; x.fillRect(25, 55, 4, 3); x.fillRect(35, 55, 4, 3); });
   BACK = matte(0xffffff, .6, { map: t }); return BACK; }
+// 每一種怪固定用 Melvin 核准的那一隻（12/29 設計圖）：顏色、花紋、眼睛、配件都一樣，不再隨機
+export const DESIGN = [1004, 3029, 3060, 1097, 3122, 54997, 13154, 224, 11222, 25211];
 export function makeChar(seed, type) {
+  if (DESIGN[type] != null) seed = DESIGN[type];
   const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
   EYE = { a: R() * Math.PI * 2, d: .25 + R() * .25, lx: -.55 - R() * .4, lz: R() * .2 };
   const base = pk(BODY), map = patternTex(R, base);
