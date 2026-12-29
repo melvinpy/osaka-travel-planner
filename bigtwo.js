@@ -61,31 +61,40 @@ function bestMove(h,S,hint){ // 電腦和「提示」用：能壓就壓最小的
 // ---------- 樣式 ----------
 const css=document.createElement('style');
 css.textContent=
-'#bdg{position:fixed;inset:0;z-index:1400;display:flex;flex-direction:column;background:radial-gradient(120% 80% at 50% 40%,#1f7a4d,#0d4a2c);color:#fff;font-family:inherit;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}'+
+'#bdg{position:fixed;inset:0;z-index:1400;display:flex;flex-direction:column;background:#3a281b;color:#fff;font-family:inherit;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}'+
 '#bdg[hidden]{display:none}#bdg button{font:inherit;border-radius:12px;border:0;min-height:42px;padding:0 14px;font-weight:700;cursor:pointer}'+
-'#bdg .bh{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:rgba(0,0,0,.25)}#bdg .bh b{font-size:17px}#bdg .bh small{opacity:.8;font-size:12px;flex:1}#bdg .bfl{display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.28);border-radius:10px;padding:5px 8px;min-width:0;max-width:52%;font-size:11.5px;line-height:1.25}#bdg .bfl i{font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bdg .bfl em{font-style:normal;opacity:.9;white-space:nowrap}#bdg .bfl u{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.25);text-decoration:none}#bdg .bfl u s{display:block;height:100%;border-radius:2px;background:#ffd24a;text-decoration:none}#bdg .op .pt,#bdg .myn .pt{font-size:12px;color:#ffe9a6;font-weight:700}#bdg .win .pts{font-size:14px;margin:-4px 0 12px;color:#5b4a2e}'+
+'#bdg .bh{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:rgba(28,16,8,.55)}#bdg .bh b{font-size:17px}#bdg .bh small{opacity:.8;font-size:12px;flex:1}#bdg .bfl{display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.28);border-radius:10px;padding:5px 8px;min-width:0;max-width:52%;font-size:11.5px;line-height:1.25}#bdg .bfl i{font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bdg .bfl em{font-style:normal;opacity:.9;white-space:nowrap}#bdg .bfl u{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.25);text-decoration:none}#bdg .bfl u s{display:block;height:100%;border-radius:2px;background:#ffd24a;text-decoration:none}#bdg .op .pt,#bdg .myn .pt{font-size:12px;color:#ffe9a6;font-weight:700}#bdg .win .pts{font-size:14px;margin:-4px 0 12px;color:#5b4a2e}'+
 '#bdg .bh button{background:rgba(255,255,255,.16);color:#fff;min-height:36px;padding:0 12px;font-size:14px}'+
-'#bdg .bb{flex:1;position:relative;overflow:hidden}'+
+'#bdg .bb{flex:1;position:relative;overflow:hidden}#bdg .bb>*{position:relative;z-index:1}#bdg .bb>.rm{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}'+
+'#bdg .rm .fl{position:absolute;left:-60%;right:-60%;top:-10%;bottom:-40%;background:repeating-linear-gradient(90deg,#a1714a 0 52px,#7d5434 52px 54px,#956842 54px 106px,#7d5434 106px 108px);transform:perspective(420px) rotateX(46deg);transform-origin:50% 100%}'+
+'#bdg .rm .wl{position:absolute;left:0;right:0;top:0;height:13%;background:linear-gradient(#5b4330,#6d5039);box-shadow:0 3px 0 #4a3424,0 8px 14px rgba(0,0,0,.35)}'+
+'#bdg .rm .rug{position:absolute;left:50%;top:46%;width:118%;aspect-ratio:1.5;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#e7d6b8 0 78%,#c9a97c 79% 83%,#e7d6b8 84% 92%,rgba(231,214,184,0) 93%);opacity:.9}'+
+'#bdg .rm .lt{position:absolute;inset:0;background:radial-gradient(70% 45% at 50% 36%,rgba(255,214,150,.38),rgba(255,214,150,0) 70%),radial-gradient(130% 95% at 50% 45%,rgba(0,0,0,0) 55%,rgba(25,12,4,.6))}'+
+'#bdg .rm .pl{position:absolute;left:-6px;top:4%;width:74px;height:104px}#bdg .rm .lp{position:absolute;right:2px;top:5%;width:52px;height:96px}'+
+'#bdg .tb3{position:absolute;left:50%;top:45%;width:min(84%,430px);aspect-ratio:1.18;transform:translate(-50%,-50%) perspective(640px) rotateX(36deg);border-radius:34%/40%;background:linear-gradient(160deg,#b27c4c,#8a5a33 55%,#6f4527);box-shadow:0 16px 0 #4c2f1b,0 30px 36px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,230,190,.45)}'+
+'#bdg .tb3:before{content:"";position:absolute;inset:7.5%;border-radius:34%/40%;background:radial-gradient(90% 80% at 50% 40%,#2f9562,#1b6b42 70%,#14563a);box-shadow:inset 0 4px 10px rgba(0,0,0,.45),0 0 0 2px #c9975f}'+
+'#bdg .av{display:block;width:58px;height:62px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}#bdg .op.on .av{animation:bdBob 1.1s ease-in-out infinite;filter:drop-shadow(0 0 7px #ffd24a)}@keyframes bdBob{50%{transform:translateY(-3px)}}'+
+'#bdg .myn .av{display:inline-block;width:30px;height:32px;vertical-align:middle;margin:-6px 2px -4px 0}#bdg .st .av{margin:0 auto 4px;width:50px;height:54px}'+
 '#bdg .lob{padding:16px;max-width:460px;margin:0 auto}#bdg .lob h3{margin:6px 0 10px;font-size:18px}#bdg .lob p{opacity:.9;font-size:14px;line-height:1.5}'+
-'#bdg .sts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#bdg .st{background:rgba(255,255,255,.12);border-radius:12px;padding:12px;text-align:center;font-weight:700}#bdg .st.e{opacity:.55;font-weight:400}'+
+'#bdg .sts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#bdg .st{background:rgba(40,24,12,.55);border-radius:12px;padding:12px;text-align:center;font-weight:700}#bdg .st.e{opacity:.55;font-weight:400}'+
 '#bdg .pri{background:#ffd24a;color:#3a2a05}#bdg .sec{background:rgba(255,255,255,.18);color:#fff}#bdg .lob .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'+
-'#bdg .op{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;text-align:center;max-width:34%}'+
+'#bdg .op{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;text-align:center;max-width:34%}'+
 '#bdg .op .nm{font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#bdg .op.on .nm{background:#ffd24a;color:#3a2a05}'+
 '#bdg .op .bk{display:flex;align-items:center;gap:4px}#bdg .op .bk i{display:block;width:22px;height:32px;border-radius:4px;background:repeating-linear-gradient(45deg,#c81e18 0 4px,#e6261f 4px 8px);border:2px solid #fff}#bdg .op .bk b{font-size:16px}'+
 '#bdg .op .act{min-height:24px;display:flex;gap:2px}#bdg .op .act .bc{width:24px;height:34px;font-size:11px}#bdg .op .act .bc+.bc{margin-left:-9px}#bdg .op .ps{opacity:.8;font-size:13px}'+
 '#bdg .o1{right:6px;top:34%}#bdg .o2{left:50%;top:8px;transform:translateX(-50%)}#bdg .o3{left:6px;top:34%}'+
-'#bdg .ctr{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:62%}'+
+'#bdg .ctr{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:62%}'+
 '#bdg .ctr .cs{display:flex;gap:3px;justify-content:center;min-height:68px}#bdg .ctr .who{font-size:13px;opacity:.9;text-align:center}'+
 '.bc{position:relative;width:46px;height:66px;border-radius:6px;background:#fff;color:#1b1b1b;box-shadow:0 1px 3px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;font-size:17px;flex:none}'+
 '.bc.r{color:#d0021b}.bc span{font-size:1.15em;margin-top:2px}'+
-'#bdg .bme{position:absolute;left:0;right:0;bottom:0;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:rgba(0,0,0,.2)}'+
+'#bdg .bme{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:linear-gradient(rgba(40,24,12,.35),rgba(40,24,12,.8))}'+
 '#bdg .bmsg{min-height:20px;font-size:14px;text-align:center;margin-bottom:4px}#bdg .bmsg.w{color:#ffd24a}'+
 '#bdg .hand{position:relative;height:84px;margin:0 auto}#bdg .hand .bc{position:absolute;bottom:0;transition:transform .12s}#bdg .hand .bc.sel{transform:translateY(-16px);box-shadow:0 0 0 3px #ffd24a}'+
 '#bdg .btns{display:flex;gap:8px;margin-top:6px}#bdg .btns button{flex:1}#bdg .btns button:disabled{opacity:.4}'+
 '#bdg .myn{font-size:13px;text-align:center;margin-bottom:2px}#bdg .myn.on b{background:#ffd24a;color:#3a2a05;padding:1px 8px;border-radius:999px}'+
-'#bdg .win{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}#bdg .win>div{background:#fffaf0;color:#2b2118;border-radius:18px;padding:18px 20px;text-align:center;max-width:300px}'+
+'#bdg .win{position:absolute;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}#bdg .win>div{background:#fffaf0;color:#2b2118;border-radius:18px;padding:18px 20px;text-align:center;max-width:300px}'+
 '#bdg .win svg{width:120px;height:75px}#bdg .win b{display:block;font-size:20px;margin:6px 0 10px}#bdg .win .row{display:flex;gap:8px;justify-content:center}'+
-'#bdg .pick{padding:16px;max-width:460px;margin:0 auto}#bdg .gm{display:flex;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.14);color:#fff;padding:14px;text-align:left;margin-bottom:10px;min-height:64px}#bdg .gm b{font-size:18px}#bdg .gm small{display:block;font-weight:400;opacity:.85;margin-top:2px}';
+'#bdg .pick{padding:16px;max-width:460px;margin:0 auto}#bdg .gm{display:flex;align-items:center;gap:12px;width:100%;background:rgba(40,24,12,.62);color:#fff;padding:14px;text-align:left;margin-bottom:10px;min-height:64px}#bdg .gm b{font-size:18px}#bdg .gm small{display:block;font-weight:400;opacity:.85;margin-top:2px}';
 document.head.appendChild(css);
 
 const root=document.createElement('div');root.id='bdg';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','遊戲');
@@ -96,6 +105,61 @@ const card=(c,cls)=>'<div class="bc'+((c&3)==1||(c&3)==2?' r':'')+(cls?' '+cls:'
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const nm=(S,i)=>{const s=S.seats[i];return s?(s.n||'玩家'):'空位'};
 const pts=(S,i)=>{const s=S.seats[i];return s&&s.p!=null?s.p:1000};
+
+// ---------- 房間和絨毛角色（每個座位隨機一隻） ----------
+const ROOM='<div class="rm" aria-hidden="true"><i class="fl"></i><i class="wl"></i><i class="rug"></i>'+
+ '<svg class="pl" viewBox="0 0 74 104"><path d="M37 70C30 50 14 44 6 30M37 70C36 46 28 26 30 8M37 70C44 50 58 40 70 22M37 70C42 54 50 46 52 30" stroke="#3f6b3a" stroke-width="2" fill="none"/><g fill="#4f8a45"><ellipse cx="10" cy="32" rx="9" ry="5" transform="rotate(35 10 32)"/><ellipse cx="30" cy="12" rx="5" ry="10"/><ellipse cx="66" cy="25" rx="10" ry="5" transform="rotate(-35 66 25)"/><ellipse cx="52" cy="32" rx="5" ry="9" transform="rotate(15 52 32)"/><ellipse cx="20" cy="48" rx="9" ry="4.5" transform="rotate(25 20 48)"/></g><g fill="#6aa65c"><ellipse cx="44" cy="46" rx="8" ry="4" transform="rotate(-30 44 46)"/><ellipse cx="26" cy="30" rx="4" ry="8" transform="rotate(-20 26 30)"/></g><path d="M22 70H52L48 100H26Z" fill="#c9b49a"/><path d="M20 68H54V74H20Z" fill="#b39c80"/></svg>'+
+ '<svg class="lp" viewBox="0 0 52 96"><ellipse cx="26" cy="30" rx="24" ry="20" fill="rgba(255,206,120,.28)"/><path d="M12 30H40L34 10H18Z" fill="#f4e2bf" stroke="#c9a97c"/><path d="M26 30V88" stroke="#5a4130" stroke-width="2.4"/><ellipse cx="26" cy="90" rx="11" ry="3.6" fill="#5a4130"/></svg>'+
+ '<i class="lt"></i></div>';
+const TBL='<div class="tb3" aria-hidden="true"></div>';
+let avN=0;
+const AVC=['#f3e6d0','#e2cba8','#c99a6b','#9c7457','#bdb5ad','#fbf8f2','#f2c6a7','#8a817a','#e8c9a0','#d8b48c'];
+const SPN=['貓','狗','熊','兔','貓熊','狐狸','倉鼠','綿羊'];
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hsh(t){let h=2166136261;for(const ch of String(t)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function mix(c,k){const n=parseInt(c.slice(1),16),f=x=>Math.max(0,Math.min(255,Math.round(k<0?x*(1+k):x+(255-x)*k)));return'rgb('+f(n>>16)+','+f(n>>8&255)+','+f(n&255)+')'}
+function ava(seed,sp){
+ const R=rng(seed),pk=a=>a[Math.floor(R()*a.length)],id='bav'+(++avN);
+ let c=pk(AVC);if(sp==1||sp==2)c=pk(['#c99a6b','#9c7457','#e2cba8','#d8b48c']);if(sp==4)c='#fbf8f2';if(sp==5)c=pk(['#e9925a','#d9824c']);if(sp==6)c=pk(['#f2c6a7','#e8c9a0','#c99a6b']);if(sp==7)c=pk(['#f2c6a7','#e8d7c2']);
+ const dk=mix(c,-.28),lt=mix(c,.45),ol='rgba(70,45,25,.45)',ink='#3b2a20',acc=pk(['#e6261f','#ffb400','#3b82c4','#2f9562','#e57aa0','#7a5cc4']),eye=Math.floor(R()*3),ac=Math.floor(R()*4);
+ const blk='#2f2a28',ear=sp==4?blk:c;let o='<svg class="av" viewBox="0 0 60 64" aria-hidden="true"><defs><radialGradient id="'+id+'" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="'+lt+'"/><stop offset=".6" stop-color="'+c+'"/><stop offset="1" stop-color="'+dk+'"/></radialGradient></defs>';
+ const F='url(#'+id+')',st=' stroke="'+ol+'" stroke-width=".7"';
+ o+='<ellipse cx="30" cy="60.5" rx="17" ry="3.2" fill="rgba(0,0,0,.28)"/>';
+ // 耳朵（頭後面）
+ if(sp==0||sp==5)o+='<path d="M15 20 16 4 27 12ZM45 20 44 4 33 12Z" fill="'+F+'"'+st+'/><path d="M17.5 15.5 18 8 23.5 12ZM42.5 15.5 42 8 36.5 12Z" fill="'+(sp==5?'#fff3e6':'#f7b6c2')+'"/>';
+ if(sp==2||sp==4)o+='<circle cx="17" cy="13" r="6" fill="'+(sp==4?blk:F)+'"'+st+'/><circle cx="43" cy="13" r="6" fill="'+(sp==4?blk:F)+'"'+st+'/>'+(sp==2?'<circle cx="17" cy="13" r="3" fill="'+lt+'"/><circle cx="43" cy="13" r="3" fill="'+lt+'"/>':'');
+ if(sp==3)o+='<ellipse cx="22" cy="7" rx="4.6" ry="11" fill="'+F+'"'+st+' transform="rotate(-10 22 12)"/><ellipse cx="38" cy="7" rx="4.6" ry="11" fill="'+F+'"'+st+' transform="rotate(10 38 12)"/><ellipse cx="22" cy="7" rx="2.2" ry="8" fill="#f7b6c2" transform="rotate(-10 22 12)"/><ellipse cx="38" cy="7" rx="2.2" ry="8" fill="#f7b6c2" transform="rotate(10 38 12)"/>';
+ if(sp==6)o+='<circle cx="18" cy="14" r="4" fill="'+F+'"'+st+'/><circle cx="42" cy="14" r="4" fill="'+F+'"'+st+'/><circle cx="18" cy="14" r="2" fill="#f7b6c2"/><circle cx="42" cy="14" r="2" fill="#f7b6c2"/>';
+ // 身體、腳
+ o+='<ellipse cx="22.5" cy="57.5" rx="5.4" ry="3.6" fill="'+(sp==4?blk:F)+'"'+st+'/><ellipse cx="37.5" cy="57.5" rx="5.4" ry="3.6" fill="'+(sp==4?blk:F)+'"'+st+'/>';
+ o+='<ellipse cx="30" cy="47" rx="15.5" ry="12.5" fill="'+F+'"'+st+'/>'+(sp==6||sp==5?'<ellipse cx="30" cy="49" rx="9" ry="8" fill="#fff6ea" opacity=".9"/>':'');
+ if(sp==7)o+='<g fill="#fbf6ec"'+st+'><circle cx="17" cy="44" r="6"/><circle cx="43" cy="44" r="6"/><circle cx="22" cy="52" r="6"/><circle cx="38" cy="52" r="6"/><circle cx="30" cy="54" r="6"/><circle cx="30" cy="42" r="8"/></g>';
+ if(ac==1)o+='<path d="M15.5 37.5Q30 44 44.5 37.5L44 41.5Q30 48 16 41.5Z" fill="'+acc+'"/><path d="M38 40 41 49 36 48Z" fill="'+acc+'"/>';
+ // 頭
+ if(sp==7)o+='<g fill="#fbf6ec"'+st+'><circle cx="16" cy="20" r="6.5"/><circle cx="44" cy="20" r="6.5"/><circle cx="21" cy="11" r="7"/><circle cx="39" cy="11" r="7"/><circle cx="30" cy="8" r="7.5"/></g>';
+ o+='<circle cx="30" cy="25" r="16" fill="'+F+'"'+st+'/>';
+ if(sp==7)o+='<g fill="#fbf6ec"><circle cx="22" cy="13" r="5.5"/><circle cx="30" cy="11" r="6"/><circle cx="38" cy="13" r="5.5"/></g><ellipse cx="13" cy="24" rx="5" ry="2.6" fill="'+dk+'" transform="rotate(-25 13 24)"/><ellipse cx="47" cy="24" rx="5" ry="2.6" fill="'+dk+'" transform="rotate(25 47 24)"/>';
+ if(sp==1)o+='<ellipse cx="14.5" cy="25" rx="5" ry="10" fill="'+dk+'"'+st+' transform="rotate(14 14.5 25)"/><ellipse cx="45.5" cy="25" rx="5" ry="10" fill="'+dk+'"'+st+' transform="rotate(-14 45.5 25)"/>';
+ if(sp==5)o+='<path d="M17 28Q22 38 30 37Q38 38 43 28Q38 33 30 32Q22 33 17 28Z" fill="#fff6ea"/>';
+ if(sp==6)o+='<ellipse cx="20" cy="31" rx="5.5" ry="4.4" fill="#fff6ea"/><ellipse cx="40" cy="31" rx="5.5" ry="4.4" fill="#fff6ea"/>';
+ if(sp==4)o+='<ellipse cx="23.5" cy="26" rx="4" ry="5" fill="'+blk+'" transform="rotate(25 23.5 26)"/><ellipse cx="36.5" cy="26" rx="4" ry="5" fill="'+blk+'" transform="rotate(-25 36.5 26)"/>';
+ if(sp==1||sp==2)o+='<ellipse cx="30" cy="31" rx="6" ry="4.4" fill="'+lt+'"/>';
+ // 臉
+ const ec=sp==4?'#fff':ink;
+ o+=eye==0?'<circle cx="24" cy="26.5" r="1.8" fill="'+ec+'"/><circle cx="36" cy="26.5" r="1.8" fill="'+ec+'"/>'+(sp==4?'':'<circle cx="24.6" cy="25.9" r=".6" fill="#fff"/><circle cx="36.6" cy="25.9" r=".6" fill="#fff"/>')
+  :'<path d="'+(eye==1?'M22 26.4q2 2 4 0M34 26.4q2 2 4 0':'M22 27.4q2-2.2 4 0M34 27.4q2-2.2 4 0')+'" stroke="'+ec+'" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
+ o+='<circle cx="20.5" cy="31" r="2.6" fill="#f08a9c" opacity=".45"/><circle cx="39.5" cy="31" r="2.6" fill="#f08a9c" opacity=".45"/>';
+ o+='<ellipse cx="30" cy="29.4" rx="'+(sp==1||sp==2||sp==5?1.7:1.1)+'" ry="'+(sp==1||sp==2||sp==5?1.2:.8)+'" fill="'+(sp==0||sp==3||sp==6||sp==7?'#e98a9a':ink)+'"/><path d="M28.4 31.2q1.6 1.4 3.2 0" stroke="'+ink+'" stroke-width=".8" fill="none" stroke-linecap="round"/>';
+ if(ac==2)o+='<path d="M14.5 19Q16 7 30 7Q44 7 45.5 19Q30 14 14.5 19Z" fill="'+acc+'"/><path d="M14.5 19Q30 14 45.5 19" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/><circle cx="30" cy="6" r="3" fill="#fff"/>';
+ if(ac==3)o+='<path d="M38 12 44 9 43.5 15ZM38 12 33 8 33.5 14Z" fill="'+acc+'"/><circle cx="38" cy="12" r="1.6" fill="'+acc+'"/>';
+ // 手上拿牌
+ o+='<g transform="translate(30 42)"><rect x="-3.4" y="-7" width="6.8" height="9.6" rx="1" fill="#e6261f" stroke="#fff" stroke-width=".8" transform="rotate(-22)"/><rect x="-3.4" y="-7.6" width="6.8" height="9.6" rx="1" fill="#e6261f" stroke="#fff" stroke-width=".8"/><rect x="-3.4" y="-7" width="6.8" height="9.6" rx="1" fill="#e6261f" stroke="#fff" stroke-width=".8" transform="rotate(22)"/></g>';
+ o+='<circle cx="24.5" cy="44" r="3.4" fill="'+(sp==4?blk:F)+'"'+st+'/><circle cx="35.5" cy="44" r="3.4" fill="'+(sp==4?blk:F)+'"'+st+'/>';
+ return o+'</svg>'}
+let soloSeed=null;
+function seatAva(S){ // 回傳四個座位的角色 SVG；同一桌盡量不同種
+ const used=new Set();return [0,1,2,3].map(i=>{const s=S.seats[i];if(!s)return'';
+  const sd=mode=='solo'&&soloSeed?soloSeed[i]:hsh((S.id||'')+'|'+i+'|'+(s.bot?'bot':s.n));let sp=sd%8;while(used.has(sp))sp=(sp+1)%8;used.add(sp);return ava(sd,sp)})}
 
 // ---------- 狀態 ----------
 let stF=0,mode=null,S=null,sel=new Set(),poll=null,busy=0,lastVer=0,lastChange=0,botT=null,offT=null,errMsg='';
@@ -117,7 +181,7 @@ function hide(){root.hidden=true;clearInterval(flT);document.documentElement.sty
 function picker(){
  mode=null;S=null;show();$('bdT').textContent='遊戲';$('bdM').textContent='';
  const G=g(),on=navigator.onLine!==false;
- $('bdB').innerHTML='<div class="pick"><button type="button" class="gm" id="bdPick"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><span><b>大老二</b><small>'+
+ $('bdB').innerHTML=ROOM+'<div class="pick"><button type="button" class="gm" id="bdPick"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><span><b>大老二</b><small>'+
   (G&&on?'同團的人按這個就坐進同一桌（4 人，空位由電腦補）':'自己跟三個電腦玩'+(G?'（現在沒網路）':'（加入群組後可以跟團員一起玩）'))+'</small></span></button>'+
   (G&&on?'<button type="button" class="gm" id="bdSolo"><span><b>自己跟電腦玩</b><small>不用網路，飛航模式也能玩</small></span></button>':'')+
   '<p style="opacity:.9;font-size:13px;line-height:1.55">分數：進牌桌每人 1000 分，每局每家扣 100，贏的人拿 300。只是遊戲分數，沒有錢；按「離開」分數就歸零，再進來重新從 1000 分開始。</p><p style="opacity:.75;font-size:13px">更多遊戲之後再加。</p></div>';
@@ -126,24 +190,24 @@ function picker(){
 }
 function lobby(){
  $('bdT').textContent='大老二';$('bdM').textContent='同團牌桌';
- const hum=S.seats.filter(s=>s&&s.m).length;
- $('bdB').innerHTML='<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?esc(s.n)+(i==S.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
+ const hum=S.seats.filter(s=>s&&s.m).length,AV=seatAva(S);
+ $('bdB').innerHTML=ROOM+'<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?AV[i]+esc(s.n)+(i==S.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
   '<p>同團的人在飛行中頁按「遊戲」→「大老二」就會坐進來。人到齊或不想等了就按開始，空位由電腦補上。每人 1000 分起，每局扣 100，贏的拿 300。</p>'+
   '<div class="row"><button type="button" class="pri" id="bdGo">開始</button></div><p class="bmsg" id="bdMsg"></p></div>';
  $('bdGo').onclick=startOnline;
 }
 function table(){
- const me=S.me,mine=S.hand||[],myTurn=S.status=='play'&&S.turn==me;
+ const me=S.me,mine=S.hand||[],myTurn=S.status=='play'&&S.turn==me,AV=seatAva(S);
  $('bdT').textContent='大老二';$('bdM').textContent=mode=='solo'?'跟電腦玩':'同團牌桌';
  const lastAct=i=>{const R=S.log.slice(-3);for(let k=R.length-1;k>=0;k--){if(R[k].s==i)return R[k]}return null};
  const op=(k,cls)=>{const i=(me+k)%4,L=lastAct(i),on=S.status=='play'&&S.turn==i;
   const act=!L||S.status!='play'?'':L.c.length?L.c.map(c=>card(c)).join(''):'<span class="ps">過</span>';
-  return '<div class="op '+cls+(on?' on':'')+'"><div class="nm">'+esc(nm(S,i))+'</div><div class="pt">'+pts(S,i)+' 分</div><div class="bk"><i></i><b>'+S.counts[i]+'</b></div><div class="act">'+act+'</div></div>'};
+  return '<div class="op '+cls+(on?' on':'')+'">'+AV[i]+'<div class="nm">'+esc(nm(S,i))+'</div><div class="pt">'+pts(S,i)+' 分</div><div class="bk"><i></i><b>'+S.counts[i]+'</b></div><div class="act">'+act+'</div></div>'};
  let ctr='';
  if(S.last){const e=ev(S.last.c);ctr='<div class="cs">'+S.last.c.map(c=>card(c)).join('')+'</div><div class="who">'+esc(nm(S,S.last.s))+(S.last.s==me?'（你）':'')+' 出的'+(e?KN[e[0]]:'')+'</div>'}
  else if(S.status=='play')ctr='<div class="cs"></div><div class="who">'+(S.first?esc(nm(S,S.turn))+(S.turn==me?'（你）':'')+' 有梅花 3，先出':esc(nm(S,S.turn))+(S.turn==me?'（你）':'')+' 重新開始，出什麼都可以')+'</div>';
- $('bdB').innerHTML=op(1,'o1')+op(2,'o2')+op(3,'o3')+'<div class="ctr">'+ctr+'</div>'+
-  '<div class="bme"><div class="myn'+(myTurn?' on':'')+'"><b>'+(myTurn?'輪到你':esc(nm(S,me))+'（你）')+'</b> <span class="pt">'+pts(S,me)+' 分</span>'+(S.status=='play'&&!myTurn?' · 等 '+esc(nm(S,S.turn))+(S.turn!=null&&S.seats[S.turn]&&S.seats[S.turn].bot?'（電腦）':''):'')+'</div>'+
+ $('bdB').innerHTML=ROOM+TBL+op(1,'o1')+op(2,'o2')+op(3,'o3')+'<div class="ctr">'+ctr+'</div>'+
+  '<div class="bme"><div class="myn'+(myTurn?' on':'')+'">'+AV[me]+'<b>'+(myTurn?'輪到你':esc(nm(S,me))+'（你）')+'</b> <span class="pt">'+pts(S,me)+' 分</span>'+(S.status=='play'&&!myTurn?' · 等 '+esc(nm(S,S.turn))+(S.turn!=null&&S.seats[S.turn]&&S.seats[S.turn].bot?'（電腦）':''):'')+'</div>'+
   '<div class="bmsg" id="bdMsg"></div><div class="hand" id="bdH"></div>'+
   '<div class="btns"><button type="button" class="sec" id="bdHint"'+(myTurn?'':' disabled')+'>提示</button><button type="button" class="sec" id="bdPass"'+(myTurn&&S.last?'':' disabled')+'>過</button><button type="button" class="pri" id="bdPlay"'+(myTurn?'':' disabled')+'>出牌</button></div></div>'+
   (S.status=='done'?winBox():'');
@@ -166,7 +230,7 @@ function render(){if(!S)return;if(S.status=='wait')lobby();else table()}
 function deal(){const d=[...Array(52).keys()];for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
  return [0,1,2,3].map(i=>d.slice(i*13,i*13+13).sort((a,b)=>a-b))}
 function startSolo(keep){keep=keep===true&&mode=='solo';mode='solo';stopPoll();clearTimeout(offT);const hs=deal(),me=0;show();sel.clear();errMsg='';
- const P=keep&&S&&S.seats?S.seats.map(x=>x.p):[1000,1000,1000,1000];
+ const P=keep&&S&&S.seats?S.seats.map(x=>x.p):[1000,1000,1000,1000];if(!keep||!soloSeed)soloSeed=[0,1,2,3].map(()=>Math.floor(Math.random()*4294967296));
  S={status:'play',me,seats:[{n:(g()&&g().nick)||'我'},{bot:true,n:'電腦1'},{bot:true,n:'電腦2'},{bot:true,n:'電腦3'}].map((x,i)=>(x.p=P[i]-100,x)),H:hs,hand:hs[me],
   counts:hs.map(h=>h.length),turn:hs.findIndex(h=>h.indexOf(0)>=0),last:null,passes:0,first:true,winner:null,log:[]};
  render();soloBot()}
