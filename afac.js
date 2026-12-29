@@ -21,6 +21,12 @@ let BU0=1e9,BU1=-1e9,BV0=1e9,BV1=-1e9;
 FL.forEach(f=>{f.outline.forEach(p=>{BU0=Math.min(BU0,p[0]);BU1=Math.max(BU1,p[0]);BV0=Math.min(BV0,p[1]);BV1=Math.max(BV1,p[1])});
  let su=0,sv=0;f.outline.forEach(p=>{su+=p[0];sv+=p[1]});f.c=[su/f.outline.length,sv/f.outline.length]});
 const CU=(BU0+BU1)/2,CV=(BV0+BV1)/2;
+// 紅線只畫在建築裡面（一般區和管制區之間），跟外牆重疊的邊不畫
+function segD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;let t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+FL.forEach(f=>{f.inner=[];if(f.all||!f.land)return;const O=f.outline,n=f.land.length;
+ for(let i=0;i<n;i++){const a=f.land[i],b=f.land[(i+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  let on=false;for(let j=0;j<O.length;j++)if(segD(m,O[j],O[(j+1)%O.length])<0.8){on=true;break}
+  if(!on&&Math.hypot(a[0]-b[0],a[1]-b[1])>0.5)f.inner.push([a,b])}});
 
 const st={myF:null,me:null,cat:null,view:'3d',flatF:'3F',yaw:-.5,pitch:.95,zoom:1,fz:1,fpx:0,fpy:0,head:null,watch:null,acc:null,far:null};
 
@@ -33,7 +39,7 @@ css.textContent=
 '#afac .seg{display:flex;gap:6px;flex-wrap:wrap}#afac .seg button{min-height:40px;min-width:52px;padding:0 10px;border-radius:10px;font-weight:700}'+
 '#afac .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}'+
 '#afac .acat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#afac .acat button{min-height:38px;padding:0 10px;border-radius:999px;font-size:14px;display:inline-flex;align-items:center;gap:6px}'+
-'#afac .acat button i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}#afac .acat button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}'+
+'#afac .acat button i{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}#afac .acat button[hidden]{display:none}#afac .acat button.dim{opacity:.38}#afac .acat button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:700}'+
 '#afac .acv{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--map,var(--panel));overflow:hidden}#afac canvas{display:block;width:100%;touch-action:none}'+
 '#afac .ahint{position:absolute;left:8px;bottom:6px;font-size:12px;color:var(--mute);pointer-events:none}#afac .areset{position:absolute;right:6px;top:6px;min-height:34px;padding:0 10px;font-size:13px;border-radius:999px;opacity:.92}'+
 '#afac .aleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin:6px 2px 0}#afac .aleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}'+
@@ -54,7 +60,7 @@ sec.innerHTML=
  '<div class="arow"><span class="alab">看</span><div class="seg" id="aView"><button type="button" data-view3d aria-pressed="true">立體</button>'+fbtn('data-flat',null)+'</div></div>'+
  '<div class="acat" id="aCat" role="group" aria-label="要找的設施">'+CAT.map(c=>'<button type="button" data-cat="'+c[0]+'" aria-pressed="false"><i style="background:'+c[2]+'"></i>'+c[1]+'</button>').join('')+'</div>'+
  '<div class="acv"><canvas id="aCv" aria-label="航廈樓層圖"></canvas><button type="button" class="areset" id="aReset">重設</button><span class="ahint" id="aHint"></span></div>'+
- '<div class="aleg"><span><i style="background:rgba(148,163,184,.45)"></i>一般區（誰都能進）</span><span><i style="background:rgba(236,72,153,.35)"></i>管制區（過了安檢、出境審查，或下機還沒入境）</span><span><b style="color:#dc2626">- - -</b> 分界（安檢、出入境審查）</span></div>'+
+ '<div class="aleg"><span><i style="background:rgba(148,163,184,.45)"></i>一般區（誰都能進）</span><span><i style="background:rgba(236,72,153,.35)"></i>管制區（過了安檢、出境審查，或下機還沒入境）</span><span><b style="color:#dc2626">- - -</b> 管制區分界（只能從安檢、出入境審查、入境出口通過）</span></div>'+
  '<div class="amsg" id="aMsg" aria-live="polite"></div>'+
  '<div class="anav" id="aNav" hidden><svg viewBox="0 0 64 64" id="aArr" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M32 6 L48 44 L32 36 L16 44 Z" fill="#2563eb"/></svg><div><b id="aDist"></b><span id="aTo"></span></div></div>'+
  '<div class="aact"><button type="button" id="aGps" aria-pressed="false">📍 用 GPS 定位</button><button type="button" id="aCmp" aria-pressed="false">🧭 開指南針</button></div>'+
@@ -145,6 +151,7 @@ function zones(f,map,mine){
  const path=pts=>{cx.beginPath();pts.forEach((p,k)=>{const q=map(p[0],p[1]);k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath()};
  path(f.outline);cx.fillStyle=f.all?'rgba(148,163,184,.20)':'rgba(236,72,153,.16)';cx.fill();
  if(!f.all){path(f.land);cx.fillStyle=col('--panel');cx.fill();cx.fillStyle='rgba(148,163,184,.28)';cx.fill();
+  cx.beginPath();f.inner.forEach(([a,b])=>{const p=map(a[0],a[1]),q=map(b[0],b[1]);cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1])});
   cx.setLineDash([7,4]);cx.lineWidth=2;cx.strokeStyle='#dc2626';cx.stroke();cx.setLineDash([])}
  if(mine){path(f.outline);cx.fillStyle='rgba(37,99,235,.10)';cx.fill()}
  path(f.outline);
@@ -235,7 +242,10 @@ function draw(){
  document.querySelectorAll('#aMy [data-my]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.my===st.myF));
  document.querySelectorAll('#aView [data-flat]').forEach(b=>b.setAttribute('aria-pressed',st.view==='flat'&&b.dataset.flat===st.flatF));
  document.querySelector('#aView [data-view3d]').setAttribute('aria-pressed',st.view==='3d');
- document.querySelectorAll('#aCat [data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===st.cat));
+ // 平面圖：只列這層有的設施；按了一個，其他反灰，再按一次回全部
+ const fp0=st.view==='flat'?FL[LV[st.flatF]].pts:null;
+ document.querySelectorAll('#aCat [data-cat]').forEach(b=>{const c=b.dataset.cat;b.setAttribute('aria-pressed',c===st.cat);
+  b.hidden=!!fp0&&c!==st.cat&&!fp0.some(p=>p[0]===c);b.classList.toggle('dim',!!fp0&&!!st.cat&&c!==st.cat)});
 }
 
 // ---------- 手指操作 ----------
