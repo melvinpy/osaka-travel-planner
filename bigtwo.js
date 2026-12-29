@@ -160,7 +160,7 @@ let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
 const BV3='bigtwo3d.js?v=2';let G3=null,g3st=0,g3key='';
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
- g3st=1;$('bd3').hidden=false;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
+ g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
 function seatMon(S){ // 每個座位一隻怪：種子同 seatAva，同一桌種類不重複，大家手機看到的一樣
  const used=new Set();return [0,1,2,3].map(i=>{const s=S.seats[i];if(!s)return null;
   const sd=mode=='solo'&&soloSeed?soloSeed[i]:hsh((S.id||'')+'|'+i+'|'+(s.bot?'bot':s.n));let t=sd%10;while(used.has(t))t=(t+1)%10;used.add(t);return {seed:sd,type:t}})}
@@ -202,7 +202,7 @@ function picker(){
 }
 function lobby(){
  $('bdT').textContent='大老二';$('bdM').textContent='同團牌桌';$('bd3').hidden=true;
- const hum=S.seats.filter(s=>s&&s.m).length,AV=seatAva(S);
+ if(!g3st)want3();const hum=S.seats.filter(s=>s&&s.m).length,AV=g3st==-1?seatAva(S):['','','',''];
  $('bdB').innerHTML=ROOM+'<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?AV[i]+esc(s.n)+(i==S.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
   '<p>同團的人在飛行中頁按「遊戲」→「大老二」就會坐進來。人到齊或不想等了就按開始，空位由電腦補上。每人 1000 分起，每局扣 100，贏的拿 300。</p>'+
   '<div class="row"><button type="button" class="pri" id="bdGo">開始</button></div><p class="bmsg" id="bdMsg"></p></div>';
