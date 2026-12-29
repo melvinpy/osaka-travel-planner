@@ -56,6 +56,15 @@ function mouth(par, y, z, w, R, opts = {}) {
   return g;
 }
 
+// 牌背：紫底＋小點點＋一隻獨眼醜萌怪（不用紅色）
+let BACK = null;
+function backMat() { if (BACK) return BACK; const t = canvasTex(64, 96, (x, w, h) => {
+  x.fillStyle = '#7a4fb0'; x.fillRect(0, 0, w, h); x.fillStyle = '#9b74d6';
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) { x.beginPath(); x.arc(8 + i * 16 + (j % 2) * 8, 8 + j * 16, 3, 0, 7); x.fill(); }
+  x.fillStyle = '#9be36a'; x.beginPath(); x.arc(32, 48, 19, 0, 7); x.fill();
+  x.fillStyle = '#ffffff'; x.beginPath(); x.arc(32, 43, 9, 0, 7); x.fill(); x.fillStyle = '#1b1b1b'; x.beginPath(); x.arc(34, 45, 4, 0, 7); x.fill();
+  x.fillStyle = '#3a1a10'; x.fillRect(22, 55, 20, 6); x.fillStyle = '#ffffff'; x.fillRect(25, 55, 4, 3); x.fillRect(35, 55, 4, 3); });
+  BACK = matte(0xffffff, .6, { map: t }); return BACK; }
 export function makeChar(seed, type) {
   const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
   const base = pk(BODY), map = patternTex(R, base);
@@ -98,7 +107,7 @@ export function makeChar(seed, type) {
   if (acc == 3) g.add(mesh(G.cyl, matte(pk([0xffffff, 0xff7a5a, 0x7ad1a0]), .9), [-wide * .55, .14, .38], [.15, .18, .15], [Math.PI / 2, 0, 0]));
   // 手：粗短，在胸前拿牌（紅色牌背朝外）
   const cards = new T.Group(); cards.position.set(0, tall * .62, fz * .98); g.add(cards);
-  const cb = matte(0xe6261f, .6), cw = matte(0xffffff, .6);
+  const cb = backMat(), cw = matte(0xffffff, .6);
   for (let i = -1; i <= 1; i++) { const k = new T.Group(); k.rotation.set(-.3, 0, i * .32); k.position.set(i * .04, 0, i * .005);
     k.add(mesh(new T.BoxGeometry(.2, .28, .012), cw, [0, .12, 0])); k.add(mesh(new T.BoxGeometry(.17, .25, .014), cb, [0, .12, .002])); cards.add(k); }
   for (const s of [-1, 1]) { g.add(mesh(G.cap, plain, [s * wide * .8, tall * .75, fz * .5], [.09, .14, .09], [1.0, 0, s * .7])); g.add(mesh(G.sph, dark, [s * .13, tall * .64, fz * 1.02], .085)); }
@@ -242,11 +251,42 @@ export function createTable(host, opts = {}) {
   R.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
   host.appendChild(R.domElement);
   const S = new T.Scene(); S.background = new T.Color(0x2a2a2a);
-  const cam = new T.PerspectiveCamera(56, 1, .1, 60);
-  S.add(new T.HemisphereLight(0xfff4e0, 0x5a4636, 1.4));
-  const sun = new T.DirectionalLight(0xffe2b8, 1.8); sun.position.set(2.5, 8, 4); sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sun.shadow.radius = 5; sun.shadow.bias = -.0005;
-  S.add(sun);
+  const cam = new T.PerspectiveCamera(56, 1, .1, 60), camP = new T.PerspectiveCamera(60, 1, .1, 60);
+  const lights = (sc) => { sc.add(new T.HemisphereLight(0xfff4e0, 0x5a4636, 1.4));
+    const sun = new T.DirectionalLight(0xffe2b8, 1.8); sun.position.set(2.5, 8, 4); sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sun.shadow.radius = 5; sun.shadow.bias = -.0005;
+    sc.add(sun); };
+  lights(S);
+  // ---- 大廳：10 隻醜萌怪一起跑，隨機跌倒、滑倒、轉圈、跳 ----
+  let mode = 'table', P = null, pRoom = -1, runners = [], pLast = 0;
+  const LANES = [-.6, -1.8, -3.0];
+  const halfW = z => Math.tan(camP.fov * Math.PI / 360) * (camP.position.z - z) * camP.aspect;
+  function respawn(r, first) { const hw = halfW(r.z); r.x = first ? -hw - 1 + Math.random() * (2 * hw + 2) : -hw - .6 - Math.random() * 2;
+    r.v = .55 + Math.random() * .5; r.next = 1 + Math.random() * 4; r.ev = null; }
+  function buildParade(n) {
+    P = new T.Scene(); P.background = new T.Color(0x2a2a2a); lights(P); ROOMF[n](P); pRoom = n; runners = [];
+    for (let i = 0; i < 10; i++) { const w = new T.Group(), c = makeChar(i * 31 + 7 + Math.floor(Math.random() * 9999), i);
+      c.rotation.y = Math.PI / 2 - .9; w.add(c); const z = LANES[i % 3] + (Math.random() - .5) * .3, sc = .5;
+      w.scale.setScalar(sc); P.add(w); const r = { w, c, z, ph: Math.random() * 7 }; w.position.z = z; respawn(r, true); runners.push(r); }
+  }
+  const EV = [['trip', 1.7], ['slip', 1.5], ['spin', 1.1], ['hop', .8], ['roll', 1]];
+  function stepParade(t) {
+    const dt = Math.min(.05, pLast ? (t - pLast) / 1000 : 0); pLast = t;
+    for (const r of runners) { const { w, c } = r; let y = 0, rz = 0, sway = 0, spin = 0, vx = r.v;
+      if (!r.ev) { r.next -= dt; if (r.next <= 0) { const e = EV[Math.floor(Math.random() * EV.length)]; r.ev = e[0]; r.d = e[1]; r.t = 0; } }
+      if (r.ev) { r.t += dt; const k = r.t / r.d;
+        if (r.ev === 'trip') { // 往前撲倒、趴一下、爬起來
+          if (k < .15) { rz = -k / .15 * 1.5; vx = r.v * 1.6; } else if (k < .7) { rz = -1.5 + Math.sin(r.t * 18) * .04; vx = r.v * Math.max(0, 1 - (k - .15) * 5); } else { const u = (k - .7) / .3; rz = -1.5 * (1 - u); y = Math.sin(u * Math.PI) * .35; vx = 0; } }
+        else if (r.ev === 'slip') { // 腳一滑往後摔
+          if (k < .15) { rz = k / .15 * 1.35; y = Math.sin(k / .15 * Math.PI) * .3; vx = r.v * 1.8; } else if (k < .7) { rz = 1.35; vx = r.v * Math.max(0, 1.2 - (k - .15) * 4); } else { const u = (k - .7) / .3; rz = 1.35 * (1 - u); y = Math.sin(u * Math.PI) * .3; vx = 0; } }
+        else if (r.ev === 'spin') { spin = k * Math.PI * 4; vx = r.v * .3; y = Math.abs(Math.sin(k * Math.PI * 4)) * .08; }
+        else if (r.ev === 'hop') { y = Math.sin(k * Math.PI) * 1.1; vx = r.v * 1.5; }
+        else if (r.ev === 'roll') { rz = -k * Math.PI * 2; y = Math.sin(k * Math.PI) * .45; vx = r.v * 1.7; }
+        if (r.t >= r.d) { r.ev = null; r.next = 1.5 + Math.random() * 5; } }
+      else { r.ph += dt * r.v * 11; y = Math.abs(Math.sin(r.ph)) * .16; sway = Math.sin(r.ph) * .14; }
+      r.x += vx * dt; if (r.x > halfW(r.z) + .8) respawn(r);
+      w.position.set(r.x, y, r.z); w.rotation.z = rz; c.rotation.x = sway; c.rotation.y = Math.PI / 2 - .9 + spin; }
+  }
   S.add(table());
   let roomG = null, roomN = -1;
   function setRoom(n) { // 換房間：牆、地板、擺設和椅子顏色一起換
@@ -265,6 +305,7 @@ export function createTable(host, opts = {}) {
     // 鏡頭在自己座位後上方：近的是自己的椅背和背影，桌子和其他人在前面
     cam.fov = cam.aspect > .8 ? 52 : 66;
     cam.position.set(0, view.y, view.z); cam.lookAt(0, view.ty, view.tz); cam.updateProjectionMatrix();
+    camP.aspect = cam.aspect; camP.fov = cam.aspect > .8 ? 44 : 60; camP.position.set(0, 1.9, 5.4); camP.lookAt(0, 1.15, -2.2); camP.updateProjectionMatrix();
     draw(performance.now());
   }
   function setChars(list) { // list[k] = {seed, type}；k=0 是自己
@@ -278,6 +319,7 @@ export function createTable(host, opts = {}) {
     draw(performance.now());
   }
   function draw(t) {
+    if (mode === 'parade' && P) { stepParade(t); R.render(P, camP); return; }
     for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue;
       const on = k === active, ph = t / 1000 * (on ? 5 : 1.6) + k * 1.3;
       c.position.y = .66 + (on ? Math.abs(Math.sin(ph)) * .12 : 0);
@@ -294,6 +336,8 @@ export function createTable(host, opts = {}) {
     if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, 1.09, -.1); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
     v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
   return {
+    // setMode('parade', 房間) 大廳跑步動畫；setMode('table') 回牌桌
+    setMode(m, n) { if (m === 'parade') { const k = n == null ? Math.floor(Math.random() * ROOMF.length) : n; if (!P || k !== pRoom) buildParade(k); pLast = 0; } mode = m; draw(performance.now()); },
     setChars, setRoom, screen, setActive(k) { active = k; }, view, refit: fit,
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); R.domElement.remove(); },
   };

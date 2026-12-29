@@ -47,16 +47,28 @@ function combos(h,n){
   for(let i=st;i<a.length;i++){cur.push(a[i]);if(n<5&&cur.length>1&&(cur[cur.length-1]>>2)!=(cur[0]>>2)){cur.pop();continue}rec(i+1,cur);cur.pop()}};
  rec(0,[]);return out}
 const cmpE=(x,y)=>{const a=ev(x),b=ev(y);return a[0]-b[0]||a[1]-b[1]};
-function bestMove(h,S,hint){ // 電腦和「提示」用：能壓就壓最小的；開始時先丟最小的
- if(S.last){const n=S.last.c.length;const ok=combos(h,n).filter(c=>beats(c,S.last.c)).sort(cmpE);if(ok.length&&!BOMB(ev(ok[0])[0]))return ok[0];
+function bestMove(h,S,hint){ // 電腦和「提示」用：一次丟掉越多小牌越好、不拆對子三條；有人快出完就出大的擋
+ const cnt={};h.forEach(x=>cnt[x>>2]=(cnt[x>>2]||0)+1);
+ const opp=(S.counts||[]).filter((k,i)=>i!==S.turn&&k>0),minOpp=opp.length?Math.min.apply(null,opp):13;
+ const mean=c=>c.reduce((s,x)=>s+(x>>2),0)/c.length;
+ const brk=c=>{const u={};c.forEach(x=>u[x>>2]=(u[x>>2]||0)+1);let b=0;for(const r in u)if(u[r]<cnt[r])b++;return b};
+ const score=c=>mean(c)-5*(c.length-1)+3*brk(c)-(c.length==5?3:0)+Math.random()*1.5; // 張數越多越好、拆牌扣分、加一點隨機
+ const best=(cs,f)=>{let m=null,v=1e9;for(const c of cs){const s=f(c);if(s<v){v=s;m=c}}return m};
+ if(S.last){const n=S.last.c.length;const ok=combos(h,n).filter(c=>beats(c,S.last.c));
+  const nb=ok.filter(c=>!BOMB(ev(c)[0]));
+  if(nb.length){
+   if(minOpp<=2)return best(nb,c=>-ev(c)[0]*100-ev(c)[1]); // 有人快出完：出最大的擋
+   const m=best(nb,score);
+   if(!hint&&minOpp>=7&&mean(m)>=11&&h.length>4)return []; // 大家牌還多：先不拿 A、2 去壓
+   return m}
   // 壓不過：炸彈（提示一定給看；電腦等有人快出完或對方也是炸彈才用）
-  const bs=(n==5?ok:combos(h,5).filter(c=>BOMB(ev(c)[0])&&beats(c,S.last.c)).sort(cmpE));
-  const danger=(S.counts||[]).some((k,i)=>i!==S.turn&&k>0&&k<=4)||BOMB(ev(S.last.c)[0]);
+  const bs=ok.filter(c=>BOMB(ev(c)[0])).sort(cmpE);
+  const danger=minOpp<=4||BOMB(ev(S.last.c)[0]);
   return bs.length&&(hint||danger)?bs[0]:[]}
- const low=S.first?0:Math.min.apply(null,h);
- for(const n of [5,3,2]){const cs=combos(h,n).filter(c=>c.indexOf(low)>=0).sort(cmpE);
-  if(cs.length&&(n!=5||!cs[0].some(x=>(x>>2)>=11)))return cs[0]}
- return [low]}
+ let cs=[1,2,3,5].flatMap(n=>combos(h,n)).filter(c=>!BOMB(ev(c)[0])||c.length==h.length);
+ if(S.first)cs=cs.filter(c=>c.indexOf(0)>=0);
+ if(!cs.length)cs=combos(h,5).filter(c=>!S.first||c.indexOf(0)>=0);
+ return best(cs,c=>score(c)+(minOpp==1&&c.length==1?(c[0]==Math.max.apply(null,h)?-20:12):0)+(c.length==h.length?-50:0))}
 
 // ---------- 樣式 ----------
 const css=document.createElement('style');
@@ -80,7 +92,7 @@ css.textContent=
 '#bdg .pri{background:#ffd24a;color:#3a2a05}#bdg .sec{background:rgba(255,255,255,.18);color:#fff}#bdg .lob .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'+
 '#bdg .op{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;text-align:center;max-width:34%}'+
 '#bdg .op .nm{font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#bdg .op.on .nm{background:#ffd24a;color:#3a2a05}'+
-'#bdg .op .bk{display:flex;align-items:center;gap:4px}#bdg .op .bk i{display:block;width:22px;height:32px;border-radius:4px;background:repeating-linear-gradient(45deg,#c81e18 0 4px,#e6261f 4px 8px);border:2px solid #fff}#bdg .op .bk b{font-size:16px}'+
+'#bdg .op .bk{display:flex;align-items:center;gap:2px}#bdg .op .bk .fan{position:relative;display:block;width:40px;height:34px}#bdg .op .bk i{position:absolute;left:9px;top:1px;width:20px;height:29px;border-radius:4px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45);background:#7a4fb0 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 22 31%27%3E%3Crect width=%2722%27 height=%2731%27 fill=%27%237a4fb0%27/%3E%3Cg fill=%27%239b74d6%27%3E%3Ccircle cx=%273%27 cy=%273%27 r=%271.1%27/%3E%3Ccircle cx=%2711%27 cy=%273%27 r=%271.1%27/%3E%3Ccircle cx=%2719%27 cy=%273%27 r=%271.1%27/%3E%3Ccircle cx=%273%27 cy=%2728%27 r=%271.1%27/%3E%3Ccircle cx=%2711%27 cy=%2728%27 r=%271.1%27/%3E%3Ccircle cx=%2719%27 cy=%2728%27 r=%271.1%27/%3E%3Ccircle cx=%273%27 cy=%2715.5%27 r=%271.1%27/%3E%3Ccircle cx=%2719%27 cy=%2715.5%27 r=%271.1%27/%3E%3C/g%3E%3Ccircle cx=%2711%27 cy=%2715.5%27 r=%276.6%27 fill=%27%239be36a%27/%3E%3Ccircle cx=%2711%27 cy=%2713.8%27 r=%273.1%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2711.7%27 cy=%2714.4%27 r=%271.4%27 fill=%27%231b1b1b%27/%3E%3Crect x=%277.6%27 y=%2718%27 width=%276.8%27 height=%272.1%27 rx=%27.6%27 fill=%27%233a1a10%27/%3E%3Crect x=%278.6%27 y=%2718%27 width=%271.3%27 height=%271%27 fill=%27%23fff%27/%3E%3Crect x=%2712.1%27 y=%2718%27 width=%271.3%27 height=%271%27 fill=%27%23fff%27/%3E%3C/svg%3E") center/cover;transform-origin:50% 100%}#bdg .op .bk i:nth-child(1){transform:translateX(-7px) rotate(-18deg)}#bdg .op .bk i:nth-child(3){transform:translateX(7px) rotate(18deg)}#bdg .op .bk b{font-size:16px}'+
 '#bdg .op .act{min-height:24px;display:flex;gap:2px}#bdg .op .act .bc{width:24px;height:34px;font-size:11px}#bdg .op .act .bc+.bc{margin-left:-9px}#bdg .op .ps{opacity:.8;font-size:13px}'+
 '#bdg .o1{right:6px;top:34%}#bdg .o2{left:50%;top:8px;transform:translateX(-50%)}#bdg .o3{left:6px;top:34%}'+
 '#bdg .ctr{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:62%}'+
@@ -94,7 +106,8 @@ css.textContent=
 '#bdg .myn{font-size:13px;text-align:center;margin-bottom:2px}#bdg .myn.on b{background:#ffd24a;color:#3a2a05;padding:1px 8px;border-radius:999px}'+
 '#bdg .win{position:absolute;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}#bdg .win>div{background:#fffaf0;color:#2b2118;border-radius:18px;padding:18px 20px;text-align:center;max-width:300px}'+
 '#bdg .win svg{width:120px;height:75px}#bdg .win b{display:block;font-size:20px;margin:6px 0 10px}#bdg .win .row{display:flex;gap:8px;justify-content:center}'+
-'#bdg .pick{padding:16px;max-width:460px;margin:0 auto}#bdg .gm{display:flex;align-items:center;gap:12px;width:100%;background:rgba(40,24,12,.62);color:#fff;padding:14px;text-align:left;margin-bottom:10px;min-height:64px}#bdg .gm b{font-size:18px}#bdg .gm small{display:block;font-weight:400;opacity:.85;margin-top:2px}';
+'#bdg .pick{padding:16px;max-width:460px;margin:0 auto}#bdg .gms{display:flex;flex-wrap:wrap;gap:14px}#bdg .gt{width:112px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;background:rgba(40,24,12,.72);color:#fff;border-radius:22px!important;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,210,74,.55)}#bdg .gt b{font-size:17px}#bdg .pmore{opacity:.85;font-size:13px;text-shadow:0 1px 3px #000}#bdg .pcr{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);text-align:center;opacity:.7;font-size:11px;text-shadow:0 1px 3px #000;margin:0;padding:0 10px}'+
+'#bdg .pm{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#bdg .pmb{width:100%;max-width:460px;background:#3a281b;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px)}#bdg .pmb h3{margin:2px 0 12px;font-size:18px}#bdg .pmb p{opacity:.85;font-size:13px;line-height:1.55}#bdg .pmb .sec{width:100%}#bdg .gm[disabled]{opacity:.5}#bdg .gm{display:flex;align-items:center;gap:12px;width:100%;background:rgba(40,24,12,.62);color:#fff;padding:14px;text-align:left;margin-bottom:10px;min-height:64px}#bdg .gm b{font-size:18px}#bdg .gm small{display:block;font-weight:400;opacity:.85;margin-top:2px}';
 document.head.appendChild(css);
 
 const root=document.createElement('div');root.id='bdg';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','遊戲');
@@ -158,9 +171,9 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=3';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=4';let G3=null,g3st=0,g3key='';
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
- g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
+ g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
 function roomOf(S){return (mode=='solo'&&soloSeed?soloSeed[0]>>>5:hsh((S.id||'')+'|room'))%3} // 每桌隨機一間房間（遊戲間／車庫／夜市），同一桌大家一樣
 function seatMon(S){ // 每個座位一隻怪：種子同 seatAva，同一桌種類不重複，大家手機看到的一樣
  const used=new Set();return [0,1,2,3].map(i=>{const s=S.seats[i];if(!s)return null;
@@ -191,32 +204,43 @@ function flight(){const el=$('bdF');const st=F.stat&&F.stat();if(!st){el.hidden=
 // ---------- 畫面 ----------
 function show(){root.hidden=false;document.documentElement.style.overflow='hidden';flight();clearInterval(flT);flT=setInterval(flight,2000)}
 function hide(){root.hidden=true;$('bd3').hidden=true;clearInterval(flT);document.documentElement.style.overflow='';stopPoll();clearTimeout(offT);clearTimeout(botT)}
+let scr='';
+function parade(){ // 大廳背景：10 隻醜萌怪在亂亂的房間裡跑（有 3D 才有，沒有就是平面房間）
+ if(g3st==2){root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');G3.setMode('parade');$('bd3').hidden=false;const r=root.querySelector('#bdB>.rm');if(r)r.remove()}else{$('bd3').hidden=true;if(!g3st)want3()}}
 function picker(){
- mode=null;S=null;show();$('bd3').hidden=true;$('bdT').textContent='遊戲';$('bdM').textContent='';
- const G=g(),on=navigator.onLine!==false;
- $('bdB').innerHTML=ROOM+'<div class="pick"><button type="button" class="gm" id="bdPick"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><span><b>大老二</b><small>'+
-  (G&&on?'同團的人按這個就坐進同一桌（4 人，空位由電腦補）':'自己跟三個電腦玩'+(G?'（現在沒網路）':'（加入群組後可以跟團員一起玩）'))+'</small></span></button>'+
-  (G&&on?'<button type="button" class="gm" id="bdSolo"><span><b>自己跟電腦玩</b><small>不用網路，飛航模式也能玩</small></span></button>':'')+
-  '<p style="opacity:.9;font-size:13px;line-height:1.55">分數：進牌桌每人 1000 分，每局每家扣 100，贏的人拿 300。只是遊戲分數，沒有錢；按「離開」分數就歸零，再進來重新從 1000 分開始。</p><p style="opacity:.75;font-size:13px">更多遊戲之後再加。</p><p style="opacity:.6;font-size:11px;margin-top:14px">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p></div>';
- $('bdPick').onclick=()=>{if(G&&on)joinOnline();else startSolo()};
- if($('bdSolo'))$('bdSolo').onclick=()=>startSolo();
+ mode=null;S=null;scr='pick';show();$('bdT').textContent='遊戲';$('bdM').textContent='';
+ $('bdB').innerHTML=(g3st==2?'':ROOM)+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button></div>'+
+  '<p class="pmore">更多遊戲之後再加。</p></div><p class="pcr">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p>';
+ $('bdPick').onclick=pickMode;parade();
+}
+function pickMode(){ // 點大老二：選團員對戰或自己跟電腦玩
+ const G=g(),on=navigator.onLine!==false,ok=G&&on,old=$('bdPm');if(old)old.remove();
+ const d=document.createElement('div');d.className='pm';d.id='bdPm';
+ d.innerHTML='<div class="pmb"><h3>大老二</h3>'+
+  '<button type="button" class="gm" id="bdOn"'+(ok?'':' disabled')+'><span><b>團員對戰</b><small>'+(ok?'同團的人按這個就坐進同一桌（4 人，空位由電腦補）':G?'現在沒網路，有網路才能跟團員玩':'加入群組後才能跟團員一起玩')+'</small></span></button>'+
+  '<button type="button" class="gm" id="bdSolo"><span><b>自己跟電腦玩</b><small>不用網路，飛航模式也能玩</small></span></button>'+
+  '<p>分數：進牌桌每人 1000 分，每局每家扣 100，贏的人拿 300。只是遊戲分數，沒有錢；按「離開」分數就歸零，再進來重新從 1000 分開始。</p>'+
+  '<button type="button" class="sec" id="bdPx">取消</button></div>';
+ $('bdB').appendChild(d);
+ d.onclick=e=>{if(e.target===d)d.remove()};$('bdPx').onclick=()=>d.remove();
+ if(ok)$('bdOn').onclick=()=>joinOnline();$('bdSolo').onclick=()=>startSolo();
 }
 function lobby(){
- $('bdT').textContent='大老二';$('bdM').textContent='同團牌桌';$('bd3').hidden=true;
+ scr='lobby';$('bdT').textContent='大老二';$('bdM').textContent='同團牌桌';
  if(!g3st)want3();const hum=S.seats.filter(s=>s&&s.m).length,AV=g3st==-1?seatAva(S):['','','',''];
- $('bdB').innerHTML=ROOM+'<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?AV[i]+esc(s.n)+(i==S.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
+ $('bdB').innerHTML=(g3st==2?'':ROOM)+'<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?AV[i]+esc(s.n)+(i==S.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
   '<p>同團的人在飛行中頁按「遊戲」→「大老二」就會坐進來。人到齊或不想等了就按開始，空位由電腦補上。每人 1000 分起，每局扣 100，贏的拿 300。</p>'+
   '<div class="row"><button type="button" class="pri" id="bdGo">開始</button></div><p class="bmsg" id="bdMsg"></p></div>';
- $('bdGo').onclick=startOnline;
+ $('bdGo').onclick=startOnline;parade();
 }
 function table(){
- const me=S.me,mine=S.hand||[],myTurn=S.status=='play'&&S.turn==me;if(!g3st)want3();const on3=g3st==2,AV=on3?['','','','']:seatAva(S);
+ const me=S.me,mine=S.hand||[],myTurn=S.status=='play'&&S.turn==me;if(!g3st)want3();const on3=g3st==2,AV=on3?['','','','']:seatAva(S);scr='table';if(on3)G3.setMode('table');
  $('bd3').hidden=!on3;
  $('bdT').textContent='大老二';$('bdM').textContent=mode=='solo'?'跟電腦玩':'同團牌桌';
  const lastAct=i=>{const R=S.log.slice(-3);for(let k=R.length-1;k>=0;k--){if(R[k].s==i)return R[k]}return null};
  const op=(k,cls)=>{const i=(me+k)%4,L=lastAct(i),on=S.status=='play'&&S.turn==i;
   const act=!L||S.status!='play'?'':L.c.length?L.c.map(c=>card(c)).join(''):'<span class="ps">過</span>';
-  return '<div class="op '+cls+(on3?' p3':'')+(on?' on':'')+'">'+AV[i]+'<div class="nm">'+esc(nm(S,i))+'</div><div class="pt">'+pts(S,i)+' 分</div><div class="bk"><i></i><b>'+S.counts[i]+'</b></div><div class="act">'+act+'</div></div>'};
+  return '<div class="op '+cls+(on3?' p3':'')+(on?' on':'')+'">'+AV[i]+'<div class="nm">'+esc(nm(S,i))+'</div><div class="pt">'+pts(S,i)+' 分</div><div class="bk"><span class="fan"><i></i><i></i><i></i></span><b>'+S.counts[i]+'</b></div><div class="act">'+act+'</div></div>'};
  let ctr='';
  if(S.last){const e=ev(S.last.c);ctr='<div class="cs">'+S.last.c.map(c=>card(c)).join('')+'</div><div class="who">'+esc(nm(S,S.last.s))+(S.last.s==me?'（你）':'')+' 出的'+(e?KN[e[0]]:'')+'</div>'}
  else if(S.status=='play')ctr='<div class="cs"></div><div class="who">'+(S.first?esc(nm(S,S.turn))+(S.turn==me?'（你）':'')+' 有梅花 3，先出':esc(nm(S,S.turn))+(S.turn==me?'（你）':'')+' 重新開始，出什麼都可以')+'</div>';
