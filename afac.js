@@ -48,7 +48,7 @@ css.textContent=
 ':is(#afac,#afacMap) .anav svg{width:64px;height:64px;flex:none;transition:transform .25s}:is(#afac,#afacMap) .anav b{font-size:22px;display:block}:is(#afac,#afacMap) .anav span{font-size:13px;color:var(--mute)}'+
 ':is(#afac,#afacMap) .aact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}:is(#afac,#afacMap) .aact button{flex:1;min-width:140px}:is(#afac,#afacMap) .aact button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}'+
 ':is(#afac,#afacMap) .amap{position:fixed;inset:0;z-index:2147483000;background:var(--bg,var(--panel));display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 6px)}:is(#afac,#afacMap) .amap[hidden]{display:none}'+
-':is(#afac,#afacMap) .amtop{display:flex;align-items:center;gap:6px}:is(#afac,#afacMap) .amtop .seg{flex:1;flex-wrap:nowrap}:is(#afac,#afacMap) .amtop .seg button{min-width:0;flex:1;padding:0 6px}:is(#afac,#afacMap) .amc{display:block;margin:6px 0}:is(#afac,#afacMap) .amclose{min-height:40px;min-width:44px;border-radius:10px;font-size:18px;font-weight:700}'+
+':is(#afac,#afacMap) .amtop{display:flex;align-items:center;gap:6px}:is(#afac,#afacMap) .amtop .seg{flex:1;flex-wrap:nowrap}:is(#afac,#afacMap) .amtop .seg button{min-width:0;flex:1;padding:0 6px}:is(#afac,#afacMap) .amc{display:block;margin:6px 0}:is(#afac,#afacMap) .apg{margin:10px 0 6px}:is(#afac,#afacMap) .apk select{padding-left:36px}:is(#afac,#afacMap) .apk span{left:36px}:is(#afac,#afacMap) .apkdot{position:absolute;left:14px;top:50%;width:13px;height:13px;margin-top:-6px;border-radius:50%;z-index:1;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}:is(#afac,#afacMap) .apkdot[hidden]{display:none}:is(#afac,#afacMap) .amclose{min-height:40px;min-width:44px;border-radius:10px;font-size:18px;font-weight:700}'+
 ':is(#afac,#afacMap) .amap .acat{flex-wrap:nowrap;overflow-x:auto;margin:6px 0;padding-bottom:2px;scrollbar-width:none}:is(#afac,#afacMap) .amap .acat button{flex:none}'+
 ':is(#afac,#afacMap) .amap .acv{flex:1 1 0;min-height:0}:is(#afac,#afacMap) .amap canvas{position:absolute;left:0;top:0}'+
 ':is(#afac,#afacMap) .ambot{max-height:34vh;overflow-y:auto}:is(#afac,#afacMap) .amap .amsg{font-size:14px;margin:6px 2px 4px}:is(#afac,#afacMap) .amap .amsg span{display:none}:is(#afac,#afacMap) .amap .anav{margin:4px 0;padding:6px 12px}:is(#afac,#afacMap) .amap .anav svg{width:44px;height:44px}:is(#afac,#afacMap) .amap .anav b{font-size:18px}'+
@@ -64,20 +64,20 @@ const fbtn=(attr,cur)=>FL.map(f=>'<button type="button" '+attr+'="'+f.id+'" aria
 sec.innerHTML=
  '<div class="ahd"><b>福岡機場・國際線航廈</b><span class="atry">試作</span></div>'+
  '<div class="arow"><span class="alab">我在</span><div class="seg" id="aMy">'+fbtn('data-my',null)+'</div></div>'+
- '<div class="acat" id="aCat" role="group" aria-label="要找的設施">'+CAT.map(c=>'<button type="button" data-cat="'+c[0]+'" aria-pressed="false"><i style="background:'+c[2]+'"></i>'+c[1]+'</button>').join('')+'</div>'+
+ '<label class="pk apk apg"><i class="apkdot" id="aDot0"></i><span>要找的設施</span><select id="aCSel0"></select></label>'+
  '<div id="aMsgHome"><div class="amsg" id="aMsg" aria-live="polite"></div>'+
  '<div class="anav" id="aNav" hidden><svg viewBox="0 0 64 64" id="aArr" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M32 6 L48 44 L32 36 L16 44 Z" fill="#2563eb"/></svg><div><b id="aDist"></b><span id="aTo"></span></div></div></div>'+
  '<div class="arow aopen"><span class="alab">看地圖</span><div class="seg" id="aView"><button type="button" data-view3d aria-pressed="false">立體</button>'+fbtn('data-flat',null)+'</div></div>'+
  '<div class="aleg"><span><i style="background:rgba(148,163,184,.45)"></i>一般區（誰都能進）</span><span><i style="background:rgba(236,72,153,.35)"></i>管制區（過了安檢、出境審查，或下機還沒入境）</span><span><b style="color:#dc2626">- - -</b> 紅虛線：一般區和管制區的分界</span><span><b style="color:#dc2626">◆</b> 通過點（安檢・出境審查、入境審查、海關・入境出口、轉機通道）</span><span><b style="color:#2563eb">▢</b> 藍框：設施空間，這層不能進出</span><span><b style="color:#64748b">—</b> 灰線：外牆</span><span><b style="color:#2563eb">▼</b> 3F 往 1F 巴士候機室的下樓處</span><span><i style="background:repeating-linear-gradient(135deg,rgba(100,116,139,.55) 0 1.5px,rgba(148,163,184,.18) 1.5px 5px)"></i>淡灰斜線：旅客不能進（員工區）</span><span><b style="color:#2563eb">┅</b> 藍虛線框：1F 巴士候機室。官網只畫示意圖、沒標實際位置，這裡放在 3F 下樓處附近</span></div>'+
  '<div class="amap" id="aMap" hidden role="dialog" aria-label="機場樓層圖"><div class="amtop"><div class="seg" id="aView2"><button type="button" data-view3d aria-pressed="true">立體</button>'+fbtn('data-flat',null)+'</div><button type="button" class="amclose" id="aClose" aria-label="關閉地圖">✕</button></div>'+
- '<label class="pk amc"><span>要找的設施</span><select id="aCSel"></select></label>'+
+ '<label class="pk amc apk"><i class="apkdot" id="aDot"></i><span>要找的設施</span><select id="aCSel"></select></label>'+
  '<div class="acv"><canvas id="aCv" aria-label="航廈樓層圖"></canvas><button type="button" class="areset" id="aReset">重設</button><span class="ahint" id="aHint"></span></div>'+
  '<div class="ambot"><div id="aMsgSlot"></div><div class="aact"><button type="button" id="aGps" aria-pressed="false">📍 用 GPS 定位</button><button type="button" id="aCmp" aria-pressed="false">🧭 開指南針</button></div></div></div>'+
- '<p class="anote">用法：先點「我在」幾樓，再點要找的設施，下面會寫最近的在哪。要看圖就按「看地圖」的立體或某一層，地圖會放大打開；地圖上方可以換樓層，下面的「要找的設施」用滾動選單選，定位和指南針在地圖下方，按右上角 ✕ 關閉。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。按「開指南針」後，藍點會多一個扇形，表示你手機面對的方向（地圖不會自己跟著轉）。平面圖可以用兩指轉動，左上角的指南針會一直指北，按「重設」轉回原來方向。<br>'+
+ '<p class="anote">用法：先點「我在」幾樓，再從「要找的設施」滾動選單選一種，下面會寫最近的在哪。要看圖就按「看地圖」的立體或某一層，地圖會放大打開；地圖上方可以換樓層，下面的「要找的設施」用滾動選單選，定位和指南針在地圖下方，按右上角 ✕ 關閉。立體圖可以用手指轉、兩指放大，點某一層就換成那層的平面圖；平面圖上點一下，可以把自己放在那個位置。按「開指南針」後，藍點會多一個扇形，表示你手機面對的方向（地圖不會自己跟著轉）。平面圖可以用兩指轉動，左上角的指南針會一直指北，按「重設」轉回原來方向。<br>'+
  '機場室內 GPS 常常偏差幾十公尺，位置和距離只供參考，請以現場指標為準。設施位置是依福岡機場官網樓層圖判讀的約略位置（2026 年 12 月），店家會變動。航廈外框參考 © OpenStreetMap contributors（ODbL）。</p>';
 
-function onSel(e){if(e.target.id==='aCSel'){st.cat=e.target.value||null;draw()}}
-const mapWrap=document.createElement('div');mapWrap.id='afacMap';document.body.appendChild(mapWrap);mapWrap.appendChild($('aMap'));mapWrap.addEventListener('click',onClick);mapWrap.addEventListener('change',onSel);
+function onSel(e){if(e.target.id==='aCSel'||e.target.id==='aCSel0'){st.cat=e.target.value||null;draw()}}
+const mapWrap=document.createElement('div');mapWrap.id='afacMap';document.body.appendChild(mapWrap);mapWrap.appendChild($('aMap'));mapWrap.addEventListener('click',onClick);mapWrap.addEventListener('change',onSel);sec.addEventListener('change',onSel);
 const cv=$('aCv'),cx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 // 網站的顏色變數用 light-dark()，canvas 看不懂，先讓瀏覽器算成實際顏色
@@ -294,10 +294,12 @@ function draw(){
  document.querySelectorAll('#aMy [data-my]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.my===st.myF));
  document.querySelectorAll('#aView [data-flat],#aView2 [data-flat]').forEach(b=>b.setAttribute('aria-pressed',st.open&&st.view==='flat'&&b.dataset.flat===st.flatF));
  document.querySelectorAll('#aView [data-view3d],#aView2 [data-view3d]').forEach(b=>b.setAttribute('aria-pressed',st.open&&st.view==='3d'));
- // 地圖上的設施滾動選單：平面圖只列這層有的
- if(st.open){const fp1=st.view==='flat'?FL[LV[st.flatF]].pts:null,cs=CAT.filter(c=>!fp1||c[0]===st.cat||fp1.some(p=>p[0]===c[0]));
-  const html='<option value="">'+(fp1?st.flatF+' 全部設施':'全部設施')+'</option>'+cs.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('');
-  const s=$('aCSel');if(s.dataset.h!==html){s.innerHTML=html;s.dataset.h=html}s.value=st.cat||''}
+ // 設施滾動選單（頁面上和地圖上各一個）；地圖開著看平面圖時只列這層有的；框裡左邊放選到那種設施的顏色點
+ [['aCSel0','aDot0',null],['aCSel','aDot',st.open&&st.view==='flat'?st.flatF:null]].forEach(([id,dot,fl])=>{
+  const fp1=fl?FL[LV[fl]].pts:null,cs=CAT.filter(c=>!fp1||c[0]===st.cat||fp1.some(p=>p[0]===c[0]));
+  const html='<option value="">'+(fl?fl+' 全部設施':'全部設施（還沒選）')+'</option>'+cs.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('');
+  const s=$(id);if(s.dataset.h!==html){s.innerHTML=html;s.dataset.h=html}s.value=st.cat||'';
+  const d=$(dot);d.hidden=!st.cat;if(st.cat)d.style.background=CC[st.cat].c});
  // 平面圖：只列這層有的設施；按了一個，其他反灰，再按一次回全部
  const fp0=st.open&&st.view==='flat'?FL[LV[st.flatF]].pts:null;
  document.querySelectorAll('#aCat [data-cat]').forEach(b=>{const c=b.dataset.cat;b.setAttribute('aria-pressed',c===st.cat);
