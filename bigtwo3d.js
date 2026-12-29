@@ -113,7 +113,7 @@ export function makeChar(seed, type) {
   const acc = Math.floor(R() * 4);
   if (acc == 1) g.add(mesh(G.box, matte(0xf0c79a, .8), [wide * .4, tall * 1.6, fz * .6], [.18, .06, .02], [-.5, .3, .6]));
   if (acc == 2) { const bc = matte(pk([0xff4f6d, 0x34c0ff, 0xffd23a]), .6); for (const s of [-1, 1]) g.add(mesh(G.cone, bc, [s * .07, tall * .55, fz * .97], [.06, .1, .04], [0, 0, s * Math.PI / 2])); g.add(mesh(G.sph, bc, [0, tall * .55, fz], .035)); }
-  if (acc == 3) g.add(mesh(G.cyl, matte(pk([0xffffff, 0xff7a5a, 0x7ad1a0]), .9), [-wide * .55, .14, .38], [.15, .18, .15], [Math.PI / 2, 0, 0]));
+  if (acc == 3) limb(g, [-wide * 1.065, .22, wide * .92], [-wide * 1.08, .06, wide * 1.0], .165, matte(pk([0xffffff, 0xff7a5a, 0x7ad1a0]), .9)); // 一隻襪子，穿在左腳上
   // 手：粗短，在胸前拿牌（牌背朝外）
   // 雙手捧著一把扇形的牌，紫色牌背朝外（別人看得到）
   const hy = tall * .55, hz = fz * 1.22, cards = new T.Group(); cards.position.set(0, hy, hz); cards.rotation.x = -.28; g.add(cards);
