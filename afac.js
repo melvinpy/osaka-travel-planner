@@ -95,7 +95,8 @@ function catPts(f){return FL[LV[f]].pts.filter(p=>p[0]===st.cat)}
 // 一般區（誰都能進）＝ land；其他是管制區（過了安檢／出境審查，或下飛機還沒入境）
 function pip(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
 const inInset=(f,u,v)=>(FL[LV[f]].boxes||[]).some(b=>b.inset&&pip(u,v,b.poly));
-function isLand(f,u,v){const F=FL[LV[f]];if(!F.all&&inInset(f,u,v))return false;return !!F.all||!pip(u,v,F.outline)||pip(u,v,F.land)}  // 建築外面（路邊站牌）也算一般區
+function isLand(f,u,v){const F=FL[LV[f]];if(!F.all&&inInset(f,u,v))return false;if(!F.all&&!(F.land&&F.land.length))return false;  // 2F 全部是管制區
+ return !!F.all||!pip(u,v,F.outline)||pip(u,v,F.land)}  // 建築外面（路邊站牌）也算一般區
 const ZN=(f,p)=>isLand(f,p[1],p[2])?'一般區':'管制區';
 function zoneTxt(f){const F=FL[LV[f]];if(F.all)return '';const ps=catPts(f);const a=ps.filter(p=>isLand(f,p[1],p[2])).length;return a&&a<ps.length?'（一般區 '+a+'、管制區 '+(ps.length-a)+'）':(a?'（都在一般區）':'（都在管制區）')}
 function nearest(arr,ref){let b=null,bd=1e9;arr.forEach(p=>{const d=dist(P(p),ref);if(d<bd){bd=d;b=p}});return b}
@@ -105,6 +106,7 @@ function plan(){
  const meIn=me&&inInset(st.myF,me[0],me[1]),ok=(f,p)=>meIn&&f===st.myF?inInset(f,p[1],p[2]):!inInset(f,p[1],p[2]);
  const here=catPts(st.myF).filter(p=>ok(st.myF,p));
  if(here.length){
+  if(!me)return {k:'same',f:st.myF,t:null,me:null,goal:null,list:here};  // 還沒有位置：不猜哪一個最近，改列兩區各有幾個
   // 有我的位置時，先找同一區（一般區／管制區）的，免得要穿過安檢或審查
   let pool=here;if(me){const z=isLand(st.myF,me[0],me[1]);const same=here.filter(p=>isLand(st.myF,p[1],p[2])===z);if(same.length)pool=same}
   const t=nearest(pool,ref);return {k:'same',f:st.myF,t,me,goal:P(t),cross:me?isLand(st.myF,me[0],me[1])!==isLand(st.myF,t[1],t[2]):false}}
@@ -265,6 +267,10 @@ function sayM(){
  if(!st.cat){m.textContent='你在 '+st.myF+'。再點要找的設施。';return}
  if(pl.k==='none'){m.textContent='這個航廈的圖上沒有找到「'+n+'」。';return}
  const nm=pl.t&&pl.t[3]?'（'+pl.t[3]+'）':'';
+ if(pl.k==='same'&&!pl.me){const g=pl.list.filter(p=>isLand(st.myF,p[1],p[2])).length,c=pl.list.length-g,F=FL[LV[st.myF]];
+  const zg=st.myF==='3F'?'一般區（還沒過安檢）':st.myF==='1F'?'一般區（入境大廳和外面）':'一般區',zc=st.myF==='3F'?'管制區（過了安檢和出境審查）':st.myF==='1F'?'管制區（下機還沒出海關）':'管制區';
+  const parts=F.all?[pl.list.length+' 個']:[g?zg+' '+g+' 個':'',c?zc+' '+c+' 個':''].filter(Boolean);
+  m.innerHTML='你在 <b>'+st.myF+'</b>，這層有'+n+'：'+parts.join('、')+'。開 GPS 或在平面圖上點一下你在哪，就會找同一區最近的。';return}
  if(pl.k==='same'){m.innerHTML='你在 <b>'+st.myF+'</b>，最近的'+n+nm+'就在同一層，在<b>'+ZN(st.myF,pl.t)+'</b>'+(pl.cross?'（要先過'+(isLand(st.myF,pl.me[0],pl.me[1])?'安檢和出境審查':'入境審查')+'）':'')+(pl.me?'，直線約 <b>'+Math.round(dist(pl.me,pl.goal))+' 公尺</b>。':'。還沒有你的位置：開 GPS，或在平面圖上點一下你在哪。');return}
  const way=LV[pl.f]>LV[st.myF]?'上':'下',cn=pl.c[0]==='elevator'?'電梯':'手扶梯';
  m.innerHTML=st.myF+' 沒有'+n+'，最近的在 <b>'+pl.f+'</b>'+nm+'（'+ZN(pl.f,pl.t)+'）。先到圈起來的<b>'+cn+'</b>'+(pl.me?'（直線約 '+Math.round(dist(pl.me,pl.goal))+' 公尺）':'')+'，'+way+' '+pl.dl+' 層。到了 '+pl.f+' 之後，在「我在」點 '+pl.f+'。';
