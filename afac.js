@@ -45,7 +45,7 @@ css.textContent=
 ':is(#afac,#afacMap) .aleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin:6px 2px 0}:is(#afac,#afacMap) .aleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}'+
 ':is(#afac,#afacMap) .amsg{font-size:15px;margin:8px 2px;min-height:1.5em;line-height:1.5}:is(#afac,#afacMap) .amsg b{font-weight:700}'+
 ':is(#afac,#afacMap) .anav{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}:is(#afac,#afacMap) .anav[hidden]{display:none}'+
-':is(#afac,#afacMap) .anav svg{width:64px;height:64px;flex:none;transition:transform .25s}:is(#afac,#afacMap) .anav b{font-size:22px;display:block}:is(#afac,#afacMap) .anav span{font-size:13px;color:var(--mute)}'+
+':is(#afac,#afacMap) .anav{position:relative;cursor:pointer}:is(#afac,#afacMap) .amap .anav{cursor:default}:is(#afac,#afacMap) .anavx{position:absolute;right:6px;top:6px;min-height:32px;min-width:32px;padding:0;border-radius:999px;font-size:15px;line-height:1;opacity:.85}:is(#afac,#afacMap) .anav svg{width:64px;height:64px;flex:none;transition:transform .25s}:is(#afac,#afacMap) .anav b{font-size:22px;display:block}:is(#afac,#afacMap) .anav span{font-size:13px;color:var(--mute)}'+
 ':is(#afac,#afacMap) .aact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}:is(#afac,#afacMap) .aact button{flex:1;min-width:140px}:is(#afac,#afacMap) .aact button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}'+
 ':is(#afac,#afacMap) .amap{position:fixed;inset:0;z-index:2147483000;background:var(--bg,var(--panel));display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 6px)}:is(#afac,#afacMap) .amap[hidden]{display:none}'+
 ':is(#afac,#afacMap) .amtop{display:flex;align-items:center;gap:6px}:is(#afac,#afacMap) .amtop .seg{flex:1;flex-wrap:nowrap}:is(#afac,#afacMap) .amtop .seg button{min-width:0;flex:1;padding:0 6px}:is(#afac,#afacMap) .amc{display:block;margin:6px 0}:is(#afac,#afacMap) .apg{margin:10px 0 6px}:is(#afac,#afacMap) .apk select{padding-left:36px}:is(#afac,#afacMap) .apk span{left:36px}:is(#afac,#afacMap) .apkdot{position:absolute;left:14px;top:50%;width:13px;height:13px;margin-top:-6px;border-radius:50%;z-index:1;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}:is(#afac,#afacMap) .apkdot[hidden]{display:none}:is(#afac,#afacMap) .amclose{min-height:40px;min-width:44px;border-radius:10px;font-size:18px;font-weight:700}'+
@@ -66,7 +66,7 @@ sec.innerHTML=
  '<div class="arow"><span class="alab">我在</span><div class="seg" id="aMy">'+fbtn('data-my',null)+'</div></div>'+
  '<label class="pk apk apg"><i class="apkdot" id="aDot0"></i><span>要找的設施</span><select id="aCSel0"></select></label>'+
  '<div id="aMsgHome"><div class="amsg" id="aMsg" aria-live="polite"></div>'+
- '<div class="anav" id="aNav" hidden><svg viewBox="0 0 64 64" id="aArr" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M32 6 L48 44 L32 36 L16 44 Z" fill="#2563eb"/></svg><div><b id="aDist"></b><span id="aTo"></span></div></div></div>'+
+ '<div class="anav" id="aNav" hidden role="button" tabindex="0" aria-label="打開地圖看路線"><button type="button" class="anavx" id="aNavX" aria-label="關掉距離提示">✕</button><svg viewBox="0 0 64 64" id="aArr" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M32 6 L48 44 L32 36 L16 44 Z" fill="#2563eb"/></svg><div><b id="aDist"></b><span id="aTo"></span></div></div></div>'+
  '<div class="arow aopen"><span class="alab">看地圖</span><div class="seg" id="aView"><button type="button" data-view3d aria-pressed="false">立體</button>'+fbtn('data-flat',null)+'</div></div>'+
  '<div class="aleg"><span><i style="background:rgba(148,163,184,.45)"></i>一般區（誰都能進）</span><span><i style="background:rgba(236,72,153,.35)"></i>管制區（過了安檢、出境審查，或下機還沒入境）</span><span><b style="color:#dc2626">- - -</b> 紅虛線：一般區和管制區的分界</span><span><b style="color:#dc2626">◆</b> 通過點（安檢・出境審查、入境審查、海關・入境出口、轉機通道）</span><span><b style="color:#2563eb">▢</b> 藍框：設施空間，這層不能進出</span><span><b style="color:#64748b">—</b> 灰線：外牆</span><span><b style="color:#2563eb">▼</b> 3F 往 1F 巴士候機室的下樓處</span><span><i style="background:repeating-linear-gradient(135deg,rgba(100,116,139,.55) 0 1.5px,rgba(148,163,184,.18) 1.5px 5px)"></i>淡灰斜線：旅客不能進（員工區）</span><span><b style="color:#2563eb">┅</b> 藍虛線框：1F 巴士候機室。官網只畫示意圖、沒標實際位置，這裡放在 3F 下樓處附近</span></div>'+
  '<div class="amap" id="aMap" hidden role="dialog" aria-label="機場樓層圖"><div class="amtop"><div class="seg" id="aView2"><button type="button" data-view3d aria-pressed="true">立體</button>'+fbtn('data-flat',null)+'</div><button type="button" class="amclose" id="aClose" aria-label="關閉地圖">✕</button></div>'+
@@ -279,6 +279,8 @@ function sayM(){
 function arrow(){
  const nav=$('aNav'),pl=plan();
  if(!pl||!pl.me||!pl.goal||(pl.k!=='same'&&pl.k!=='other')){nav.hidden=true;return}
+ // 按過 ✕：同一個目標就不再出現，換設施、換樓層或換目標才再出現
+ const key=st.cat+'|'+st.myF+'|'+pl.f+'|'+(pl.t?pl.t[1]+','+pl.t[2]:pl.c[1]+','+pl.c[2]);if(st.navOff===key){nav.hidden=true;return}nav.dataset.k=key;
  const b=brg(pl.goal[0]-pl.me[0],pl.goal[1]-pl.me[1]);
  let base,how;
  if(st.head!=null){base=st.head;how='箭頭跟著手機方向'}else{if(!TF)TF=flatT();base=upBrg();how='箭頭照平面圖方向（開指南針會跟著手機轉）'}
@@ -348,6 +350,8 @@ function center(){if(!st.me||st.view!=='flat')return;TF=flatT();const q=pf(st.me
  if(st.fz<=1.01){st.fpx=0;st.fpy=0}draw()}
 
 function onClick(e){
+ if(e.target.closest('#aNavX')){e.stopPropagation();st.navOff=$('aNav').dataset.k;arrow();return}
+ if(e.target.closest('#aNav')&&!st.open){const f=(st.me&&st.me.f)||st.myF||st.flatF;openFlat(f);if(st.me)center();return}
  const my=e.target.closest('[data-my]');if(my){st.myF=st.myF===my.dataset.my?null:my.dataset.my;if(st.me&&st.myF)st.me.f=st.myF;if(st.view==='flat'&&st.myF)st.flatF=st.myF;draw();return}
  const fl=e.target.closest('[data-flat]');if(fl){openFlat(fl.dataset.flat);return}
  if(e.target.closest('[data-view3d]')){mapOpen(true);st.view='3d';draw();return}
