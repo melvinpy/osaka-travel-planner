@@ -15,7 +15,7 @@ html,body{margin:0;height:100%;background:#3b2a1d;color:#fff;font-family:-apple-
 .ctr{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
 .cs{display:flex;gap:3px}.who{font-size:13px;text-shadow:0 1px 3px #000}
 .bc{width:46px;height:66px;border-radius:6px;background:#fff;color:#1b1b1b;box-shadow:0 2px 5px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:17px;line-height:1}.bc.r{color:#d0021b}.bc span{font-size:1.15em;margin-top:2px}
-.bme{padding:6px 8px 10px;background:linear-gradient(rgba(40,24,12,.6),rgba(40,24,12,.95));z-index:3}
+.bme{position:absolute;left:0;right:0;bottom:0;padding:6px 8px 10px;background:linear-gradient(rgba(40,24,12,.35),rgba(40,24,12,.85));z-index:3}
 .myn{font-size:13px;text-align:center;margin-bottom:6px}.myn b{background:#ffd24a;color:#3a2a05;padding:1px 8px;border-radius:999px}
 .hand{display:flex;justify-content:center}.hand .bc{margin-left:-12px}.hand .bc:first-child{margin-left:0}
 .btns{display:flex;gap:8px;margin-top:8px}.btns button{flex:1;min-height:42px;border-radius:12px;border:0;font:inherit;font-weight:700;background:rgba(255,255,255,.18);color:#fff}.btns .pri{background:#ffd24a;color:#3a2a05}
@@ -35,12 +35,15 @@ html,body{margin:0;height:100%;background:#3b2a1d;color:#fff;font-family:-apple-
 import {createTable,makeChar} from './bigtwo3d.js?v=1';
 const q=new URLSearchParams(location.search),seed=+(q.get('s')||Date.now()%100000);
 const sps=[...Array(8).keys()].sort((a,b)=>((a*7919+seed)%97)-((b*7919+seed)%97));
-const tb=createTable(document.getElementById('v'));
-tb.setChars([null,{seed:seed+1,sp:sps[0]},{seed:seed+2,sp:sps[1]},{seed:seed+3,sp:sps[2]}]);tb.setActive(1);
+const hasGL=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch(e){return false}})();
+let tb;
+if(hasGL){tb=createTable(document.getElementById('v'));tb.setChars([null,{seed:seed+1,sp:sps[0]},{seed:seed+2,sp:sps[1]},{seed:seed+3,sp:sps[2]}]);tb.setActive(1)}
+else{document.getElementById('err').textContent='';const P=await (await fetch('bigtwo3d-shot.json?'+Date.now())).json();const im=new Image();im.src='bigtwo3d-shot.png?'+Date.now();im.style.cssText='position:absolute;left:0;top:0;width:500px;height:844px';document.getElementById('v').appendChild(im);
+ tb={screen:(k,part)=>k==0?P.c:P[k][part]}}
 const V=document.getElementById('v'),names=['','電腦1','電腦2','電腦3'];
 const tags=[1,2,3].map(k=>{const d=document.createElement('div');d.className='tag'+(k==1?' on':'');d.innerHTML='<div class="nm">'+names[k]+'</div><div class="pt">900 分</div><div class="bk"><i></i>'+(k==2?11:13)+'</div>';V.appendChild(d);return [k,d]});
 const ctr=document.createElement('div');ctr.className='ctr';ctr.innerHTML='<div class="cs"><div class="bc">K<span>♣</span></div><div class="bc r">K<span>♥</span></div></div><div class="who">電腦2 出的對子</div>';V.appendChild(ctr);
-function place(){for(const [k,d] of tags){const p=tb.screen(k,k==2?'head':'foot');d.style.left=p.x+'px';d.style.top=(k==2?p.y-58:p.y+4)+'px'}const c=tb.screen(0,'center');ctr.style.left=c.x+'px';ctr.style.top=c.y+'px'}
+function place(){for(const [k,d] of tags){const p=tb.screen(k,k==2?'head':'foot');d.style.left=Math.max(44,Math.min(V.clientWidth-44,p.x))+'px';d.style.top=(k==2?p.y-58:p.y+4)+'px'}const c=tb.screen(0,'center');ctr.style.left=c.x+'px';ctr.style.top=c.y+'px'}
 setInterval(place,300);setTimeout(place,50);
 if(q.get('lineup')){document.getElementById('app').style.display='none';const L=document.getElementById('line');L.style.display='block';
  const T=await import('./vendor/three.module.min.js');const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(2);r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping;r.outputColorSpace=T.SRGBColorSpace;L.appendChild(r.domElement);

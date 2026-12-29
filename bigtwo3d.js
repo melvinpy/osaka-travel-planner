@@ -67,12 +67,13 @@ export function makeChar(seed, sp) {
   // 臉部的淺色口鼻
   if (sp == 1 || sp == 2 || sp == 5) head.add(mesh(G.sph, cream, [0, -.14, .38], [.2, .14, .14]));
   if (sp == 6) for (const s of [-1, 1]) head.add(mesh(G.sph, cream, [s * .26, -.12, .34], [.17, .14, .14]));
-  if (sp == 4) for (const s of [-1, 1]) head.add(mesh(G.sph, dark, [s * .19, .02, .43], [.11, .14, .06], [0, 0, s * .5]));
+  if (sp == 4) for (const s of [-1, 1]) head.add(mesh(G.sph, dark, [s * .2, .0, .45], [.12, .15, .06], [0, 0, s * .5]));
   // 眼睛：大圓眼（有亮點）、笑眼、瞇眼
   for (const s of [-1, 1]) {
     if (eyeK == 0) {
-      head.add(mesh(G.sphL, ink, [s * .19, .02, .47], [.075, .09, .04]));
-      head.add(mesh(G.sphL, shine, [s * .19 + .025, .05, .505], [.025, .028, .01]));
+      head.add(mesh(G.sphL, ink, [s * .2, .0, .46], [.09, .11, .05]));
+      head.add(mesh(G.sphL, shine, [s * .2 + .03, .04, .505], [.032, .036, .012]));
+      head.add(mesh(G.sphL, shine, [s * .2 - .025, -.045, .505], [.014, .016, .01]));
     } else {
       const t = mesh(G.tor, ink, [s * .19, .02, .49], [.07, .07, .07], [0, 0, eyeK == 1 ? 0 : Math.PI]); head.add(t);
     }
@@ -82,14 +83,14 @@ export function makeChar(seed, sp) {
   head.add(mesh(G.tor, ink, [0, -.17, .5], [.04, .04, .04], [0, 0, Math.PI]));
   // 配件
   if (accK == 1) g.add(mesh(new T.TorusGeometry(.34, .08, 12, 32), accM, [0, .74, 0], [1, 1, .9], [Math.PI / 2, 0, 0]));
-  if (accK == 2) { head.add(mesh(G.sph, accM, [0, .2, 0], [.56, .4, .54])); head.add(mesh(G.cyl, plush(0xffffff), [0, .2, 0], [.57, .07, .55])); head.add(mesh(G.sph, plush(0xffffff), [0, .62, 0], .1)); }
+  if (accK == 2) { head.add(mesh(new T.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), accM, [0, .2, -.02], [.55, .42, .53], [-.18, 0, 0])); head.add(mesh(G.cyl, plush(0xffffff), [0, .2, -.02], [.56, .07, .54], [-.18, 0, 0])); head.add(mesh(G.sph, plush(0xffffff), [0, .63, -.1], .1)); }
   if (accK == 3) { for (const s of [-1, 1]) head.add(mesh(G.cone, accM, [.28 + s * .09, .42, .1], [.07, .13, .05], [0, 0, s * Math.PI / 2])); head.add(mesh(G.sph, accM, [.28, .42, .1], .045)); }
   // 手臂往前，拿牌
-  const cards = new T.Group(); cards.position.set(0, .62, .42); g.add(cards);
+  const cards = new T.Group(); cards.position.set(0, .46, .5); g.add(cards);
   const cb = new T.MeshStandardMaterial({ color: 0xe6261f, roughness: .6 }), cw = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .6 });
   for (let i = -1; i <= 1; i++) { const k = new T.Group(); k.rotation.set(-.25, 0, i * .32); k.position.set(i * .04, 0, i * .005);
-    k.add(mesh(new T.BoxGeometry(.2, .28, .012), cw, [0, .12, 0])); k.add(mesh(new T.BoxGeometry(.17, .25, .014), cb, [0, .12, -.002])); cards.add(k); }
-  for (const s of [-1, 1]) { g.add(mesh(G.cap, limb, [s * .2, .66, .24], [.1, .12, .1], [1.1, 0, s * .5])); g.add(mesh(G.sph, limb, [s * .12, .62, .4], [.1, .1, .1])); }
+    k.add(mesh(new T.BoxGeometry(.2, .28, .012), cw, [0, .12, 0])); k.add(mesh(new T.BoxGeometry(.17, .25, .014), cb, [0, .12, .002])); cards.add(k); }
+  for (const s of [-1, 1]) { g.add(mesh(G.cap, limb, [s * .24, .56, .3], [.1, .12, .1], [1.25, 0, s * .45])); g.add(mesh(G.sph, limb, [s * .14, .5, .5], [.1, .1, .1])); }
   g.userData = { head, sp };
   return g;
 }
@@ -102,9 +103,9 @@ function feltTex() { return canvasTex(512, 512, (x, w) => { const g = x.createRa
 
 function table() {
   const g = new T.Group(), wood = matte(0xa86f43, .55), woodD = matte(0x7a4a2a, .6);
-  g.add(mesh(G.cyl, wood, [0, .98, 0], [2.15, .14, 2.15]));
-  const rim = mesh(new T.TorusGeometry(2.12, .1, 16, 80), wood, [0, 1.05, 0], 1, [Math.PI / 2, 0, 0]); g.add(rim);
-  const felt = mesh(new T.CircleGeometry(1.95, 64), new T.MeshStandardMaterial({ map: feltTex(), roughness: 1 }), [0, 1.056, 0], 1, [-Math.PI / 2, 0, 0]); g.add(felt);
+  g.add(mesh(G.cyl, wood, [0, .98, 0], [1.78, .14, 1.78]));
+  const rim = mesh(new T.TorusGeometry(1.75, .1, 16, 80), wood, [0, 1.05, 0], 1, [Math.PI / 2, 0, 0]); g.add(rim);
+  const felt = mesh(new T.CircleGeometry(1.6, 64), new T.MeshStandardMaterial({ map: feltTex(), roughness: 1 }), [0, 1.056, 0], 1, [-Math.PI / 2, 0, 0]); g.add(felt);
   g.add(mesh(G.cyl, woodD, [0, .5, 0], [.28, .9, .28]));
   g.add(mesh(G.cyl, woodD, [0, .05, 0], [.9, .1, .9]));
   return g;
@@ -140,7 +141,7 @@ function lamp(scene) {
 
 // ---------- 場景 ----------
 // 座位：k=0 是自己（靠鏡頭，不畫），1 右、2 對面、3 左
-const SEAT = [[0, 3.05], [3.05, 0], [0, -3.05], [-3.05, 0]];
+const SEAT = [[0, 2.45], [2.45, 0], [0, -2.45], [-2.45, 0]];
 export function createTable(host) {
   const R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -148,7 +149,7 @@ export function createTable(host) {
   R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.outputColorSpace = T.SRGBColorSpace;
   R.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
   host.appendChild(R.domElement);
-  const S = new T.Scene(); S.background = new T.Color(0x3b2a1d); S.fog = new T.Fog(0x3b2a1d, 12, 22);
+  const S = new T.Scene(); S.background = new T.Color(0x3b2a1d); 
   const cam = new T.PerspectiveCamera(36, 1, .1, 60);
 
   S.add(new T.HemisphereLight(0xfff1dc, 0x6b4a30, 1.5));
@@ -159,9 +160,17 @@ export function createTable(host) {
 
   const ft = floorTex(); ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.repeat.set(4, 4);
   const floor = mesh(new T.PlaneGeometry(30, 30), new T.MeshStandardMaterial({ map: ft, roughness: .8 }), [0, 0, 0], 1, [-Math.PI / 2, 0, 0]); floor.castShadow = false; S.add(floor);
-  const rug = mesh(new T.CircleGeometry(4.6, 64), new T.MeshStandardMaterial({ map: rugTex(), roughness: 1 }), [0, .01, 0], 1, [-Math.PI / 2, 0, 0]); rug.castShadow = false; S.add(rug);
+  const rug = mesh(new T.CircleGeometry(4.2, 64), new T.MeshStandardMaterial({ map: rugTex(), roughness: 1 }), [0, .01, 0], 1, [-Math.PI / 2, 0, 0]); rug.castShadow = false; S.add(rug);
   const wall = mesh(new T.PlaneGeometry(30, 8), matte(0xc9a88a, 1), [0, 4, -6.5]); wall.castShadow = false; S.add(wall);
   S.add(mesh(new T.BoxGeometry(30, .4, .12), matte(0x8a6244), [0, .2, -6.44]));
+  // 窗戶：夜空和星星
+  const win = new T.Group(); win.position.set(0, 2.05, -6.45); S.add(win);
+  win.add(mesh(new T.BoxGeometry(3.4, 2.2, .1), matte(0xb07d52, .6), [0, 0, 0]));
+  const sky = canvasTex(256, 160, (x, w, h) => { const g = x.createRadialGradient(w * .7, h * .3, 4, w * .5, h * .5, w * .7); g.addColorStop(0, '#3a5a9a'); g.addColorStop(1, '#16223f'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#fff3c4'; x.beginPath(); x.arc(w * .75, h * .3, 16, 0, 7); x.fill(); x.fillStyle = '#2a3c6a'; x.beginPath(); x.arc(w * .79, h * .26, 14, 0, 7); x.fill(); x.fillStyle = '#ffffff'; for (const [a, b] of [[.1, .2], [.25, .5], [.4, .15], [.55, .6], [.15, .75], [.9, .7], [.62, .35], [.33, .85]]) { x.beginPath(); x.arc(w * a, h * b, 2, 0, 7); x.fill(); } });
+  const pane = mesh(new T.PlaneGeometry(3.1, 1.9), new T.MeshBasicMaterial({ map: sky }), [0, 0, .06]); pane.castShadow = false; win.add(pane);
+  win.add(mesh(new T.BoxGeometry(.08, 1.9, .06), matte(0xb07d52, .6), [0, 0, .08]));
+  win.add(mesh(new T.BoxGeometry(3.1, .08, .06), matte(0xb07d52, .6), [0, 0, .08]));
+  for (const sx of [-1, 1]) win.add(mesh(G.cap, plush(0xf2d9b8), [sx * 1.75, -.1, .2], [.28, .95, .12]));
   const p = plant(); p.position.set(-4.4, 0, -4.6); S.add(p);
   const l = lamp(S); l.position.set(4.5, 0, -4.8); S.add(l);
   S.add(table());
@@ -174,10 +183,10 @@ export function createTable(host) {
   function fit() {
     W = host.clientWidth || 1; H = host.clientHeight || 1; R.setSize(W, H, false); cam.aspect = W / H;
     // 讓整張桌子和兩側角色剛好塞進寬度
-    const need = 8.4, vf = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(cam.fov) / 2) * 1); const hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
-    const d = Math.max(need / 2 / Math.tan(hf / 2), 8.5);
-    const el = T.MathUtils.degToRad(52);
-    cam.position.set(0, 1 + d * Math.sin(el), d * Math.cos(el) + .6); cam.lookAt(0, .9, .25); cam.updateProjectionMatrix();
+    const need = 6.3, vf = 2 * Math.atan(Math.tan(T.MathUtils.degToRad(cam.fov) / 2) * 1); const hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
+    const d = Math.max(need / 2 / Math.tan(hf / 2), 7);
+    const el = T.MathUtils.degToRad(45);
+    cam.position.set(0, 1 + d * Math.sin(el), d * Math.cos(el) + .3); cam.lookAt(0, .8, .95); cam.updateProjectionMatrix();
     draw(performance.now());
   }
   function setChars(list) { // list[k] = {seed, sp} 或 null，k 跟 SEAT 一樣
@@ -185,7 +194,7 @@ export function createTable(host) {
       if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
       const v = list[k]; if (!v) continue;
       const c = makeChar(v.seed, v.sp); c.position.set(SEAT[k][0] * .97, .66, SEAT[k][1] * .97);
-      c.lookAt(0, .66, 1.2); c.scale.setScalar(1.15); chars[k] = c; S.add(c);
+      c.lookAt(0, .66, 3.2); c.scale.setScalar(1.4); chars[k] = c; S.add(c);
     }
     draw(performance.now());
   }
@@ -194,7 +203,7 @@ export function createTable(host) {
       const on = k === active, ph = t / 1000 * (on ? 5 : 1.6) + k * 1.3;
       c.position.y = .66 + (on ? Math.abs(Math.sin(ph)) * .14 : 0);
       c.userData.head.rotation.z = Math.sin(ph * .5) * (on ? .12 : .05);
-      c.scale.y = 1.15 * (1 + Math.sin(ph) * .015);
+      c.scale.y = 1.4 * (1 + Math.sin(ph) * .015);
     }
     R.render(S, cam);
   }
