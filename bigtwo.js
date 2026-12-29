@@ -65,7 +65,7 @@ css.textContent=
 '#bdg[hidden]{display:none}#bdg button{font:inherit;border-radius:12px;border:0;min-height:42px;padding:0 14px;font-weight:700;cursor:pointer}'+
 '#bdg .bh{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;background:rgba(28,16,8,.55)}#bdg .bh b{font-size:17px}#bdg .bh small{opacity:.8;font-size:12px;flex:1}#bdg .bfl{display:flex;flex-direction:column;gap:2px;background:rgba(0,0,0,.28);border-radius:10px;padding:5px 8px;min-width:0;max-width:52%;font-size:11.5px;line-height:1.25}#bdg .bfl i{font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bdg .bfl em{font-style:normal;opacity:.9;white-space:nowrap}#bdg .bfl u{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.25);text-decoration:none}#bdg .bfl u s{display:block;height:100%;border-radius:2px;background:#ffd24a;text-decoration:none}#bdg .op .pt,#bdg .myn .pt{font-size:12px;color:#ffe9a6;font-weight:700}#bdg .win .pts{font-size:14px;margin:-4px 0 12px;color:#5b4a2e}'+
 '#bdg .bh button{background:rgba(255,255,255,.16);color:#fff;min-height:36px;padding:0 12px;font-size:14px}'+
-'#bdg .bb{flex:1;position:relative;overflow:hidden}#bdg .bb>*{position:relative;z-index:1}#bdg .bb>.rm{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}'+
+'#bdg .bb{flex:1;position:relative;z-index:1;overflow:hidden}#bdg .g3{position:absolute;left:0;right:0;bottom:0;top:var(--bh,56px);z-index:0}#bdg .g3[hidden]{display:none}#bdg .op.p3{right:auto;transform:translateX(-50%);max-width:42%}#bdg .op.p3 .pt,#bdg .op.p3 .bk b,#bdg .op.p3 .ps{text-shadow:0 1px 3px #000}#bdg .ctr.p3 .who{text-shadow:0 1px 3px #000}#bdg .bb>*{position:relative;z-index:1}#bdg .bb>.rm{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}'+
 '#bdg .rm .fl{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#9c6d47 0 46px,#6f4a2e 46px 48px,#8e623e 48px 94px,#6f4a2e 94px 96px)}'+
 '#bdg .rm .wl{position:absolute;left:0;right:0;top:0;height:13%;background:linear-gradient(#5b4330,#6d5039);box-shadow:0 3px 0 #4a3424,0 8px 14px rgba(0,0,0,.35)}'+
 '#bdg .rm .rug{position:absolute;left:50%;top:46%;width:106%;aspect-ratio:1.45;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#d9c3a0 0 80%,#b8935f 81% 85%,#d9c3a0 86% 93%,rgba(217,195,160,0) 94%);opacity:.6}'+
@@ -98,7 +98,7 @@ css.textContent=
 document.head.appendChild(css);
 
 const root=document.createElement('div');root.id='bdg';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','遊戲');
-root.innerHTML='<div class="bh"><div class="bfl" id="bdF"></div><b id="bdT">遊戲</b><small id="bdM"></small><button type="button" id="b2X">離開</button></div><div class="bb" id="bdB"></div>';
+root.innerHTML='<div class="bh"><div class="bfl" id="bdF"></div><b id="bdT">遊戲</b><small id="bdM"></small><button type="button" id="b2X">離開</button></div><div class="g3" id="bd3" hidden></div><div class="bb" id="bdB"></div>';
 document.body.appendChild(root);
 
 const card=(c,cls)=>'<div class="bc'+((c&3)==1||(c&3)==2?' r':'')+(cls?' '+cls:'')+'" data-c="'+c+'">'+RN[c>>2]+'<span>'+SU[c&3]+'</span></div>';
@@ -157,6 +157,18 @@ function ava(seed,sp){
  o+='<circle cx="24.5" cy="44" r="3.4" fill="'+(sp==4?blk:F)+'"'+st+'/><circle cx="35.5" cy="44" r="3.4" fill="'+(sp==4?blk:F)+'"'+st+'/>';
  return o+'</svg>'}
 let soloSeed=null;
+// ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
+const BV3='bigtwo3d.js?v=2';let G3=null,g3st=0,g3key='';
+function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
+ g3st=1;$('bd3').hidden=false;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
+function seatMon(S){ // 每個座位一隻怪：種子同 seatAva，同一桌種類不重複，大家手機看到的一樣
+ const used=new Set();return [0,1,2,3].map(i=>{const s=S.seats[i];if(!s)return null;
+  const sd=mode=='solo'&&soloSeed?soloSeed[i]:hsh((S.id||'')+'|'+i+'|'+(s.bot?'bot':s.n));let t=sd%10;while(used.has(t))t=(t+1)%10;used.add(t);return {seed:sd,type:t}})}
+function place3(){if(g3st!=2||!S||S.status=='wait')return;root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');
+ const W=root.clientWidth;for(let k=1;k<4;k++){const el=root.querySelector('.op.o'+k);if(!el)continue;const p=G3.screen(k,'head');
+  el.style.left=Math.max(52,Math.min(W-52,p.x))+'px';el.style.top=Math.max(4,p.y-el.offsetHeight+6)+'px'}
+ const c=root.querySelector('.ctr');if(c){const p=G3.screen(0,'center');c.style.top=p.y+'px'}}
+addEventListener('resize',()=>{if(!root.hidden&&g3st==2&&S&&S.status!='wait')requestAnimationFrame(place3)});
 function seatAva(S){ // 回傳四個座位的角色 SVG；同一桌盡量不同種
  const used=new Set();return [0,1,2,3].map(i=>{const s=S.seats[i];if(!s)return'';
   const sd=mode=='solo'&&soloSeed?soloSeed[i]:hsh((S.id||'')+'|'+i+'|'+(s.bot?'bot':s.n));let sp=sd%8;while(used.has(sp))sp=(sp+1)%8;used.add(sp);return ava(sd,sp)})}
@@ -177,9 +189,9 @@ function flight(){const el=$('bdF');const st=F.stat&&F.stat();if(!st){el.hidden=
 
 // ---------- 畫面 ----------
 function show(){root.hidden=false;document.documentElement.style.overflow='hidden';flight();clearInterval(flT);flT=setInterval(flight,2000)}
-function hide(){root.hidden=true;clearInterval(flT);document.documentElement.style.overflow='';stopPoll();clearTimeout(offT);clearTimeout(botT)}
+function hide(){root.hidden=true;$('bd3').hidden=true;clearInterval(flT);document.documentElement.style.overflow='';stopPoll();clearTimeout(offT);clearTimeout(botT)}
 function picker(){
- mode=null;S=null;show();$('bdT').textContent='遊戲';$('bdM').textContent='';
+ mode=null;S=null;show();$('bd3').hidden=true;$('bdT').textContent='遊戲';$('bdM').textContent='';
  const G=g(),on=navigator.onLine!==false;
  $('bdB').innerHTML=ROOM+'<div class="pick"><button type="button" class="gm" id="bdPick"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><span><b>大老二</b><small>'+
   (G&&on?'同團的人按這個就坐進同一桌（4 人，空位由電腦補）':'自己跟三個電腦玩'+(G?'（現在沒網路）':'（加入群組後可以跟團員一起玩）'))+'</small></span></button>'+
@@ -189,7 +201,7 @@ function picker(){
  if($('bdSolo'))$('bdSolo').onclick=()=>startSolo();
 }
 function lobby(){
- $('bdT').textContent='大老二';$('bdM').textContent='同團牌桌';
+ $('bdT').textContent='大老二';$('bdM').textContent='同團牌桌';$('bd3').hidden=true;
  const hum=S.seats.filter(s=>s&&s.m).length,AV=seatAva(S);
  $('bdB').innerHTML=ROOM+'<div class="lob"><h3>等人中（'+hum+'/4）</h3><div class="sts">'+S.seats.map((s,i)=>'<div class="st'+(s?'':' e')+'">'+(s?AV[i]+esc(s.n)+(i==S.me?'（你）':'')+'<br><small style="opacity:.8;font-weight:400">'+(s.p!=null?s.p:1000)+' 分</small>':'空位')+'</div>').join('')+'</div>'+
   '<p>同團的人在飛行中頁按「遊戲」→「大老二」就會坐進來。人到齊或不想等了就按開始，空位由電腦補上。每人 1000 分起，每局扣 100，贏的拿 300。</p>'+
@@ -197,20 +209,23 @@ function lobby(){
  $('bdGo').onclick=startOnline;
 }
 function table(){
- const me=S.me,mine=S.hand||[],myTurn=S.status=='play'&&S.turn==me,AV=seatAva(S);
+ const me=S.me,mine=S.hand||[],myTurn=S.status=='play'&&S.turn==me;if(!g3st)want3();const on3=g3st==2,AV=on3?['','','','']:seatAva(S);
+ $('bd3').hidden=!on3;
  $('bdT').textContent='大老二';$('bdM').textContent=mode=='solo'?'跟電腦玩':'同團牌桌';
  const lastAct=i=>{const R=S.log.slice(-3);for(let k=R.length-1;k>=0;k--){if(R[k].s==i)return R[k]}return null};
  const op=(k,cls)=>{const i=(me+k)%4,L=lastAct(i),on=S.status=='play'&&S.turn==i;
   const act=!L||S.status!='play'?'':L.c.length?L.c.map(c=>card(c)).join(''):'<span class="ps">過</span>';
-  return '<div class="op '+cls+(on?' on':'')+'">'+AV[i]+'<div class="nm">'+esc(nm(S,i))+'</div><div class="pt">'+pts(S,i)+' 分</div><div class="bk"><i></i><b>'+S.counts[i]+'</b></div><div class="act">'+act+'</div></div>'};
+  return '<div class="op '+cls+(on3?' p3':'')+(on?' on':'')+'">'+AV[i]+'<div class="nm">'+esc(nm(S,i))+'</div><div class="pt">'+pts(S,i)+' 分</div><div class="bk"><i></i><b>'+S.counts[i]+'</b></div><div class="act">'+act+'</div></div>'};
  let ctr='';
  if(S.last){const e=ev(S.last.c);ctr='<div class="cs">'+S.last.c.map(c=>card(c)).join('')+'</div><div class="who">'+esc(nm(S,S.last.s))+(S.last.s==me?'（你）':'')+' 出的'+(e?KN[e[0]]:'')+'</div>'}
  else if(S.status=='play')ctr='<div class="cs"></div><div class="who">'+(S.first?esc(nm(S,S.turn))+(S.turn==me?'（你）':'')+' 有梅花 3，先出':esc(nm(S,S.turn))+(S.turn==me?'（你）':'')+' 重新開始，出什麼都可以')+'</div>';
- $('bdB').innerHTML=ROOM+TBL+op(1,'o1')+op(2,'o2')+op(3,'o3')+'<div class="ctr">'+ctr+'</div>'+
+ $('bdB').innerHTML=(on3?'':ROOM+TBL)+op(1,'o1')+op(2,'o2')+op(3,'o3')+'<div class="ctr'+(on3?' p3':'')+'">'+ctr+'</div>'+
   '<div class="bme"><div class="myn'+(myTurn?' on':'')+'">'+AV[me]+'<b>'+(myTurn?'輪到你':esc(nm(S,me))+'（你）')+'</b> <span class="pt">'+pts(S,me)+' 分</span>'+(S.status=='play'&&!myTurn?' · 等 '+esc(nm(S,S.turn))+(S.turn!=null&&S.seats[S.turn]&&S.seats[S.turn].bot?'（電腦）':''):'')+'</div>'+
   '<div class="bmsg" id="bdMsg"></div><div class="hand" id="bdH"></div>'+
   '<div class="btns"><button type="button" class="sec" id="bdHint"'+(myTurn?'':' disabled')+'>提示</button><button type="button" class="sec" id="bdPass"'+(myTurn&&S.last?'':' disabled')+'>過</button><button type="button" class="pri" id="bdPlay"'+(myTurn?'':' disabled')+'>出牌</button></div></div>'+
   (S.status=='done'?winBox():'');
+ if(on3){const M=seatMon(S),L=[0,1,2,3].map(k=>M[(me+k)%4]),key=JSON.stringify(L);if(key!==g3key){g3key=key;G3.setChars(L)}
+  G3.setActive(S.status=='play'&&S.turn!=null?(S.turn-me+4)%4:-1);place3()}
  sel=new Set([...sel].filter(c=>mine.indexOf(c)>=0));
  const H=$('bdH'),W=Math.min(root.clientWidth-16,520),n=mine.length,cw=46,step=n>1?Math.min(cw+4,(W-cw)/(n-1)):0,tot=n?cw+step*(n-1):0;
  H.style.width=tot+'px';H.innerHTML=mine.map((c,i)=>card(c,sel.has(c)?'sel':'').replace('class="bc','style="left:'+(i*step)+'px" class="bc')).join('');

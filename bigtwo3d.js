@@ -211,7 +211,7 @@ export function createTable(host) {
     }
     R.render(S, cam);
   }
-  function loop(t) { if (!alive) return; raf = requestAnimationFrame(loop); if (t - last < 33) return; last = t; if (!document.hidden && host.isConnected) draw(t); }
+  function loop(t) { if (!alive) return; raf = requestAnimationFrame(loop); if (t - last < 33) return; last = t; if (!document.hidden && host.isConnected && host.clientWidth > 0) draw(t); }
   raf = requestAnimationFrame(loop);
   const ro = new ResizeObserver(fit); ro.observe(host); fit();
   // 3D 位置換成畫面座標（給 HTML 名牌用）
