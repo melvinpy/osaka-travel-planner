@@ -1,4 +1,4 @@
-// JAPAN FREE Walking：機場設施導航（試作：福岡機場國際線航廈 1F–4F）
+// JAPAN FREE Walking：機場設施導航（福岡機場國際線航廈 1F–4F）
 // 第一次從 ☰ 選單打開時才載入。資料都在這支檔案裡，不用網路，飛航模式也能用。
 // 航廈外框參考 OpenStreetMap（© OpenStreetMap contributors，ODbL）；設施位置是看官網樓層圖人工判讀、換算成公尺的約略位置，
 // 只取「哪裡有什麼」的位置，圖示和畫法都是自己的，沒有使用官網的圖。
@@ -62,7 +62,7 @@ let sec=$('afac');if(!sec){sec=document.createElement('section');sec.id='afac';(
 sec.classList.add('navsec');
 const fbtn=(attr,cur)=>FL.map(f=>'<button type="button" '+attr+'="'+f.id+'" aria-pressed="'+(cur===f.id)+'">'+f.id+'</button>').join('');
 sec.innerHTML=
- '<div class="ahd"><b>福岡機場・國際線航廈</b><span class="atry">試作</span></div>'+
+ '<div class="ahd"><b>福岡機場・國際線航廈</b></div>'+
  '<div class="arow"><span class="alab">我在</span><div class="seg" id="aMy">'+fbtn('data-my',null)+'</div></div>'+
  '<label class="pk apk apg"><i class="apkdot" id="aDot0"></i><span>要找的設施</span><select id="aCSel0"></select></label>'+
  '<div id="aMsgHome"><div class="amsg" id="aMsg" aria-live="polite"></div>'+
@@ -133,13 +133,27 @@ function fit3d(){
  const s=Math.min((W-130)/(x1-x0),(H-46)/(y1-y0));
  return {s,ox:W/2+52-(x0+x1)/2*s,oy:H/2-(y0+y1)/2*s+4};
 }
-let T3=null;
+let T3=null,HULL=null;
+// 航廈外殼：各層外框合起來的凸包（只拿來畫淡淡的背景）
+function hull(){if(HULL)return HULL;const P=[];FL.forEach(f=>f.outline.forEach(p=>P.push([p[0],p[1]])));P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+ P.forEach(p=>{while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)});
+ for(let k=P.length-1;k>=0;k--){const p=P[k];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+ lo.pop();up.pop();return HULL=lo.concat(up)}
+function shell(mute){const H0=hull(),g=H0.map(p=>pr3(p[0],p[1],-.3)),r=H0.map(p=>pr3(p[0],p[1],3.3));
+ const path=a=>{cx.beginPath();a.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.closePath()};
+ cx.save();cx.strokeStyle=mute;cx.fillStyle=mute;
+ path(g);cx.globalAlpha=.07;cx.fill();cx.globalAlpha=.22;cx.lineWidth=1;cx.stroke();   // 地面
+ cx.lineWidth=1;g.forEach((q,k)=>{const t=r[k],gr=cx.createLinearGradient(q[0],q[1],t[0],t[1]);gr.addColorStop(0,mute);gr.addColorStop(1,'rgba(0,0,0,0)');
+  cx.strokeStyle=gr;cx.globalAlpha=.2;cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(t[0],t[1]);cx.stroke()});   // 柱子，越高越淡
+ cx.strokeStyle=mute;path(r);cx.globalAlpha=.08;cx.setLineDash([4,5]);cx.stroke();cx.setLineDash([]);   // 屋頂
+ cx.restore()}
 function pr3(u,v,i){const z=(i-1.5)*GAP,x=u-CU,y=v-CV,cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),a=x*cy-y*sy,b=x*sy+y*cy;
  const s=T3.s,X=T3.ox+a*s,Y=T3.oy-(b*Math.cos(st.pitch)+z*Math.sin(st.pitch))*s;
  return [W/2+(X-W/2)*st.zoom,H/2+(Y-H/2)*st.zoom]}
 function draw3d(){
  T3=fit3d();const ink=col('--ink'),mute=col('--mute'),pl=plan();
- cx.lineJoin='round';
+ cx.lineJoin='round';shell(mute);
  FL.forEach((f,i)=>{
   const mine=f.id===st.myF,poly=f.outline.map(p=>pr3(p[0],p[1],i));
   zones(f,(u,v)=>pr3(u,v,i),mine);
