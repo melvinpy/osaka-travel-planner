@@ -47,7 +47,7 @@ css.textContent=
 '#afac .anav{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}#afac .anav[hidden]{display:none}'+
 '#afac .anav svg{width:64px;height:64px;flex:none;transition:transform .25s}#afac .anav b{font-size:22px;display:block}#afac .anav span{font-size:13px;color:var(--mute)}'+
 '#afac .aact{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#afac .aact button{flex:1;min-width:140px}#afac .aact button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:700}'+
-'#afac .amap{position:fixed;inset:0;z-index:1300;background:var(--bg,var(--panel));display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 6px)}#afac .amap[hidden]{display:none}'+
+'#afac .amap{position:fixed;inset:0;z-index:2147483000;background:var(--bg,var(--panel));display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 6px)}#afac .amap[hidden]{display:none}'+
 '#afac .amtop{display:flex;align-items:center;gap:6px}#afac .amtop .seg{flex:1;flex-wrap:nowrap}#afac .amtop .seg button{min-width:0;flex:1;padding:0 6px}#afac .amclose{min-height:40px;min-width:44px;border-radius:10px;font-size:18px;font-weight:700}'+
 '#afac .amap .acat{flex-wrap:nowrap;overflow-x:auto;margin:6px 0;padding-bottom:2px;scrollbar-width:none}#afac .amap .acat button{flex:none}'+
 '#afac .amap .acv{flex:1 1 0;min-height:0}#afac .amap canvas{position:absolute;left:0;top:0}'+
@@ -126,8 +126,8 @@ function fit3d(){
  const cp=Math.cos(st.pitch),sp=Math.sin(st.pitch),cy=Math.cos(st.yaw),sy=Math.sin(st.yaw);
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
  FL.forEach((f,i)=>{const z=(i-1.5)*GAP;f.outline.forEach(p=>{const x=p[0]-CU,y=p[1]-CV,a=x*cy-y*sy,b=x*sy+y*cy,Y=-(b*cp+z*sp);x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,Y);y1=Math.max(y1,Y)})});
- const s=Math.min((W-70)/(x1-x0),(H-46)/(y1-y0));
- return {s,ox:W/2+18-(x0+x1)/2*s,oy:H/2-(y0+y1)/2*s+4};
+ const s=Math.min((W-130)/(x1-x0),(H-46)/(y1-y0));
+ return {s,ox:W/2+52-(x0+x1)/2*s,oy:H/2-(y0+y1)/2*s+4};
 }
 let T3=null;
 function pr3(u,v,i){const z=(i-1.5)*GAP,x=u-CU,y=v-CV,cy=Math.cos(st.yaw),sy=Math.sin(st.yaw),a=x*cy-y*sy,b=x*sy+y*cy;
