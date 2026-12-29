@@ -233,7 +233,6 @@ const CHAIRS = [[0xff5a7a, 0x34c0ff, 0x9be36a, 0xffd23a], [0x8a8f98, 0x3b6fd1, 0
 // ---------- 場景 ----------
 // 座位：k=0 是自己（靠鏡頭，只看得到背影），1 右、2 對面、3 左
 const SEAT = [[0, 2.0], [1.52, -.85], [0, -1.85], [-1.52, -.85]];
-const CHAIR = [0xff5a7a, 0x34c0ff, 0x9be36a, 0xffd23a];
 export function createTable(host, opts = {}) {
   const rv = Math.max(0, Math.min(ROOMF.length - 1, opts.room | 0));
   const R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
@@ -248,8 +247,15 @@ export function createTable(host, opts = {}) {
   const sun = new T.DirectionalLight(0xffe2b8, 1.8); sun.position.set(2.5, 8, 4); sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sun.shadow.radius = 5; sun.shadow.bias = -.0005;
   S.add(sun);
-  ROOMF[rv](S); S.add(table());
-  for (let k = 0; k < 4; k++) { const ch = chair(CHAIRS[rv][k]); ch.position.set(SEAT[k][0] * 1.08, 0, SEAT[k][1] * 1.08); ch.lookAt(0, 0, 0); S.add(ch); }
+  S.add(table());
+  let roomG = null, roomN = -1;
+  function setRoom(n) { // 換房間：牆、地板、擺設和椅子顏色一起換
+    n = Math.max(0, Math.min(ROOMF.length - 1, n | 0)); if (n === roomN) return; roomN = n;
+    if (roomG) S.remove(roomG); // 不釋放材質：有些材質和桌子共用
+    roomG = new T.Group(); ROOMF[n](roomG);
+    for (let k = 0; k < 4; k++) { const ch = chair(CHAIRS[n][k]); ch.position.set(SEAT[k][0] * 1.08, 0, SEAT[k][1] * 1.08); ch.lookAt(0, 0, 0); roomG.add(ch); }
+    S.add(roomG); if (W > 1) draw(performance.now());
+  }
 
   const chars = [null, null, null, null];
   let W = 1, H = 1, active = -1, raf = 0, last = 0, alive = true;
@@ -281,13 +287,14 @@ export function createTable(host, opts = {}) {
   }
   function loop(t) { if (!alive) return; raf = requestAnimationFrame(loop); if (t - last < 33) return; last = t; if (!document.hidden && host.isConnected && host.clientWidth > 0) draw(t); }
   raf = requestAnimationFrame(loop);
+  setRoom(rv);
   const ro = new ResizeObserver(fit); ro.observe(host); fit();
   // 3D 位置換成畫面座標（給 HTML 名牌用）
   function screen(k, part) { const v = new T.Vector3(); const c = chars[k];
     if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, 1.09, -.1); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
     v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
   return {
-    setChars, screen, setActive(k) { active = k; }, view, refit: fit,
+    setChars, setRoom, screen, setActive(k) { active = k; }, view, refit: fit,
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); R.domElement.remove(); },
   };
 }

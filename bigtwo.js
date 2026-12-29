@@ -158,9 +158,10 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=2';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=3';let G3=null,g3st=0,g3key='';
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
  g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'));g3st=2;g3key='';if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(S&&S.status!='wait'&&mode)render()})}
+function roomOf(S){return (mode=='solo'&&soloSeed?soloSeed[0]>>>5:hsh((S.id||'')+'|room'))%3} // 每桌隨機一間房間（遊戲間／車庫／夜市），同一桌大家一樣
 function seatMon(S){ // 每個座位一隻怪：種子同 seatAva，同一桌種類不重複，大家手機看到的一樣
  const used=new Set();return [0,1,2,3].map(i=>{const s=S.seats[i];if(!s)return null;
   const sd=mode=='solo'&&soloSeed?soloSeed[i]:hsh((S.id||'')+'|'+i+'|'+(s.bot?'bot':s.n));let t=sd%10;while(used.has(t))t=(t+1)%10;used.add(t);return {seed:sd,type:t}})}
@@ -224,7 +225,7 @@ function table(){
   '<div class="bmsg" id="bdMsg"></div><div class="hand" id="bdH"></div>'+
   '<div class="btns"><button type="button" class="sec" id="bdHint"'+(myTurn?'':' disabled')+'>提示</button><button type="button" class="sec" id="bdPass"'+(myTurn&&S.last?'':' disabled')+'>過</button><button type="button" class="pri" id="bdPlay"'+(myTurn?'':' disabled')+'>出牌</button></div></div>'+
   (S.status=='done'?winBox():'');
- if(on3){const M=seatMon(S),L=[0,1,2,3].map(k=>M[(me+k)%4]),key=JSON.stringify(L);if(key!==g3key){g3key=key;G3.setChars(L)}
+ if(on3){const M=seatMon(S),L=[0,1,2,3].map(k=>M[(me+k)%4]),key=JSON.stringify(L);if(key!==g3key){g3key=key;if(G3.setRoom)G3.setRoom(roomOf(S));G3.setChars(L)}
   G3.setActive(S.status=='play'&&S.turn!=null?(S.turn-me+4)%4:-1);place3()}
  sel=new Set([...sel].filter(c=>mine.indexOf(c)>=0));
  const H=$('bdH'),W=Math.min(root.clientWidth-16,520),n=mine.length,cw=46,step=n>1?Math.min(cw+4,(W-cw)/(n-1)):0,tot=n?cw+step*(n-1):0;
