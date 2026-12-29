@@ -225,7 +225,7 @@ function drawFlat(){
   const q=pf(p[1],p[2]),r=st.cat?6.5:4;
   const bus=p[3]&&p[3].includes('巴士');cx.beginPath();cx.arc(q[0],q[1],r,0,7);cx.fillStyle=bus?'#fff':CC[p[0]].c;cx.fill();cx.lineWidth=bus?2:1.2;cx.strokeStyle=bus?CC[p[0]].c:'#fff';cx.stroke();
   if(p[3]&&(st.cat||p[0]==='gate'||p[0]==='checkin'||p[0]==='transit')){cx.font='600 11px system-ui,sans-serif';cx.fillStyle=ink;
-   if(inInset(f.id,p[1],p[2])){if(TF.port){cx.textAlign='right';cx.textBaseline='middle';cx.fillText(p[3],q[0]-r-3,q[1])}else{cx.textAlign='center';cx.textBaseline='top';cx.fillText(p[3].replace('出發巴士',''),q[0],q[1]+r+2)}}
+   if(inInset(f.id,p[1],p[2])){if(TF.port){cx.textAlign='right';cx.textBaseline='middle';cx.fillText(p[3].replace('出發巴士',''),q[0]-r-3,q[1])}else{cx.textAlign='center';cx.textBaseline='top';cx.fillText(p[3].replace('出發巴士',''),q[0],q[1]+r+2)}}
    else{cx.textAlign='left';cx.textBaseline='middle';cx.fillText(p[3],q[0]+r+3,q[1])}}
  });
  if(st.me&&st.me.f===f.id){const q=pf(st.me.u,st.me.v);
