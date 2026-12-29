@@ -9,7 +9,7 @@ html,body{margin:0;height:100%;background:#3b2a1d;color:#fff;font-family:-apple-
 .bfl{background:rgba(0,0,0,.35);border-radius:10px;padding:5px 8px;font-size:11.5px;line-height:1.25}.bfl i{font-style:normal;font-weight:700;display:block}
 #v{flex:1;position:relative;overflow:hidden}
 .tag{position:absolute;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;text-align:center;pointer-events:none}
-.tag .nm{font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(40,24,12,.7)}.tag.on .nm{background:#ffd24a;color:#3a2a05}
+.tag .nm{white-space:nowrap;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(40,24,12,.7)}.tag.on .nm{background:#ffd24a;color:#3a2a05}
 .tag .pt{font-size:12px;color:#ffe9a6;font-weight:700;text-shadow:0 1px 2px #000}
 .tag .bk{display:flex;align-items:center;gap:4px;font-weight:700;text-shadow:0 1px 2px #000}.tag .bk i{display:block;width:16px;height:23px;border-radius:3px;background:repeating-linear-gradient(45deg,#c81e18 0 3px,#e6261f 3px 6px);border:1.5px solid #fff}
 .ctr{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -43,7 +43,7 @@ else{document.getElementById('err').textContent='';const P=await (await fetch('b
 const V=document.getElementById('v'),names=['','電腦1','電腦2','電腦3'];
 const tags=[1,2,3].map(k=>{const d=document.createElement('div');d.className='tag'+(k==1?' on':'');d.innerHTML='<div class="nm">'+names[k]+'</div><div class="pt">900 分</div><div class="bk"><i></i>'+(k==2?11:13)+'</div>';V.appendChild(d);return [k,d]});
 const ctr=document.createElement('div');ctr.className='ctr';ctr.innerHTML='<div class="cs"><div class="bc">K<span>♣</span></div><div class="bc r">K<span>♥</span></div></div><div class="who">電腦2 出的對子</div>';V.appendChild(ctr);
-function place(){for(const [k,d] of tags){const p=tb.screen(k,'head');d.style.left=Math.max(44,Math.min(V.clientWidth-44,p.x))+'px';d.style.top=Math.max(4,p.y-62)+'px'}const c=tb.screen(0,'center');ctr.style.left=c.x+'px';ctr.style.top=c.y+'px'}
+function place(){for(const [k,d] of tags){const p=tb.screen(k,'head');d.style.left=Math.max(40,Math.min(V.clientWidth-40,p.x))+'px';d.style.top=Math.max(4,p.y-62)+'px'}const c=tb.screen(0,'center');ctr.style.left=c.x+'px';ctr.style.top=c.y+'px'}
 setInterval(place,300);setTimeout(place,50);
 if(q.get('lineup')){document.getElementById('app').style.display='none';const L=document.getElementById('line');L.style.display='block';
  const T=await import('./vendor/three.module.min.js');const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(2);r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping;r.outputColorSpace=T.SRGBColorSpace;L.appendChild(r.domElement);
