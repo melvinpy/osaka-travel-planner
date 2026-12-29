@@ -202,9 +202,10 @@ function upBrg(){return TF&&TF.port?brg(-1,0):brg(0,1)}
 function drawFlat(){
  TF=flatT();const f=FL[LV[st.flatF]],ink=col('--ink'),mute=col('--mute'),pl=plan();
  zones(f,pf,false);cx.lineWidth=1.6;cx.strokeStyle=f.id===st.myF?'#2563eb':mute;cx.stroke();
- (f.boxes||[]).forEach(b=>{let su=0,sv=0;b.poly.forEach(p=>{su+=p[0];sv+=p[1]});const q=pf(su/b.poly.length,sv/b.poly.length);
-  cx.font='700 11px system-ui,sans-serif';cx.fillStyle='#1d4ed8';cx.textAlign='center';cx.textBaseline='bottom';
-  cx.save();cx.translate(q[0],q[1]);if(TF.port)cx.rotate(Math.PI/2);const L=b.label.split('（');cx.fillText(L[0],0,-2);cx.textBaseline='top';if(L[1])cx.fillText('（'+L[1],0,2);cx.restore()});
+ // 藍框名稱：橫寫，放在框的下方
+ (f.boxes||[]).forEach(b=>{const qs=b.poly.map(p=>pf(p[0],p[1]));const x=qs.reduce((t,q)=>t+q[0],0)/qs.length,y=Math.max(...qs.map(q=>q[1]))+4;
+  cx.font='700 11px system-ui,sans-serif';cx.textAlign='center';cx.textBaseline='top';const L=b.label.split('（');
+  [L[0],L[1]?'（'+L[1]:''].forEach((t,k)=>{if(!t)return;cx.lineWidth=3;cx.strokeStyle='rgba(255,255,255,.9)';cx.strokeText(t,x,y+k*14);cx.fillStyle='#1d4ed8';cx.fillText(t,x,y+k*14)})});
  if(!f.all&&f.land.length){let su=0,sv=0;f.land.forEach(p=>{su+=p[0];sv+=p[1]});const q=pf(su/f.land.length,sv/f.land.length);
   cx.font='700 12px system-ui,sans-serif';cx.fillStyle='rgba(71,85,105,.9)';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('一般區',q[0],q[1])}
  rose(-upBrg()*Math.PI/180);
