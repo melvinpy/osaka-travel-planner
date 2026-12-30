@@ -157,6 +157,53 @@ function hull(){if(HULL)return HULL;const P=[];FL.forEach(f=>f.outline.forEach(p
  lo.pop();up.pop();return HULL=lo.concat(up)}
 // 航廈建築外殼（線框）：主樓（波浪屋頂＋玻璃帷幕格線）、登機廊、空橋、柱子虛線往上連到各樓層。全部自己用線畫，淡淡的不擋樓層
 const BLD={hall:{u0:97.8,u1:558.2,v0:-163.5,v1:-7.7,zb:-.35,zt:1.5,wave:.13},pier:{u0:19.1,u1:677.6,v0:-7.7,v1:9.1,zb:-.35,zt:1.15,wave:0}};
+// 第二版建築線框（照 Melvin 給的參考圖：線少、乾淨；只畫看得到的那兩面牆）
+const BLD2={hall:{u0:97.8,u1:558.2,v0:-163.5,v1:-7.7,zb:-.35,zt:.95,wave:.12,n:3},pier:{u0:19.1,u1:677.6,v0:-7.7,v1:9.1,zb:-.35,zt:.8,wave:0,n:0}};
+function shell2(mute){
+ const L=(a,b)=>{cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()};
+ const poly=(a,close)=>{cx.beginPath();a.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));if(close)cx.closePath()};
+ cx.save();cx.strokeStyle=mute;cx.fillStyle=mute;cx.lineJoin='round';cx.lineCap='round';
+ const boxes=[BLD2.pier,BLD2.hall];
+ boxes.forEach(b=>{
+  const N=40,zt=u=>b.zt+(b.wave?b.wave*Math.sin((u-b.u0)/(b.u1-b.u0)*Math.PI*2*b.n):0);
+  const cu=(b.u0+b.u1)/2,cvv=(b.v0+b.v1)/2;
+  // 四面牆：u 方向兩面（沿著長邊）、v 方向兩面（短邊）；只畫面向我們的（在螢幕上比中心低的那面）
+  const mid=pr3(cu,cvv,(b.zb+b.zt)/2);
+  const walls=[{v:b.v0,long:1},{v:b.v1,long:1},{u:b.u0,long:0},{u:b.u1,long:0}].filter(w=>{const p=w.long?pr3(cu,w.v,(b.zb+b.zt)/2):pr3(w.u,cvv,(b.zb+b.zt)/2);return p[1]>mid[1]});
+  // 地面陰影
+  poly([pr3(b.u0,b.v0,b.zb),pr3(b.u1,b.v0,b.zb),pr3(b.u1,b.v1,b.zb),pr3(b.u0,b.v1,b.zb)],1);cx.globalAlpha=.05;cx.fill();
+  walls.forEach(w=>{
+   const pts=w.long?[...Array(N+1).keys()].map(k=>b.u0+(b.u1-b.u0)*k/N):null;
+   const top=w.long?pts.map(u=>pr3(u,w.v,zt(u))):[pr3(w.u,b.v0,zt(w.u)),pr3(w.u,b.v1,zt(w.u))];
+   const bot=w.long?pts.map(u=>pr3(u,w.v,b.zb)):[pr3(w.u,b.v0,b.zb),pr3(w.u,b.v1,b.zb)];
+   poly(top.concat(bot.slice().reverse()),1);cx.globalAlpha=.05;cx.fill();   // 玻璃
+   cx.globalAlpha=.3;cx.lineWidth=1;poly(bot);cx.stroke();
+   // 帷幕直線：疏一點，短邊 3 條、長邊約 25 公尺一條
+   cx.globalAlpha=.13;
+   if(w.long){for(let u=b.u0+25;u<b.u1-5;u+=25)L(pr3(u,w.v,b.zb),pr3(u,w.v,zt(u)))}else{[.25,.5,.75].forEach(f=>{const v=b.v0+(b.v1-b.v0)*f;L(pr3(w.u,v,b.zb),pr3(w.u,v,zt(w.u)))})}
+   // 中間一條橫帶＋底下雨遮（往外 4 公尺）
+   const band=w.long?pts.map(u=>pr3(u,w.v,b.zb+(zt(u)-b.zb)*.5)):[pr3(w.u,b.v0,(b.zb+zt(w.u))/2),pr3(w.u,b.v1,(b.zb+zt(w.u))/2)];poly(band);cx.stroke();
+   if(w.long&&b.wave){const o=w.v===b.v0?-5:5;cx.globalAlpha=.22;poly(pts.map(u=>pr3(u,w.v+o,b.zb+.12)));cx.stroke();cx.globalAlpha=.13;[b.u0,b.u1].forEach(u=>L(pr3(u,w.v,b.zb+.12),pr3(u,w.v+o,b.zb+.12)))}
+   // 牆角
+   cx.globalAlpha=.3;(w.long?[b.u0,b.u1]:[0]).forEach(u=>{if(w.long)L(pr3(u,w.v,b.zb),pr3(u,w.v,zt(u)))});
+  });
+  // 屋頂：整圈外框＋波浪方向的弧線（照參考圖的波浪屋頂）
+  const e0=[...Array(N+1).keys()].map(k=>{const u=b.u0+(b.u1-b.u0)*k/N;return pr3(u,b.v0,zt(u))}),e1=[...Array(N+1).keys()].map(k=>{const u=b.u0+(b.u1-b.u0)*k/N;return pr3(u,b.v1,zt(u))});
+  poly(e0.concat(e1.slice().reverse()),1);cx.globalAlpha=.06;cx.fill();cx.globalAlpha=.42;cx.lineWidth=1.3;cx.stroke();
+  if(b.wave){cx.globalAlpha=.2;cx.lineWidth=1;for(let k=0;k<b.n;k++){const u=b.u0+(b.u1-b.u0)*(k+.25)/b.n;const a=[];for(let s=0;s<=16;s++){const v=b.v0+(b.v1-b.v0)*s/16;a.push(pr3(u+Math.sin(s/16*Math.PI)*18,v,zt(u)+.04*Math.sin(s/16*Math.PI)))}poly(a);cx.stroke()}}
+  // 四個角的直線（看得到的）
+  cx.globalAlpha=.32;cx.lineWidth=1;[[b.u0,b.v0],[b.u1,b.v0],[b.u0,b.v1],[b.u1,b.v1]].forEach(([u,v])=>{const p=pr3(u,v,(b.zb+zt(u))/2);if(p[1]>=mid[1]-2)L(pr3(u,v,b.zb),pr3(u,v,zt(u)))});
+ });
+ // 空橋：方管，從登機廊停機坪側伸出，下面一根腳
+ cx.globalAlpha=.3;cx.lineWidth=1;FL[LV['3F']].pts.filter(p=>p[0]==='gate').forEach(p=>{const u=p[1],z=.55,v0=BLD2.pier.v1,v1=v0+16,w=2.2,h=.08;
+  poly([pr3(u-w,v0,z),pr3(u-w,v1,z),pr3(u+w,v1,z),pr3(u+w,v0,z)]);cx.stroke();poly([pr3(u-w,v1,z),pr3(u-w,v1,z-h),pr3(u+w,v1,z-h),pr3(u+w,v1,z)]);cx.stroke();
+  L(pr3(u,v1-3,z-h),pr3(u,v1-3,-.35))});
+ // 柱子虛線：主樓四角和登機廊兩端，從屋頂往上到最上層，頂上一個虛線框
+ cx.globalAlpha=.22;cx.setLineDash([5,6]);const H=BLD2.hall,P=BLD2.pier,top=3.25;
+ const cols=[[H.u0,H.v0],[H.u1,H.v0],[H.u0,H.v1],[H.u1,H.v1],[P.u1,P.v1],[P.u0,P.v1]];cols.forEach(([u,v])=>L(pr3(u,v,.95),pr3(u,v,top)));
+ poly([pr3(H.u0,H.v0,top),pr3(H.u1,H.v0,top),pr3(P.u1,P.v1,top),pr3(P.u0,P.v1,top)],1);cx.globalAlpha=.14;cx.stroke();cx.setLineDash([]);
+ cx.restore()}
+const BLDV=/[?&]bld=2/.test(location.search)?2:1;   // 試看第二版：網址加 ?bld=2
 function shell(mute){const H0=hull();
  const L=(a,b)=>{cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()};
  const poly=(a,close)=>{cx.beginPath();a.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));if(close)cx.closePath()};
@@ -192,7 +239,7 @@ function pr3(u,v,i){const z=(i-1.5)*GAP,x=u-CU,y=v-CV,cy=Math.cos(st.yaw),sy=Mat
  return [W/2+(X-W/2)*st.zoom,H/2+(Y-H/2)*st.zoom]}
 function draw3d(){
  T3=fit3d();const ink=col('--ink'),mute=col('--mute'),pl=plan();
- cx.lineJoin='round';shell(mute);
+ cx.lineJoin='round';(BLDV===2?shell2:shell)(mute);
  FL.forEach((f,i)=>{
   const mine=f.id===st.myF,poly=f.outline.map(p=>pr3(p[0],p[1],i));
   zones(f,(u,v)=>pr3(u,v,i),mine);
