@@ -156,7 +156,7 @@ function hull(){if(HULL)return HULL;const P=[];FL.forEach(f=>f.outline.forEach(p
  for(let k=P.length-1;k>=0;k--){const p=P[k];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
  lo.pop();up.pop();return HULL=lo.concat(up)}
 // 航廈建築外殼（線框）：主樓（波浪屋頂＋玻璃帷幕格線）、登機廊、空橋、柱子虛線往上連到各樓層。全部自己用線畫，淡淡的不擋樓層
-const BLD={hall:{u0:97.8,u1:523.4,v0:-163.5,v1:-54.9,zb:-.35,zt:1.5,wave:.13},pier:{u0:19.1,u1:677.6,v0:-7.7,v1:9.1,zb:-.35,zt:1.15,wave:0}};
+const BLD={hall:{u0:97.8,u1:558.2,v0:-163.5,v1:-7.7,zb:-.35,zt:1.5,wave:.13},pier:{u0:19.1,u1:677.6,v0:-7.7,v1:9.1,zb:-.35,zt:1.15,wave:0}};
 function shell(mute){const H0=hull();
  const L=(a,b)=>{cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()};
  const poly=(a,close)=>{cx.beginPath();a.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));if(close)cx.closePath()};
@@ -169,13 +169,13 @@ function shell(mute){const H0=hull();
   const edge=(v,z)=>{const a=[];for(let k=0;k<=N;k++){const u=b.u0+(b.u1-b.u0)*k/N;a.push(pr3(u,v,z==null?zt(u):z))}return a};
   const top0=edge(b.v0),top1=edge(b.v1),bot0=edge(b.v0,b.zb),bot1=edge(b.v1,b.zb);
   // 牆面玻璃（很淡的填色）
-  cx.globalAlpha=.045;[[top0,bot0],[top1,bot1]].forEach(([t,d])=>{poly(t.concat(d.slice().reverse()),1);cx.fill()});
+  cx.globalAlpha=.03;[[top0,bot0],[top1,bot1]].forEach(([t,d])=>{poly(t.concat(d.slice().reverse()),1);cx.fill()});
   poly(top0.concat(top1.slice().reverse()),1);cx.globalAlpha=.05;cx.fill();   // 屋頂面
   cx.globalAlpha=.34;cx.lineWidth=1.1;[top0,top1].forEach(t=>{poly(t);cx.stroke()});   // 屋頂邊
   cx.globalAlpha=.22;cx.lineWidth=1;[bot0,bot1].forEach(t=>{poly(t);cx.stroke()});
   [[b.u0,b.v0],[b.u0,b.v1],[b.u1,b.v0],[b.u1,b.v1]].forEach(([u,v])=>L(pr3(u,v,b.zb),pr3(u,v,zt(u))));L(pr3(b.u0,b.v0,zt(b.u0)),pr3(b.u0,b.v1,zt(b.u0)));L(pr3(b.u1,b.v0,zt(b.u1)),pr3(b.u1,b.v1,zt(b.u1)));
   // 帷幕直格線（約 12 公尺一格）＋兩條橫帶
-  cx.globalAlpha=.11;const st=12;for(let u=b.u0+st;u<b.u1;u+=st){[b.v0,b.v1].forEach(v=>L(pr3(u,v,b.zb),pr3(u,v,zt(u))))}
+  cx.globalAlpha=.08;const st=24;for(let u=b.u0+st;u<b.u1;u+=st){[b.v0,b.v1].forEach(v=>L(pr3(u,v,b.zb),pr3(u,v,zt(u))))}
   [.33,.66].forEach(f=>[b.v0,b.v1].forEach(v=>{const a=[];for(let k=0;k<=N;k++){const u=b.u0+(b.u1-b.u0)*k/N;a.push(pr3(u,v,b.zb+(zt(u)-b.zb)*f))}poly(a);cx.stroke()}));
   // 主樓屋頂的橫向肋條
   if(b.wave){cx.globalAlpha=.16;for(let k=1;k<6;k++){const u=b.u0+(b.u1-b.u0)*k/6;L(pr3(u,b.v0,zt(u)),pr3(u,b.v1,zt(u)))}}
