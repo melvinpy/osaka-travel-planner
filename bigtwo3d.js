@@ -500,8 +500,8 @@ export function createTable(host, opts = {}) {
 
   const chars = [null, null, null, null];
   let W = 1, H = 1, active = -1, raf = 0, last = 0, alive = true;
-  // 鏡頭：從自己座位右後方斜上看整桌，四隻都看得到（Melvin 12/30 選的斜角全景）
-  const view = { x: 3.6, y: 5.6, z: 4.6, tx: 0, ty: .15, tz: -.1 };
+  // 鏡頭：從自己背後斜上看，三家對手分在左、對面、右（Melvin 12/30 要四家平均圍圓桌）
+  const view = { x: 0, y: 5.4, z: 5.0, tx: 0, ty: .75, tz: -.55 };
   function fit() {
     pDone = false; W = host.clientWidth || 1; H = host.clientHeight || 1; R.setSize(W, H, false); cam.aspect = W / H;
     cam.fov = cam.aspect > .8 ? 52 : 66;
