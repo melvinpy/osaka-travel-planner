@@ -480,9 +480,10 @@ export function createTable(host, opts = {}) {
   }
 
   const chars = [null, null, null, null];
+  let look = -1; // 十三支比牌時大家轉頭看的那家（-1 = 跟著 active）
   let W = 1, H = 1, active = -1, raf = 0, last = 0, alive = true;
   // 鏡頭：從自己座位右後方斜上看整桌，四隻都看得到（Melvin 12/30 選的斜角全景）
-  const VIEWS = { b2: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: -.3 }, ss: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: 1.4 } };
+  const VIEWS = { b2: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: -.3 }, ss: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: -.3 } }; // 十三支也往下移（Melvin 12/30）
   const view = vh ? Object.assign({}, VIEWS.ss) : { x: 3.6, y: 5.6, z: 4.6, tx: 0, ty: .15, tz: -.1 };
   function fit() {
     pDone = false; W = host.clientWidth || 1; H = host.clientHeight || 1; R.setSize(W, H, false); cam.aspect = W / H;
@@ -521,9 +522,10 @@ export function createTable(host, opts = {}) {
     if (mode === 'parade' && P) { R.render(P, camP); pDone = true; return; }
     if (vh) for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue; const u = c.userData, on = k === active, ph = t / 1000 * (on ? 5 : 1.6) + k * 1.3;
       // 輪到誰，其他三隻就轉頭看牠；輪到自己時在位子上跳
-      let want = 0; if (active >= 0 && active !== k && chars[active]) { const d = ((active - k) % 4 + 4) % 4; want = d === 1 ? -.38 : d === 3 ? .38 : 0; }
+      const tg = look >= 0 ? look : active; let want = 0; if (tg >= 0 && tg !== k && chars[tg]) { const d = ((tg - k) % 4 + 4) % 4; want = d === 1 ? -.38 : d === 3 ? .38 : 0; }
       u.yaw += (want - u.yaw) * .12; u.sp.rotation.y = u.yaw;
-      u.sp.position.y = on ? Math.abs(Math.sin(ph)) * .1 : 0; u.sp.scale.set(1, 1 + Math.sin(ph) * .015, 1);
+      const bd = (t - (u.bt || -1e9)) / 1000, bump = bd > 0 && bd < .7 ? Math.sin(bd / .7 * Math.PI) * .22 : 0; // 十三支：排好牌跳一下
+      u.sp.position.y = (on ? Math.abs(Math.sin(ph)) * .1 : 0) + bump; u.sp.scale.set(1, 1 + Math.sin(ph) * .015, 1);
     }
     else for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue;
       const on = k === active, ph = t / 1000 * (on ? 5 : 1.6) + k * 1.3;
@@ -546,6 +548,8 @@ export function createTable(host, opts = {}) {
     setMode(m, n) { if (m === 'parade') { const k = n == null ? Math.floor(Math.random() * ROOMF.length) : n; if (!P || k !== pRoom) buildParade(k); } pDone = false; mode = m; draw(performance.now()); },
     setChars, setRoom, screen, setActive(k) { active = k; }, view, refit: fit,
     // 大老二牌桌整個往下移，對家頭上留位置給名牌和出的牌（Melvin 12/30）；十三支照舊
+    setLook(k) { look = k == null ? -1 : k; },
+    bump(k) { const c = chars[k]; if (c && c.userData) c.userData.bt = performance.now(); },
     setLayout(g) { if (!vh) return; const v = VIEWS[g] || VIEWS.ss; if (v.tz === view.tz) return; Object.assign(view, v); fit(); },
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); R.domElement.remove(); },
   };

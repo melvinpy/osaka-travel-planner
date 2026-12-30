@@ -196,7 +196,7 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=21';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=22';let G3=null,g3st=0,g3key='';
 // 12/30 起正式版是照 Melvin 六視圖建的 3D 萌怪（bigtwo3d.js 的 vh 模式，四家平均圍圓桌）。
 // 舊版 3D（makeMel 手捏的那版）留著可以切回：網址加 ?old3d=1 或遊戲選單按「改用舊版」，?old3d=0 或再按一次換回新版
 let T2D=true;try{const q=location.search;if(/[?&]old3d=1/.test(q))localStorage.setItem('jfw_old3d','1');if(/[?&]old3d=0/.test(q))localStorage.removeItem('jfw_old3d');localStorage.removeItem('jfw_t2d');T2D=localStorage.getItem('jfw_old3d')!=='1'}catch(e){}
@@ -280,7 +280,7 @@ function table(){
   '<div class="bmsg" id="bdMsg"></div><div class="hand" id="bdH"></div>'+
   '<div class="btns"><button type="button" class="sec" id="bdHint"'+(myTurn?'':' disabled')+'>提示</button><button type="button" class="sec" id="bdPass"'+(myTurn&&S.last?'':' disabled')+'>過</button><button type="button" class="pri" id="bdPlay"'+(myTurn?'':' disabled')+'>出牌</button></div></div>'+
   (S.status=='done'?winBox():'');
- if(on3){if(G3.setLayout)G3.setLayout('b2');const M=seatMon(S),L=[0,1,2,3].map(k=>M[(me+k)%4]),key=JSON.stringify(L);if(key!==g3key){g3key=key;if(G3.setRoom)G3.setRoom(roomOf(S));G3.setChars(L)}
+ if(on3){if(G3.setLayout)G3.setLayout('b2');if(G3.setLook)G3.setLook(-1);const M=seatMon(S),L=[0,1,2,3].map(k=>M[(me+k)%4]),key=JSON.stringify(L);if(key!==g3key){g3key=key;if(G3.setRoom)G3.setRoom(roomOf(S));G3.setChars(L)}
   G3.setActive(S.status=='play'&&S.turn!=null?(S.turn-me+4)%4:-1);place3()}
  sel=new Set([...sel].filter(c=>mine.indexOf(c)>=0));
  const H=$('bdH'),W=Math.min(root.clientWidth-16,520),n=mine.length,cw=46,step=n>1?Math.min(cw+4,(W-cw)/(n-1)):0,tot=n?cw+step*(n-1):0;
@@ -363,10 +363,10 @@ const ssCss=document.createElement('style');
 ssCss.textContent='#bdg .ssb{padding-top:4px}#bdg .ssr{display:flex;align-items:center;gap:6px;margin:3px auto;max-width:420px;min-height:62px;border-radius:10px;background:rgba(0,0,0,.22);padding:3px 6px}#bdg .ssr.tg{box-shadow:inset 0 0 0 2px #ffd24a}'+
  '#bdg .ssr .lb{width:52px;flex:none;font-size:12px;font-weight:700;line-height:1.25}#bdg .ssr .lb small{display:block;font-weight:400;opacity:.9;font-size:11px}#bdg .ssr .cs{display:flex;gap:3px;flex:1}'+
  '#bdg .ssr .bc,#bdg .ssx .bc{width:38px;height:54px;font-size:14px}#bdg .ssr .sl{width:38px;height:54px;border-radius:6px;border:1.5px dashed rgba(255,255,255,.35);flex:none}#bdg .ssr.bad .lb small{color:#ffd24a}'+
- '#bdg .ssw{position:absolute;z-index:4;left:0;right:0;bottom:0;top:0;overflow:auto;background:rgba(20,12,6,.72);padding:10px 10px calc(env(safe-area-inset-bottom,0px) + 12px)}#bdg .ssw h3{margin:4px 0 8px;font-size:18px;text-align:center}'+
+ '#bdg .ssw{position:absolute;z-index:4;left:0;right:0;bottom:0;top:0;overflow:auto;background:rgba(20,12,6,.5);padding:10px 10px calc(env(safe-area-inset-bottom,0px) + 12px)}#bdg .ssw h3{margin:4px 0 8px;font-size:18px;text-align:center}'+
  '#bdg .ssp{background:rgba(255,250,240,.96);color:#2b2118;border-radius:14px;padding:8px 10px;margin:0 auto 8px;max-width:460px}#bdg .ssp .hd{display:flex;align-items:center;gap:8px;font-weight:800}#bdg .ssp .hd .d{margin-left:auto;font-size:17px}#bdg .ssp .hd .d.p{color:#1a7f37}#bdg .ssp .hd .d.n{color:#c0392b}'+
  '#bdg .ssp .tg{font-size:12px;color:#7a4b00;margin:2px 0 4px}#bdg .ssx{display:flex;align-items:center;gap:6px;margin:2px 0}#bdg .ssx .bc{width:30px;height:43px;font-size:12px}#bdg .ssx .cs{display:flex;gap:2px}#bdg .ssx .lb{width:84px;font-size:12px;flex:none}'+
- '#bdg .ssp.ssme{box-shadow:0 0 0 3px #ffd24a}#bdg .op .rd{font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.3)}#bdg .op .rd.ok{background:#1a7f37}';
+ '#bdg .ssp.ssme{box-shadow:0 0 0 3px #ffd24a}#bdg .ssp.cur{box-shadow:0 0 0 3px #7fd3ff}#bdg .ssp.ssme.cur{box-shadow:0 0 0 3px #ffd24a,0 0 0 6px #7fd3ff}#bdg .op .rd{font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.3)}#bdg .op .rd.ok{background:#1a7f37}';
 document.head.appendChild(ssCss);
 function needSS(cb){if(window.JFW_SSS)return cb();const s=document.createElement('script');s.src=SSV;s.onload=cb;
  s.onerror=()=>{$('bdB').insertAdjacentHTML('beforeend','<div class="pm" id="bdPm"><div class="pmb"><p>十三支沒有載入成功，請連上網路再試一次。</p><button type="button" class="sec" onclick="this.closest(\'.pm\').remove()">好</button></div></div>')};document.body.appendChild(s)}
@@ -421,7 +421,7 @@ function ssTable(){
    [['f',0],['m',1],['b',2]].map(([k,r])=>'<div class="ssr"><span class="lb">'+RNM[r]+'<small>'+R.name(m[k])+'</small></span><div class="cs">'+ssSort(m[k]).map(c=>card(c)).join('')+'</div></div>').join('')+'<div class="bmsg" id="bdMsg"></div></div>';
  }
  $('bdB').innerHTML=(on3?'':ROOM+TBL)+op(1)+op(2)+op(3)+low+(SS.status=='done'?ssResult():'');
- if(on3)ssPlace();
+ if(on3){ssPlace();ssAnim()}
  const H=$('bdH');if(H)H.onclick=e=>{const b=e.target.closest('.bc');if(!b)return;const c=+b.dataset.c;ssSel.has(c)?ssSel.delete(c):ssSel.add(c);b.classList.toggle('sel')};
  root.querySelectorAll('.ssr[data-r]').forEach(el=>el.onclick=e=>{const r=+el.dataset.r,b=e.target.closest('.bc');
   if(b){ssRows[r]=ssRows[r].filter(c=>c!=+b.dataset.c);ssTable();return}
@@ -433,7 +433,16 @@ function ssTable(){
  if($('ssGo'))$('ssGo').onclick=()=>{if(!ssFull())return;if(R.foul(ssRows)&&!$('ssAsk'))return ssAskFoul();ssSubmit(ssRows)};
  if(SS.status=='done'){$('bdAgain').onclick=()=>ssMode=='solo'?ssSolo(true):ssStartOnline();$('bdLeave2').onclick=askLeave}
  ssClock()}
-function ssReady(){const rd=SS.ready||[];for(let k=1;k<4;k++){const el=root.querySelector('.op.o'+k+' .rd');if(!el)continue;const i=(SS.me+k)%4;el.classList.toggle('ok',!!rd[i]);el.textContent=rd[i]?'排好了':'排牌中…'}}
+function ssReady(){const rd=SS.ready||[];for(let k=1;k<4;k++){const el=root.querySelector('.op.o'+k+' .rd');if(!el)continue;const i=(SS.me+k)%4;el.classList.toggle('ok',!!rd[i]);el.textContent=rd[i]?'排好了':'排牌中…'}ssAnim()}
+// 3D 萌怪動作（Melvin 12/30）：誰排好了就在位子上跳一下；比牌結果出來時，其他三隻輪流轉頭看正在比的那一家
+let ssRdKey='',ssRdPrev=[],ssLookT=null;
+function ssAnim(){if(g3st!=2||!G3||!G3.bump||!SS)return;const rd=SS.ready||[],key=(SS.id||'solo')+'|'+(SS.hand||[]).join();
+ if(key!==ssRdKey){ssRdKey=key;ssRdPrev=[false,false,false,false]}
+ for(let i=0;i<4;i++)if(rd[i]&&!ssRdPrev[i])G3.bump((i-SS.me+4)%4);ssRdPrev=rd.map(x=>!!x);
+ if(SS.status=='done'){if(!ssLookT){let k=0;const step=()=>{if(!SS||SS.status!='done'||game!='ss'){ssLookOff();return}G3.setLook(k);
+   root.querySelectorAll('.ssw .ssp').forEach((el,j)=>el.classList.toggle('cur',j==k));k=(k+1)%4};step();ssLookT=setInterval(step,1800)}}
+ else ssLookOff()}
+function ssLookOff(){clearInterval(ssLookT);ssLookT=null;if(G3&&G3.setLook)G3.setLook(-1)}
 function ssAskFoul(){const box=document.createElement('div');box.className='win bask';box.id='ssAsk';box.style.zIndex='5';
  box.innerHTML='<div><b style="font-size:18px">會倒水喔</b><p style="margin:0 0 14px;font-size:14px;line-height:1.5">頭墩要 ≤ 中墩 ≤ 尾墩。倒水的話三墩都算輸，而且當作被每家打槍。</p><div class="row"><button type="button" class="sec" style="color:#2b2118;background:#eee" id="ssNo">重排</button><button type="button" class="pri" id="ssYes">照這樣交</button></div></div>';
  root.appendChild(box);$('ssNo').onclick=()=>box.remove();$('ssYes').onclick=()=>{box.remove();ssSubmit(ssRows)}}
@@ -471,7 +480,7 @@ function ssGot(v){if(!v)return;if(v.gone){SS=null;ssStop();$('bdB').innerHTML='<
  if(light)ssReady();else if(!$('ssAsk'))ssRender();ssBotDuty()}
 async function ssTick(){if(ssMode!='online'||!SS||root.hidden||document.hidden)return;try{ssGot(await rpc('jfw_ss_state',{p_table:SS.id,p_ver:SS.ver}))}catch(e){}}
 function ssStartPoll(){clearInterval(ssPoll);ssPoll=setInterval(ssTick,1500)}
-function ssStop(){clearInterval(ssPoll);ssPoll=null;clearInterval(ssClk);clearTimeout(ssBotT)}
+function ssStop(){clearInterval(ssPoll);ssPoll=null;clearInterval(ssClk);clearTimeout(ssBotT);if(typeof ssLookOff=='function')ssLookOff()}
 function ssBotDuty(){ // 電腦的牌、還有時間到還沒排的人：由座位最前面的真人代排；他不在就由別人等 6 秒後代排
  clearTimeout(ssBotT);if(ssMode!='online'||!SS||SS.status!='arrange'||!SS.bots)return;const ks=Object.keys(SS.bots);if(!ks.length)return;
  const humans=SS.seats.map((s,i)=>s&&s.m?i:-1).filter(i=>i>=0),lead=humans[0]==SS.me,wait=lead?700:Math.max(0,6000-(Date.now()-ssLast));
