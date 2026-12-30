@@ -199,7 +199,8 @@ let soloSeed=null;
 const BV3='bigtwo3d.js?v=24';let G3=null,g3st=0,g3key='';
 // 12/30 起正式版是照 Melvin 六視圖建的 3D 萌怪（bigtwo3d.js 的 vh 模式，四家平均圍圓桌）。
 // 舊版 3D（makeMel 手捏的那版）留著可以切回：網址加 ?old3d=1 或遊戲選單按「改用舊版」，?old3d=0 或再按一次換回新版
-let T2D=true;try{const q=location.search;if(/[?&]old3d=1/.test(q))localStorage.setItem('jfw_old3d','1');if(/[?&]old3d=0/.test(q))localStorage.removeItem('jfw_old3d');localStorage.removeItem('jfw_t2d');T2D=localStorage.getItem('jfw_old3d')!=='1'}catch(e){}
+// 12/30 Melvin：遊戲選單的「改用舊版」按鈕拿掉；之前切到舊版的手機也一律回新版，只剩網址加 ?old3d=1 能暫時看舊版
+let T2D=true;try{localStorage.removeItem('jfw_old3d');localStorage.removeItem('jfw_t2d');T2D=!/[?&]old3d=1/.test(location.search)}catch(e){}
 function setT2D(on){T2D=on;try{on?localStorage.removeItem('jfw_old3d'):localStorage.setItem('jfw_old3d','1')}catch(e){}if(G3&&G3.dispose)G3.dispose();G3=null;g3st=0;g3key='';$('bd3').innerHTML=''}
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
  g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'),T2D?{vh:1}:{});g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(game=='ss'&&SS)ssRender();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(root.hidden)return;if(scr=='pick')picker();else if(game=='ss'&&SS)ssRender();else if(S&&mode)render()})}
@@ -236,11 +237,14 @@ function hide(){root.hidden=true;$('bd3').hidden=true;if(typeof ssStop=='functio
 let scr='';
 function parade(){ // 大廳背景：隨機一間醜萌怪的亂亂房間（有 3D 才有，沒有就是平面房間）
  if(g3st==2){root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');G3.setMode('parade');$('bd3').hidden=false;const r=root.querySelector('#bdB>.rm');if(r)r.remove()}else{$('bd3').hidden=true;if(!g3st)want3()}}
+const BKA='<rect width="22" height="31" rx="3" fill="#7a4fb0"/><g fill="#9b74d6"><circle cx="4" cy="4" r="1.1"/><circle cx="11" cy="4" r="1.1"/><circle cx="18" cy="4" r="1.1"/><circle cx="4" cy="27" r="1.1"/><circle cx="11" cy="27" r="1.1"/><circle cx="18" cy="27" r="1.1"/><circle cx="4" cy="15.5" r="1.1"/><circle cx="18" cy="15.5" r="1.1"/></g><circle cx="11" cy="15.5" r="6.6" fill="#9be36a"/><circle cx="11" cy="13.8" r="3.1" fill="#fff"/><circle cx="11.7" cy="14.4" r="1.4" fill="#1b1b1b"/><rect x="7.6" y="18" width="6.8" height="2.1" rx=".6" fill="#3a1a10"/><rect x="8.6" y="18" width="1.3" height="1" fill="#fff"/><rect x="12.1" y="18" width="1.3" height="1" fill="#fff"/><rect x=".6" y=".6" width="20.8" height="29.8" rx="2.6" fill="none" stroke="#fff" stroke-width="1.2"/>';
+// 遊戲選單圖示後面那張牌：醜萌怪牌背（跟遊戲裡的牌背同一款；Melvin 12/30）
+const bkIc=(x,y,w,h,t)=>'<g transform="'+t+'"><svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 22 31" preserveAspectRatio="none">'+BKA+'</svg></g>';
 function picker(){
  mode=null;S=null;game=null;ssMode=null;SS=null;scr='pick';show();if(!g3st)want3();$('bdT').textContent='遊戲';$('bdM').textContent='';
- $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button><button type="button" class="gt" id="bdPick2"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="3" y="9" width="14" height="21" rx="2.5" fill="#fff" transform="rotate(-16 10 20)"/><rect x="13" y="7" width="14" height="21" rx="2.5" fill="#fff" stroke="#999"/><rect x="23" y="9" width="14" height="21" rx="2.5" fill="#fff" stroke="#999" transform="rotate(16 30 20)"/><text x="20" y="23" font-size="10" font-weight="800" text-anchor="middle" fill="#1b1b1b">13</text></svg><b>十三支</b></button></div>'+
-  '<p class="pmore">更多遊戲之後再加。</p><button type="button" id="bdT2d" style="margin-top:14px;min-height:38px;font-size:13px;background:rgba(40,24,12,.8);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,210,74,.6)">'+(T2D?'想看舊版萌怪？按這裡改用舊版':'✓ 正在用舊版萌怪（按這裡換回新版）')+'</button></div><p class="pcr">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p>';
- $('bdT2d').onclick=()=>{setT2D(!T2D);picker()};$('bdPick').onclick=()=>pickMode('b2');$('bdPick2').onclick=ssPick;parade();
+ $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true">'+bkIc(4,6,20,28,'rotate(-12 14 20)')+'<rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button><button type="button" class="gt" id="bdPick2"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true">'+bkIc(3,9,14,21,'rotate(-16 10 20)')+'<rect x="13" y="7" width="14" height="21" rx="2.5" fill="#fff" stroke="#999"/>'+bkIc(23,9,14,21,'rotate(16 30 20)')+'<text x="20" y="23" font-size="10" font-weight="800" text-anchor="middle" fill="#1b1b1b">13</text></svg><b>十三支</b></button></div>'+
+  '<p class="pmore">更多遊戲之後再加。</p></div><p class="pcr">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p>';
+ $('bdPick').onclick=()=>pickMode('b2');$('bdPick2').onclick=ssPick;parade();
 }
 function pickMode(kind){ // 點大老二或十三支：選團員對戰或自己跟電腦玩
  const ss=kind=='ss';
