@@ -206,10 +206,12 @@ function melEye(g, e, z, R, lidC) {
   const r = e.r, eg = new T.Group(); eg.position.set(e.x, e.Y, z - r * .12); g.add(eg);
   eg.add(mesh(G.sph, matte(0xfbf7ee, .3), [0, 0, 0], r));
   const th = (e.d || 0) * 1.1, a = e.a || 0, dir = new T.Vector3(Math.sin(th) * Math.cos(a), Math.sin(th) * Math.sin(a), Math.cos(th)).normalize();
-  const pg = new T.Group(); pg.position.copy(dir.clone().multiplyScalar(r * .97)); pg.lookAt(dir.clone().multiplyScalar(r * 2)); eg.add(pg);
+  const pv = new T.Group(); eg.add(pv); // 眼珠繞眼睛中心轉：牌桌上會看向桌面或出牌的人
+  const pg = new T.Group(); pg.position.copy(dir.clone().multiplyScalar(r * .97)); pg.lookAt(dir.clone().multiplyScalar(r * 2)); pv.add(pg);
   pg.add(mesh(G.sphL, matte(0x14100c, .15), [0, 0, 0], [r * .36, r * .36, r * .08]));
   pg.add(mesh(G.sphL, new T.MeshBasicMaterial({ color: 0xffffff }), [r * .1, r * .12, r * .06], r * .09));
   if (e.lid != null) { const lid = mesh(G.hemi, matte(lidC, .8), [0, 0, 0], r * 1.13); lid.rotation.set(e.lid, 0, e.tilt || 0, 'ZXY'); eg.add(lid); }
+  return { pv, base: dir, pos: eg.position };
 }
 function melMouth(g, mo, z) {
   const m = new T.Group(); m.position.set(mo.x, mo.Y, z - .02); m.rotation.z = mo.tilt || 0; g.add(m);
@@ -235,9 +237,10 @@ function makeMel(type) {
     const kx = Math.max(.6, Math.min(wv * .85, .78)), hip = [s * Math.min(wv * .62, kx - .1), .14, fz0 - .2], knee = [s * kx, .08, fz0 - .02], ank = [s * (kx + .04), -.52, fz0 + .02];
     limb(g, hip, knee, th, plain); limb(g, knee, ank, th * .95, plain);
     g.add(mesh(G.sph, dark, [ank[0] + s * .03, ank[1] - .06, ank[2] + .07], [th * 1.4, th * .8, th * 1.8], [0, s * .3, 0])); }
+  const eyes = [];
   for (const e0 of M.eyes) { const e = Object.assign({ Y: e0.top ? topY(e0.x) - e0.r * (e0.tdrop || .55) : e0.y * H2 }, e0), z = fZ(e.x, e.Y);
     if (e.closed) { const c = new T.Mesh(new T.TorusGeometry(e.w, .014, 6, 16, Math.PI * .8), matte(0x2a2220, .5)); c.position.set(e.x, e.Y + e.w * .5, z + .005); c.rotation.z = Math.PI * 1.1; g.add(c); continue; }
-    melEye(g, e, z, R, e.lidC || M.limb); }
+    eyes.push(melEye(g, e, z, R, e.lidC || M.limb)); }
   const mo = Object.assign({ Y: M.mouth.y * H2 }, M.mouth); melMouth(g, mo, fZ(mo.x, mo.Y));
   for (const e of M.ears || []) { const Y = e.y * H2, x = sX(Y, e.s); g.add(mesh(G.sph, matte(e.c, .8), [e.s * (x + e.r * .35), Y, -.02], [e.r, e.r * 1.1, e.r * .8])); }
   if (S0.band) { const by = tall * .52; g.add(mesh(G.sph, matte(M.P.base, .85), [0, by, 0], [sX(by) * 1.14, S0.band, fZ(0, by) * 1.16])); }
@@ -248,11 +251,31 @@ function makeMel(type) {
   const cb = backMat(), cw = matte(0xffffff, .6);
   for (let i = -2; i <= 2; i++) { const k = new T.Group(); k.rotation.set(0, 0, -i * .26); k.position.set(0, 0, i * .004);
     k.add(mesh(new T.BoxGeometry(.2, .29, .01), cw, [0, .16, 0])); k.add(mesh(new T.BoxGeometry(.17, .26, .012), cb, [0, .16, .002])); cards.add(k); }
-  for (const s of [-1, 1]) { const px2 = s * .19, py = hy + .1, pz = hz + .01;
-    const sh = sX(tall * .75, s); limb(g, [s * sh * .92, tall * .75, .02], [s * (sh * .95 + .02), tall * .4, fZ(s * sh * .8, tall * .4) * .6], .11, plain); limb(g, [s * (sh * .95 + .02), tall * .4, fZ(s * sh * .8, tall * .4) * .6], [s * .22, py - .02, pz - .04], .1, plain);
-    g.add(mesh(G.sph, plain, [px2, py, pz], [.075, .095, .07], [0, 0, s * .25]));
-    g.add(mesh(G.sph, plain, [s * .13, py + .04, pz + .05], [.032, .052, .03], [0, 0, -s * .5])); }
-  g.userData = { type, top: Math.max(topY(0), topY(.3), topY(-.3)) + .3 };
+  // 手的三種姿勢：拿牌、一手托下巴想、一手伸到桌上出牌（Melvin 12/30：手要有動作）
+  const sh = s => sX(tall * .75, s), shoulder = s => [s * sh(s) * .92, tall * .75, .02];
+  const elbow = s => [s * (sh(s) * .95 + .02), tall * .4, fZ(s * sh(s) * .8, tall * .4) * .6];
+  const pose = {}, mY = mo.Y;
+  for (const s of [-1, 1]) { const py = hy + .1, pz = hz + .01;
+    const hold = new T.Group(), think = new T.Group(), play = new T.Group(); g.add(hold, think, play);
+    limb(hold, shoulder(s), elbow(s), .11, plain); limb(hold, elbow(s), [s * .22, py - .02, pz - .04], .1, plain);
+    hold.add(mesh(G.sph, plain, [s * .19, py, pz], [.075, .095, .07], [0, 0, s * .25]));
+    hold.add(mesh(G.sph, plain, [s * .13, py + .04, pz + .05], [.032, .052, .03], [0, 0, -s * .5]));
+    // 想：手肘往外往下，手掌貼在嘴巴旁邊的臉頰
+    const cx = s * .2, cy2 = mY - .1, ch = [cx, cy2, fZ(cx, cy2) + .1], el = [s * (sh(s) * .85), tall * .3, fZ(s * sh(s) * .6, tall * .3) + .28];
+    limb(think, shoulder(s), el, .11, plain); limb(think, el, ch, .1, plain);
+    think.add(mesh(G.sph, plain, ch, [.08, .1, .07], [0, 0, -s * .4]));
+    // 出牌：手往前伸到桌上，捏著一張牌
+    const tip = [s * .26, Math.max(hy, .3) + .05, hz + .6], ep = [s * (sh(s) + .06), tall * .5, hz * .55];
+    limb(play, shoulder(s), ep, .11, plain); limb(play, ep, tip, .1, plain);
+    play.add(mesh(G.sph, plain, tip, [.08, .07, .095]));
+    const pc = new T.Group(); pc.position.set(tip[0] - s * .02, tip[1] - .02, tip[2] + .2); pc.rotation.set(-1.25, 0, s * .2); play.add(pc);
+    pc.add(mesh(new T.BoxGeometry(.2, .29, .01), cw, [0, 0, 0])); pc.add(mesh(new T.BoxGeometry(.17, .26, .012), cb, [0, 0, .002]));
+    pose[s] = { hold, think, play }; }
+  const tS = (M.mouth.x || 0) > .05 ? -1 : 1; // 托下巴用嘴巴的另一邊，才不會蓋住嘴
+  const setPose = (name) => { for (const s of [-1, 1]) { const k = name === 'think' && s === tS ? 'think' : name === 'play' && s === -tS ? 'play' : 'hold';
+    for (const n in pose[s]) pose[s][n].visible = n === k; } };
+  setPose('hold');
+  g.userData = { type, top: Math.max(topY(0), topY(.3), topY(-.3)) + .3, eyes, setPose };
   return g;
 }
 export function makeChar(seed, type) {
@@ -444,8 +467,8 @@ const ROOMF = [room, roomGarage, roomMarket];
 const CHAIRS = [[0xff5a7a, 0x34c0ff, 0x9be36a, 0xffd23a], [0x8a8f98, 0x3b6fd1, 0xe8c12a, 0xd9553b], [0xe23b3b, 0x2a7de1, 0xe23b3b, 0x2a7de1]];
 
 // ---------- 場景 ----------
-// 座位：k=0 是自己（靠鏡頭，只看得到背影），1 右、2 對面、3 左
-const SEAT = [[0, 2.0], [1.52, -.85], [0, -1.85], [-1.52, -.85]];
+// 座位：四家平均坐在圓桌四周（各隔 90 度）；k=0 是自己（靠鏡頭），1 右、2 對面、3 左（Melvin 12/30）
+const SEAT = [[0, 1.85], [1.85, 0], [0, -1.85], [-1.85, 0]];
 export function createTable(host, opts = {}) {
   const rv = Math.max(0, Math.min(ROOMF.length - 1, opts.room | 0));
   const R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
@@ -465,7 +488,7 @@ export function createTable(host, opts = {}) {
   let mode = 'table', P = null, pRoom = -1, pDone = false;
   function buildParade(n) { P = new T.Scene(); P.background = new T.Color(0x2a2a2a); lights(P); ROOMF[n](P); pRoom = n; }
 
-  S.add(table());
+  const tbl = table(); tbl.position.y = -.14; S.add(tbl); // 桌子放低一點，看得到大家手上的牌和伸手出牌
   let roomG = null, roomN = -1;
   function setRoom(n) { // 換房間：牆、地板、擺設和椅子顏色一起換
     n = Math.max(0, Math.min(ROOMF.length - 1, n | 0)); if (n === roomN) return; roomN = n;
@@ -491,17 +514,27 @@ export function createTable(host, opts = {}) {
       if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
       const v = list[k]; if (!v) continue;
       const c = makeChar(v.seed, v.type); c.position.set(SEAT[k][0] * 1.08, .66, SEAT[k][1] * 1.08);
-      c.lookAt(0, .66, 0); if (k == 1 || k == 3) c.rotateY(k == 1 ? .3 : -.3); // 兩邊的稍微轉向鏡頭
-      c.scale.setScalar(k ? 1.12 : 1.0); c.userData.sc = k ? 1.12 : 1.0; chars[k] = c; S.add(c);
+      c.scale.setScalar(k ? 1.12 : .88); c.userData.sc = k ? 1.12 : .88; c.userData.ph = (v.seed % 997) / 997 * 9; c.userData.yaw = 0; chars[k] = c; S.add(c);
     }
     draw(performance.now());
   }
   function draw(t) {
     if (mode === 'parade' && P) { R.render(P, camP); pDone = true; return; }
-    for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue;
-      const on = k === active, ph = t / 1000 * (on ? 5 : 1.6) + k * 1.3;
-      c.position.y = .66 + (on ? Math.abs(Math.sin(ph)) * .12 : 0);
-      c.scale.y = c.userData.sc * (1 + Math.sin(ph) * .02);
+    // 輪到的那隻伸手出牌，其他隻輪流拿牌或托下巴想；身體和眼睛轉向出牌的人，沒人出就看桌面（Melvin 12/30）
+    const tgt = new T.Vector3(), ac = active >= 0 ? chars[active] : null;
+    for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue; const U = c.userData;
+      const on = k === active, ph = t / 1000 * 1.6 + k * 1.3, sec = t / 1000 + U.ph;
+      if (U.setPose) U.setPose(on ? 'play' : Math.floor(sec / 3.5) % 3 === 1 ? 'think' : 'hold');
+      const look = ac && !on ? ac : null;
+      if (look) { look.getWorldPosition(tgt); tgt.y += look.userData.top * look.userData.sc * .55; } else tgt.set(0, .96, 0);
+      // 身體：面向桌子中間，左右兩家稍微朝鏡頭，再往要看的人轉一點
+      let yaw = (k == 1 ? .95 : k == 3 ? -.95 : 0) * (on ? .3 : 1); // 出牌的那隻轉回來面向桌子
+      if (look) { const a0 = Math.atan2(-c.position.x, -c.position.z), a1 = Math.atan2(tgt.x - c.position.x, tgt.z - c.position.z); let d = a1 - a0; d = Math.atan2(Math.sin(d), Math.cos(d)); yaw += Math.max(-.45, Math.min(.45, d * .6)); }
+      U.yaw += (yaw - U.yaw) * .15;
+      c.position.y = .66; c.lookAt(0, .66, 0); c.rotateY(U.yaw); c.rotateX(on ? .14 : .05 + Math.sin(sec * .7) * .03); c.rotateZ(Math.sin(sec * .5 + k) * .05);
+      c.scale.y = U.sc * (1 + Math.sin(ph) * .02);
+      if (U.eyes) { c.updateMatrixWorld(true); const lt = c.worldToLocal(tgt.clone());
+        for (const e of U.eyes) { const d = lt.clone().sub(e.pos).normalize(); if (d.z < .35) { d.z = .35; d.normalize(); } d.lerp(e.base, .15).normalize(); e.pv.quaternion.setFromUnitVectors(e.base, d); } }
     }
     R.render(S, cam);
   }
@@ -512,7 +545,7 @@ export function createTable(host, opts = {}) {
   const ro = new ResizeObserver(fit); ro.observe(host); fit();
   // 3D 位置換成畫面座標（給 HTML 名牌用）
   function screen(k, part) { const v = new T.Vector3(); const c = chars[k];
-    if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, 1.09, -.1); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
+    if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, .95, -.1); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
     v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
   return {
     // setMode('parade', 房間) 大廳背景；setMode('table') 回牌桌
