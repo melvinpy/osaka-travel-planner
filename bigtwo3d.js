@@ -445,8 +445,11 @@ const CHAIRS = [[0xff5a7a, 0x34c0ff, 0x9be36a, 0xffd23a], [0x8a8f98, 0x3b6fd1, 0
 
 // ---------- 場景 ----------
 // 座位：k=0 是自己（靠鏡頭，只看得到背影），1 右、2 對面、3 左
-const SEAT = [[0, 2.0], [1.52, -.85], [0, -1.85], [-1.52, -.85]];
+const SEAT0 = [[0, 2.0], [1.52, -.85], [0, -1.85], [-1.52, -.85]];
+// 試做版 3D 萌怪（opts.vh）：Melvin 六視圖建的模型（bigtwo3v.js），四家平均圍著圓桌，盆栽就是椅子、桌子放低
+const VR = 2.2, SEATV = [[0, VR], [VR, 0], [0, -VR], [-VR, 0]], VH = 2.0, VDROP = .3;
 export function createTable(host, opts = {}) {
+  const vh = !!opts.vh, SEAT = vh ? SEATV : SEAT0, TOP = vh ? 1.09 - VDROP : 1.09;
   const rv = Math.max(0, Math.min(ROOMF.length - 1, opts.room | 0));
   const R = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -465,20 +468,20 @@ export function createTable(host, opts = {}) {
   let mode = 'table', P = null, pRoom = -1, pDone = false;
   function buildParade(n) { P = new T.Scene(); P.background = new T.Color(0x2a2a2a); lights(P); ROOMF[n](P); pRoom = n; }
 
-  S.add(table());
+  { const tb = table(); if (vh) { tb.position.y = -VDROP; tb.scale.set(1.15, 1, 1.15); } S.add(tb); } // 放低：桌腳多出來的藏在地板下
   let roomG = null, roomN = -1;
   function setRoom(n) { // 換房間：牆、地板、擺設和椅子顏色一起換
     n = Math.max(0, Math.min(ROOMF.length - 1, n | 0)); if (n === roomN) return; roomN = n;
     if (roomG) S.remove(roomG); // 不釋放材質：有些材質和桌子共用
     roomG = new T.Group(); ROOMF[n](roomG);
-    for (let k = 0; k < 4; k++) { const ch = chair(CHAIRS[n][k]); ch.position.set(SEAT[k][0] * 1.08, 0, SEAT[k][1] * 1.08); ch.lookAt(0, 0, 0); roomG.add(ch); }
+    if (!vh) for (let k = 0; k < 4; k++) { const ch = chair(CHAIRS[n][k]); ch.position.set(SEAT[k][0] * 1.08, 0, SEAT[k][1] * 1.08); ch.lookAt(0, 0, 0); roomG.add(ch); }
     S.add(roomG); if (W > 1) draw(performance.now());
   }
 
   const chars = [null, null, null, null];
   let W = 1, H = 1, active = -1, raf = 0, last = 0, alive = true;
   // 鏡頭：從自己座位右後方斜上看整桌，四隻都看得到（Melvin 12/30 選的斜角全景）
-  const view = { x: 3.6, y: 5.6, z: 4.6, tx: 0, ty: .15, tz: -.1 };
+  const view = vh ? { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: 1.4 } : { x: 3.6, y: 5.6, z: 4.6, tx: 0, ty: .15, tz: -.1 };
   function fit() {
     pDone = false; W = host.clientWidth || 1; H = host.clientHeight || 1; R.setSize(W, H, false); cam.aspect = W / H;
     cam.fov = cam.aspect > .8 ? 52 : 66;
@@ -486,7 +489,23 @@ export function createTable(host, opts = {}) {
     camP.aspect = cam.aspect; camP.fov = cam.aspect > .8 ? 44 : 60; camP.position.set(0, 1.9, 5.4); camP.lookAt(0, 1.15, -2.2); camP.updateProjectionMatrix();
     draw(performance.now());
   }
+  let VM = null, vkey = '';
+  function setCharsV(list) {
+    const key = JSON.stringify(list.map(v => v ? v.type % 10 : -1)); if (key === vkey) return; vkey = key;
+    if (!VM) VM = import('./bigtwo3v.js?v=1');
+    for (let k = 0; k < 4; k++) {
+      if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
+      const v = list[k]; if (!v) continue;
+      const c = new T.Group(), sp = new T.Group(); c.add(sp); c.position.set(SEAT[k][0], 0, SEAT[k][1]); c.lookAt(0, 0, 0); if (k === 1 || k === 3) c.rotateY(k === 1 ? .42 : -.42); // 左右兩隻轉向鏡頭一點，看得到臉
+      c.userData = { top: VH, sc: 1, sp, yaw: 0, base: c.rotation.y };
+      const sh = new T.Mesh(new T.CircleGeometry(.62, 32), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .22, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = .012; c.add(sh);
+      chars[k] = c; S.add(c); const my = vkey, t = ((v.type % 10) + 10) % 10;
+      VM.then(m => m.loadMon(T, t)).then(g => { if (vkey !== my || chars[k] !== c) return; g.scale.setScalar(VH); sp.add(g); draw(performance.now()); }).catch(() => {});
+    }
+    draw(performance.now());
+  }
   function setChars(list) { // list[k] = {seed, type}；k=0 是自己
+    if (vh) return setCharsV(list);
     for (let k = 0; k < 4; k++) {
       if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
       const v = list[k]; if (!v) continue;
@@ -498,7 +517,13 @@ export function createTable(host, opts = {}) {
   }
   function draw(t) {
     if (mode === 'parade' && P) { R.render(P, camP); pDone = true; return; }
-    for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue;
+    if (vh) for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue; const u = c.userData, on = k === active, ph = t / 1000 * (on ? 5 : 1.6) + k * 1.3;
+      // 輪到誰，其他三隻就轉頭看牠；輪到自己時在位子上跳
+      let want = 0; if (active >= 0 && active !== k && chars[active]) { const d = ((active - k) % 4 + 4) % 4; want = d === 1 ? -.38 : d === 3 ? .38 : 0; }
+      u.yaw += (want - u.yaw) * .12; u.sp.rotation.y = u.yaw;
+      u.sp.position.y = on ? Math.abs(Math.sin(ph)) * .1 : 0; u.sp.scale.set(1, 1 + Math.sin(ph) * .015, 1);
+    }
+    else for (let k = 0; k < 4; k++) { const c = chars[k]; if (!c) continue;
       const on = k === active, ph = t / 1000 * (on ? 5 : 1.6) + k * 1.3;
       c.position.y = .66 + (on ? Math.abs(Math.sin(ph)) * .12 : 0);
       c.scale.y = c.userData.sc * (1 + Math.sin(ph) * .02);
@@ -512,7 +537,7 @@ export function createTable(host, opts = {}) {
   const ro = new ResizeObserver(fit); ro.observe(host); fit();
   // 3D 位置換成畫面座標（給 HTML 名牌用）
   function screen(k, part) { const v = new T.Vector3(); const c = chars[k];
-    if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, 1.09, -.1); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
+    if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, TOP, -.1); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
     v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
   return {
     // setMode('parade', 房間) 大廳背景；setMode('table') 回牌桌
