@@ -14,9 +14,9 @@ const boot = Promise.all([fetch(DIR + 'rig.json').then(r => r.json()), fetch(DIR
 // 座位：0 自己（背影，在最前面）、1 右（3/4 側面朝左）、2 對面（正面，坐在桌子後面）、3 左（3/4 側面左右翻過來）
 function seats() { const { cx, cy, rx, ry, H } = GEO; return [
   { x: cx, y: H * .84, s: 1.3, v: 'back', fl: false },
-  { x: cx + rx * .9, y: cy + ry * .55, s: 1.15, v: 'q', fl: false },
-  { x: cx, y: cy - ry * .62, s: 1.0, v: 'front', fl: false },
-  { x: cx - rx * .9, y: cy + ry * .55, s: 1.15, v: 'q', fl: true }]; }
+  { x: cx + rx * .8, y: cy + ry * .55, s: 1.05, v: 'q', fl: false },
+  { x: cx, y: cy - ry * .62, s: .95, v: 'front', fl: false },
+  { x: cx - rx * .8, y: cy + ry * .55, s: 1.05, v: 'q', fl: true }]; }
 
 const rnd = (a, b) => a + Math.random() * (b - a), ss = x => x * x * (3 - 2 * x), cl = (x, a, b) => Math.max(a, Math.min(b, x));
 
