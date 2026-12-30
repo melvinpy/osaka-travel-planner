@@ -1,7 +1,7 @@
 // 大老二 3D 牌桌（醜萌版）：亂亂的房間、有桌腳的木桌、從自己座位看過去。
 // 角色全是原創的醜萌怪：怪眼、大嘴、牙齒、花紋，隨機配。
 // three.js（MIT）放在 vendor/，不用網路；第一次打開遊戲才載入。
-// 角色版權：招財貓機長、10 隻醜萌怪（大老二）和牌桌房間的設計 © 2026 melvinpy，保留所有權利。不在 LICENSE 的非商業授權範圍內，未經作者書面同意，任何人不得使用、複製、修改或改作。詳見 NOTICE.md。
+// 角色版權：招財貓機長、10 隻醜萌怪（大老二和十三支，2026-12-30 起用 Melvin 親手設計的版本，見 makeMel）和牌桌房間的設計 © 2026 melvinpy，保留所有權利。不在 LICENSE 的非商業授權範圍內，未經作者書面同意，任何人不得使用、複製、修改或改作。詳見 NOTICE.md。
 import * as T from './vendor/three.module.min.js';
 
 export const SPECIES = ['獨眼怪', '大嘴怪', '三眼怪', '圓眼怪', '吐舌怪', '刺毛怪', '觸角怪', '香菇怪', '眼柱怪', '長牙怪'];
@@ -144,7 +144,7 @@ function backMat() { if (BACK) return BACK; const t = canvasTex(64, 96, (x, w, h
 // 每一種怪固定用 Melvin 核准的那一隻（12/29 設計圖）：顏色、花紋、眼睛、配件都一樣，不再隨機
 export const DESIGN = [1004, 3029, 3060, 1097, 3122, 54997, 13154, 224, 11222, 25211];
 
-// ---------- Melvin 自己設計的 10 隻（12/30 原圖 bigtwo-art/melvin-design-10.png）照做的 3D 版 ----------
+// ---------- Melvin 親手設計的 10 隻醜萌怪（12/30 定案，遊戲預設用這組）。© 2026 melvinpy，保留所有權利，未經作者同意不得使用，見 NOTICE.md ----------
 const MPAT = {
   blots(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [a, b, r] of P.at) wrap(x, w, o => blot(x, R, a * w + o, b * h, r, P.c1, 10)); },
   squiggle(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [y0, x0, L] of [[44, 30, 70], [62, 60, 60], [80, 20, 80], [98, 70, 70], [56, 150, 80], [86, 170, 70]]) for (let t = 0; t <= L; t += 1) wrap(x, w, o => px(x, x0 + t + o, y0 + Math.sin(t * .16) * 6, 3.4, P.c1)); },
@@ -174,9 +174,9 @@ const MEL = [
   { shape: { w: .7, h: .66, d: .58, sq: .38, top: .98, bot: 1, roll: .1 }, pat: 'scar', P: { base: '#df7865', c1: '#f2b39a', c2: '#b4473a' }, limb: 0xe48a78, foot: 0x7a2f2c,
     eyes: [{ x: -.16, y: .74, r: .2, open: 1, a: .7, d: .28 }], mouth: { x: .1, y: .52, w: .18, teeth: 2, open: .5, tilt: .15 }, ears: [{ s: 1, y: .76, c: 0xdf7865, r: .07 }, { s: -1, y: .76, c: 0xdf7865, r: .07 }] },
   { shape: { w: .7, h: .62, d: .56, sq: .38, top: .9, bot: 1, lean: -.15, slope: .2 }, pat: 'blots', P: { base: '#9fbfa0', c1: '#3d6a60', at: [[.02, .4, 18], [.3, .14, 12], [.5, .45, 16], [.62, .12, 14], [.82, .55, 18], [.96, .2, 12], [.16, .82, 10]] }, limb: 0x9fbfa0, foot: 0x3d6a60,
-    eyes: [{ x: -.16, y: .7, r: .2, lid: .22, lidC: 0x8fae90, a: 3.4, d: .28 }], mouth: { x: .16, y: .48, w: .13, teeth: 2, open: .35, tilt: -.1 } },
+    eyes: [{ x: -.06, y: .72, r: .2, lid: .22, lidC: 0x8fae90, a: 3.4, d: .28 }], mouth: { x: .16, y: .48, w: .13, teeth: 2, open: .35, tilt: -.1 } },
   { shape: { w: .56, h: .82, d: .5, sq: .42, top: .94, bot: 1 }, pat: 'speckle', P: { base: '#b9b3ad', c1: '#55504c', at: [[.08, .45, 14], [.48, .4, 16], [.88, .55, 12]], n: 26, sr: 1.8 }, limb: 0xb9b3ad, foot: 0x55504c,
-    eyes: [{ x: -.12, y: .74, r: .19, lid: .28, lidC: 0xa59f99, a: 4.2, d: .3 }], mouth: { x: .08, y: .54, w: .14, teeth: 2, open: .4, tilt: -.15 }, dent: 1 },
+    eyes: [{ x: -.03, y: .76, r: .18, lid: .28, lidC: 0xa59f99, a: 4.2, d: .3 }], mouth: { x: .08, y: .54, w: .14, teeth: 2, open: .4, tilt: -.15 }, dent: 1 },
   { shape: { w: .74, h: .54, d: .58, sq: .85, top: .7, bot: 1.02, slope: .45 }, pat: 'speckle', P: { base: '#e0b867', c1: '#8a5a2e', n: 60, sr: 1.5 }, limb: 0xe0b867, foot: 0x6b4428,
     eyes: [{ x: .14, y: 1.0, r: .19, open: 1, a: 1.2, d: .28 }], mouth: { x: .1, y: .56, w: .17, teeth: 2, open: .5 }, ears: [{ s: -1, y: .7, c: 0xc79a4e, r: .07 }] },
 ];
@@ -196,7 +196,7 @@ function makeMel(type) {
     g.add(mesh(G.sph, dark, [ank[0] + s * .03, ank[1] - .06, ank[2] + .06], [th * 1.35, th * .8, th * 1.8], [0, s * .3, 0])); }
   for (const e of M.eyes) { const Y = e.y * H2, z = fZ(e.x, Y);
     if (e.closed) { const c = mesh(G.cap, matte(0x2a2220, .5), [e.x, Y, z + .01], [.012, e.w, .012], [0, 0, Math.PI / 2 + .25]); g.add(c); continue; }
-    const er = Math.min(.3, e.r * 1.4); EYE = { a: e.a || 0, d: e.d || .25, lx: e.lid != null ? e.lid : 0, lz: 0 }; eye(g, e.x, Y, z - er * .4, er, R, matte(e.lidC || M.limb, .8), { noLid: !!e.open }); }
+    const er = Math.min(.4, e.r * 1.8); EYE = { a: e.a || 0, d: e.d || .25, lx: e.lid != null ? e.lid : 0, lz: 0 }; eye(g, e.x, Y, z - er * .4, er, R, matte(e.lidC || M.limb, .8), { noLid: !!e.open }); }
   const mo = M.mouth, MY = mo.y * H2, mz = fZ(mo.x, MY);
   if (mo.round) { g.add(mesh(G.sph, matte(0x5a2a22, .6), [mo.x, MY, mz - .01], [mo.w, mo.w * 1.1, .05])); g.add(mesh(G.sph, matte(0x2a0f0c, .6), [mo.x, MY, mz + .005], [mo.w * .55, mo.w * .65, .05])); }
   else { const fg = new T.Group(); fg.position.set(mo.x, 0, 0); g.add(fg); const m = mouth(fg, MY, mz, mo.w, R, { teeth: mo.teeth, open: mo.open }); m.rotation.z = mo.tilt || 0; }
@@ -215,7 +215,7 @@ function makeMel(type) {
   return g;
 }
 export function makeChar(seed, type) {
-  if (globalThis.__JFW_SET === 'mel') return makeMel(type);
+  if (globalThis.__JFW_SET !== 'v3') return makeMel(type);
   if (DESIGN[type] != null) seed = DESIGN[type];
   const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
   EYE = { a: R() * Math.PI * 2, d: .25 + R() * .25, lx: -.55 - R() * .4, lz: R() * .2 };
