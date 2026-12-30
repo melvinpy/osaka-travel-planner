@@ -194,11 +194,11 @@ function shell2(mute){
  ln(fTop,.42,1.3);ln(bTop,.3,1.1);ln([pr3(hu0,hv0,zt(hu0)),pr3(hu0,hv1,zt(hu0))],.3);ln([pr3(hu1,hv0,zt(hu1)),pr3(hu1,hv1,zt(hu1))],.38,1.2);
  ln([pr3(hu0,hv0,G),pr3(hu0,hv0,zt(hu0))],.35);ln([pr3(hu1,hv0,G),pr3(hu1,hv0,zt(hu1))],.35);ln([pr3(hu0,hv0,G),pr3(hu1,hv0,G),pr3(hu1,hv1,G)],.28);
  // 正面雨遮＋柱子
+ const au0=400,au1=620,av0=-262,av1=-120,az=.28;
  const cz=-.08,cv=hv0-14;
  ln([pr3(hu0,hv0,cz),pr3(hu0,cv,cz),pr3(hu1,cv,cz),pr3(hu1,hv0,cz)],.3);
  cx.globalAlpha=.22;R(hu0+12,au0-12,9).forEach(u=>L(pr3(u,cv,cz),pr3(u,cv,G)));
  // 右前方矮的到達棟（框住 1F 往前凸出的那塊）
- const au0=400,au1=620,av0=-262,av1=-120,az=.28;
  face([pr3(au0,av0,az),pr3(au1,av0,az),pr3(au1,av1,az),pr3(au0,av1,az)],.05);
  face([pr3(au0,av0,G),pr3(au1,av0,G),pr3(au1,av0,az),pr3(au0,av0,az)],.03);
  face([pr3(au1,av0,G),pr3(au1,av1,G),pr3(au1,av1,az),pr3(au1,av0,az)],.05);
