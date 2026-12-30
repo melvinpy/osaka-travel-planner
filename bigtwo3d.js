@@ -541,7 +541,7 @@ export function createTable(host, opts = {}) {
   const ro = new ResizeObserver(fit); ro.observe(host); fit();
   // 3D 位置換成畫面座標（給 HTML 名牌用）
   function screen(k, part) { const v = new T.Vector3(); const c = chars[k];
-    if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, TOP, -.1); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
+    if (part === 'head' && c) { c.getWorldPosition(v); v.y += c.userData.top * c.userData.sc + .15; } else if (part === 'center') v.set(0, TOP, -.1); else if (part === 'felt') v.set(SEAT[k][0] * .45, TOP, SEAT[k][1] * .45); else v.set(SEAT[k][0] * 1.1, part === 'foot' ? 0 : .7, SEAT[k][1] * 1.1);
     v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; }
   return {
     // setMode('parade', 房間) 大廳背景；setMode('table') 回牌桌
