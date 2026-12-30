@@ -120,6 +120,8 @@ css.textContent=
 '#bdg .o1{right:6px;top:34%}#bdg .o2{left:50%;top:8px;transform:translateX(-50%)}#bdg .o3{left:6px;top:34%}'+
 '#bdg .ctr{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:62%}'+
 '#bdg .ctr .cs{display:flex;gap:3px;justify-content:center;min-height:68px}#bdg .ctr .who{font-size:13px;opacity:.9;text-align:center}'+
+// 3D 斜角牌桌：出的牌縮小、平放在綠色桌面上，不擋到萌怪（Melvin 12/30）
+'#bdg .ctr.p3{gap:0;width:auto;pointer-events:none}#bdg .ctr.p3 .cs{min-height:0;transform:perspective(420px) rotateX(50deg) scale(.5);transform-origin:50% 50%;margin:-24px 0 -20px}#bdg .ctr.p3 .who{font-size:11px;opacity:.9}'+
 '.bc{position:relative;width:46px;height:66px;border-radius:6px;background:#fff;color:#1b1b1b;box-shadow:0 1px 3px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;font-size:17px;flex:none}'+
 '.bc.r{color:#d0021b}.bc span{font-size:1.15em;margin-top:2px}'+
 '#bdg .bme{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 8px);background:linear-gradient(rgba(40,24,12,.35),rgba(40,24,12,.8))}'+
