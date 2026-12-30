@@ -157,51 +157,59 @@ function hull(){if(HULL)return HULL;const P=[];FL.forEach(f=>f.outline.forEach(p
  lo.pop();up.pop();return HULL=lo.concat(up)}
 // 航廈建築外殼（線框）：主樓（波浪屋頂＋玻璃帷幕格線）、登機廊、空橋、柱子虛線往上連到各樓層。全部自己用線畫，淡淡的不擋樓層
 const BLD={hall:{u0:97.8,u1:558.2,v0:-163.5,v1:-7.7,zb:-.35,zt:1.5,wave:.13},pier:{u0:19.1,u1:677.6,v0:-7.7,v1:9.1,zb:-.35,zt:1.15,wave:0}};
-// 第二版建築線框（照 Melvin 給的參考圖：線少、乾淨；只畫看得到的那兩面牆）
-const BLD2={hall:{u0:97.8,u1:558.2,v0:-163.5,v1:-7.7,zb:-.35,zt:.95,wave:.12,n:3},pier:{u0:19.1,u1:677.6,v0:-7.7,v1:9.1,zb:-.35,zt:.8,wave:0,n:0}};
+// 第二版建築線框（照 Melvin 給的參考圖：低的主樓＋波浪屋頂、正面玻璃格、雨遮和柱子、右前方矮的到達棟、後面登機廊和空橋、四根虛線柱；只畫看得到的面，用底色蓋住後面的線）
 function shell2(mute){
  const L=(a,b)=>{cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()};
- const poly=(a,close)=>{cx.beginPath();a.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));if(close)cx.closePath()};
- cx.save();cx.strokeStyle=mute;cx.fillStyle=mute;cx.lineJoin='round';cx.lineCap='round';
- const boxes=[BLD2.pier,BLD2.hall];
- boxes.forEach(b=>{
-  const N=40,zt=u=>b.zt+(b.wave?b.wave*Math.sin((u-b.u0)/(b.u1-b.u0)*Math.PI*2*b.n):0);
-  const cu=(b.u0+b.u1)/2,cvv=(b.v0+b.v1)/2;
-  // 四面牆：u 方向兩面（沿著長邊）、v 方向兩面（短邊）；只畫面向我們的（在螢幕上比中心低的那面）
-  const mid=pr3(cu,cvv,(b.zb+b.zt)/2);
-  const walls=[{v:b.v0,long:1},{v:b.v1,long:1},{u:b.u0,long:0},{u:b.u1,long:0}].filter(w=>{const p=w.long?pr3(cu,w.v,(b.zb+b.zt)/2):pr3(w.u,cvv,(b.zb+b.zt)/2);return p[1]>mid[1]});
-  // 地面陰影
-  poly([pr3(b.u0,b.v0,b.zb),pr3(b.u1,b.v0,b.zb),pr3(b.u1,b.v1,b.zb),pr3(b.u0,b.v1,b.zb)],1);cx.globalAlpha=.05;cx.fill();
-  walls.forEach(w=>{
-   const pts=w.long?[...Array(N+1).keys()].map(k=>b.u0+(b.u1-b.u0)*k/N):null;
-   const top=w.long?pts.map(u=>pr3(u,w.v,zt(u))):[pr3(w.u,b.v0,zt(w.u)),pr3(w.u,b.v1,zt(w.u))];
-   const bot=w.long?pts.map(u=>pr3(u,w.v,b.zb)):[pr3(w.u,b.v0,b.zb),pr3(w.u,b.v1,b.zb)];
-   poly(top.concat(bot.slice().reverse()),1);cx.globalAlpha=.05;cx.fill();   // 玻璃
-   cx.globalAlpha=.3;cx.lineWidth=1;poly(bot);cx.stroke();
-   // 帷幕直線：疏一點，短邊 3 條、長邊約 25 公尺一條
-   cx.globalAlpha=.13;
-   if(w.long){for(let u=b.u0+25;u<b.u1-5;u+=25)L(pr3(u,w.v,b.zb),pr3(u,w.v,zt(u)))}else{[.25,.5,.75].forEach(f=>{const v=b.v0+(b.v1-b.v0)*f;L(pr3(w.u,v,b.zb),pr3(w.u,v,zt(w.u)))})}
-   // 中間一條橫帶＋底下雨遮（往外 4 公尺）
-   const band=w.long?pts.map(u=>pr3(u,w.v,b.zb+(zt(u)-b.zb)*.5)):[pr3(w.u,b.v0,(b.zb+zt(w.u))/2),pr3(w.u,b.v1,(b.zb+zt(w.u))/2)];poly(band);cx.stroke();
-   if(w.long&&b.wave){const o=w.v===b.v0?-5:5;cx.globalAlpha=.22;poly(pts.map(u=>pr3(u,w.v+o,b.zb+.12)));cx.stroke();cx.globalAlpha=.13;[b.u0,b.u1].forEach(u=>L(pr3(u,w.v,b.zb+.12),pr3(u,w.v+o,b.zb+.12)))}
-   // 牆角
-   cx.globalAlpha=.3;(w.long?[b.u0,b.u1]:[0]).forEach(u=>{if(w.long)L(pr3(u,w.v,b.zb),pr3(u,w.v,zt(u)))});
-  });
-  // 屋頂：整圈外框＋波浪方向的弧線（照參考圖的波浪屋頂）
-  const e0=[...Array(N+1).keys()].map(k=>{const u=b.u0+(b.u1-b.u0)*k/N;return pr3(u,b.v0,zt(u))}),e1=[...Array(N+1).keys()].map(k=>{const u=b.u0+(b.u1-b.u0)*k/N;return pr3(u,b.v1,zt(u))});
-  poly(e0.concat(e1.slice().reverse()),1);cx.globalAlpha=.06;cx.fill();cx.globalAlpha=.42;cx.lineWidth=1.3;cx.stroke();
-  if(b.wave){cx.globalAlpha=.2;cx.lineWidth=1;for(let k=0;k<b.n;k++){const u=b.u0+(b.u1-b.u0)*(k+.25)/b.n;const a=[];for(let s=0;s<=16;s++){const v=b.v0+(b.v1-b.v0)*s/16;a.push(pr3(u+Math.sin(s/16*Math.PI)*18,v,zt(u)+.04*Math.sin(s/16*Math.PI)))}poly(a);cx.stroke()}}
-  // 四個角的直線（看得到的）
-  cx.globalAlpha=.32;cx.lineWidth=1;[[b.u0,b.v0],[b.u1,b.v0],[b.u0,b.v1],[b.u1,b.v1]].forEach(([u,v])=>{const p=pr3(u,v,(b.zb+zt(u))/2);if(p[1]>=mid[1]-2)L(pr3(u,v,b.zb),pr3(u,v,zt(u)))});
- });
- // 空橋：方管，從登機廊停機坪側伸出，下面一根腳
- cx.globalAlpha=.3;cx.lineWidth=1;FL[LV['3F']].pts.filter(p=>p[0]==='gate').forEach(p=>{const u=p[1],z=.55,v0=BLD2.pier.v1,v1=v0+16,w=2.2,h=.08;
-  poly([pr3(u-w,v0,z),pr3(u-w,v1,z),pr3(u+w,v1,z),pr3(u+w,v0,z)]);cx.stroke();poly([pr3(u-w,v1,z),pr3(u-w,v1,z-h),pr3(u+w,v1,z-h),pr3(u+w,v1,z)]);cx.stroke();
-  L(pr3(u,v1-3,z-h),pr3(u,v1-3,-.35))});
- // 柱子虛線：主樓四角和登機廊兩端，從屋頂往上到最上層，頂上一個虛線框
- cx.globalAlpha=.22;cx.setLineDash([5,6]);const H=BLD2.hall,P=BLD2.pier,top=3.25;
- const cols=[[H.u0,H.v0],[H.u1,H.v0],[H.u0,H.v1],[H.u1,H.v1],[P.u1,P.v1],[P.u0,P.v1]];cols.forEach(([u,v])=>L(pr3(u,v,.95),pr3(u,v,top)));
- poly([pr3(H.u0,H.v0,top),pr3(H.u1,H.v0,top),pr3(P.u1,P.v1,top),pr3(P.u0,P.v1,top)],1);cx.globalAlpha=.14;cx.stroke();cx.setLineDash([]);
+ const P=(a,close)=>{cx.beginPath();a.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));if(close)cx.closePath()};
+ probe.style.color='var(--map,var(--panel))';const bg=getComputedStyle(probe).color||'#fff';
+ const R=(a,b,n)=>[...Array(n+1).keys()].map(k=>a+(b-a)*k/n);
+ const face=(pts,tint)=>{P(pts,1);cx.globalAlpha=.94;cx.fillStyle=bg;cx.fill();cx.globalAlpha=tint;cx.fillStyle=mute;cx.fill()};
+ const ln=(a,al,w)=>{cx.globalAlpha=al;cx.lineWidth=w||1;P(a);cx.stroke()};
+ cx.save();cx.strokeStyle=mute;cx.lineJoin='round';cx.lineCap='round';const G=-.3;
+ // 地面：正面道路兩條線
+ cx.globalAlpha=.12;cx.lineWidth=1;[-205,-212].forEach(v=>L(pr3(-10,v,G),pr3(640,v,G)));
+ // 登機廊（後面，先畫）
+ const pu0=19,pu1=678,pv0=-8,pv1=12,pz=.5;
+ FL[LV['3F']].pts.filter(p=>p[0]==='gate').forEach(p=>{const u=p[1],z=.32,a=pv1,b=pv1+22,w=2.6;
+  cx.globalAlpha=.3;cx.lineWidth=1;L(pr3(u-w,a,z),pr3(u-w,b,z));L(pr3(u+w,a,z),pr3(u+w,b,z));
+  cx.globalAlpha=.18;[.3,.5,.7].forEach(f=>{const v=a+(b-a)*f;L(pr3(u-w,v,z),pr3(u+w,v,z))});
+  cx.globalAlpha=.3;P([pr3(u-4,b,z-.05),pr3(u+4,b,z-.05),pr3(u+4,b+6,z-.05),pr3(u-4,b+6,z-.05)],1);cx.stroke();
+  L(pr3(u,b+3,z-.05),pr3(u,b+3,G))});
+ face([pr3(pu0,pv0,pz),pr3(pu1,pv0,pz),pr3(pu1,pv1,pz),pr3(pu0,pv1,pz)],.05);
+ face([pr3(pu0,pv0,G),pr3(pu1,pv0,G),pr3(pu1,pv0,pz),pr3(pu0,pv0,pz)],.03);
+ face([pr3(pu1,pv0,G),pr3(pu1,pv1,G),pr3(pu1,pv1,pz),pr3(pu1,pv0,pz)],.05);
+ cx.globalAlpha=.09;R(pu0,pu1,22).forEach(u=>L(pr3(u,pv0,G),pr3(u,pv0,pz)));
+ ln([pr3(pu0,pv1,pz),pr3(pu0,pv0,pz),pr3(pu1,pv0,pz),pr3(pu1,pv1,pz),pr3(pu0,pv1,pz)],.38,1.1);
+ ln([pr3(pu0,pv0,G),pr3(pu1,pv0,G),pr3(pu1,pv1,G)],.22);ln([pr3(pu1,pv0,G),pr3(pu1,pv0,pz)],.3);ln([pr3(pu0,pv0,G),pr3(pu0,pv0,pz)],.3);
+ // 主樓：波浪屋頂（正面看到三個起伏）
+ const hu0=98,hu1=523,hv0=-150,hv1=-8,zt=u=>.64+.15*Math.sin((u-hu0)/(hu1-hu0)*Math.PI*6-.6),US=R(hu0,hu1,90);
+ const fTop=US.map(u=>pr3(u,hv0,zt(u))),bTop=US.map(u=>pr3(u,hv1,zt(u)));
+ face(fTop.concat(bTop.slice().reverse()),.05);                                   // 屋頂
+ face(fTop.concat([pr3(hu1,hv0,G),pr3(hu0,hv0,G)]),.03);                          // 正面玻璃
+ face([pr3(hu1,hv0,G),pr3(hu1,hv1,G),pr3(hu1,hv1,zt(hu1)),pr3(hu1,hv0,zt(hu1))],.05); // 右側
+ cx.globalAlpha=.09;cx.lineWidth=1;R(hu0,hu1,34).forEach(u=>L(pr3(u,hv0,G),pr3(u,hv0,zt(u))));R(hv0,hv1,10).forEach(v=>L(pr3(hu1,v,G),pr3(hu1,v,zt(hu1))));
+ ln(US.map(u=>pr3(u,hv0,zt(u)-.12)),.12);                                            // 屋簷下一條橫帶
+ // 屋頂的弧形分隔（波谷橫過屋頂、微彎）
+ for(let k=0;k<3;k++){const u=hu0+(hu1-hu0)*(k+.6)/3,a=[];R(0,1,20).forEach(t=>{const uu=u+Math.sin(t*Math.PI)*22-t*10,v=hv0+(hv1-hv0)*t;a.push(pr3(uu,v,zt(uu)+.01))});ln(a,.2)}
+ ln(fTop,.42,1.3);ln(bTop,.3,1.1);ln([pr3(hu0,hv0,zt(hu0)),pr3(hu0,hv1,zt(hu0))],.3);ln([pr3(hu1,hv0,zt(hu1)),pr3(hu1,hv1,zt(hu1))],.38,1.2);
+ ln([pr3(hu0,hv0,G),pr3(hu0,hv0,zt(hu0))],.35);ln([pr3(hu1,hv0,G),pr3(hu1,hv0,zt(hu1))],.35);ln([pr3(hu0,hv0,G),pr3(hu1,hv0,G),pr3(hu1,hv1,G)],.28);
+ // 正面雨遮＋柱子
+ const cz=-.1,cv=hv0-9;
+ ln([pr3(hu0,hv0,cz),pr3(hu0,cv,cz),pr3(hu1,cv,cz),pr3(hu1,hv0,cz)],.3);
+ cx.globalAlpha=.22;R(hu0+10,hu1-10,12).forEach(u=>L(pr3(u,cv,cz),pr3(u,cv,G)));
+ // 右前方矮的到達棟（框住 1F 往前凸出的那塊）
+ const au0=330,au1=545,av0=-176,av1=-122,az=.3;
+ face([pr3(au0,av0,az),pr3(au1,av0,az),pr3(au1,av1,az),pr3(au0,av1,az)],.05);
+ face([pr3(au0,av0,G),pr3(au1,av0,G),pr3(au1,av0,az),pr3(au0,av0,az)],.03);
+ face([pr3(au1,av0,G),pr3(au1,av1,G),pr3(au1,av1,az),pr3(au1,av0,az)],.05);
+ cx.globalAlpha=.09;R(au0,au1,18).forEach(u=>L(pr3(u,av0,G),pr3(u,av0,az)));R(av0,av1,5).forEach(v=>L(pr3(au1,v,G),pr3(au1,v,az)));
+ ln([pr3(au0,av1,az),pr3(au0,av0,az),pr3(au1,av0,az),pr3(au1,av1,az)],.4,1.2);ln([pr3(au1,av0,az),pr3(au1,av1,az)],.4,1.2);
+ ln([pr3(au0,av0,G),pr3(au1,av0,G),pr3(au1,av1,G)],.28);ln([pr3(au0,av0,G),pr3(au0,av0,az)],.35);ln([pr3(au1,av0,G),pr3(au1,av0,az)],.35);
+ ln(R(au0,au1,1).map(u=>pr3(u,av0,az-.12)),.12);
+ // 四根虛線柱往上到最上層，頂上一圈虛線
+ const top=3.3,C=[[pu0,av0],[pu1,av0],[pu1,pv1+30],[pu0,pv1+30]];
+ cx.setLineDash([5,6]);cx.globalAlpha=.2;cx.lineWidth=1;C.forEach(([u,v])=>L(pr3(u,v,G),pr3(u,v,top)));
+ cx.globalAlpha=.13;P(C.map(([u,v])=>pr3(u,v,top)),1);cx.stroke();cx.setLineDash([]);
  cx.restore()}
 const BLDV=/[?&]bld=2/.test(location.search)?2:1;   // 試看第二版：網址加 ?bld=2
 function shell(mute){const H0=hull();
