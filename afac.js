@@ -211,7 +211,7 @@ function shell2(mute){
  cx.setLineDash([5,6]);cx.globalAlpha=.2;cx.lineWidth=1;C.forEach(([u,v])=>L(pr3(u,v,G),pr3(u,v,top)));
  cx.globalAlpha=.13;P(C.map(([u,v])=>pr3(u,v,top)),1);cx.stroke();cx.setLineDash([]);
  cx.restore()}
-const BLDV=/[?&]bld=2/.test(location.search)?2:1;   // 試看第二版：網址加 ?bld=2
+const BLDV=/[?&]bld=1/.test(location.search)?1:2;   // 預設照參考圖的第二版；網址加 ?bld=1 看舊版
 function shell(mute){const H0=hull();
  const L=(a,b)=>{cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()};
  const poly=(a,close)=>{cx.beginPath();a.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));if(close)cx.closePath()};

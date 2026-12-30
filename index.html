@@ -231,7 +231,7 @@ if(window.JFW_INAPP){const u=new URL(location.href);u.searchParams.set('openExte
 <script>
 {
 const C={shop:{n:'購物',c:'var(--red)',h:'#e6261f'},sight:{n:'景點',c:'var(--green)',h:'#00a05a'},food:{n:'美食',c:'var(--orange)',h:'#f08300'},station:{n:'車站',c:'var(--blue)',h:'#0a5cff'},mine:{n:'自訂地點',c:'var(--purple)',h:'#7a3cff'}};
-const VERSION='v2026.12.30-13';
+const VERSION='v2026.12.30-14';
 // 標題下方動畫：手機時間晚上 6 點到早上 6 點用夜晚版。網址加 ?night=1 可先看夜晚版，?night=0 看白天版，?ufo=1 讓 UFO 一直飛（預覽用）
 (function(){const sky=document.querySelector('.jp-sky');if(!sky)return;const f=new URLSearchParams(location.search).get('night');
  if(new URLSearchParams(location.search).get('ufo')==='1')sky.classList.add('ufo-demo');
@@ -516,7 +516,7 @@ window.JFW_MAP={open:openMap,close:closeMap};
 <script src="nav.js?v=7"></script>
 <script>
 // 機場設施導航：第一次打開才載入 afac.js；網頁載入後先在背景存進手機，飛航模式也能開
-(function(){var V='afac.js?v=37',busy=0;
+(function(){var V='afac.js?v=38',busy=0;
 function go(){if(window.JFW_AFAC){window.JFW_AFAC.open();return}if(window.JFW_NAV)window.JFW_NAV.show('afac');if(busy)return;busy=1;var s=document.createElement('script');s.src=V;s.onerror=function(){busy=0;var x=document.getElementById('afac');if(x)x.innerHTML='<p class="note">機場設施導航沒有載入成功，請連上網路再試一次。</p>'};document.body.appendChild(s)}
 document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-navgo="afac"],[data-afac]');if(!g)return;if(g.hasAttribute('data-afac'))e.preventDefault();setTimeout(go,0)},true);
 setTimeout(function(){try{var c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(c&&navigator.onLine!==false)c.postMessage({type:'jfw-cache',urls:[new URL(V,location.href).href]})}catch(e){}},8000);
