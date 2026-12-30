@@ -494,7 +494,7 @@ export function createTable(host, opts = {}) {
   let VM = null, vkey = '';
   function setCharsV(list) {
     const key = JSON.stringify(list.map(v => v ? v.type % NV : -1)); if (key === vkey) return; vkey = key;
-    if (!VM) VM = import('./bigtwo3v.js?v=2');
+    if (!VM) VM = import('./bigtwo3v.js?v=3');
     for (let k = 0; k < 4; k++) {
       if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
       const v = list[k]; if (!v) continue;
