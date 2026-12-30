@@ -196,7 +196,7 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=23';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=24';let G3=null,g3st=0,g3key='';
 // 12/30 起正式版是照 Melvin 六視圖建的 3D 萌怪（bigtwo3d.js 的 vh 模式，四家平均圍圓桌）。
 // 舊版 3D（makeMel 手捏的那版）留著可以切回：網址加 ?old3d=1 或遊戲選單按「改用舊版」，?old3d=0 或再按一次換回新版
 let T2D=true;try{const q=location.search;if(/[?&]old3d=1/.test(q))localStorage.setItem('jfw_old3d','1');if(/[?&]old3d=0/.test(q))localStorage.removeItem('jfw_old3d');localStorage.removeItem('jfw_t2d');T2D=localStorage.getItem('jfw_old3d')!=='1'}catch(e){}
@@ -382,8 +382,19 @@ function ssPlace(){if(g3st!=2||!SS||SS.status=='wait')return;root.style.setPrope
  const W=root.clientWidth;for(let k=1;k<4;k++){const el=root.querySelector('.op.o'+k);if(!el)continue;const p=G3.screen(k,'head');
   el.style.left=Math.max(52,Math.min(W-52,p.x))+'px';el.style.top=Math.max(4,p.y-el.offsetHeight+6)+'px'}
  // 比牌：四家的三墩擺在各自座位前面的桌面上（Melvin 12/30）
- const bm=root.querySelector('.bme');for(let k=0;k<4;k++){const el=root.querySelector('.sst.s'+k);if(!el)continue;const p=G3.screen(k,'felt'),h=el.offsetHeight,w=el.offsetWidth;
-  let y=p.y;if(bm&&k==0)y=Math.min(y,bm.offsetTop-h/2-4);el.style.left=Math.max(w/2+2,Math.min(W-w/2-2,p.x))+'px';el.style.top=Math.max(h/2+2,y)+'px'}}
+ // 照綠色桌面大小縮放：四家全部放在桌面裡、彼此不重疊、不擋到自己的萌怪（Melvin 12/30：縮小沒關係）
+ const els=[0,1,2,3].map(k=>root.querySelector('.sst.s'+k));if(!els.some(e=>e)||!G3.screen)return;
+ const C=G3.screen(0,'fc'),E=[0,1,2,3].map(k=>G3.screen(k,'fe')),Rx=Math.abs(E[1].x-E[3].x)/2,Rt=C.y-E[2].y,Rb=E[0].y-C.y,hd=G3.screen(0,'head'),bm=root.querySelector('.bme');
+ let yb=Math.min(E[0].y,hd.y+8);if(bm)yb=Math.min(yb,bm.offsetTop-4);
+ const gw=Math.max(...els.map(e=>e?e.offsetWidth:0)),gh=Math.max(...els.map(e=>e?e.offsetHeight:0));
+ const inE=(x,y)=>{const ry=y<C.y?Rt:Rb;return ((x-C.x)/Rx)**2+((y-C.y)/ry)**2<=.86};
+ let best=null;
+ for(let s=1;s>=.3&&!best;s-=.04)for(let f=.72;f>=.3&&!best;f-=.04){const w=gw*s,h=gh*s,P=E.map(e=>({x:C.x+(e.x-C.x)*f,y:C.y+(e.y-C.y)*f})),Rr=P.map(p=>[p.x-w/2,p.y-h/2,p.x+w/2,p.y+h/2]);
+  if(!Rr.every(r=>inE(r[0],r[1])&&inE(r[2],r[1])&&inE(r[0],r[3])&&inE(r[2],r[3])))continue;if(Rr[0][3]>yb)continue;
+  let ok=true;for(let i=0;i<4&&ok;i++)for(let j=i+1;j<4;j++){const a=Rr[i],c=Rr[j];if(a[0]<c[2]+3&&c[0]<a[2]+3&&a[1]<c[3]+3&&c[1]<a[3]+3){ok=false;break}}
+  if(ok)best={s,P}}
+ if(!best)best={s:.3,P:E.map(e=>({x:C.x+(e.x-C.x)*.5,y:C.y+(e.y-C.y)*.5}))};
+ els.forEach((el,k)=>{if(!el)return;el.style.left=best.P[k].x+'px';el.style.top=best.P[k].y+'px';el.style.transform='translate(-50%,-50%) scale('+best.s.toFixed(2)+')'})}
 addEventListener('resize',()=>{if(!root.hidden&&game=='ss'&&g3st==2&&SS&&SS.status!='wait')requestAnimationFrame(ssPlace)});
 function ssPick(){needSS(()=>pickMode('ss'))}
 function ssRender(){if(!SS)return;if(SS.status=='wait')return ssLobby();ssTable()}
@@ -465,10 +476,10 @@ function ssClock(){clearInterval(ssClk);const el=()=>$('ssClk');if(!SS||SS.statu
  const t=()=>{const s=Math.max(0,Math.ceil((ssDl-Date.now())/1000)),e=el();if(e)e.textContent='剩 '+s+' 秒';
   if(s<=0&&!SS.mine&&!ssBusy){clearInterval(ssClk);const R=window.JFW_SSS;ssSubmit(ssRand(SS.hand,ssRows))}};
  t();ssClk=setInterval(t,1000)}
-// 時間到還沒排好：已經放進墩裡的牌不動，剩下的隨機放（Melvin 12/30：超時隨機排，輸了自己承擔）；隨機時避開倒水
-function ssRand(hand,rows){const R=window.JFW_SSS;rows=rows||[[],[],[]];const used=new Set(rows.flat()),pool=hand.filter(c=>!used.has(c));let a;
- for(let t=0;t<200;t++){const p=pool.slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
-  a=rows.map((r,i)=>r.concat(p.splice(0,CAP[i]-r.length)));if(!R.foul(a))break}return a}
+// 時間到還沒排好：已經放進墩裡的牌不動，剩下的完全隨機放，倒水也照算（Melvin 12/30：超時隨機排，輸了自己承擔；不避倒水，那是玩家的技巧）
+function ssRand(hand,rows){rows=rows||[[],[],[]];const used=new Set(rows.flat()),p=hand.filter(c=>!used.has(c));
+ for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+ return rows.map((r,i)=>r.concat(p.splice(0,CAP[i]-r.length)))}
 const ssObj=a=>({f:ssSort(a[0]),m:ssSort(a[1]),b:ssSort(a[2])});
 async function ssSubmit(a){a=[a[0].slice(),a[1].slice(),a[2].slice()];
  if(ssMode=='solo'){SS.arr[SS.me]=ssObj(a);SS.mine=SS.arr[SS.me];SS.ready[SS.me]=true;ssSoloFinish();return}
