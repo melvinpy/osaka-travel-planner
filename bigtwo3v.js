@@ -1,12 +1,12 @@
 // JAPAN FREE Walking：大老二／十三支「試做版 3D 萌怪」（Melvin 12/30）
 // 模型是照 Melvin 的六視圖輪廓切出來的（visual hull），顏色直接用他的原圖：
 // 每一點從正面、3/4 前、側面、3/4 後、背面五張圖投影取色（圖集在 bigtwo3v/m*.webp），盆栽是單色。
-// 共 11 隻：Melvin 的 10 隻＋CHARACTER 06（豹紋金髮，2026-12-30 加入，m10）。有大張六視圖的（m8＝CHARACTER 09、m10）用大圖建，比較清楚。
+// 共 11 隻：Melvin 的 10 隻＋CHARACTER 06（豹紋金髮，2026-12-30 加入，m10）。12/30 起 11 隻都用大張六視圖（864×1152）建，比較清楚。
 // 醜萌怪等角色 © JP Walking（melvinpy），未經同意請勿使用。
 const DIR = new URL('./bigtwo3v/', import.meta.url).href;
 const VIEWS = [0, 22, -90, 202, 180].map(d => d * Math.PI / 180); // 正面、3/4 前、側面、3/4 後、背面
 const CW = 116, CH = 154;
-const VQ = '?v=3'; // 換了模型就加 1（12/30 v3：09 號改用大張原圖重建），手機才不會拿到舊檔 // 原圖一格的大小（像素）
+const VQ = '?v=4'; // 換了模型就加 1（12/30 v4：11 隻全部改用大張原圖重建），手機才不會拿到舊檔 // 原圖一格的大小（像素）
 const VS = `attribute vec3 wa; attribute vec3 wb; varying vec3 vP; varying vec3 vA; varying vec3 vB; varying vec3 vC; varying float vL;
 void main() { vP = position / 16.0; vA = wa; vB = wb; vC = color; vec3 n = normalize(normal); vL = .9 + .1 * max(dot(n, normalize(vec3(.3, .8, .5))), 0.);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
