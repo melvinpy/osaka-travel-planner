@@ -167,7 +167,7 @@ function shell2(mute){
  const ln=(a,al,w)=>{cx.globalAlpha=al;cx.lineWidth=w||1;P(a);cx.stroke()};
  cx.save();cx.strokeStyle=mute;cx.lineJoin='round';cx.lineCap='round';const G=-.3;
  // 地面：正面道路兩條線
- cx.globalAlpha=.12;cx.lineWidth=1;[-205,-212].forEach(v=>L(pr3(-10,v,G),pr3(640,v,G)));
+ cx.globalAlpha=.12;cx.lineWidth=1;[-292,-300].forEach(v=>L(pr3(-40,v,G),pr3(700,v,G)));
  // 登機廊（後面，先畫）
  const pu0=19,pu1=678,pv0=-8,pv1=12,pz=.5;
  FL[LV['3F']].pts.filter(p=>p[0]==='gate').forEach(p=>{const u=p[1],z=.32,a=pv1,b=pv1+22,w=2.6;
@@ -182,23 +182,23 @@ function shell2(mute){
  ln([pr3(pu0,pv1,pz),pr3(pu0,pv0,pz),pr3(pu1,pv0,pz),pr3(pu1,pv1,pz),pr3(pu0,pv1,pz)],.38,1.1);
  ln([pr3(pu0,pv0,G),pr3(pu1,pv0,G),pr3(pu1,pv1,G)],.22);ln([pr3(pu1,pv0,G),pr3(pu1,pv0,pz)],.3);ln([pr3(pu0,pv0,G),pr3(pu0,pv0,pz)],.3);
  // 主樓：波浪屋頂（正面看到三個起伏）
- const hu0=98,hu1=523,hv0=-150,hv1=-8,zt=u=>.64+.15*Math.sin((u-hu0)/(hu1-hu0)*Math.PI*6-.6),US=R(hu0,hu1,90);
+ const hu0=40,hu1=560,hv0=-235,hv1=-8,zt=u=>.6+.2*Math.sin((u-hu0)/(hu1-hu0)*Math.PI*6-.6),US=R(hu0,hu1,90);
  const fTop=US.map(u=>pr3(u,hv0,zt(u))),bTop=US.map(u=>pr3(u,hv1,zt(u)));
  face(fTop.concat(bTop.slice().reverse()),.05);                                   // 屋頂
  face(fTop.concat([pr3(hu1,hv0,G),pr3(hu0,hv0,G)]),.03);                          // 正面玻璃
  face([pr3(hu1,hv0,G),pr3(hu1,hv1,G),pr3(hu1,hv1,zt(hu1)),pr3(hu1,hv0,zt(hu1))],.05); // 右側
- cx.globalAlpha=.09;cx.lineWidth=1;R(hu0,hu1,34).forEach(u=>L(pr3(u,hv0,G),pr3(u,hv0,zt(u))));R(hv0,hv1,10).forEach(v=>L(pr3(hu1,v,G),pr3(hu1,v,zt(hu1))));
+ cx.globalAlpha=.09;cx.lineWidth=1;R(hu0,hu1,40).forEach(u=>L(pr3(u,hv0,G),pr3(u,hv0,zt(u))));R(hv0,hv1,10).forEach(v=>L(pr3(hu1,v,G),pr3(hu1,v,zt(hu1))));
  ln(US.map(u=>pr3(u,hv0,zt(u)-.12)),.12);                                            // 屋簷下一條橫帶
  // 屋頂的弧形分隔（波谷橫過屋頂、微彎）
- for(let k=0;k<3;k++){const u=hu0+(hu1-hu0)*(k+.6)/3,a=[];R(0,1,20).forEach(t=>{const uu=u+Math.sin(t*Math.PI)*22-t*10,v=hv0+(hv1-hv0)*t;a.push(pr3(uu,v,zt(uu)+.01))});ln(a,.2)}
+ for(let k=0;k<3;k++){const u=hu0+(hu1-hu0)*(k+.6)/3,a=[];R(0,1,20).forEach(t=>{const uu=u+Math.sin(t*Math.PI)*40-t*18,v=hv0+(hv1-hv0)*t;a.push(pr3(uu,v,zt(uu)+.01))});ln(a,.2)}
  ln(fTop,.42,1.3);ln(bTop,.3,1.1);ln([pr3(hu0,hv0,zt(hu0)),pr3(hu0,hv1,zt(hu0))],.3);ln([pr3(hu1,hv0,zt(hu1)),pr3(hu1,hv1,zt(hu1))],.38,1.2);
  ln([pr3(hu0,hv0,G),pr3(hu0,hv0,zt(hu0))],.35);ln([pr3(hu1,hv0,G),pr3(hu1,hv0,zt(hu1))],.35);ln([pr3(hu0,hv0,G),pr3(hu1,hv0,G),pr3(hu1,hv1,G)],.28);
  // 正面雨遮＋柱子
- const cz=-.1,cv=hv0-9;
+ const cz=-.08,cv=hv0-14;
  ln([pr3(hu0,hv0,cz),pr3(hu0,cv,cz),pr3(hu1,cv,cz),pr3(hu1,hv0,cz)],.3);
- cx.globalAlpha=.22;R(hu0+10,hu1-10,12).forEach(u=>L(pr3(u,cv,cz),pr3(u,cv,G)));
+ cx.globalAlpha=.22;R(hu0+12,au0-12,9).forEach(u=>L(pr3(u,cv,cz),pr3(u,cv,G)));
  // 右前方矮的到達棟（框住 1F 往前凸出的那塊）
- const au0=330,au1=545,av0=-176,av1=-122,az=.3;
+ const au0=400,au1=620,av0=-262,av1=-120,az=.28;
  face([pr3(au0,av0,az),pr3(au1,av0,az),pr3(au1,av1,az),pr3(au0,av1,az)],.05);
  face([pr3(au0,av0,G),pr3(au1,av0,G),pr3(au1,av0,az),pr3(au0,av0,az)],.03);
  face([pr3(au1,av0,G),pr3(au1,av1,G),pr3(au1,av1,az),pr3(au1,av0,az)],.05);
