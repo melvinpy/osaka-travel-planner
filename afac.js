@@ -182,7 +182,7 @@ function shell2(mute){
  ln([pr3(pu0,pv1,pz),pr3(pu0,pv0,pz),pr3(pu1,pv0,pz),pr3(pu1,pv1,pz),pr3(pu0,pv1,pz)],.38,1.1);
  ln([pr3(pu0,pv0,G),pr3(pu1,pv0,G),pr3(pu1,pv1,G)],.22);ln([pr3(pu1,pv0,G),pr3(pu1,pv0,pz)],.3);ln([pr3(pu0,pv0,G),pr3(pu0,pv0,pz)],.3);
  // 主樓：波浪屋頂（正面看到三個起伏）
- const hu0=40,hu1=560,hv0=-235,hv1=-8,zt=u=>.6+.2*Math.sin((u-hu0)/(hu1-hu0)*Math.PI*6-.6),US=R(hu0,hu1,90);
+ const hu0=40,hu1=560,hv0=-235,hv1=-8,zt=u=>.52+.13*Math.sin((u-hu0)/(hu1-hu0)*Math.PI*6-.6),US=R(hu0,hu1,90);
  const fTop=US.map(u=>pr3(u,hv0,zt(u))),bTop=US.map(u=>pr3(u,hv1,zt(u)));
  face(fTop.concat(bTop.slice().reverse()),.05);                                   // 屋頂
  face(fTop.concat([pr3(hu1,hv0,G),pr3(hu0,hv0,G)]),.03);                          // 正面玻璃
@@ -194,7 +194,7 @@ function shell2(mute){
  ln(fTop,.42,1.3);ln(bTop,.3,1.1);ln([pr3(hu0,hv0,zt(hu0)),pr3(hu0,hv1,zt(hu0))],.3);ln([pr3(hu1,hv0,zt(hu1)),pr3(hu1,hv1,zt(hu1))],.38,1.2);
  ln([pr3(hu0,hv0,G),pr3(hu0,hv0,zt(hu0))],.35);ln([pr3(hu1,hv0,G),pr3(hu1,hv0,zt(hu1))],.35);ln([pr3(hu0,hv0,G),pr3(hu1,hv0,G),pr3(hu1,hv1,G)],.28);
  // 正面雨遮＋柱子
- const au0=400,au1=620,av0=-262,av1=-120,az=.28;
+ const au0=400,au1=620,av0=-262,av1=-120,az=.22;
  const cz=-.08,cv=hv0-14;
  ln([pr3(hu0,hv0,cz),pr3(hu0,cv,cz),pr3(hu1,cv,cz),pr3(hu1,hv0,cz)],.3);
  cx.globalAlpha=.22;R(hu0+12,au0-12,9).forEach(u=>L(pr3(u,cv,cz),pr3(u,cv,G)));
