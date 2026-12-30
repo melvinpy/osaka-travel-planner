@@ -58,18 +58,21 @@ css.textContent=
 '#bdg .slcoin{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}#bdg .slcoin i{position:absolute;top:-30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffd24a 45%,#d9a400);box-shadow:inset 0 0 0 2px #b88a00;animation:slFall linear forwards}'+
 '@keyframes slFall{to{transform:translateY(110vh) rotate(720deg)}}'+
 '#bdg .sltop{align-self:stretch;display:flex;justify-content:space-between;margin-bottom:8px}#bdg .sltop .slback{margin:0}#bdg .sltop button{min-height:34px!important;font-size:13px;background:rgba(40,24,12,.72)!important;color:#fff}'+
+'#bdg .sl3{position:relative;width:min(calc(100vw - 16px),420px);aspect-ratio:400/440;margin:-6px 0 -10px}#bdg .sl3 canvas{display:block;width:100%;height:100%}#bdg .sl3 .sll{inset:0;width:100%;height:100%}'+
+'#bdg .slm.d3{margin-right:0;padding:10px 14px 12px}#bdg .slm.d3 .slh,#bdg .slm.d3 .slr,#bdg .slm.d3 .slk{display:none}#bdg .slm.d3 .slb{margin-top:0}'+
 '#bdg .slback{min-height:34px!important;font-size:13px;background:rgba(40,24,12,.72)!important;color:#fff}';
 document.head.appendChild(css);
 let host=null,api=null,busy=false,auto=0,bet=BETS[0],grid=null,timers=[];
+const S3V='slot3d.js?v=1';
 const BKA='<rect width="22" height="31" rx="3" fill="#7a4fb0"/><g fill="#9b74d6"><circle cx="4" cy="4" r="1.1"/><circle cx="11" cy="4" r="1.1"/><circle cx="18" cy="4" r="1.1"/><circle cx="4" cy="27" r="1.1"/><circle cx="11" cy="27" r="1.1"/><circle cx="18" cy="27" r="1.1"/><circle cx="4" cy="15.5" r="1.1"/><circle cx="18" cy="15.5" r="1.1"/></g><circle cx="11" cy="15.5" r="6.6" fill="#9be36a"/><circle cx="11" cy="13.8" r="3.1" fill="#fff"/><circle cx="11.7" cy="14.4" r="1.4" fill="#1b1b1b"/><rect x="7.6" y="18" width="6.8" height="2.1" rx=".6" fill="#3a1a10"/><rect x="8.6" y="18" width="1.3" height="1" fill="#fff"/><rect x="12.1" y="18" width="1.3" height="1" fill="#fff"/>';
 function symHTML(i){const s=SYM[i];
  if(i===CAP)return '<svg viewBox="8 -2 56 42" aria-label="招財貓機長">'+(api.PIL||'')+'</svg>';
  if(i===WILD)return '<span class="wild"><svg viewBox="0 0 22 31" aria-label="百搭" style="width:100%;height:100%">'+BKA+'</svg><b>百搭</b></span>';
  return '<img src="slot/'+s.k+'.webp" alt="" draggable="false">'}
 function cellPx(){const m=host.querySelector('.slm');return Math.floor(((m?m.clientWidth:340)-28-12-12)/3)}
-function render(){
+function render(){drop3d();
  host.innerHTML=api.bg()+'<div class="slw"><div class="sltop"><button type="button" class="slback sec" id="slBack">← 換遊戲</button><button type="button" class="sec" id="slSnd"></button></div>'+
-  '<div class="slm" id="slM"><div class="slh"><span class="sle"><i></i></span><b>醜萌拉霸</b><span class="sle"><i></i></span></div>'+
+  '<div class="sl3" id="sl3" hidden><svg class="sll" id="sl3L"></svg></div><div class="slm" id="slM"><div class="slh"><span class="sle"><i></i></span><b>醜萌拉霸</b><span class="sle"><i></i></span></div>'+
   '<div class="slr" id="slR">'+[0,1,2].map(r=>'<div class="slc"><div class="sls" id="slS'+r+'"></div></div>').join('')+'<svg class="sll" id="slL"></svg></div>'+
   '<div class="slk" id="slK" role="button" aria-label="拉桿"><i></i><b></b></div>'+
   '<div class="slb"><span class="pt" id="slP"></span><span class="wn" id="slW"></span></div>'+
@@ -87,7 +90,7 @@ function render(){
  $('slGo').onclick=()=>spin();$('slK').onclick=()=>spin();
  $('slAuto').onclick=()=>{if(auto){auto=0;ui();return}auto=10;ui();if(!busy)spin()};
  $('slGift').onclick=()=>{if(W.gift===today())return;W.p+=GIFT;W.gift=today();save();say('領到 '+GIFT+' 分');ui()};
- api.parade();ui()}
+ api.parade();ui();try3d()}
 // ---------- 音效（Web Audio 自己合成，沒有音檔） ----------
 const SND={mute:(()=>{try{return localStorage.getItem('jfw_slot_mute')==='1'}catch(e){return false}})(),ac:null,run:null,
  ctx(){if(this.mute)return null;try{if(!this.ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ac=new A()}if(this.ac.state==='suspended')this.ac.resume()}catch(e){return null}return this.ac},
@@ -101,6 +104,19 @@ const SND={mute:(()=>{try{return localStorage.getItem('jfw_slot_mute')==='1'}cat
  hush(){if(this.run){clearInterval(this.run);this.run=null}},
  win(){[523,659,784,1047].forEach((f,i)=>this.tone(f,.16,'square',.09,i*.09))},
  jackpot(){const m=[523,659,784,1047,784,1047,1319,1568];m.forEach((f,i)=>this.tone(f,.2,'square',.1,i*.12));for(let i=0;i<14;i++)this.tone(1800+Math.random()*1400,.08,'sine',.05,1+i*.09)}};
+// ---------- 3D 機台（slot3d.js；沒有 WebGL2 或載入失敗就用 2D） ----------
+let S3=null,s3st=0,IMG=null;
+const has3d=()=>{try{return !/[?&]slot2d=1/.test(location.search)&&!!document.createElement('canvas').getContext('webgl2')}catch(e){return false}};
+function loadImgs(){if(IMG)return IMG;const ld=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});
+ const svg=(vb,body,w,h)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" width="'+w+'" height="'+h+'">'+body+'</svg>');
+ IMG=Promise.all(SYM.map((s,i)=>i===WILD?ld(svg('0 0 22 31',BKA,220,310)):i===CAP?ld(svg('8 -2 56 42',api.PIL||'',560,420)):ld('slot/'+s.k+'.webp')));return IMG}
+function try3d(){if(s3st<0||!has3d())return;const box=$('sl3');if(!box)return;
+ Promise.all([import('./'+S3V),loadImgs()]).then(([m,ims])=>{if(!host||!host.isConnected||$('sl3')!==box)return;
+  box.hidden=false;$('slM').classList.add('d3');
+  S3=m.createSlot3D(box,{img:i=>ims[i],rand:()=>draw(),dir:-1,base:Math.PI/12});S3.setGrid(grid);s3st=1;
+  const cv=box.querySelector('canvas');if(cv){box.insertBefore(cv,box.firstChild);cv.addEventListener('click',e=>{const b=box.getBoundingClientRect();if(S3&&S3.hitLever(e.clientX-b.left,e.clientY-b.top))spin()})}
+ }).catch(()=>{s3st=-1;S3=null;if(box){box.hidden=true}const m=$('slM');m&&m.classList.remove('d3')})}
+function drop3d(){if(S3){try{S3.dispose()}catch(e){}S3=null}}
 function sndBtn(){const b=$('slSnd');if(b)b.textContent=SND.mute?'聲音：關':'聲音：開'}
 function say(t){const e=$('slW');if(e)e.textContent=t||''}
 function ui(){if(!$('slP'))return;$('slP').textContent='分數 '+W.p.toLocaleString('en-US');
@@ -117,19 +133,22 @@ function spin(){
   S.style.transition='none';S.innerHTML=top.map(i=>'<div class="slx">'+symHTML(i)+'</div>').join('');S.style.transform='translateY(-'+(n+3)*c+'px)';S.offsetHeight;
   const dur=900+r*350;S.style.transition='transform '+dur+'ms cubic-bezier(.25,.75,.3,1)';S.style.transform='translateY(0)';
   timers.push(setTimeout(()=>SND.stop(r),dur))});
+ if(S3)S3.spin(g,[0,1,2].map(r=>900+r*350));
  ui();
  timers.push(setTimeout(()=>{[0,1,2].forEach(r=>{const S=$('slS'+r);if(!S)return;S.style.transition='none';S.style.transform='translateY(0)';while(S.children.length>3)S.lastChild.remove()});
   const res=score(g,bet);W.p+=res.tot;save();
   if(res.tot){showLines(res.wins);say(res.wins.some(w=>w.s===CAP)?'頭獎！三個機長 +'+res.tot:'中了 '+res.wins.length+' 條線 +'+res.tot);if(res.wins.some(w=>w.s===CAP)){coins();SND.jackpot()}else SND.win()}else say('沒中');
   busy=false;if(auto){auto--;if(auto&&W.p>=bet){ui();timers.push(setTimeout(spin,res.tot?1500:700));return}auto=0}ui()},900+2*350+80))}
-function clearLines(){const L=$('slL');if(L)L.innerHTML='';host&&host.querySelectorAll('.slx.win').forEach(e=>e.classList.remove('win'))}
-function showLines(wins){const L=$('slL'),R=$('slR');if(!L||!R)return;const w=R.clientWidth-12,h=R.clientHeight-12,cw=(w-12)/3;L.setAttribute('viewBox','0 0 '+w+' '+h);
+function clearLines(){const L=$('slL');if(L)L.innerHTML='';const L3=$('sl3L');if(L3)L3.innerHTML='';host&&host.querySelectorAll('.slx.win').forEach(e=>e.classList.remove('win'))}
+function showLines(wins){if(S3){const L=$('sl3L'),B=$('sl3');if(!L||!B)return;L.setAttribute('viewBox','0 0 '+B.clientWidth+' '+B.clientHeight);
+  L.innerHTML=wins.map(x=>{const P=LINES[x.li].map(([r,c])=>S3.screen(r,c));return '<line x1="'+P[0].x+'" y1="'+P[0].y+'" x2="'+P[2].x+'" y2="'+P[2].y+'"/>'}).join('');return}
+ const L=$('slL'),R=$('slR');if(!L||!R)return;const w=R.clientWidth-12,h=R.clientHeight-12,cw=(w-12)/3;L.setAttribute('viewBox','0 0 '+w+' '+h);
  const pt=(r,c)=>[r*(cw+6)+cw/2,c*h/3+h/6];
  L.innerHTML=wins.map(x=>{const P=LINES[x.li].map(([r,c])=>pt(r,c));return '<line x1="'+P[0][0]+'" y1="'+P[0][1]+'" x2="'+P[2][0]+'" y2="'+P[2][1]+'"/>'}).join('');
  wins.forEach(x=>LINES[x.li].forEach(([r,c])=>{const e=$('slS'+r)&&$('slS'+r).children[c];if(e)e.classList.add('win')}))}
 function coins(){const d=document.createElement('div');d.className='slcoin';for(let i=0;i<40;i++){const c=document.createElement('i');c.style.left=Math.random()*100+'%';c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.8)+'s';d.appendChild(c)}
  (document.getElementById('bdg')||document.body).appendChild(d);setTimeout(()=>d.remove(),4000)}
-function stop(){auto=0;busy=false;timers.forEach(clearTimeout);timers=[];SND.hush()}
-addEventListener('resize',()=>{if(host&&host.isConnected&&$('slR')&&!busy){const c=cellPx();$('slR').style.setProperty('--cell',c+'px');clearLines()}});
+function stop(){auto=0;busy=false;timers.forEach(clearTimeout);timers=[];SND.hush();drop3d()}
+addEventListener('resize',()=>{if(S3&&host&&host.isConnected)S3.fit();if(host&&host.isConnected&&$('slR')&&!busy){const c=cellPx();$('slR').style.setProperty('--cell',c+'px');clearLines()}});
 window.JFW_SLOT=Object.assign({open(h,a){host=h;api=a;stop();render()},stop},ENGINE);
 })();
