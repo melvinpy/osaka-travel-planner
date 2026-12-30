@@ -61,7 +61,7 @@ function blobGeo(S) {
     let X = x * s * S.w, Y = y * S.h, Z = z * s * S.d;
     if (S.bulge && X > 0) { X *= 1 + S.bulge; Z *= 1 + S.bulge * .5 * X / S.w; }
     if (S.slope) Y += S.slope * (X / S.w) * t * S.h;
-    if (S.dip && Y > 0) Y -= S.dip * S.h * Math.exp(-((X / S.w - S.dipX) ** 2) / .03) * t ** 3;
+    if (S.dip && Y > 0) Y -= S.dip * S.h * Math.exp(-((X / S.w - S.dipX) ** 2) / (S.dipW || .03)) * t ** 3;
     if (S.lean) X += S.lean * Y;
     p.setXYZ(i, X, Y, Z); }
   // 重新算花紋貼圖座標：繞身體一圈的角度、和高度（不然方形身體的花紋會被拉長）
@@ -177,14 +177,14 @@ const MEL = [
   { shape: { w: .52, h: .9, d: .46, sq: .45, sqTop: .5, top: .76, bot: 1 }, pat: 'squiggle', P: { base: '#d8733b', c1: '#f0cf9f' }, limb: 0xf0d3aa, foot: 0x6b4530,
     eyes: [{ x: -.1, y: .78, r: 0.26, a: 1.35, d: .55 }], mouth: { x: .2, y: .62, w: 0.17, open: .8, tilt: .35 }, ears: [{ s: 1, y: .74, c: 0xd8733b, r: .065 }, { s: -1, y: .74, c: 0xd8733b, r: .065 }], ring: 0xd8733b },
   // 4 藍灰斜石：右上一顆凸眼往右上看、中間一條閉眼、難過的嘴兩顆牙、米白大理石紋
-  { shape: { w: .82, h: .54, d: .58, sq: .8, top: .66, bot: 1, slope: .7 }, pat: 'veins', P: { base: '#7a89a3', c1: '#e7d7bd' }, limb: 0x7a89a3, foot: 0x3e4658,
-    eyes: [{ x: .44, y: 1.04, r: 0.30, a: .8, d: .5 }, { x: -.04, y: .66, closed: 1, w: .09 }], mouth: { x: .16, y: .52, w: 0.18, open: .45, tilt: -.18 } },
+  { shape: { w: .88, h: .5, d: .6, sq: .72, top: .84, bot: 1, slope: .8 }, cy: .2, pat: 'veins', P: { base: '#7a89a3', c1: '#e7d7bd' }, limb: 0x7a89a3, foot: 0x3e4658,
+    eyes: [{ top: 1, x: .62, y: 1.04, r: 0.30, a: .8, d: .5 }, { x: .1, y: .74, closed: 1, w: .09 }], mouth: { x: .22, y: .54, w: 0.18, open: .45, tilt: -.18 } },
   // 5 淡紫鐘形：頭頂右邊一大塊深梅色、右邊梅色點點、左邊大眼看前面、兩顆牙
   { shape: { w: .8, h: .7, d: .6, sq: .32, sqTop: .26, top: .48, bot: 1.04 }, top: 1, pat: 'spots', P: { base: '#c6a3b5', c1: '#6c3c53', list: [[0, 6, 14, 'c1', 0], [64, 4, 30, 'c1', 12, 3.6], [96, 14, 16, 'c1', 10], [112, 22, 12, 'c1', 9], [122, 32, 8, 'c1', 7], [42, 26, 9, 'c1', 8], [104, 46, 4.5, 'c1'], [116, 56, 3.6, 'c1'], [100, 62, 3, 'c1'], [122, 44, 3, 'c1'], [110, 72, 4, 'c1'], [126, 66, 2.6, 'c1'], [40, 40, 3, 'c1'], [180, 12, 20, 'c1', 10, 2.5]] }, limb: 0xc6a3b5, foot: 0x6c3c53,
     eyes: [{ x: -.16, y: .56, r: 0.26, a: 3.1, d: .2 }], mouth: { x: .24, y: .5, w: 0.15, open: .6 }, ears: [{ s: 1, y: .72, c: 0x6c3c53, r: .065 }, { s: -1, y: .72, c: 0x6c3c53, r: .065 }] },
   // 6 土黃豆子：上寬下窄兩個鼓包、深棕和淺米斑、半閉眼往右瞄、圓圓 o 嘴
-  { shape: { w: .74, h: .68, d: .56, sq: .85, top: 1.08, bot: .82, dip: .26, dipX: .28, lean: .05 }, pat: 'spots', P: { base: '#cfa56c', c1: '#6e4a30', c2: '#ecd7ad', list: [[26, 12, 18, 'c1', 11, 1.3], [120, 26, 16, 'c1', 10, 1.1], [124, 78, 16, 'c1', 10, 1.3], [170, 30, 22, 'c1', 11], [220, 70, 20, 'c1', 11], [80, 30, 6, 'c2', 6, 2.2], [100, 52, 5, 'c2', 6, 1.8], [58, 76, 5, 'c2', 5, 1.6], [150, 60, 7, 'c2', 6, 1.6]] }, limb: 0xe2c28e, foot: 0x6a4a33,
-    eyes: [{ x: -.12, y: .66, r: 0.28, lid: -.02, lidC: 0xc9a06b, a: 0, d: .55 }], mouth: { x: .26, y: .52, w: .07, round: 1 } },
+  { shape: { w: .76, h: .56, d: .56, sq: 1, top: 1, bot: .92 }, lobes: [[-.18, 1.4, -.04, .58, .6, .52], [.3, 1.24, -.06, .54, .5, .5]], pat: 'spots', P: { base: '#cfa56c', c1: '#6e4a30', c2: '#ecd7ad', list: [[26, 12, 18, 'c1', 11, 1.3], [120, 26, 16, 'c1', 10, 1.1], [124, 78, 16, 'c1', 10, 1.3], [170, 30, 22, 'c1', 11], [220, 70, 20, 'c1', 11], [80, 30, 6, 'c2', 6, 2.2], [100, 52, 5, 'c2', 6, 1.8], [58, 76, 5, 'c2', 5, 1.6], [150, 60, 7, 'c2', 6, 1.6]] }, limb: 0xe2c28e, foot: 0x6a4a33,
+    eyes: [{ x: -.14, y: .74, r: 0.23, lid: -.12, lidC: 0xc9a06b, a: 0, d: .55 }], mouth: { x: .28, y: .58, w: .07, round: 1 } },
   // 7 鮭魚色方塊：下面一圈肚子、右上淺色一塊、右臉三條疤、大眼往右上看、咧嘴兩顆牙
   { shape: { w: .72, h: .66, d: .58, sq: .36, top: .98, bot: 1, band: .27 }, pat: 'spots', P: { base: '#de7864', c1: '#a8473c', c2: '#f3c2a2', c3: '#b23b33', list: [[104, 8, 11, 'c1', 9, 1.6], [88, 14, 8, 'c2', 7, 1.9], [118, 16, 7, 'c1', 6], [96, 22, 4, 'c2', 4]], lines: [[84, 50, 89, 42], [89, 51, 94, 43], [94, 52, 99, 44]] }, limb: 0xe4887a, foot: 0x7a2f2c,
     eyes: [{ x: -.12, y: .72, r: 0.28, a: 1.0, d: .5 }], mouth: { x: .12, y: .52, w: 0.21, open: .55, tilt: .12 }, ears: [{ s: 1, y: .62, c: 0xde7864, r: .07 }, { s: -1, y: .62, c: 0xde7864, r: .07 }] },
@@ -206,7 +206,7 @@ function melEye(g, e, z, R, lidC) {
   const pg = new T.Group(); pg.position.copy(dir.clone().multiplyScalar(r * .97)); pg.lookAt(dir.clone().multiplyScalar(r * 2)); eg.add(pg);
   pg.add(mesh(G.sphL, matte(0x14100c, .15), [0, 0, 0], [r * .36, r * .36, r * .08]));
   pg.add(mesh(G.sphL, new T.MeshBasicMaterial({ color: 0xffffff }), [r * .1, r * .12, r * .06], r * .09));
-  if (e.lid != null) { const lid = mesh(G.hemi, matte(lidC, .8), [0, 0, 0], r * 1.06); lid.rotation.set(e.lid, 0, e.tilt || 0, 'ZXY'); eg.add(lid); }
+  if (e.lid != null) { const lid = mesh(G.hemi, matte(lidC, .8), [0, 0, 0], r * 1.13); lid.rotation.set(e.lid, 0, e.tilt || 0, 'ZXY'); eg.add(lid); }
 }
 function melMouth(g, mo, z) {
   const m = new T.Group(); m.position.set(mo.x, mo.Y, z - .02); m.rotation.z = mo.tilt || 0; g.add(m);
@@ -221,7 +221,8 @@ function makeMel(type) {
   const map = canvasTex(256, 128, (x, w, h) => { MPAT[M.pat](x, w, h, R, M.P); if (!M.top) { x.fillStyle = M.P.base; x.fillRect(0, 0, w, 6); } x.fillStyle = M.P.base; x.fillRect(0, h - 4, w, 4); });
   const skin = new T.MeshStandardMaterial({ map, roughness: .85 }), plain = matte(M.limb, .85), dark = matte(M.foot, .8);
   const g = new T.Group(), bodyM = mesh(blobGeo(S), skin, [0, tall, 0]); g.add(bodyM); bodyM.updateMatrixWorld(true);
-  const rc = new T.Raycaster(), hit = (o, d) => { rc.set(new T.Vector3(...o), new T.Vector3(...d)); const h = rc.intersectObject(bodyM); return h.length ? h[0].point : null; };
+  const parts = [bodyM]; for (const [lx, ly, lz, rx, ry, rz] of M.lobes || []) { const L = mesh(G.sph, skin, [lx, ly * tall, lz], [rx, ry, rz]); g.add(L); L.updateMatrixWorld(true); parts.push(L); }
+  const rc = new T.Raycaster(), hit = (o, d) => { rc.set(new T.Vector3(...o), new T.Vector3(...d)); const h = rc.intersectObjects(parts); return h.length ? h[0].point : null; };
   const fZ = (x, y) => { const q = hit([x, y, 5], [0, 0, -1]); return q ? q.z : .25; }, sX = (y, s = 1) => { const q = hit([s * 5, y, 0], [-s, 0, 0]); return q ? Math.abs(q.x) : .3; };
   const topY = x => { const q = hit([x, 5, 0], [0, -1, 0]); return q ? q.y : tall * 2; };
   const H2 = tall * 2;
@@ -230,7 +231,7 @@ function makeMel(type) {
     const kx = Math.max(.6, Math.min(wv * .85, .78)), hip = [s * Math.min(wv * .62, kx - .1), .14, fz0 - .2], knee = [s * kx, .08, fz0 - .02], ank = [s * (kx + .04), -.52, fz0 + .02];
     limb(g, hip, knee, th, plain); limb(g, knee, ank, th * .95, plain);
     g.add(mesh(G.sph, dark, [ank[0] + s * .03, ank[1] - .06, ank[2] + .07], [th * 1.4, th * .8, th * 1.8], [0, s * .3, 0])); }
-  for (const e0 of M.eyes) { const e = Object.assign({ Y: e0.y * H2 }, e0), z = fZ(e.x, e.Y);
+  for (const e0 of M.eyes) { const e = Object.assign({ Y: e0.top ? topY(e0.x) - e0.r * .55 : e0.y * H2 }, e0), z = fZ(e.x, e.Y);
     if (e.closed) { const c = new T.Mesh(new T.TorusGeometry(e.w, .014, 6, 16, Math.PI * .8), matte(0x2a2220, .5)); c.position.set(e.x, e.Y + e.w * .5, z + .005); c.rotation.z = Math.PI * 1.1; g.add(c); continue; }
     melEye(g, e, z, R, e.lidC || M.limb); }
   const mo = Object.assign({ Y: M.mouth.y * H2 }, M.mouth); melMouth(g, mo, fZ(mo.x, mo.Y));
