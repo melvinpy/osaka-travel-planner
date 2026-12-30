@@ -47,6 +47,64 @@ function patternTex(R, base) {
   });
 }
 
+// ---------- 第三版（12/30）：身形多樣（方塊、扁包子、梯形、倒梯形、西洋梨、飯糰、柱子、蛋、墓碑、花生），花紋多樣（乳牛斑、豹紋、渲染、大小圓點、漸層＋肚皮、虎紋橫條、拼布、斜切兩色、三花、星空點點）----------
+// 身形：從球體變形（越方的 sq 越小；top/bot 是上下寬度比例）
+function blobGeo(S) {
+  const g = new T.SphereGeometry(1, 56, 40), p = g.attributes.position, v = new T.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i);
+    const sq = v.y > 0 ? (S.sqTop != null ? S.sqTop : S.sq) : S.sq, f = a => Math.sign(a) * Math.pow(Math.abs(a), sq);
+    let x = f(v.x), y = f(v.y), z = f(v.z); const t = (y + 1) / 2;
+    let s = S.bot + (S.top - S.bot) * t;
+    if (S.pear) s *= 1 + S.pear * Math.exp(-((t - .28) ** 2) / .03);
+    if (S.lobe) s *= 1 - S.lobe * Math.exp(-((t - .56) ** 2) / .008);
+    p.setXYZ(i, x * s * S.w, y * S.h, z * s * S.d); }
+  // 重新算花紋貼圖座標：繞身體一圈的角度、和高度（不然方形身體的花紋會被拉長）
+  const uv = g.attributes.uv; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), u0 = uv.getX(i);
+    let u = Math.atan2(Z, -X) / (Math.PI * 2); if (u < 0) u += 1; if (u0 > .99 && u < .5) u += 1; if (u0 < .01 && u > .5) u -= 1;
+    uv.setXY(i, u, (Y / S.h + 1) / 2); }
+  g.computeVertexNormals(); return g; }
+// 花紋（畫在 256×128 的布上；橫向 x=64 是正面）
+function px(x, cx, cy, r, c) { x.fillStyle = c; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); }
+function blot(x, R, cx, cy, r, c, n = 7) { for (let i = 0; i < n; i++) { const a = R() * 7, d = r * (.2 + R() * .55); px(x, cx + Math.cos(a) * d, cy + Math.sin(a) * d * .8, r * (.45 + R() * .35), c); } }
+function wrap(x, w, f) { f(0); f(-w); f(w); }
+const PAT3 = {
+  cow(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [a, b, r] of [[.2, .2, 12], [.3, .5, 9], [.21, .62, 7], [.16, .14, 16], [.4, .4, 13], [.1, .58, 12], [.0, .3, 20], [.52, .55, 22], [.66, .16, 20], [.8, .6, 24], [.95, .26, 16], [.3, .85, 14]]) wrap(x, w, o => blot(x, R, a * w + o, b * h, r, P.c1, 10)); },
+  leopard(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h);
+    for (let j = 0; j < 6; j++) for (let i = 0; i < 11; i++) { const cx = (i + (j % 2) * .5) * w / 11 + (R() - .5) * 5, cy = 8 + j * 21 + (R() - .5) * 5, r = 5.5 + R() * 2;
+      wrap(x, w, o => { px(x, cx + o, cy, r * 1.05, P.c2); for (let k = 0; k < 5; k++) { if (R() < .2) continue; const a = k / 5 * 6.28 + R() * .5; px(x, cx + o + Math.cos(a) * r, cy + Math.sin(a) * r * .85, 2.6 + R() * 1.4, P.c1); } }); } },
+  tiedye(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); const C = P.cols;
+    for (const [a, b] of [[.12, .35], [.45, .7], [.78, .3], [.3, .05], [.62, 1], [.95, .8]]) wrap(x, w, o => { for (let r = 44; r > 2; r -= 5) { const c = C[Math.floor(r / 5) % C.length]; for (let t = 0; t < 6.3; t += .22) px(x, a * w + o + Math.cos(t + r * .09) * r, b * h + Math.sin(t + r * .09) * r * .8, 3.2, c); } }); },
+  dots(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); const D = [];
+    for (let k = 0; k < 400 && D.length < 26; k++) { const r = [5, 8, 12, 16][Math.floor(R() * 4)], cx = R() * w, cy = 8 + R() * (h - 12);
+      if (D.some(d => Math.hypot(d[0] - cx, d[1] - cy) < d[2] + r + 5)) continue; D.push([cx, cy, r]); wrap(x, w, o => px(x, cx + o, cy, r, D.length % 2 ? P.c1 : P.c2)); } },
+  ombre(x, w, h, R, P) { const a = new T.Color(P.base), b = new T.Color(P.c1); for (let j = 0; j < h; j++) { x.fillStyle = '#' + a.clone().lerp(b, Math.min(1, Math.max(0, (j / h - .2) / .7))).getHexString(); x.fillRect(0, j, w, 1); }
+    for (let k = 0; k < 12; k++) px(x, 64 + (R() - .5) * 46, 84 + (R() - .5) * 30, 12, P.c2); // 正面一大塊肚皮
+    px(x, 64, 86, 28, P.c2); for (const [a, b] of [[40, 50], [88, 50]]) px(x, a, b, 6, '#ff9fb0'); }, // 兩個腮紅
+  tiger(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); // 橫的虎紋：一段一段、兩頭尖，繞著身體
+    for (let j = 0; j < 7; j++) { const y0 = 8 + j * 16; for (let s = 0; s < 3; s++) { const x0 = (s + (j % 2) * .5) * w / 3 + (R() - .5) * 8, L = 56 + R() * 18, th = 4.2 + R() * 1.2;
+      for (let t = 0; t <= L; t += 1.5) { const k = Math.sin(Math.PI * t / L); wrap(x, w, o => px(x, x0 + t + o, y0 + Math.sin(t * .15 + j) * 3, th * k + .5, P.c1)); } } } },
+  quilt(x, w, h, R, P) { const C = P.cols, n = 8, m = 4; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { x.fillStyle = C[(i * 3 + j * 2 + (i * j) % 3) % C.length]; x.fillRect(i * w / n, j * h / m, w / n + 1, h / m + 1); }
+    x.strokeStyle = P.c1; x.lineWidth = 2; for (let i = 0; i <= n; i++) for (let y = 0; y < h; y += 6) { x.beginPath(); x.moveTo(i * w / n, y); x.lineTo(i * w / n, y + 3); x.stroke(); }
+    for (let j = 1; j < m; j++) for (let X = 0; X < w; X += 6) { x.beginPath(); x.moveTo(X, j * h / m); x.lineTo(X + 3, j * h / m); x.stroke(); } },
+  split(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); x.fillStyle = P.c1; for (let j = 0; j < h; j++) { const b = 64 + (j - h / 2) * .9 + Math.sin(j / 9) * 3; x.fillRect(b, j, w / 2, 1); x.fillRect(b - w, j, w / 2, 1); }
+    for (const [a, c] of [[.12, .3], [.38, .5], [.9, .4], [.6, .2], [.75, .8], [.05, .8]]) wrap(x, w, o => { const X = a * w + o, Y = c * h * .6; px(x, X, Y, 5, P.c2); for (const [dx, dy] of [[7, 0], [-7, 0], [0, 7], [0, -7]]) { px(x, X + dx, Y + dy, 3, P.c2); px(x, X + dx * .6, Y + dy * .6, 3.5, P.c2); } }); },
+  calico(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [a, b, r, c] of [[.33, .3, 17, 0], [.15, .12, 16, 1], [.1, .55, 13, 0], [.0, .3, 20, 1], [.5, .5, 21, 0], [.64, .16, 22, 1], [.82, .55, 24, 0], [.96, .2, 16, 1], [.35, .8, 14, 1]]) wrap(x, w, o => blot(x, R, a * w + o, b * h, r, c ? P.c2 : P.c1, 11)); },
+  galaxy(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (let k = 0; k < 90; k++) { const cx = R() * w, cy = R() * h * .9, r = R() < .25 ? 4.5 : 2.4; wrap(x, w, o => px(x, cx + o, cy, r, R() < .5 ? P.c1 : P.c2)); }
+    px(x, 64, 80, 21, P.c3); for (let k = 0; k < 8; k++) px(x, 64 + (R() - .5) * 28, 80 + (R() - .5) * 26, 10, P.c3); },
+};
+// 十隻的設計（固定，不隨機）。物種（臉）跟上一版一樣：0 獨眼怪 1 大嘴怪 2 三眼怪 3 圓眼怪 4 吐舌怪 5 刺毛怪 6 觸角怪 7 香菇怪 8 眼柱怪 9 長牙怪
+const V3 = [
+  { shape: { w: .66, h: .7, d: .56, sq: .3, top: 1, bot: 1 }, pat: 'cow', P: { base: '#f4efe6', c1: '#1d1b22' }, limb: 0xf4efe6, dark: 0x3a3438 },
+  { shape: { w: .86, h: .56, d: .64, sq: .7, top: .9, bot: 1 }, pat: 'leopard', P: { base: '#ffc83d', c1: '#2a1a10', c2: '#d98a1e' }, limb: 0xffc83d, dark: 0xc98a1e },
+  { shape: { w: .74, h: .74, d: .6, sq: .42, top: .58, bot: 1.08 }, pat: 'tiedye', P: { base: '#9b5de5', cols: ['#9b5de5', '#ff6fb5', '#3ec6ff', '#ffe14d'] }, limb: 0x9b5de5, dark: 0x6a3cb0 },
+  { shape: { w: .72, h: .72, d: .58, sq: .4, top: 1.12, bot: .7 }, pat: 'dots', P: { base: '#2ec4b6', c1: '#fff6e6', c2: '#1d3557' }, limb: 0x2ec4b6, dark: 0x1d8a80 },
+  { shape: { w: .64, h: .78, d: .6, sq: .85, top: .66, bot: 1.06, pear: .14 }, pat: 'ombre', P: { base: '#ff6f91', c1: '#ff9f43', c2: '#fff3e8' }, limb: 0xff7f80, dark: 0xd94f6a },
+  { shape: { w: .78, h: .74, d: .56, sq: .55, top: .34, bot: 1.1 }, pat: 'tiger', P: { base: '#ff8c42', c1: '#1d1b22' }, limb: 0xff8c42, dark: 0x1d1b22 },
+  { shape: { w: .5, h: .95, d: .48, sq: .34, top: 1, bot: 1 }, pat: 'quilt', P: { c1: '#fff6e6', cols: ['#7ed957', '#ffd23a', '#4ea8ff', '#ff7a5a'] }, limb: 0x7ed957, dark: 0x4f9a35 },
+  { shape: { w: .6, h: .8, d: .56, sq: 1, top: .86, bot: 1 }, pat: 'calico', P: { base: '#fff3df', c1: '#ff7a1a', c2: '#2a2226' }, limb: 0xfff3df, dark: 0xd9a066 },
+  { shape: { w: .6, h: .78, d: .5, sq: .3, sqTop: .95, top: 1, bot: 1 }, pat: 'split', P: { base: '#4ea8ff', c1: '#1d3a8a', c2: '#ffe14d' }, limb: 0x4ea8ff, dark: 0x1d3a8a },
+  { shape: { w: .64, h: .86, d: .56, sq: .9, top: .92, bot: 1, lobe: .3 }, pat: 'galaxy', P: { base: '#2b2d6e', c1: '#ffffff', c2: '#ffe14d', c3: '#8fa3ff' }, limb: 0x2b2d6e, dark: 0x1a1b45 },
+];
 // 一顆眼睛：白眼球＋亂看的黑眼珠＋下垂的眼皮
 let EYE = { a: 0, d: .3, lx: -.7, lz: 0 }; // 同一隻怪的眼睛看同一個方向、眼皮一樣高
 function eye(par, x, y, z, r, R, lidM, opts = {}) {
@@ -84,12 +142,14 @@ export function makeChar(seed, type) {
   if (DESIGN[type] != null) seed = DESIGN[type];
   const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
   EYE = { a: R() * Math.PI * 2, d: .25 + R() * .25, lx: -.55 - R() * .4, lz: R() * .2 };
-  const base = pk(BODY), map = patternTex(R, base);
-  const fur = fuzz(base, map), plain = fuzz(base), dark = fuzz(new T.Color(base).multiplyScalar(.7).getHex());
+  const D = V3[type] || V3[0], map = canvasTex(256, 128, (x, w, h) => { PAT3[D.pat](x, w, h, R, D.P); x.fillStyle = D.P.base || D.P.cols[0]; x.fillRect(0, 0, w, 7); x.fillRect(0, h - 4, w, 4); }); // 頭頂、屁股一圈素色，免得花紋在頂上擠成放射狀
+  const fur = fuzz(D.limb, map), plain = fuzz(D.limb), dark = fuzz(D.dark);
   const g = new T.Group();
-  // 豆子形身體（頭身一體），有時候歪一邊
-  const tall = .7 + R() * .25, wide = .55 + R() * .15;
-  g.add(mesh(G.sph, fur, [0, tall, 0], [wide, tall, wide * .9], [0, 0, (R() - .5) * .15]));
+  // 身體（頭身一體）：每一種怪一個身形
+  const S = D.shape, tall = S.h, bodyM = mesh(blobGeo(S), fur, [0, tall, 0]); g.add(bodyM); bodyM.updateMatrixWorld(true);
+  const rc = new T.Raycaster(), hit = (o, d) => { rc.set(new T.Vector3(...o), new T.Vector3(...d)); const h = rc.intersectObject(bodyM); return h.length ? h[0].point : null; };
+  const frontZ = y => { const q = hit([0, y, 5], [0, 0, -1]); return q ? q.z : .3; }, sideX = y => { const q = hit([5, y, 0], [-1, 0, 0]); return q ? q.x : .3; };
+  const wide = sideX(tall * .5);
   // 短腿（一長一短）
   const LL = [.12 + R() * .06, .12 + R() * .06];
   // 腿：短胖、像青蛙一樣蹲在椅子上，兩個膝蓋往兩邊翹高，腳丫子踩在椅子前緣，從哪個角度（對面也是）都看得到
@@ -97,9 +157,9 @@ export function makeChar(seed, type) {
     const hip = [s * wide * .42, .14, wide * .3], knee = [s * wide * 1.02, .58, wide * .72], ank = [s * wide * 1.08, .05, wide * 1.0];
     limb(g, hip, knee, th, plain); limb(g, knee, ank, th * .85, plain);
     g.add(mesh(G.sph, dark, [s * wide * 1.12, -.02, wide * 1.12], [th * 1.25, th * .7, th * 1.7], [0, s * .4, 0])); }
-  const fz = wide * .9, top = tall * 2, face = new T.Group(); face.position.set(0, tall * 1.15, 0); g.add(face);
-  // 臉上一點的 z：貼著身體表面
-  const fy = y => y * tall * .85, Z = y => fz * Math.sqrt(Math.max(.05, 1 - ((y * .85 + .15) ** 2)));
+  const top = tall * 2, fz = frontZ(tall * 1.15), face = new T.Group(); face.position.set(0, tall * 1.15, 0); g.add(face);
+  // 臉上一點的 z：貼著身體表面（用射線找身體表面）
+  const fy = y => y * tall * .85, Z = y => frontZ(tall * 1.15 + fy(y));
   const lid = plain;
   if (type == 0) { eye(face, 0, fy(.3), Z(.3) * .85, .26, R, lid); mouth(face, fy(-.3), Z(-.3), .2, R, { teeth: 1 }); }
   if (type == 1) { eye(face, -.26, fy(.43), Z(.43) * .92, .09, R, lid); eye(face, .26, fy(.43), Z(.43) * .92, .09, R, lid); mouth(face, fy(-.08), Z(-.08), .42, R, { open: .5, teeth: 4 }); }
@@ -107,7 +167,7 @@ export function makeChar(seed, type) {
   if (type == 3) { eye(face, -.2, fy(.33), Z(.33) * .9, .14, R, lid, { noLid: true }); eye(face, .2, fy(.33), Z(.33) * .9, .14, R, lid, { noLid: true }); mouth(face, fy(-.24), Z(-.24), .22, R, { teeth: 2 }); }
   if (type == 4) { eye(face, -.18, fy(.4), Z(.4) * .9, .1, R, lid); eye(face, .18, fy(.4), Z(.4) * .9, .1, R, lid); mouth(face, fy(-.1), Z(-.1), .3, R, { tongue: true, open: .5, teeth: 2 }); } // 吐舌怪（不做鼻子）
   if (type == 5) { eye(face, -.2, fy(.32), Z(.32) * .9, .11, R, lid); eye(face, .2, fy(.32), Z(.32) * .9, .11, R, lid); mouth(face, fy(-.2), Z(-.2), .22, R, { teeth: 2, open: .3 });
-    for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 2.2, h = .2 + R() * .15; g.add(mesh(G.cone, dark, [Math.sin(a) * wide * .6, top - .04 - Math.abs(a) * .12, -.05], [.07, h, .07], [(R() - .5) * .4, 0, -a * .6])); } }
+    for (let i = 0; i < 9; i++) { const a = (i / 8 - .5) * 2.2, h = .2 + R() * .15; g.add(mesh(G.cone, dark, [Math.sin(a) * sideX(top - .12) * .9, top - .04 - Math.abs(a) * .12, -.05], [.07, h, .07], [(R() - .5) * .4, 0, -a * .6])); } }
   if (type == 6) { eye(face, -.19, fy(.32), Z(.32) * .9, .11, R, lid); eye(face, .19, fy(.32), Z(.32) * .9, .11, R, lid); mouth(face, fy(-.22), Z(-.22), .26, R, { under: true, teeth: 1 });
     const bc = matte(pk([0xff5a5a, 0xffd23a, 0x6ad1ff, 0xb3ff6a]), .4);
     for (const s of [-1, 1]) { const tilt = s * (.3 + R() * .3); g.add(mesh(G.cyl, matte(0x2a2420), [s * .12, top + .12, 0], [.018, .4, .018], [0, 0, -tilt])); g.add(mesh(G.sph, bc, [s * .12 + Math.sin(tilt) * .2, top + .12 + Math.cos(tilt) * .2, 0], .07)); } }
@@ -120,21 +180,21 @@ export function makeChar(seed, type) {
     const m = mouth(face, fy(-.1), Z(-.1), .28, R, { teeth: 0, open: .22 }); const tw = matte(0xfffbea, .3);
     for (const s of [-1, 1]) m.add(mesh(G.cone, tw, [s * .16, -.13, .06], [.05, .2, .05], [Math.PI, 0, 0])); }
   // 歪歪的耳朵（隨機有沒有）
-  if (type != 5 && type != 7 && type != 8 && R() < .55) { const ew = .08 + R() * .06, eh = .16 + R() * .1, et = .3 + R() * .8; for (const s of [-1, 1]) g.add(mesh(G.sph, dark, [s * wide * .95, tall * 1.45, -.05], [ew, eh, .06], [0, 0, s * et])); } // 兩邊耳朵一樣
+  if (type != 5 && type != 7 && type != 8 && R() < .55) { const ew = .08 + R() * .06, eh = .16 + R() * .1, et = .3 + R() * .8; const ex = sideX(tall * 1.45); for (const s of [-1, 1]) g.add(mesh(G.sph, dark, [s * ex * .95, tall * 1.45, -.05], [ew, eh, .06], [0, 0, s * et])); } // 兩邊耳朵一樣
   // 小配件：OK 繃、領結、一隻襪子
   const acc = Math.floor(R() * 4);
-  if (acc == 1) g.add(mesh(G.box, matte(0xf0c79a, .8), [wide * .4, tall * 1.6, fz * .6], [.18, .06, .02], [-.5, .3, .6]));
-  if (acc == 2) { const bc = matte(pk([0xff4f6d, 0x34c0ff, 0xffd23a]), .6); for (const s of [-1, 1]) g.add(mesh(G.cone, bc, [s * .07, tall * .55, fz * .97], [.06, .1, .04], [0, 0, s * Math.PI / 2])); g.add(mesh(G.sph, bc, [0, tall * .55, fz], .035)); }
+  if (acc == 1) g.add(mesh(G.box, matte(0xf0c79a, .8), [wide * .4, tall * 1.6, frontZ(tall * 1.6) * .95], [.18, .06, .02], [-.5, .3, .6]));
+  if (acc == 2) { const bc = matte(pk([0xff4f6d, 0x34c0ff, 0xffd23a]), .6); for (const s of [-1, 1]) g.add(mesh(G.cone, bc, [s * .07, tall * .55, frontZ(tall * .55) * .97], [.06, .1, .04], [0, 0, s * Math.PI / 2])); g.add(mesh(G.sph, bc, [0, tall * .55, frontZ(tall * .55)], .035)); }
   if (acc == 3) limb(g, [-wide * 1.065, .22, wide * .92], [-wide * 1.08, .06, wide * 1.0], .165, matte(pk([0xffffff, 0xff7a5a, 0x7ad1a0]), .9)); // 一隻襪子，穿在左腳上
   // 手：粗短，在胸前拿牌（牌背朝外）
   // 雙手捧著一把扇形的牌，紫色牌背朝外（別人看得到）
-  const hy = tall * .55, hz = fz * 1.22, cards = new T.Group(); cards.position.set(0, hy, hz); cards.rotation.x = -.28; g.add(cards);
+  const hy = tall * .55, hz = frontZ(hy) + .2, cards = new T.Group(); cards.position.set(0, hy, hz); cards.rotation.x = -.28; g.add(cards);
   const cb = backMat(), cw = matte(0xffffff, .6);
   for (let i = -2; i <= 2; i++) { const k = new T.Group(); k.rotation.set(0, 0, -i * .26); k.position.set(0, 0, i * .004);
     k.add(mesh(new T.BoxGeometry(.2, .29, .01), cw, [0, .16, 0])); k.add(mesh(new T.BoxGeometry(.17, .26, .012), cb, [0, .16, .002])); cards.add(k); }
   // 手：從身體兩側伸出來，兩隻手掌一左一右夾住整把牌，大拇指壓在牌背上
   for (const s of [-1, 1]) { const px = s * .19, py = hy + .1, pz = hz + .01;
-    limb(g, [s * wide * .9, tall * .85, fz * .2], [s * .24, py - .02, pz - .05], .085, plain);
+    limb(g, [s * sideX(tall * .85) * .85, tall * .85, .1], [s * .24, py - .02, pz - .05], .085, plain);
     g.add(mesh(G.sph, plain, [px, py, pz], [.07, .09, .065], [0, 0, s * .25]));
     g.add(mesh(G.sph, plain, [s * .13, py + .04, pz + .05], [.03, .05, .028], [0, 0, -s * .5])); }
   g.userData = { type, top: top + .3 };
