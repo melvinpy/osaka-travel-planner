@@ -477,12 +477,12 @@ export function createTable(host, opts = {}) {
 
   const chars = [null, null, null, null];
   let W = 1, H = 1, active = -1, raf = 0, last = 0, alive = true;
-  const view = { y: 4.5, z: 3.5, ty: .9, tz: -.95 };
+  // 鏡頭：從自己座位右後方斜上看整桌，四隻都看得到（Melvin 12/30 選的斜角全景）
+  const view = { x: 3.6, y: 5.6, z: 4.6, tx: 0, ty: .15, tz: -.1 };
   function fit() {
     pDone = false; W = host.clientWidth || 1; H = host.clientHeight || 1; R.setSize(W, H, false); cam.aspect = W / H;
-    // 鏡頭在自己座位後上方：近的是自己的椅背和背影，桌子和其他人在前面
     cam.fov = cam.aspect > .8 ? 52 : 66;
-    cam.position.set(0, view.y, view.z); cam.lookAt(0, view.ty, view.tz); cam.updateProjectionMatrix();
+    cam.position.set(view.x || 0, view.y, view.z); cam.lookAt(view.tx || 0, view.ty, view.tz); cam.updateProjectionMatrix();
     camP.aspect = cam.aspect; camP.fov = cam.aspect > .8 ? 44 : 60; camP.position.set(0, 1.9, 5.4); camP.lookAt(0, 1.15, -2.2); camP.updateProjectionMatrix();
     draw(performance.now());
   }
