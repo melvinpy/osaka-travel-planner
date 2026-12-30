@@ -54,7 +54,7 @@ css.textContent=
 '#bdg .slbt{display:flex;gap:6px;margin-top:10px}#bdg .slbt button{flex:1;min-height:40px}#bdg .slbt .bet.on{background:#ffd24a;color:#3a2a05}'+
 '#bdg .slgo{display:flex;gap:8px;margin-top:8px;width:min(calc(100vw - 24px),390px)}#bdg .slgo button{flex:1;min-height:48px;font-size:17px}#bdg .slgo button:disabled{opacity:.45}#bdg .slgo[hidden]{display:none}'+
 '#bdg .slpay{width:min(calc(100vw - 24px),390px);margin-top:10px;font-size:12px;line-height:1.5;background:rgba(40,24,12,.72);border-radius:12px;padding:8px 10px}#bdg .slpay summary{cursor:pointer;font-weight:700;font-size:13px}'+
-'#bdg .slpay .pr{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px}#bdg .slpay .pr span{display:flex;align-items:center;gap:3px}#bdg .slpay .pr img,#bdg .slpay .pr svg{width:26px;height:26px;object-fit:contain}'+
+'#bdg .slpay .pr{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px}#bdg .slpay .pr span{display:flex;align-items:center;gap:3px}#bdg .slpay .pr img,#bdg .slpay .pr svg{width:26px;height:26px;object-fit:contain}#bdg .slpay .pr .wild{display:inline-block;width:19px;height:26px;position:relative}#bdg .slpay .pr .wild b{display:none}'+
 '#bdg .slcoin{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}#bdg .slcoin i{position:absolute;top:-30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffd24a 45%,#d9a400);box-shadow:inset 0 0 0 2px #b88a00;animation:slFall linear forwards}'+
 '@keyframes slFall{to{transform:translateY(110vh) rotate(720deg)}}'+
 '#bdg .slback{align-self:flex-start;margin-bottom:8px;min-height:34px!important;font-size:13px;background:rgba(40,24,12,.72)!important;color:#fff}';
@@ -76,7 +76,7 @@ function render(){
   '<div class="slgo"><button type="button" class="pri" id="slGo">轉</button><button type="button" class="sec" id="slAuto">自動轉 10 次</button></div>'+
   '<div class="slgo" id="slGiftRow" hidden><button type="button" class="pri" id="slGift">分數不夠了，領今天的 '+GIFT+' 分</button></div>'+
   '<details class="slpay"><summary>怎麼算分</summary>每次押注平均分給 5 條線（3 橫、2 斜）。一條線三個一樣就中，給這條線押注的倍數：<div class="pr">'+
-  [0,4,8,WILD,CAP].map(i=>{const grp=i===0?'m0–m3':i===4?'m4–m7':i===8?'m8–m10':'';const imgs=i<WILD?[...Array(i===8?3:4).keys()].map(k=>symHTML(i+k)).join(''):symHTML(i);return '<span>'+imgs+' ×'+SYM[i].pay+'</span>'}).join('')+
+  [0,4,8,WILD,CAP].map(i=>{const grp=i===0?'m0–m3':i===4?'m4–m7':i===8?'m8–m10':'';const imgs=i<WILD?[...Array(i===8?3:4).keys()].map(k=>symHTML(i+k)).join(''):symHTML(i);return '<span>'+imgs+(i===WILD?' 百搭':'')+' ×'+SYM[i].pay+'</span>'}).join('')+
   '</div>百搭可以代替任何萌怪，不能代替機長；三個機長是頭獎。只是遊戲分數，沒有錢，跟大老二、十三支的分數分開，只存在這支手機。分數不夠時每天可以領一次 '+GIFT+' 分。</div></details></div>';
  const c=cellPx();host.querySelector('.slr').style.setProperty('--cell',c+'px');
  if(!grid)grid=spinGrid();[0,1,2].forEach(r=>{$('slS'+r).innerHTML=grid[r].map(i=>'<div class="slx">'+symHTML(i)+'</div>').join('')});
