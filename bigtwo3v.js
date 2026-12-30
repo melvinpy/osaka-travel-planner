@@ -6,7 +6,7 @@
 const DIR = new URL('./bigtwo3v/', import.meta.url).href;
 const VIEWS = [0, 22, -90, 202, 180].map(d => d * Math.PI / 180); // 正面、3/4 前、側面、3/4 後、背面
 const CW = 116, CH = 154;
-const VQ = '?v=4'; // 換了模型就加 1（12/30 v4：11 隻全部改用大張原圖重建），手機才不會拿到舊檔 // 原圖一格的大小（像素）
+const VQ = '?v=5'; // 換了模型就加 1（12/30 v5：修臉上的橫向折痕），手機才不會拿到舊檔 // 原圖一格的大小（像素）
 const VS = `attribute vec3 wa; attribute vec3 wb; varying vec3 vP; varying vec3 vA; varying vec3 vB; varying vec3 vC; varying float vL;
 void main() { vP = position / 16.0; vA = wa; vB = wb; vC = color; vec3 n = normalize(normal); vL = .9 + .1 * max(dot(n, normalize(vec3(.3, .8, .5))), 0.);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;

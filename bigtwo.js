@@ -196,7 +196,7 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=20';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=21';let G3=null,g3st=0,g3key='';
 // 12/30 起正式版是照 Melvin 六視圖建的 3D 萌怪（bigtwo3d.js 的 vh 模式，四家平均圍圓桌）。
 // 舊版 3D（makeMel 手捏的那版）留著可以切回：網址加 ?old3d=1 或遊戲選單按「改用舊版」，?old3d=0 或再按一次換回新版
 let T2D=true;try{const q=location.search;if(/[?&]old3d=1/.test(q))localStorage.setItem('jfw_old3d','1');if(/[?&]old3d=0/.test(q))localStorage.removeItem('jfw_old3d');localStorage.removeItem('jfw_t2d');T2D=localStorage.getItem('jfw_old3d')!=='1'}catch(e){}
