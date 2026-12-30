@@ -447,6 +447,7 @@ const CHAIRS = [[0xff5a7a, 0x34c0ff, 0x9be36a, 0xffd23a], [0x8a8f98, 0x3b6fd1, 0
 // 座位：k=0 是自己（靠鏡頭，只看得到背影），1 右、2 對面、3 左
 const SEAT0 = [[0, 2.0], [1.52, -.85], [0, -1.85], [-1.52, -.85]];
 // 試做版 3D 萌怪（opts.vh）：Melvin 六視圖建的模型（bigtwo3v.js），四家平均圍著圓桌，盆栽就是椅子、桌子放低
+const NV = 11; // 萌怪幾隻：Melvin 的 10 隻＋12/30 加的 CHARACTER 06（豹紋金髮）
 const VR = 2.2, SEATV = [[0, VR], [VR, 0], [0, -VR], [-VR, 0]], VH = 2.0, VDROP = .3;
 export function createTable(host, opts = {}) {
   const vh = !!opts.vh, SEAT = vh ? SEATV : SEAT0, TOP = vh ? 1.09 - VDROP : 1.09;
@@ -481,7 +482,8 @@ export function createTable(host, opts = {}) {
   const chars = [null, null, null, null];
   let W = 1, H = 1, active = -1, raf = 0, last = 0, alive = true;
   // 鏡頭：從自己座位右後方斜上看整桌，四隻都看得到（Melvin 12/30 選的斜角全景）
-  const view = vh ? { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: 1.4 } : { x: 3.6, y: 5.6, z: 4.6, tx: 0, ty: .15, tz: -.1 };
+  const VIEWS = { b2: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: -.3 }, ss: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: 1.4 } };
+  const view = vh ? Object.assign({}, VIEWS.ss) : { x: 3.6, y: 5.6, z: 4.6, tx: 0, ty: .15, tz: -.1 };
   function fit() {
     pDone = false; W = host.clientWidth || 1; H = host.clientHeight || 1; R.setSize(W, H, false); cam.aspect = W / H;
     cam.fov = cam.aspect > .8 ? 52 : 66;
@@ -491,15 +493,15 @@ export function createTable(host, opts = {}) {
   }
   let VM = null, vkey = '';
   function setCharsV(list) {
-    const key = JSON.stringify(list.map(v => v ? v.type % 10 : -1)); if (key === vkey) return; vkey = key;
-    if (!VM) VM = import('./bigtwo3v.js?v=1');
+    const key = JSON.stringify(list.map(v => v ? v.type % NV : -1)); if (key === vkey) return; vkey = key;
+    if (!VM) VM = import('./bigtwo3v.js?v=2');
     for (let k = 0; k < 4; k++) {
       if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
       const v = list[k]; if (!v) continue;
       const c = new T.Group(), sp = new T.Group(); c.add(sp); c.position.set(SEAT[k][0], 0, SEAT[k][1]); c.lookAt(0, 0, 0); if (k === 1 || k === 3) c.rotateY(k === 1 ? .42 : -.42); // 左右兩隻轉向鏡頭一點，看得到臉
       c.userData = { top: VH, sc: 1, sp, yaw: 0, base: c.rotation.y };
       const sh = new T.Mesh(new T.CircleGeometry(.62, 32), new T.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .22, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = .012; c.add(sh);
-      chars[k] = c; S.add(c); const my = vkey, t = ((v.type % 10) + 10) % 10;
+      chars[k] = c; S.add(c); const my = vkey, t = ((v.type % NV) + NV) % NV;
       VM.then(m => m.loadMon(T, t)).then(g => { if (vkey !== my || chars[k] !== c) return; g.scale.setScalar(VH); sp.add(g); draw(performance.now()); }).catch(() => {});
     }
     draw(performance.now());
@@ -509,7 +511,7 @@ export function createTable(host, opts = {}) {
     for (let k = 0; k < 4; k++) {
       if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
       const v = list[k]; if (!v) continue;
-      const c = makeChar(v.seed, v.type); c.position.set(SEAT[k][0] * 1.08, .66, SEAT[k][1] * 1.08);
+      const c = makeChar(v.seed, ((v.type % 10) + 10) % 10); // 舊版只有 10 隻 c.position.set(SEAT[k][0] * 1.08, .66, SEAT[k][1] * 1.08);
       c.lookAt(0, .66, 0); if (k == 1 || k == 3) c.rotateY(k == 1 ? .3 : -.3); // 兩邊的稍微轉向鏡頭
       c.scale.setScalar(k ? 1.12 : 1.0); c.userData.sc = k ? 1.12 : 1.0; chars[k] = c; S.add(c);
     }
@@ -543,6 +545,8 @@ export function createTable(host, opts = {}) {
     // setMode('parade', 房間) 大廳背景；setMode('table') 回牌桌
     setMode(m, n) { if (m === 'parade') { const k = n == null ? Math.floor(Math.random() * ROOMF.length) : n; if (!P || k !== pRoom) buildParade(k); } pDone = false; mode = m; draw(performance.now()); },
     setChars, setRoom, screen, setActive(k) { active = k; }, view, refit: fit,
+    // 大老二牌桌整個往下移，對家頭上留位置給名牌和出的牌（Melvin 12/30）；十三支照舊
+    setLayout(g) { if (!vh) return; const v = VIEWS[g] || VIEWS.ss; if (v.tz === view.tz) return; Object.assign(view, v); fit(); },
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); R.domElement.remove(); },
   };
 }

@@ -1,6 +1,7 @@
 // JAPAN FREE Walking：大老二／十三支「試做版 3D 萌怪」（Melvin 12/30）
 // 模型是照 Melvin 的六視圖輪廓切出來的（visual hull），顏色直接用他的原圖：
 // 每一點從正面、3/4 前、側面、3/4 後、背面五張圖投影取色（圖集在 bigtwo3v/m*.webp），盆栽是單色。
+// 共 11 隻：Melvin 的 10 隻＋CHARACTER 06（豹紋金髮，2026-12-30 加入，m10）。
 // 醜萌怪等角色 © JP Walking（melvinpy），未經同意請勿使用。
 const DIR = new URL('./bigtwo3v/', import.meta.url).href;
 const VIEWS = [0, 22, -90, 202, 180].map(d => d * Math.PI / 180); // 正面、3/4 前、側面、3/4 後、背面
@@ -35,7 +36,7 @@ export function buildMon(T, buf, m, tex) {
 }
 // 載入第 t 隻（0–9），回傳高度 1 的模型（腳底在 y=0，臉朝 +z）
 export async function loadMon(T, t) {
-  if (!META) META = fetch(DIR + 'vh.json').then(r => r.json());
+  if (!META) META = fetch(DIR + 'vh.json?v=2').then(r => r.json());
   const [m, buf, tex] = await Promise.all([META, fetch(DIR + 'm' + t + '.bin').then(r => r.arrayBuffer()), new T.TextureLoader().loadAsync(DIR + 'm' + t + '.webp')]);
   const mm = m[t], me = buildMon(T, buf, mm, tex), g = new T.Group(), k = 1 / mm.top;
   me.scale.setScalar(k / 16); g.add(me); g.userData.meta = mm; return g;
