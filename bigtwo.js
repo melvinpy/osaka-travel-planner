@@ -196,10 +196,11 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=16';let G3=null,g3st=0,g3key='';
-// 試做版 3D 萌怪（照 Melvin 的六視圖建的 3D 模型，四家平均圍圓桌；bigtwo3d.js 的 vh 模式）：網址加 ?t2d=1 或遊戲選單按「試做版」打開，?t2d=0 或再按一次關掉
-const BV2='bigtwo2d.js?v=2';let T2D=false;try{const q=location.search;if(/[?&]t2d=1/.test(q))localStorage.setItem('jfw_t2d','1');if(/[?&]t2d=0/.test(q))localStorage.removeItem('jfw_t2d');T2D=localStorage.getItem('jfw_t2d')==='1'}catch(e){}
-function setT2D(on){T2D=on;try{on?localStorage.setItem('jfw_t2d','1'):localStorage.removeItem('jfw_t2d')}catch(e){}if(G3&&G3.dispose)G3.dispose();G3=null;g3st=0;g3key='';$('bd3').innerHTML=''}
+const BV3='bigtwo3d.js?v=17';let G3=null,g3st=0,g3key='';
+// 12/30 起正式版是照 Melvin 六視圖建的 3D 萌怪（bigtwo3d.js 的 vh 模式，四家平均圍圓桌）。
+// 舊版 3D（makeMel 手捏的那版）留著可以切回：網址加 ?old3d=1 或遊戲選單按「改用舊版」，?old3d=0 或再按一次換回新版
+let T2D=true;try{const q=location.search;if(/[?&]old3d=1/.test(q))localStorage.setItem('jfw_old3d','1');if(/[?&]old3d=0/.test(q))localStorage.removeItem('jfw_old3d');localStorage.removeItem('jfw_t2d');T2D=localStorage.getItem('jfw_old3d')!=='1'}catch(e){}
+function setT2D(on){T2D=on;try{on?localStorage.removeItem('jfw_old3d'):localStorage.setItem('jfw_old3d','1')}catch(e){}if(G3&&G3.dispose)G3.dispose();G3=null;g3st=0;g3key='';$('bd3').innerHTML=''}
 function want3(){if(g3st)return;try{if(!document.createElement('canvas').getContext('webgl2')){g3st=-1;return}}catch(e){g3st=-1;return}
  g3st=1;import('./'+BV3).then(m=>{G3=m.createTable($('bd3'),T2D?{vh:1}:{});g3st=2;g3key='';if(root.hidden)return;if(scr=='pick'||scr=='lobby')parade();else if(game=='ss'&&SS)ssRender();else if(S&&S.status!='wait'&&mode)render()}).catch(()=>{g3st=-1;$('bd3').hidden=true;if(root.hidden)return;if(scr=='pick')picker();else if(game=='ss'&&SS)ssRender();else if(S&&mode)render()})}
 function roomOf(S){return (mode=='solo'&&soloSeed?soloSeed[0]>>>5:hsh((S.id||'')+'|room'))%3} // 每桌隨機一間房間（遊戲間／車庫／夜市），同一桌大家一樣
@@ -238,7 +239,7 @@ function parade(){ // 大廳背景：隨機一間醜萌怪的亂亂房間（有 
 function picker(){
  mode=null;S=null;game=null;ssMode=null;SS=null;scr='pick';show();if(!g3st)want3();$('bdT').textContent='遊戲';$('bdM').textContent='';
  $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="4" y="6" width="20" height="28" rx="3" fill="#fff" transform="rotate(-12 14 20)"/><rect x="15" y="6" width="20" height="28" rx="3" fill="#fff" stroke="#999"/><text x="25" y="25" font-size="13" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button><button type="button" class="gt" id="bdPick2"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="3" y="9" width="14" height="21" rx="2.5" fill="#fff" transform="rotate(-16 10 20)"/><rect x="13" y="7" width="14" height="21" rx="2.5" fill="#fff" stroke="#999"/><rect x="23" y="9" width="14" height="21" rx="2.5" fill="#fff" stroke="#999" transform="rotate(16 30 20)"/><text x="20" y="23" font-size="10" font-weight="800" text-anchor="middle" fill="#1b1b1b">13</text></svg><b>十三支</b></button></div>'+
-  '<p class="pmore">更多遊戲之後再加。</p><button type="button" id="bdT2d" style="margin-top:14px;min-height:38px;font-size:13px;background:rgba(40,24,12,.8);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,210,74,.6)">'+(T2D?'✓ 試做版 3D 萌怪：開著（再按關掉）':'試做版 3D 萌怪（照設計圖建的）：按這裡打開')+'</button></div><p class="pcr">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p>';
+  '<p class="pmore">更多遊戲之後再加。</p><button type="button" id="bdT2d" style="margin-top:14px;min-height:38px;font-size:13px;background:rgba(40,24,12,.8);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,210,74,.6)">'+(T2D?'想看舊版萌怪？按這裡改用舊版':'✓ 正在用舊版萌怪（按這裡換回新版）')+'</button></div><p class="pcr">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p>';
  $('bdT2d').onclick=()=>{setT2D(!T2D);picker()};$('bdPick').onclick=()=>pickMode('b2');$('bdPick2').onclick=ssPick;parade();
 }
 function pickMode(kind){ // 點大老二或十三支：選團員對戰或自己跟電腦玩
