@@ -57,7 +57,12 @@ function blobGeo(S) {
     let s = S.bot + (S.top - S.bot) * t;
     if (S.pear) s *= 1 + S.pear * Math.exp(-((t - .28) ** 2) / .03);
     if (S.lobe) s *= 1 - S.lobe * Math.exp(-((t - .56) ** 2) / .008);
-    p.setXYZ(i, x * s * S.w, y * S.h, z * s * S.d); }
+    if (S.roll) s *= 1 + S.roll * Math.exp(-((t - .36) ** 2) / .006);
+    let X = x * s * S.w, Y = y * S.h, Z = z * s * S.d;
+    if (S.bulge && X > 0) { X *= 1 + S.bulge; Z *= 1 + S.bulge * .5 * X / S.w; }
+    if (S.slope) Y += S.slope * (X / S.w) * t * S.h;
+    if (S.lean) X += S.lean * Y;
+    p.setXYZ(i, X, Y, Z); }
   // 重新算花紋貼圖座標：繞身體一圈的角度、和高度（不然方形身體的花紋會被拉長）
   const uv = g.attributes.uv; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), u0 = uv.getX(i);
     let u = Math.atan2(Z, -X) / (Math.PI * 2); if (u < 0) u += 1; if (u0 > .99 && u < .5) u += 1; if (u0 < .01 && u > .5) u -= 1;
@@ -138,7 +143,79 @@ function backMat() { if (BACK) return BACK; const t = canvasTex(64, 96, (x, w, h
   BACK = matte(0xffffff, .6, { map: t }); return BACK; }
 // 每一種怪固定用 Melvin 核准的那一隻（12/29 設計圖）：顏色、花紋、眼睛、配件都一樣，不再隨機
 export const DESIGN = [1004, 3029, 3060, 1097, 3122, 54997, 13154, 224, 11222, 25211];
+
+// ---------- Melvin 自己設計的 10 隻（12/30 原圖 bigtwo-art/melvin-design-10.png）照做的 3D 版 ----------
+const MPAT = {
+  blots(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [a, b, r] of P.at) wrap(x, w, o => blot(x, R, a * w + o, b * h, r, P.c1, 10)); },
+  squiggle(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [y0, x0, L] of [[44, 30, 70], [62, 60, 60], [80, 20, 80], [98, 70, 70], [56, 150, 80], [86, 170, 70]]) for (let t = 0; t <= L; t += 1) wrap(x, w, o => px(x, x0 + t + o, y0 + Math.sin(t * .16) * 6, 3.4, P.c1)); },
+  veins(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [y0, x0, L, f] of [[22, 10, 120, .05], [40, 40, 90, .08], [30, 140, 100, .06], [60, 160, 70, .07]]) { let y = y0; for (let t = 0; t <= L; t += 1) { y += Math.sin(t * f) * .8; wrap(x, w, o => px(x, x0 + t + o, y, 2.6 - t / L * 1.2, P.c1)); } } },
+  cap(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); x.fillStyle = P.c1; x.fillRect(0, 0, w, 24); for (let i = 0; i < w; i += 3) px(x, i, 24 + Math.abs(Math.sin(i * .13)) * 7, 4, P.c1);
+    for (const [a, b] of [[40, 38], [74, 34]]) { for (let t = 0; t < 16; t++) px(x, a, b + t, 4.5 - t * .12, P.c1); }
+    for (const [a, b, r] of [[104, 50, 5], [114, 64, 4], [100, 72, 3.5], [120, 44, 3], [110, 84, 4.5], [125, 76, 3]]) px(x, a, b, r, P.c1); },
+  calico2(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [a, b, r, c] of P.at) wrap(x, w, o => blot(x, R, a * w + o, b * h, r, c ? P.c2 : P.c1, 10)); },
+  scar(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); wrap(x, w, o => blot(x, R, 100 + o, 18, 22, P.c1, 12)); wrap(x, w, o => blot(x, R, 190 + o, 30, 16, P.c1, 9));
+    for (let k = 0; k < 3; k++) for (let t = 0; t < 9; t++) px(x, 86 + k * 5 + t * .5, 50 + t, 1.4, P.c2); },
+  speckle(x, w, h, R, P) { x.fillStyle = P.base; x.fillRect(0, 0, w, h); for (const [a, b, r] of P.at || []) wrap(x, w, o => blot(x, R, a * w + o, b * h, r, P.c1, 9));
+    for (let k = 0; k < (P.n || 40); k++) { const cx = R() * w, cy = 10 + R() * (h - 20), r = (P.sr || 2.2) + R() * (P.sr || 2.2); wrap(x, w, o => px(x, cx + o, cy, r, P.c1)); } },
+};
+const MEL = [
+  { shape: { w: .64, h: .66, d: .56, sq: .32, top: 1, bot: 1 }, pat: 'blots', P: { base: '#ece5da', c1: '#2e2a28', at: [[.2, .2, 12], [.34, .55, 10], [.16, .14, 16], [.4, .42, 13], [.08, .58, 12], [0, .3, 18], [.52, .55, 20], [.66, .18, 18], [.8, .6, 22], [.95, .26, 15]] }, limb: 0xece5da, foot: 0x3a3532,
+    eyes: [{ x: -.06, y: .7, r: .2, open: 1, a: 3.6, d: .25 }], mouth: { x: 0, y: .44, w: .2, teeth: 2, open: .4 } },
+  { shape: { w: .86, h: .46, d: .58, sq: .6, top: .96, bot: 1, bulge: .12 }, pat: 'blots', P: { base: '#8d9b5e', c1: '#57603a', at: [[.05, .3, 16], [.14, .62, 12], [.42, .25, 15], [.58, .58, 18], [.75, .3, 14], [.92, .66, 12], [.3, .82, 10]] }, limb: 0x8d9b5e, foot: 0x4f5534,
+    eyes: [{ x: .34, y: .76, r: .2, lid: .18, lidC: 0xb8a57c, a: 0, d: .2 }], mouth: { x: .12, y: .4, w: .16, teeth: 2, open: .45 }, ears: [{ s: 1, y: .62, c: 0x57603a, r: .07 }, { s: -1, y: .62, c: 0x57603a, r: .07 }] },
+  { shape: { w: .48, h: .9, d: .46, sq: .55, top: .82, bot: 1 }, pat: 'squiggle', P: { base: '#d6743c', c1: '#f1cfa0' }, limb: 0xf0d2a8, foot: 0x6b4630,
+    eyes: [{ x: -.1, y: .8, r: .19, open: 1, a: .6, d: .3 }], mouth: { x: .04, y: .6, w: .16, teeth: 2, open: .55, tilt: .35 }, ears: [{ s: 1, y: .72, c: 0xd6743c, r: .06 }, { s: -1, y: .72, c: 0xd6743c, r: .06 }], ring: 0xd6743c },
+  { shape: { w: .78, h: .5, d: .56, sq: .85, top: .78, bot: 1, slope: .55, bulge: .1 }, pat: 'veins', P: { base: '#7c8aa3', c1: '#e6d6bd' }, limb: 0x7c8aa3, foot: 0x3e4658,
+    eyes: [{ x: .4, y: 1.05, r: .19, open: 1, a: 2.4, d: .28 }, { x: -.12, y: .64, closed: 1, w: .1 }], mouth: { x: .02, y: .44, w: .15, teeth: 0, open: .18, tilt: -.2 } },
+  { shape: { w: .72, h: .72, d: .56, sq: .5, top: .5, bot: 1.04 }, pat: 'cap', P: { base: '#c7a4b6', c1: '#6e3d55' }, limb: 0xc7a4b6, foot: 0x6e3d55,
+    eyes: [{ x: -.14, y: .66, r: .18, open: 1, a: 0, d: .28 }], mouth: { x: .14, y: .5, w: .12, teeth: 1, open: .5 }, ears: [{ s: 1, y: .7, c: 0x6e3d55, r: .06 }, { s: -1, y: .7, c: 0x6e3d55, r: .06 }] },
+  { shape: { w: .7, h: .66, d: .56, sq: .9, top: .92, bot: 1, lobe: .12, lean: .1, bulge: .08 }, pat: 'calico2', P: { base: '#c9a06a', c1: '#6b4a32', c2: '#e9d2a6', at: [[.05, .16, 18, 0], [.46, .3, 16, 0], [.62, .6, 18, 0], [.3, .42, 10, 1], [.85, .25, 15, 0], [.18, .7, 9, 1], [.75, .82, 10, 1]] }, limb: 0xe0c08c, foot: 0x6b4a32,
+    eyes: [{ x: -.1, y: .7, r: .19, lid: .22, lidC: 0xc9a06a, a: .2, d: .22 }], mouth: { x: .2, y: .52, w: .07, teeth: 0, open: 1, round: 1 } },
+  { shape: { w: .7, h: .66, d: .58, sq: .38, top: .98, bot: 1, roll: .1 }, pat: 'scar', P: { base: '#df7865', c1: '#f2b39a', c2: '#b4473a' }, limb: 0xe48a78, foot: 0x7a2f2c,
+    eyes: [{ x: -.16, y: .74, r: .2, open: 1, a: .7, d: .28 }], mouth: { x: .1, y: .52, w: .18, teeth: 2, open: .5, tilt: .15 }, ears: [{ s: 1, y: .76, c: 0xdf7865, r: .07 }, { s: -1, y: .76, c: 0xdf7865, r: .07 }] },
+  { shape: { w: .7, h: .62, d: .56, sq: .38, top: .9, bot: 1, lean: -.15, slope: .2 }, pat: 'blots', P: { base: '#9fbfa0', c1: '#3d6a60', at: [[.02, .4, 18], [.3, .14, 12], [.5, .45, 16], [.62, .12, 14], [.82, .55, 18], [.96, .2, 12], [.16, .82, 10]] }, limb: 0x9fbfa0, foot: 0x3d6a60,
+    eyes: [{ x: -.16, y: .7, r: .2, lid: .22, lidC: 0x8fae90, a: 3.4, d: .28 }], mouth: { x: .16, y: .48, w: .13, teeth: 2, open: .35, tilt: -.1 } },
+  { shape: { w: .56, h: .82, d: .5, sq: .42, top: .94, bot: 1 }, pat: 'speckle', P: { base: '#b9b3ad', c1: '#55504c', at: [[.08, .45, 14], [.48, .4, 16], [.88, .55, 12]], n: 26, sr: 1.8 }, limb: 0xb9b3ad, foot: 0x55504c,
+    eyes: [{ x: -.12, y: .74, r: .19, lid: .28, lidC: 0xa59f99, a: 4.2, d: .3 }], mouth: { x: .08, y: .54, w: .14, teeth: 2, open: .4, tilt: -.15 }, dent: 1 },
+  { shape: { w: .74, h: .54, d: .58, sq: .85, top: .7, bot: 1.02, slope: .45 }, pat: 'speckle', P: { base: '#e0b867', c1: '#8a5a2e', n: 60, sr: 1.5 }, limb: 0xe0b867, foot: 0x6b4428,
+    eyes: [{ x: .14, y: 1.0, r: .19, open: 1, a: 1.2, d: .28 }], mouth: { x: .1, y: .56, w: .17, teeth: 2, open: .5 }, ears: [{ s: -1, y: .7, c: 0xc79a4e, r: .07 }] },
+];
+function makeMel(type) {
+  const M = MEL[type] || MEL[0], R = rng(7000 + type), S0 = M.shape, S = Object.assign({}, S0, { w: S0.w * 1.08, h: S0.h * 1.08, d: S0.d * 1.08 }), tall = S.h;
+  const map = canvasTex(256, 128, (x, w, h) => { MPAT[M.pat](x, w, h, R, M.P); if (M.pat != 'cap') { x.fillStyle = M.P.base; x.fillRect(0, 0, w, 6); } x.fillStyle = M.P.base; x.fillRect(0, h - 4, w, 4); });
+  const skin = new T.MeshStandardMaterial({ map, roughness: .82 }), plain = matte(M.limb, .82), dark = matte(M.foot, .8);
+  const g = new T.Group(), bodyM = mesh(blobGeo(S), skin, [0, tall, 0]); g.add(bodyM); bodyM.updateMatrixWorld(true);
+  const rc = new T.Raycaster(), hit = (o, d) => { rc.set(new T.Vector3(...o), new T.Vector3(...d)); const h = rc.intersectObject(bodyM); return h.length ? h[0].point : null; };
+  const fZ = (x, y) => { const q = hit([x, y, 5], [0, 0, -1]); return q ? q.z : .25; }, sX = (y, s = 1) => { const q = hit([s * 5, y, 0], [-s, 0, 0]); return q ? Math.abs(q.x) : .3; };
+  const topY = x => { const q = hit([x, 5, 0], [0, -1, 0]); return q ? q.y : tall * 2; };
+  const wide = sX(tall * .5), H2 = tall * 2;
+  // 腿：從身體前下方垂下來，掛在凳子前面，腳丫子在凳子前的地上（照 Melvin 的圖）
+  for (const s of [-1, 1]) { const th = .13, wv = sX(tall * .4, s), fz0 = fZ(s * wv * .5, .12);
+    const hip = [s * wv * .55, .14, fz0 - .1], knee = [s * wv * .72, .02, fz0 + .22], ank = [s * wv * .88, -.4, fz0 + .3];
+    limb(g, hip, knee, th, plain); limb(g, knee, ank, th * .9, plain);
+    g.add(mesh(G.sph, dark, [ank[0] + s * .03, ank[1] - .06, ank[2] + .06], [th * 1.35, th * .8, th * 1.8], [0, s * .3, 0])); }
+  for (const e of M.eyes) { const Y = e.y * H2, z = fZ(e.x, Y);
+    if (e.closed) { const c = mesh(G.cap, matte(0x2a2220, .5), [e.x, Y, z + .01], [.012, e.w, .012], [0, 0, Math.PI / 2 + .25]); g.add(c); continue; }
+    const er = Math.min(.3, e.r * 1.4); EYE = { a: e.a || 0, d: e.d || .25, lx: e.lid != null ? e.lid : 0, lz: 0 }; eye(g, e.x, Y, z - er * .4, er, R, matte(e.lidC || M.limb, .8), { noLid: !!e.open }); }
+  const mo = M.mouth, MY = mo.y * H2, mz = fZ(mo.x, MY);
+  if (mo.round) { g.add(mesh(G.sph, matte(0x5a2a22, .6), [mo.x, MY, mz - .01], [mo.w, mo.w * 1.1, .05])); g.add(mesh(G.sph, matte(0x2a0f0c, .6), [mo.x, MY, mz + .005], [mo.w * .55, mo.w * .65, .05])); }
+  else { const fg = new T.Group(); fg.position.set(mo.x, 0, 0); g.add(fg); const m = mouth(fg, MY, mz, mo.w, R, { teeth: mo.teeth, open: mo.open }); m.rotation.z = mo.tilt || 0; }
+  for (const e of M.ears || []) { const Y = e.y * H2, x = sX(Y, e.s); g.add(mesh(G.sph, matte(e.c, .8), [e.s * (x + e.r * .4), Y, -.02], [e.r, e.r * 1.1, e.r * .8])); }
+  if (M.ring) { const t = new T.Mesh(new T.TorusGeometry(.09, .035, 10, 24), matte(M.ring, .8)); t.rotation.x = Math.PI / 2 - .2; t.position.set(0, topY(0) + .02, 0); t.castShadow = true; g.add(t); }
+  if (M.dent) g.add(mesh(G.cyl, matte(0x6e6964, .9), [.02, topY(.02) - .005, 0], [.07, .02, .05]));
+  const hy = tall * .55, hz = fZ(0, hy) + .2, cards = new T.Group(); cards.position.set(0, hy, hz); cards.rotation.x = -.28; g.add(cards);
+  const cb = backMat(), cw = matte(0xffffff, .6);
+  for (let i = -2; i <= 2; i++) { const k = new T.Group(); k.rotation.set(0, 0, -i * .26); k.position.set(0, 0, i * .004);
+    k.add(mesh(new T.BoxGeometry(.2, .29, .01), cw, [0, .16, 0])); k.add(mesh(new T.BoxGeometry(.17, .26, .012), cb, [0, .16, .002])); cards.add(k); }
+  for (const s of [-1, 1]) { const px2 = s * .19, py = hy + .1, pz = hz + .01;
+    limb(g, [s * sX(tall * .85, s) * .85, tall * .85, .1], [s * .24, py - .02, pz - .05], .085, plain);
+    g.add(mesh(G.sph, plain, [px2, py, pz], [.07, .09, .065], [0, 0, s * .25]));
+    g.add(mesh(G.sph, plain, [s * .13, py + .04, pz + .05], [.03, .05, .028], [0, 0, -s * .5])); }
+  g.userData = { type, top: Math.max(topY(0), topY(.3), topY(-.3)) + .3 };
+  return g;
+}
 export function makeChar(seed, type) {
+  if (globalThis.__JFW_SET === 'mel') return makeMel(type);
   if (DESIGN[type] != null) seed = DESIGN[type];
   const R = rng(seed), pk = a => a[Math.floor(R() * a.length)];
   EYE = { a: R() * Math.PI * 2, d: .25 + R() * .25, lx: -.55 - R() * .4, lz: R() * .2 };
