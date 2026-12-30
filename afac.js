@@ -145,6 +145,7 @@ function fit3d(){
  const cp=Math.cos(st.pitch),sp=Math.sin(st.pitch),cy=Math.cos(st.yaw),sy=Math.sin(st.yaw);
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
  FL.forEach((f,i)=>{const z=(i-1.5)*GAP;f.outline.forEach(p=>{const x=p[0]-CU,y=p[1]-CV,a=x*cy-y*sy,b=x*sy+y*cy,Y=-(b*cp+z*sp);x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,Y);y1=Math.max(y1,Y)})});
+ if(typeof BLDV!=='undefined'&&BLDV===2){const z=(-.3-1.5)*GAP;[[40,-235],[400,-262],[620,-262],[678,12],[19,12],[40,-8]].forEach(p=>{const x=p[0]-CU,y=p[1]-CV,a=x*cy-y*sy,b=x*sy+y*cy,Y=-(b*cp+z*sp);x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,Y);y1=Math.max(y1,Y)})}   // 建築地面四角也要放得進畫面
  const s=Math.min((W-130)/(x1-x0),(H-46)/(y1-y0));
  return {s,ox:W/2+52-(x0+x1)/2*s,oy:H/2-(y0+y1)/2*s+4};
 }
