@@ -368,7 +368,7 @@ ssCss.textContent='#bdg .ssb{padding-top:4px}#bdg .ssr{display:flex;align-items:
  '#bdg .ssp .tg{font-size:12px;color:#7a4b00;margin:2px 0 4px}#bdg .ssx{display:flex;align-items:center;gap:6px;margin:2px 0}#bdg .ssx .bc{width:30px;height:43px;font-size:12px}#bdg .ssx .cs{display:flex;gap:2px}#bdg .ssx .lb{width:84px;font-size:12px;flex:none}'+
  '#bdg .ssp.ssme{box-shadow:0 0 0 3px #ffd24a}#bdg .ssp.cur{box-shadow:0 0 0 3px #7fd3ff}#bdg .ssp.ssme.cur{box-shadow:0 0 0 3px #ffd24a,0 0 0 6px #7fd3ff}#bdg .op .rd{font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.3)}#bdg .op .rd.ok{background:#1a7f37}'+
  '#bdg .sst{position:absolute;z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}#bdg .sst .cs{display:flex}#bdg .sst .bc{width:18px;height:26px;font-size:9px;border-radius:3px;align-items:flex-start;justify-content:flex-start;padding:2px 0 0 2px;box-sizing:border-box}#bdg .sst .bc span{margin-top:1px}#bdg .sst .bc+.bc{margin-left:-7px}#bdg .sst .cs+.cs{margin-top:-4px}'+
- '#bdg .sst.f.s0{left:50%;top:62%}#bdg .sst.f.s1{left:80%;top:44%}#bdg .sst.f.s2{left:50%;top:28%}#bdg .sst.f.s3{left:20%;top:44%}#bdg .ssp .me2{display:flex;gap:8px;margin-top:8px}#bdg .ssp .me2 button{flex:1}';
+ '#bdg .sst.f.s0{left:50%;top:62%}#bdg .sst.f.s1{left:72%;top:46%}#bdg .sst.f.s2{left:50%;top:28%}#bdg .sst.f.s3{left:28%;top:46%}#bdg .ssp .me2{display:flex;gap:8px;margin-top:8px}#bdg .ssp .me2 button{flex:1}';
 document.head.appendChild(ssCss);
 function needSS(cb){if(window.JFW_SSS)return cb();const s=document.createElement('script');s.src=SSV;s.onload=cb;
  s.onerror=()=>{$('bdB').insertAdjacentHTML('beforeend','<div class="pm" id="bdPm"><div class="pmb"><p>十三支沒有載入成功，請連上網路再試一次。</p><button type="button" class="sec" onclick="this.closest(\'.pm\').remove()">好</button></div></div>')};document.body.appendChild(s)}
@@ -408,7 +408,7 @@ function ssTable(){
   if(key!==ssG3){ssG3=key;if(G3.setRoom)G3.setRoom((ssMode=='solo'&&ssSeed?ssSeed[0]>>>5:hsh((SS.id||'')+'|ssroom'))%3);G3.setChars(L)}G3.setActive(-1)}
  $('bdT').textContent='十三支';$('bdM').textContent=ssMode=='solo'?'跟電腦玩':'同團牌桌';
  const AV=on3?['','','','']:ssAva(SS),rd=SS.ready||[];
- const op=(k)=>{const i=(me+k)%4;return '<div class="op o'+k+(on3?' p3':'')+'">'+AV[i]+'<div class="nm">'+esc(ssNm(i))+'</div><div class="pt">'+ssPts(i)+' 分</div>'+
+ const op=(k)=>{const i=(me+k)%4;return '<div class="op o'+k+(on3?' p3':'')+'">'+AV[i]+'<div class="nm">'+esc(ssNm(i))+'</div><div class="pt">'+(SS.status=='done'&&!ssShowRes&&SS.result?ssPts(i)-SS.result.delta[i]:ssPts(i))+' 分</div>'+
   (SS.status=='arrange'?'<div class="rd'+(rd[i]?' ok':'')+'">'+(rd[i]?'排好了':'排牌中…')+'</div>':'')+'</div>'};
  let low='';
  const mineDone=SS.status=='arrange'&&SS.mine;
