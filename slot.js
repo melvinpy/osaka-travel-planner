@@ -58,12 +58,12 @@ css.textContent=
 '#bdg .slcoin{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}#bdg .slcoin i{position:absolute;top:-30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffd24a 45%,#d9a400);box-shadow:inset 0 0 0 2px #b88a00;animation:slFall linear forwards}'+
 '@keyframes slFall{to{transform:translateY(110vh) rotate(720deg)}}'+
 '#bdg .sltop{align-self:stretch;display:flex;justify-content:space-between;margin-bottom:8px}#bdg .sltop .slback{margin:0}#bdg .sltop button{min-height:34px!important;font-size:13px;background:rgba(40,24,12,.72)!important;color:#fff}'+
-'#bdg .sl3{position:relative;width:min(calc(100vw - 16px),420px);aspect-ratio:400/500;margin:-6px 0 -10px}#bdg .sl3 canvas{display:block;width:100%;height:100%}#bdg .sl3 .sll{inset:0;width:100%;height:100%}'+
-'#bdg .slm.d3{margin-right:0;padding:10px 14px 12px}#bdg .slm.d3 .slh,#bdg .slm.d3 .slr,#bdg .slm.d3 .slk{display:none}#bdg .slm.d3 .slb{margin-top:0}'+
+'#bdg .sl3{position:relative;width:min(calc(100vw - 16px),400px);aspect-ratio:400/520;margin:-4px 0 0}#bdg .sl3t{min-height:20px;margin:2px 0 4px;color:#fff;font-size:14px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6);text-align:center}#bdg .sl3 canvas{display:block;width:100%;height:100%}#bdg .sl3 .sll{inset:0;width:100%;height:100%}'+
+'#bdg .slm.d3{display:none}'+
 '#bdg .slback{min-height:34px!important;font-size:13px;background:rgba(40,24,12,.72)!important;color:#fff}';
 document.head.appendChild(css);
 let host=null,api=null,busy=false,auto=0,bet=BETS[0],grid=null,timers=[];
-const S3V='slot3d.js?v=2';
+const S3V='slot3d.js?v=3';
 const BKA='<rect width="22" height="31" rx="3" fill="#7a4fb0"/><g fill="#9b74d6"><circle cx="4" cy="4" r="1.1"/><circle cx="11" cy="4" r="1.1"/><circle cx="18" cy="4" r="1.1"/><circle cx="4" cy="27" r="1.1"/><circle cx="11" cy="27" r="1.1"/><circle cx="18" cy="27" r="1.1"/><circle cx="4" cy="15.5" r="1.1"/><circle cx="18" cy="15.5" r="1.1"/></g><circle cx="11" cy="15.5" r="6.6" fill="#9be36a"/><circle cx="11" cy="13.8" r="3.1" fill="#fff"/><circle cx="11.7" cy="14.4" r="1.4" fill="#1b1b1b"/><rect x="7.6" y="18" width="6.8" height="2.1" rx=".6" fill="#3a1a10"/><rect x="8.6" y="18" width="1.3" height="1" fill="#fff"/><rect x="12.1" y="18" width="1.3" height="1" fill="#fff"/>';
 function symHTML(i){const s=SYM[i];
  if(i===CAP)return '<svg viewBox="8 -2 56 42" aria-label="招財貓機長">'+(api.PIL||'')+'</svg>';
@@ -72,7 +72,7 @@ function symHTML(i){const s=SYM[i];
 function cellPx(){const m=host.querySelector('.slm');return Math.floor(((m?m.clientWidth:340)-28-12-12)/3)}
 function render(){drop3d();
  host.innerHTML=api.bg()+'<div class="slw"><div class="sltop"><button type="button" class="slback sec" id="slBack">← 換遊戲</button><button type="button" class="sec" id="slSnd"></button></div>'+
-  '<div class="sl3" id="sl3" hidden><svg class="sll" id="sl3L"></svg></div><div class="slm" id="slM"><div class="slh"><span class="sle"><i></i></span><b>醜萌拉霸</b><span class="sle"><i></i></span></div>'+
+  '<div class="sl3" id="sl3" hidden><svg class="sll" id="sl3L"></svg></div><div class="sl3t" id="sl3T" hidden></div><div class="slm" id="slM"><div class="slh"><span class="sle"><i></i></span><b>醜萌拉霸</b><span class="sle"><i></i></span></div>'+
   '<div class="slr" id="slR">'+[0,1,2].map(r=>'<div class="slc"><div class="sls" id="slS'+r+'"></div></div>').join('')+'<svg class="sll" id="slL"></svg></div>'+
   '<div class="slk" id="slK" role="button" aria-label="拉桿"><i></i><b></b></div>'+
   '<div class="slb"><span class="pt" id="slP"></span><span class="wn" id="slW"></span></div>'+
@@ -85,7 +85,7 @@ function render(){drop3d();
  const c=cellPx();host.querySelector('.slr').style.setProperty('--cell',c+'px');
  if(!grid)grid=spinGrid();[0,1,2].forEach(r=>{$('slS'+r).innerHTML=grid[r].map(i=>'<div class="slx">'+symHTML(i)+'</div>').join('')});
  $('slBack').onclick=()=>{stop();api.back()};
- host.querySelectorAll('.bet').forEach(b=>b.onclick=()=>{if(busy)return;bet=+b.dataset.b;host.querySelectorAll('.bet').forEach(x=>x.classList.toggle('on',x===b));ui()});
+ host.querySelectorAll('.bet').forEach(b=>b.onclick=()=>{if(busy)return;bet=+b.dataset.b;host.querySelectorAll('.bet').forEach(x=>x.classList.toggle('on',x===b));if(S3)S3.setBet(BETS.indexOf(bet));ui()});
  $('slSnd').onclick=()=>{SND.mute=!SND.mute;try{localStorage.setItem('jfw_slot_mute',SND.mute?'1':'')}catch(e){}sndBtn();if(!SND.mute)SND.tone(880,.08,'sine',.15)};sndBtn();
  $('slGo').onclick=()=>spin();$('slK').onclick=()=>spin();
  $('slAuto').onclick=()=>{if(auto){auto=0;ui();return}auto=10;ui();if(!busy)spin()};
@@ -113,13 +113,13 @@ function loadImgs(){if(IMG)return IMG;const ld=src=>new Promise(res=>{const im=n
 function try3d(){if(s3st<0||!has3d())return;const box=$('sl3');if(!box)return;
  Promise.all([import('./'+S3V),loadImgs()]).then(([m,ims])=>{if(!host||!host.isConnected||$('sl3')!==box)return;
   box.hidden=false;$('slM').classList.add('d3');
-  S3=m.createSlot3D(box,{img:i=>ims[i],rand:()=>draw(),dir:-1,base:Math.PI/12});S3.setGrid(grid);s3st=1;
-  const cv=box.querySelector('canvas');if(cv){box.insertBefore(cv,box.firstChild);cv.addEventListener('click',e=>{const b=box.getBoundingClientRect();if(S3&&S3.hitLever(e.clientX-b.left,e.clientY-b.top))spin()})}
+  S3=m.createSlot3D(box,{img:i=>ims[i],rand:()=>draw()});S3.setGrid(grid);S3.setBet(BETS.indexOf(bet));s3st=1;$('sl3T').hidden=false;ui();
+  const cv=box.querySelector('canvas');if(cv){box.insertBefore(cv,box.firstChild);cv.addEventListener('click',e=>{const b=box.getBoundingClientRect();const h=S3&&S3.hit(e.clientX-b.left,e.clientY-b.top);if(!h)return;if(h.lever)spin();else if(h.bet!=null&&!busy){bet=BETS[h.bet];host.querySelectorAll('.bet').forEach(x=>x.classList.toggle('on',+x.dataset.b===bet));S3.setBet(h.bet);SND.tone(660,.06,'square',.08);ui()}})}
  }).catch(()=>{s3st=-1;S3=null;if(box){box.hidden=true}const m=$('slM');m&&m.classList.remove('d3')})}
 function drop3d(){if(S3){try{S3.dispose()}catch(e){}S3=null}}
 function sndBtn(){const b=$('slSnd');if(b)b.textContent=SND.mute?'聲音：關':'聲音：開'}
-function say(t){const e=$('slW');if(e)e.textContent=t||''}
-function ui(){if(!$('slP'))return;$('slP').textContent='分數 '+W.p.toLocaleString('en-US');
+function say(t,short){const e=$('slW');if(e)e.textContent=t||'';if(S3){S3.setMsg(short!=null?short:(t&&t.length<=4?t:''));const x=$('sl3T');if(x)x.textContent=t||''}}
+function ui(){if(!$('slP'))return;$('slP').textContent='分數 '+W.p.toLocaleString('en-US');if(S3)S3.setScore('分數 '+W.p.toLocaleString('en-US'));
  const poor=W.p<bet;$('slGo').disabled=busy||poor;$('slAuto').textContent=auto?'停止（剩 '+auto+' 次）':'自動轉 10 次';$('slAuto').disabled=!auto&&(busy||poor);
  const can=W.p<BETS[0]&&W.gift!==today();$('slGiftRow').hidden=!can;
  if(W.p<BETS[0]&&!can&&!busy)say('今天的分數領過了，明天再來');else if(poor&&!busy&&W.p>=BETS[0])say('分數不夠押 '+bet+'，改押小一點')}
@@ -137,7 +137,7 @@ function spin(){
  ui();
  timers.push(setTimeout(()=>{[0,1,2].forEach(r=>{const S=$('slS'+r);if(!S)return;S.style.transition='none';S.style.transform='translateY(0)';while(S.children.length>3)S.lastChild.remove()});
   const res=score(g,bet);W.p+=res.tot;save();
-  if(res.tot){showLines(res.wins);say(res.wins.some(w=>w.s===CAP)?'頭獎！三個機長 +'+res.tot:'中了 '+res.wins.length+' 條線 +'+res.tot);if(res.wins.some(w=>w.s===CAP)){coins();SND.jackpot()}else SND.win()}else say('沒中');
+  if(res.tot){showLines(res.wins);if(S3)S3.win();say(res.wins.some(w=>w.s===CAP)?'頭獎！三個機長 +'+res.tot:'中了 '+res.wins.length+' 條線 +'+res.tot,'+'+res.tot);if(res.wins.some(w=>w.s===CAP)){coins();SND.jackpot()}else SND.win()}else say('沒中');
   busy=false;if(auto){auto--;if(auto&&W.p>=bet){ui();timers.push(setTimeout(spin,res.tot?1500:700));return}auto=0}ui()},900+2*350+80))}
 function clearLines(){const L=$('slL');if(L)L.innerHTML='';const L3=$('sl3L');if(L3)L3.innerHTML='';host&&host.querySelectorAll('.slx.win').forEach(e=>e.classList.remove('win'))}
 function showLines(wins){if(S3){const L=$('sl3L'),B=$('sl3');if(!L||!B)return;L.setAttribute('viewBox','0 0 '+B.clientWidth+' '+B.clientHeight);
