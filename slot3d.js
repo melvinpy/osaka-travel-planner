@@ -32,40 +32,62 @@ export function createSlot3D(host, o) {
   const M = new T.Group(); S.add(M);
   const std = (c, r = 0.55, m = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
 
-  // ---- 外殼 ----
-  const BW = 3.6, BH = 3.75, BY = 0.42, WINY = -0.12, WINW = 3 * RW + 2 * GAP + 0.16, WINH = 1.84;
+  // ---- 外殼：上面招牌、中間機身（轉輪窗）、斜面台、底座 ----
+  const BW = 3.6, WINY = -0.12, WINW = 3 * RW + 2 * GAP + 0.16, WINH = 1.84, FZ = 0.62;
+  const BODY = { y0: -1.45, y1: 1.25 }, SIGN = { y0: 1.32, y1: 2.66, w: 3.86 }, BASE = { y0: -2.62, y1: -1.62, w: 3.78 };
+  const BY = (SIGN.y1 + BASE.y0) / 2, BH = SIGN.y1 - BASE.y0;   // 整台的中心和高度（給相機用）
   function rr(s, x, y, w, h, r) { s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
-  // 前面板點點花紋（跟 2D 版一樣：紫底、淡紫點點）
+  // 點點花紋（跟 2D 版一樣：紫底、淡紫點點）
   const dotCv = mkCanvas(64, 64), dg = dotCv.getContext('2d');
   dg.fillStyle = '#7a4fb0'; dg.fillRect(0, 0, 64, 64); dg.fillStyle = '#9b74d6'; dg.beginPath(); dg.arc(32, 32, 7, 0, Math.PI * 2); dg.fill();
   const dotTex = mkTex(dotCv); dotTex.wrapS = dotTex.wrapT = T.RepeatWrapping; dotTex.repeat.set(4.3, 4.3); dotTex.colorSpace = T.SRGBColorSpace;
-  const front = new T.Shape(); rr(front, -BW / 2, BY - BH / 2, BW, BH, 0.42);
-  front.holes.push(rr(new T.Path(), -WINW / 2, WINY - WINH / 2, WINW, WINH, 0.16));
-  const fg = new T.ExtrudeGeometry(front, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.07, bevelSegments: 3, curveSegments: 10 });
-  const panel = new T.Mesh(fg, [new T.MeshStandardMaterial({ map: dotTex, roughness: 0.6 }), std(0xffffff, 0.45)]);
-  panel.position.z = 0.62; M.add(panel);
-  // 機身（比面板深一點的紫）
-  const body = new T.Shape(); rr(body, -BW / 2 + 0.06, BY - BH / 2 + 0.06, BW - 0.12, BH - 0.12, 0.38);
-  body.holes.push(rr(new T.Path(), -WINW / 2, WINY - WINH / 2, WINW, WINH, 0.16));
-  const bg = new T.ExtrudeGeometry(body, { depth: 2.2, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2, curveSegments: 10 });
-  const bodyM = new T.Mesh(bg, std(PURPLE_D, 0.6)); bodyM.position.z = -1.62; M.add(bodyM);
-  // 轉輪後面的深色框
+  const dotMat = new T.MeshStandardMaterial({ map: dotTex, roughness: 0.6 }), white = std(0xffffff, 0.45), sideM = std(PURPLE_D, 0.6);
+  // 一塊「前板（點點、白邊）＋後面的箱子（深紫）」
+  function slab(x, y, w, h, r, zf, depth, hole) {
+    const f = new T.Shape(); rr(f, x, y, w, h, r); if (hole) f.holes.push(hole());
+    const plate = new T.Mesh(new T.ExtrudeGeometry(f, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 10 }), [dotMat, white]);
+    plate.position.z = zf - 0.18; M.add(plate);
+    const b = new T.Shape(); rr(b, x + 0.05, y + 0.05, w - 0.1, h - 0.1, Math.max(0.05, r - 0.05)); if (hole) b.holes.push(hole());
+    const box = new T.Mesh(new T.ExtrudeGeometry(b, { depth: depth, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2, curveSegments: 10 }), sideM);
+    box.position.z = zf - 0.2 - depth; M.add(box); return plate;
+  }
+  const winHole = () => rr(new T.Path(), -WINW / 2, WINY - WINH / 2, WINW, WINH, 0.16);
+  slab(-BW / 2, BODY.y0, BW, BODY.y1 - BODY.y0, 0.22, FZ + 0.21, 2.6, winHole);           // 機身
+  slab(-BASE.w / 2, BASE.y0, BASE.w, BASE.y1 - BASE.y0, 0.22, FZ + 0.36, 2.8);              // 底座（比機身往前一點）
+  // 斜面台：機身和底座中間，往前斜下來
+  const deck = new T.Mesh(new T.BoxGeometry(BASE.w - 0.04, 0.14, 0.95), sideM); deck.position.set(0, (BODY.y0 + BASE.y1) / 2 + 0.02, FZ + 0.12); deck.rotation.x = 0.42; M.add(deck);
+  const deckTop = new T.Mesh(new T.BoxGeometry(BASE.w - 0.2, 0.02, 0.78), dotMat); deckTop.position.set(0, 0.08, 0); deck.add(deckTop);
+  const lip = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, BASE.w - 0.04, 16), white); lip.rotation.z = Math.PI / 2; lip.position.set(0, 0, 0.48); deck.add(lip);
+  // 轉輪窗裡面的深色框
   const well = new T.Mesh(new T.BoxGeometry(WINW + 0.1, WINH + 0.1, 0.05), std(DARK, 0.8)); well.position.set(0, WINY, -1.5); M.add(well);
   const rimG = new T.Shape(); rr(rimG, -WINW / 2 - 0.02, WINY - WINH / 2 - 0.02, WINW + 0.04, WINH + 0.04, 0.17);
   rimG.holes.push(rr(new T.Path(), -WINW / 2 + 0.07, WINY - WINH / 2 + 0.07, WINW - 0.14, WINH - 0.14, 0.12));
   const rimM = new T.Mesh(new T.ExtrudeGeometry(rimG, { depth: 1.0, bevelEnabled: false, curveSegments: 8 }), std(DARK, 0.7)); rimM.position.z = -0.3; M.add(rimM);
 
-  // ---- 標題和兩顆綠眼睛 ----
-  const TY = BY + BH / 2 - 0.62;
-  const tcv = mkCanvas(512, 128), tg = tcv.getContext('2d');
-  tg.clearRect(0, 0, 512, 128); tg.textAlign = 'center'; tg.textBaseline = 'middle'; tg.font = 'bold 88px ' + (o.font || 'system-ui, sans-serif');
-  tg.fillStyle = '#3a1a5a'; tg.fillText('醜萌拉霸', 256, 70); tg.fillStyle = '#ffffff'; tg.fillText('醜萌拉霸', 256, 62);
-  const ttex = mkTex(tcv); ttex.colorSpace = T.SRGBColorSpace;
-  const title = new T.Mesh(new T.PlaneGeometry(2.0, 0.5), new T.MeshBasicMaterial({ map: ttex, transparent: true, toneMapped: false }));
-  title.position.set(0, TY, 0.84); M.add(title);
+  // ---- 招牌：會亮的「醜萌拉霸」，兩旁綠眼睛，一圈小燈 ----
+  const SW = SIGN.w, SH = SIGN.y1 - SIGN.y0, SZ = FZ + 0.42, SX0 = -SW / 2;
+  const scv = mkCanvas(1024, 312), sg = scv.getContext('2d');
+  { const gr = sg.createLinearGradient(0, 0, 0, 312); gr.addColorStop(0, '#9a6ad6'); gr.addColorStop(1, '#6a3fa6'); sg.fillStyle = gr; sg.fillRect(0, 0, 1024, 312);
+    sg.fillStyle = 'rgba(255,255,255,.10)'; for (let yy = 26; yy < 312; yy += 52) for (let xx = 26 + (yy / 52 % 2) * 26; xx < 1024; xx += 52) { sg.beginPath(); sg.arc(xx, yy, 6, 0, Math.PI * 2); sg.fill(); }
+    sg.textAlign = 'center'; sg.textBaseline = 'middle'; sg.font = 'bold 118px ' + (o.font || 'system-ui, sans-serif');
+    sg.shadowColor = 'rgba(255,214,90,.95)'; sg.shadowBlur = 34; sg.fillStyle = '#fff6c8'; sg.fillText('醜萌拉霸', 512, 164);
+    sg.shadowBlur = 0; sg.fillStyle = '#3a1a5a'; sg.fillText('醜萌拉霸', 512, 172); sg.fillStyle = '#ffffff'; sg.fillText('醜萌拉霸', 512, 160); }
+  const stex = mkTex(scv); stex.colorSpace = T.SRGBColorSpace; stex.repeat.set(1 / SW, 1 / SH); stex.offset.set(-SX0 / SW, -SIGN.y0 / SH);
+  const sShape = new T.Shape(); rr(sShape, SX0, SIGN.y0, SW, SH, 0.42);
+  const signFace = new T.MeshStandardMaterial({ map: stex, emissive: 0xffffff, emissiveMap: stex, emissiveIntensity: 0.55, roughness: 0.4 });
+  const sign = new T.Mesh(new T.ExtrudeGeometry(sShape, { depth: 1.4, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3, curveSegments: 12 }), [signFace, sideM]);
+  sign.position.z = SZ - 0.06 - 1.4; M.add(sign);
+  const fr = new T.Shape(); rr(fr, SX0 - 0.02, SIGN.y0 - 0.02, SW + 0.04, SH + 0.04, 0.44); fr.holes.push(rr(new T.Path(), SX0 + 0.1, SIGN.y0 + 0.1, SW - 0.2, SH - 0.2, 0.34));
+  const signFrame = new T.Mesh(new T.ExtrudeGeometry(fr, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2, curveSegments: 12 }), white); signFrame.position.z = SZ - 0.02; M.add(signFrame);
+  const bulbs = [], bulbG = new T.SphereGeometry(0.045, 12, 8), bOn = new T.MeshBasicMaterial({ color: 0xffe27a }), bOff = new T.MeshBasicMaterial({ color: 0xfff7dc });
+  { const inset = 0.2, x0 = SX0 + inset, x1 = -SX0 - inset, y0 = SIGN.y0 + inset, y1 = SIGN.y1 - inset, step = 0.26; let k = 0;
+    const put = (x, y) => { const b = new T.Mesh(bulbG, k++ % 2 ? bOn : bOff); b.position.set(x, y, SZ + 0.02); M.add(b); bulbs.push(b); };
+    for (let x = x0; x <= x1 + 1e-6; x += (x1 - x0) / Math.round((x1 - x0) / step)) { put(x, y1); put(x, y0); }
+    for (let y = y0 + step; y < y1 - step / 2; y += (y1 - y0) / Math.round((y1 - y0) / step)) { put(x0, y); put(x1, y); } }
+  const TY = (SIGN.y0 + SIGN.y1) / 2;
   const eyes = [];
   for (const sx of [-1, 1]) {
-    const e = new T.Group(); e.position.set(sx * 1.3, TY, 0.78);
+    const e = new T.Group(); e.position.set(sx * 1.36, TY, SZ + 0.04);
     const g = new T.Mesh(new T.SphereGeometry(0.3, 28, 18), std(GREEN, 0.45)); g.scale.z = 0.55; e.add(g);
     const w = new T.Mesh(new T.SphereGeometry(0.155, 24, 16), std(0xffffff, 0.3)); w.position.z = 0.12; w.scale.z = 0.6; e.add(w);
     const p = new T.Mesh(new T.SphereGeometry(0.075, 18, 12), std(0x1b1b1b, 0.25)); p.position.set(0.02, -0.02, 0.2); e.add(p);
@@ -104,7 +126,7 @@ export function createSlot3D(host, o) {
   function angFor(pos) { return base + pos * STEP; }
 
   // ---- 拉桿 ----
-  const lever = new T.Group(); lever.position.set(BW / 2 + 0.16, WINY - 0.25, 0.05); M.add(lever);
+  const lever = new T.Group(); lever.position.set(BW / 2 + 0.16, WINY - 0.25, 0.05 - 0.2); M.add(lever);
   const hub = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.22, 24), std(0x3a2a4a, 0.5, 0.3)); hub.rotation.z = Math.PI / 2; lever.add(hub);
   const arm = new T.Group(); arm.position.x = 0.16; lever.add(arm);
   const stick = new T.Mesh(new T.CylinderGeometry(0.05, 0.06, 1.55, 16), std(0xd8dde4, 0.25, 0.85)); stick.position.y = 0.78; arm.add(stick);
@@ -115,10 +137,10 @@ export function createSlot3D(host, o) {
   function fit() {
     const w = W0(), h = H0(); renderer.setPixelRatio(Math.min(2, o.dpr || globalThis.devicePixelRatio || 1)); renderer.setSize(w, h, false);
     cam.aspect = w / h;
-    const needW = BW + 1.35, needH = BH + 0.9;            // 機台加拉桿要放得下
+    const needW = SIGN.w + 1.5, needH = BH + 0.45;            // 機台加拉桿要放得下
     const vf = T.MathUtils.degToRad(cam.fov), dH = needH / 2 / Math.tan(vf / 2), dW = needW / 2 / Math.tan(vf / 2) / cam.aspect;
     const d = Math.max(dH, dW) * 1.02;
-    cam.position.set(d * 0.22, BY + d * 0.24, d); cam.lookAt(0.18, BY - 0.12, 0); cam.updateProjectionMatrix(); kick();
+    cam.position.set(0, BY + d * 0.22, d); cam.lookAt(0, BY - 0.05, 0); cam.updateProjectionMatrix(); kick();
   }
 
   // ---- 動畫（只有在動時才一直畫）----

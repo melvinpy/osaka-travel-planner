@@ -247,7 +247,7 @@ function picker(){if(window.JFW_SLOT)window.JFW_SLOT.stop();
  $('bdPick').onclick=()=>pickMode('b2');$('bdPick2').onclick=ssPick;$('bdPick3').onclick=slotOpen;parade();
 }
 // ---------- 拉霸（slot.js，第一次按才載入；單人、分數只存手機、跟大老二十三支分開） ----------
-const SLV='slot.js?v=5';
+const SLV='slot.js?v=6';
 function slotOpen(){const go=()=>{game='slot';mode=null;S=null;ssMode=null;SS=null;scr='slot';show();$('bdT').textContent='拉霸';$('bdM').textContent='自己玩';
   window.JFW_SLOT.open($('bdB'),{PIL:F.PIL||'',bg:()=>g3st==-1?ROOM:'',parade:()=>{if(!g3st)want3();parade()},back:()=>picker()})};
  if(window.JFW_SLOT)return go();const s=document.createElement('script');s.src=SLV;s.onload=go;

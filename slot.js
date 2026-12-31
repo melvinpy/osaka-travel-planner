@@ -58,12 +58,12 @@ css.textContent=
 '#bdg .slcoin{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}#bdg .slcoin i{position:absolute;top:-30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffd24a 45%,#d9a400);box-shadow:inset 0 0 0 2px #b88a00;animation:slFall linear forwards}'+
 '@keyframes slFall{to{transform:translateY(110vh) rotate(720deg)}}'+
 '#bdg .sltop{align-self:stretch;display:flex;justify-content:space-between;margin-bottom:8px}#bdg .sltop .slback{margin:0}#bdg .sltop button{min-height:34px!important;font-size:13px;background:rgba(40,24,12,.72)!important;color:#fff}'+
-'#bdg .sl3{position:relative;width:min(calc(100vw - 16px),420px);aspect-ratio:400/440;margin:-6px 0 -10px}#bdg .sl3 canvas{display:block;width:100%;height:100%}#bdg .sl3 .sll{inset:0;width:100%;height:100%}'+
+'#bdg .sl3{position:relative;width:min(calc(100vw - 16px),420px);aspect-ratio:400/500;margin:-6px 0 -10px}#bdg .sl3 canvas{display:block;width:100%;height:100%}#bdg .sl3 .sll{inset:0;width:100%;height:100%}'+
 '#bdg .slm.d3{margin-right:0;padding:10px 14px 12px}#bdg .slm.d3 .slh,#bdg .slm.d3 .slr,#bdg .slm.d3 .slk{display:none}#bdg .slm.d3 .slb{margin-top:0}'+
 '#bdg .slback{min-height:34px!important;font-size:13px;background:rgba(40,24,12,.72)!important;color:#fff}';
 document.head.appendChild(css);
 let host=null,api=null,busy=false,auto=0,bet=BETS[0],grid=null,timers=[];
-const S3V='slot3d.js?v=1';
+const S3V='slot3d.js?v=2';
 const BKA='<rect width="22" height="31" rx="3" fill="#7a4fb0"/><g fill="#9b74d6"><circle cx="4" cy="4" r="1.1"/><circle cx="11" cy="4" r="1.1"/><circle cx="18" cy="4" r="1.1"/><circle cx="4" cy="27" r="1.1"/><circle cx="11" cy="27" r="1.1"/><circle cx="18" cy="27" r="1.1"/><circle cx="4" cy="15.5" r="1.1"/><circle cx="18" cy="15.5" r="1.1"/></g><circle cx="11" cy="15.5" r="6.6" fill="#9be36a"/><circle cx="11" cy="13.8" r="3.1" fill="#fff"/><circle cx="11.7" cy="14.4" r="1.4" fill="#1b1b1b"/><rect x="7.6" y="18" width="6.8" height="2.1" rx=".6" fill="#3a1a10"/><rect x="8.6" y="18" width="1.3" height="1" fill="#fff"/><rect x="12.1" y="18" width="1.3" height="1" fill="#fff"/>';
 function symHTML(i){const s=SYM[i];
  if(i===CAP)return '<svg viewBox="8 -2 56 42" aria-label="招財貓機長">'+(api.PIL||'')+'</svg>';
