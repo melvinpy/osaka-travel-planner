@@ -186,7 +186,7 @@ function buhua(p,silent){let got=false;for(;;){const f=G.hands[p].filter(FLOWER)
  if(got&&!silent)SND.flower();return got}
 function seatWind(p){return (p-G.dealer+4)%4}
 
-function nextDraw(p){if(!G)return;G.turn=p;G.kongDraw=false;G.claimed=false;
+function nextDraw(p){if(!G)return;if(p===0)G.msg='';G.turn=p;G.kongDraw=false;G.claimed=false;
  const t=drawOne(p,false);if(t==null)return drawGame();
  G.hands[p].push(t);G.drawn=t;if(p===0)SND.draw();
  if(FLOWER(t)){buhua(p);if(G.flowers[p].length===8)return flowerWin(p);if(G.deadEnd)return drawGame()}
@@ -232,8 +232,9 @@ function claims(t,from){if(!G)return;const order=[1,2,3].map(k=>(from+k)%4);cons
  const botBest=()=>{let b=null;for(const p of order){const it=intents[p];if(!it)continue;if(!b||rank(it.k)>rank(b.it.k))b={p,it}}return b};
  const resolve=meIt=>{if(!G)return;if(meIt)intents[0]=meIt;let best=null;for(const p of order){const it=intents[p];if(!it)continue;if(!best||rank(it.k)>rank(best.it.k))best={p,it}}
   if(!best){if(lastTile)return drawGame();return nextDraw((from+1)%4)}
-  const {p,it}=best;G.anyClaim=true;if(it.k!=='hu')G.claimed=true;G.rivers[from].pop();
+  G.msg='';const {p,it}=best;G.anyClaim=true;if(it.k!=='hu')G.claimed=true;G.rivers[from].pop();
   if(it.k==='hu')return win(p,from,{self:false,last:lastTile});
+  if(p)G.msg=SEATN[p]+' '+({pong:'碰',kong:'槓',chi:'吃'}[it.k]||'')+' '+NAMES[t];
   if(it.k==='pong'){take(p,t,[t,t],'pong');SND.call('碰')}
   else if(it.k==='kong'){take(p,t,[t,t,t],'kong');SND.call('槓');return kongDraw(p)}
   else{const need=[it.s,it.s+1,it.s+2].filter(x=>x!==t);take(p,t,need,'chi',it.s);SND.call('吃')}
@@ -241,7 +242,7 @@ function claims(t,from){if(!G)return;const order=[1,2,3].map(k=>(from+k)%4);cons
  if(meAny){const bb=botBest();const mine=me.hu?3:(me.pong||me.kong)?2:1;
   // 電腦的動作比我能做的還優先（或一樣但比較近）就不用問我
   if(bb&&(rank(bb.it.k)>mine||(rank(bb.it.k)===mine&&order.indexOf(bb.p)<order.indexOf(0)))){later(()=>resolve(null),350);return}
-  G.phase='ask';G.ask={t,from,o:me,done:resolve};render();return}
+  G.phase='ask';G.ask={t,from,o:me,done:resolve};G.msg=SEATN[from]+'打出 '+NAMES[t];render();return}
  later(()=>resolve(null),intents&&Object.keys(intents).length?380:160)}
 function take(p,t,need,k,s){const h=G.hands[p];for(const x of need)h.splice(h.indexOf(x),1);G.melds[p].push({k,t:k==='chi'?s:t,from:G.last.from,got:t});G.firstGo.fill(false)}
 function doKong(p,t,k){const h=G.hands[p];

@@ -253,7 +253,7 @@ function slotOpen(){const go=()=>{game='slot';mode=null;S=null;ssMode=null;SS=nu
  if(window.JFW_SLOT)return go();const s=document.createElement('script');s.src=SLV;s.onload=go;
  s.onerror=()=>{$('bdB').insertAdjacentHTML('beforeend','<div class="pm" id="bdPm"><div class="pmb"><p>拉霸沒有載入成功，請連上網路再試一次。</p><button type="button" class="sec" onclick="this.closest(\'.pm\').remove()">好</button></div></div>')};document.body.appendChild(s)}
 // ---------- 台灣麻將 16 張（mahjong.js，第一次按才載入；自己跟 3 個電腦打，分數只存手機、跟其他遊戲分開） ----------
-const MJV='mahjong.js?v=1';
+const MJV='mahjong.js?v=2';
 function mjOpen(){const go=()=>{game='mj';mode=null;S=null;ssMode=null;SS=null;scr='mj';show();$('bdT').textContent='麻將';$('bdM').textContent='台灣 16 張 · 自己跟電腦打';
   if(!g3st)want3();if(g3st==2){root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');G3.setMode('table');$('bd3').hidden=false;g3key=''}
   window.JFW_MJ.open($('bdB'),{g3:()=>g3st==2?G3:null,bg:()=>ROOM,back:()=>picker()})};
