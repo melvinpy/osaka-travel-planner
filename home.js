@@ -222,10 +222,18 @@ function jingle(){
  try{
   const A=window.AudioContext||window.webkitAudioContext;const a=new A();const out=a.createGain();out.gain.value=.9;out.connect(a.destination);
   const note=(f,t,d,type,v)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)};
-  const t0=a.currentTime+.02;
-  const up=a.createOscillator(),ug=a.createGain();up.type='sine';up.frequency.setValueAtTime(420,t0);up.frequency.exponentialRampToValueAtTime(1500,t0+.22);ug.gain.setValueAtTime(.0001,t0);ug.gain.exponentialRampToValueAtTime(.25,t0+.03);ug.gain.exponentialRampToValueAtTime(.0001,t0+.26);up.connect(ug).connect(out);up.start(t0);up.stop(t0+.3);
-  [1047,1319,1568,2093].forEach((f,i)=>{const t=t0+.28+i*.09;note(f,t,.35,'sine',.2);note(f*2,t,.18,'triangle',.05)});
-  [2637,3136,3520].forEach((f,i)=>note(f,t0+.7+i*.05,.25,'sine',.06));
+  // iPhone 剛開的聲音一開始會被吃掉一小段，所以先 resume、整段晚 0.15 秒開始
+  try{a.resume&&a.resume()}catch(e){}
+  const t0=a.currentTime+.15;
+  // 「咻～」：手機喇叭聽得清楚的頻段（約 700→2600Hz）往上滑 0.45 秒，再加一段往上掃的風聲
+  const up=a.createOscillator(),ug=a.createGain();up.type='triangle';up.frequency.setValueAtTime(700,t0);up.frequency.exponentialRampToValueAtTime(2600,t0+.42);
+  ug.gain.setValueAtTime(.0001,t0);ug.gain.exponentialRampToValueAtTime(.35,t0+.05);ug.gain.setValueAtTime(.35,t0+.3);ug.gain.exponentialRampToValueAtTime(.0001,t0+.46);up.connect(ug).connect(out);up.start(t0);up.stop(t0+.5);
+  try{const n=a.createBuffer(1,Math.floor(a.sampleRate*.5),a.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+   const ns=a.createBufferSource(),bp=a.createBiquadFilter(),ng=a.createGain();ns.buffer=n;bp.type='bandpass';bp.Q.value=4;bp.frequency.setValueAtTime(900,t0);bp.frequency.exponentialRampToValueAtTime(4000,t0+.42);
+   ng.gain.setValueAtTime(.0001,t0);ng.gain.exponentialRampToValueAtTime(.5,t0+.08);ng.gain.exponentialRampToValueAtTime(.0001,t0+.46);ns.connect(bp).connect(ng).connect(out);ns.start(t0);ns.stop(t0+.5)}catch(e){}
+  const t1=t0+.42;
+  [1047,1319,1568,2093].forEach((f,i)=>{const t=t1+i*.09;note(f,t,.35,'sine',.2);note(f*2,t,.18,'triangle',.05)});
+  [2637,3136,3520].forEach((f,i)=>note(f,t1+.42+i*.05,.25,'sine',.06));
   setTimeout(()=>{try{a.close()}catch(e){}},3000);
  }catch(e){}
  // 語音「Japan Free Walking」2027-01-02 照 Melvin 的話先關掉（不夠自然）；要加回來把 VOICE 改成 true
