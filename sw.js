@@ -9,7 +9,8 @@ self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET'||!okUrl(r.url))return;
  const nav=r.mode==='navigate',key=nav?self.registration.scope:r;
  e.respondWith((async()=>{
-  try{const res=await fetch(r);if(res&&(res.ok||res.type==='opaque')){const c=await caches.open(CN);c.put(key,res.clone()).catch(()=>{})}return res}
+  // 打開網頁（navigate）時不吃手機的 HTTP 快取，一定跟 GitHub 問最新的 index.html，免得重開 App 還是舊版、一直跳「有新功能」
+  try{const res=nav?await fetch(r.url,{cache:'no-cache',credentials:'same-origin'}):await fetch(r);if(res&&(res.ok||res.type==='opaque')){const c=await caches.open(CN);c.put(key,res.clone()).catch(()=>{})}return res}
   catch(err){const c=await caches.open(CN);const m=nav?await c.match(key):(await c.match(r)||await c.match(r,{ignoreSearch:true}));if(m)return m;throw err}
  })());
 });

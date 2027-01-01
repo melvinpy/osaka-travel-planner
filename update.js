@@ -2,6 +2,8 @@
 // 打開網站、從背景切回來、或畫面開著每 3 分鐘，抓 changelog.json（不走快取），第一筆的版本比這頁的 VERSION 新，就顯示「有新功能，點這裡更新」，
 // 並列出這版之後改了什麼。點了就用新的網址重新載入（換掉 ?v=），確保主畫面的 App 不會卡在舊版。
 // 每次推新版：index.html 的 VERSION 和 changelog.json 最上面一筆要一起改。
+// 2027-01-02：更新後重開 App 還一直跳提醒——原因是手機把首頁 index.html 快取約 10 分鐘，重開時拿到舊的那份（舊版本號）。
+//   修法：按更新時先強制重抓首頁蓋掉快取；按過更新的版本記在 localStorage 10 分鐘內不再跳（重開 App 也算）。sw.js 打開網頁時也改成不吃手機快取。
 // 12/27：提醒條原本 z-index 1290，被聊天／點餐面板（1300）蓋住，在面板裡看不到；改成 1350（聊天的跳出通知 1400 還在上面）。
 (function(){
 'use strict';
@@ -31,6 +33,7 @@ async function check(force){
   // 剛按過更新但網站還沒換好（GitHub 還在發布），這次就先不再跳
   let tried='';try{tried=sessionStorage.getItem(TKEY)||''}catch(e){}
   if(tried===top)return;
+  try{const t=JSON.parse(localStorage.getItem(TKEY)||'null');if(t&&t.v===top&&Date.now()-t.t<600000)return}catch(e){}
   latest=top;
   const notes=list.filter(x=>x&&newer(x.v,CUR)).slice(0,3).flatMap(x=>Array.isArray(x.notes)?x.notes:[]).slice(0,5);
   bar.innerHTML='<button type="button" class="go" data-upd><b>有新功能，點這裡更新</b>'+(notes.length?'<ul>'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')+'</button>'+
@@ -40,6 +43,9 @@ async function check(force){
 }
 async function go(){
  try{sessionStorage.setItem(TKEY,latest)}catch(e){}
+ try{localStorage.setItem(TKEY,JSON.stringify({v:latest,t:Date.now()}))}catch(e){}
+ // 先強制重抓首頁，蓋掉手機裡的舊快取，下次直接打開（不帶 ?v=）也會是新版
+ try{await Promise.all([fetch('./',{cache:'reload'}),fetch('index.html',{cache:'reload'})])}catch(e){}
  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update()}catch(e){}
  const u=new URL(location.href);u.searchParams.set('v',latest.replace(/^v/,''));u.hash=location.hash;
  location.replace(u.toString());
