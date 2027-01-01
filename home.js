@@ -117,25 +117,23 @@ const R=(a,b)=>a+Math.random()*(b-a);
 // 雲：大小、高度、速度都隨機，從右飄到左，飄出去再從右邊進來
 const CS=clouds.map((el,k)=>{const c={el,w:0,x:0,y:0,v:0};return c});
 function newCloud(c,first){c.w=R(60,130);c.x=first?R(-c.w,W):W+R(0,W*.4);c.y=R(.02,.92)*H;c.v=R(8,22);c.el.style.width=c.w+'px';c.el.style.opacity=R(.7,1).toFixed(2)}
-// 機長：在整個頁面裡隨機找下一個點，慢慢轉彎飛過去，往左飛時轉頭
-const P={x:0,y:0,vx:0,vy:0,tx:0,ty:0,face:1};
-function newTarget(){const pw=fp.offsetWidth||110,ph=fp.offsetHeight||70;P.tx=R(0,Math.max(10,W-pw));P.ty=R(Math.min(70,H*.08),Math.max(80,H-ph-10))}
+// 機長：一律從左邊飛進來、右邊飛出去，每一趟高度、速度不一樣，途中慢慢上下起伏，不會折返
+const P={x:0,y:0,y0:0,v:60,amp:20,per:6,ph:0,t:0,wait:0};
+function newPass(first){const pw=fp.offsetWidth||110,ph=fp.offsetHeight||70;const top=Math.min(70,H*.08),bot=Math.max(top+20,H-ph-20);
+ P.y0=R(top+30,bot-30);P.amp=R(12,40);P.per=R(5,9);P.ph=R(0,6.28);P.v=R(45,75);P.t=0;P.x=first?R(-pw,W*.6):-pw-10;P.wait=first?0:R(.5,3)}
 let last=0,raf=0,started=false;
 function step(t){
  raf=0;if(home.hidden||document.hidden)return;
  const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
  if(!bgEl.classList.contains('night'))for(const c of CS){c.x-=c.v*dt;if(c.x<-c.w-10)newCloud(c,false);c.el.style.transform='translate('+c.x.toFixed(1)+'px,'+c.y.toFixed(1)+'px)'}
- const dx=P.tx-P.x,dy=P.ty-P.y,d=Math.hypot(dx,dy)||1,sp=55;
- if(d<30)newTarget();
- P.vx+=(dx/d*sp-P.vx)*Math.min(1,dt*1.2);P.vy+=(dy/d*sp-P.vy)*Math.min(1,dt*1.2);
- P.x+=P.vx*dt;P.y+=P.vy*dt;
- if(P.vx<-6)P.face=-1;else if(P.vx>6)P.face=1;
- fp.style.transform='translate('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px) scaleX('+P.face+')';
+ if(P.wait>0)P.wait-=dt;else{P.x+=P.v*dt;P.t+=dt;if(P.x>W+20)newPass(false)}
+ P.y=P.y0+P.amp*Math.sin(P.t*6.283/P.per+P.ph);
+ fp.style.transform='translate('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px) rotate('+(Math.atan2(P.amp*6.283/P.per*Math.cos(P.t*6.283/P.per+P.ph),P.v)*57.3*.6).toFixed(1)+'deg)';
  raf=requestAnimationFrame(step);
 }
 function startBg(){
  size();
- if(!started){started=true;CS.forEach(c=>newCloud(c,true));P.x=R(0,Math.max(10,W-110));P.y=R(80,Math.max(90,H*.6));newTarget()}
+ if(!started){started=true;CS.forEach(c=>newCloud(c,true));newPass(true);P.y=P.y0}
  if(RM){CS.forEach(c=>c.el.style.transform='translate('+c.x+'px,'+c.y+'px)');fp.style.transform='translate('+P.x+'px,'+P.y+'px)';return}
  last=0;if(!raf)raf=requestAnimationFrame(step);metTimer();
 }
@@ -233,8 +231,12 @@ function jingle(){
  try{
   const ss=window.speechSynthesis;if(!ss)return;
   ss.cancel();const w=new SpeechSynthesisUtterance(' ');w.volume=0;ss.speak(w); // iPhone：在按下的當下先開通語音
-  setTimeout(()=>{try{const u=new SpeechSynthesisUtterance('Japan Free Walking!');u.lang='en-US';u.pitch=2;u.rate=1.15;u.volume=1;
-   const vs=ss.getVoices().filter(v=>/^en/i.test(v.lang)),p=vs.find(v=>/junior|child|kid|samantha|karen|female|zira/i.test(v.name));if(p)u.voice=p;ss.speak(u)}catch(e){}},900);
+  // 語音：放慢，前面「Japan Free」正常高音，後面「Walking!」更高、更慢，聽起來輕快上揚
+  setTimeout(()=>{try{
+   const vs=ss.getVoices().filter(v=>/^en/i.test(v.lang)),p=vs.find(v=>/junior|child|kid|samantha|karen|female|zira/i.test(v.name));
+   const say=(t,pi,ra)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.pitch=pi;u.rate=ra;u.volume=1;if(p)u.voice=p;ss.speak(u)};
+   say('Japan Free,',1.5,.85);say('Walking!',2,.78);
+  }catch(e){}},900);
  }catch(e){}
 }
 $('hmGo').onclick=()=>{jingle();showHome();splash.classList.add('out');setTimeout(()=>{splash.hidden=true;splash.classList.remove('out')},380)};
