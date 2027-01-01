@@ -231,11 +231,12 @@ function jingle(){
  try{
   const ss=window.speechSynthesis;if(!ss)return;
   ss.cancel();const w=new SpeechSynthesisUtterance(' ');w.volume=0;ss.speak(w); // iPhone：在按下的當下先開通語音
-  // 語音：放慢，前面「Japan Free」正常高音，後面「Walking!」更高、更慢，聽起來輕快上揚
+  // 語音：照 Melvin 示範的念法（2027-01-02 錄音只拿來量音調，不放進網站）：
+  // 「Ja-PAN」重音在 pan、頓一下；「Free」拉長、音高持平；「Wal」高，「king」往下收。整句用孩童般的高音。
   setTimeout(()=>{try{
    const vs=ss.getVoices().filter(v=>/^en/i.test(v.lang)),p=vs.find(v=>/junior|child|kid|samantha|karen|female|zira/i.test(v.name));
    const say=(t,pi,ra)=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.pitch=pi;u.rate=ra;u.volume=1;if(p)u.voice=p;ss.speak(u)};
-   say('Japan Free,',1.5,.85);say('Walking!',2,.78);
+   say('Japan',1.7,.95);say('Free',1.8,.6);say('Walking.',1.7,.8);
   }catch(e){}},900);
  }catch(e){}
 }
