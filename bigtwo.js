@@ -136,7 +136,7 @@ css.textContent=
 document.head.appendChild(css);
 
 const root=document.createElement('div');root.id='bdg';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','遊戲');
-root.innerHTML='<div class="bh"><div class="bfl" id="bdF"></div><b id="bdT">遊戲</b><small id="bdM"></small><button type="button" id="b2X">離開</button></div><div class="g3" id="bd3" hidden></div><div class="bb" id="bdB"></div>';
+root.innerHTML='<div class="bh"><div class="bfl" id="bdF"></div><b id="bdT">遊戲</b><small id="bdM"></small><button type="button" id="b2S" hidden>聲音：開</button><button type="button" id="b2X">離開</button></div><div class="g3" id="bd3" hidden></div><div class="bb" id="bdB"></div>';
 document.body.appendChild(root);
 
 const card=(c,cls)=>'<div class="bc'+((c&3)==1||(c&3)==2?' r':'')+(cls?' '+cls:'')+'" data-c="'+c+'">'+RN[c>>2]+'<span>'+SU[c&3]+'</span></div>';
@@ -196,7 +196,7 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=24';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=25';let G3=null,g3st=0,g3key='';
 // 12/30 起正式版是照 Melvin 六視圖建的 3D 萌怪（bigtwo3d.js 的 vh 模式，四家平均圍圓桌）。
 // 舊版 3D（makeMel 手捏的那版）留著可以切回：網址加 ?old3d=1 或遊戲選單按「改用舊版」，?old3d=0 或再按一次換回新版
 // 12/30 Melvin：遊戲選單的「改用舊版」按鈕拿掉；之前切到舊版的手機也一律回新版，只剩網址加 ?old3d=1 能暫時看舊版
@@ -240,7 +240,7 @@ function parade(){ // 大廳背景：隨機一間醜萌怪的亂亂房間（有 
 const BKA='<rect width="22" height="31" rx="3" fill="#7a4fb0"/><g fill="#9b74d6"><circle cx="4" cy="4" r="1.1"/><circle cx="11" cy="4" r="1.1"/><circle cx="18" cy="4" r="1.1"/><circle cx="4" cy="27" r="1.1"/><circle cx="11" cy="27" r="1.1"/><circle cx="18" cy="27" r="1.1"/><circle cx="4" cy="15.5" r="1.1"/><circle cx="18" cy="15.5" r="1.1"/></g><circle cx="11" cy="15.5" r="6.6" fill="#9be36a"/><circle cx="11" cy="13.8" r="3.1" fill="#fff"/><circle cx="11.7" cy="14.4" r="1.4" fill="#1b1b1b"/><rect x="7.6" y="18" width="6.8" height="2.1" rx=".6" fill="#3a1a10"/><rect x="8.6" y="18" width="1.3" height="1" fill="#fff"/><rect x="12.1" y="18" width="1.3" height="1" fill="#fff"/><rect x=".6" y=".6" width="20.8" height="29.8" rx="2.6" fill="none" stroke="#fff" stroke-width="1.2"/>';
 // 遊戲選單圖示的牌全部用醜萌怪牌背（跟遊戲裡的牌背同一款；Melvin 12/30）
 const bkIc=(x,y,w,h,t)=>'<g transform="'+t+'"><svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 22 31" preserveAspectRatio="none">'+BKA+'</svg></g>';
-function picker(){if(window.JFW_SLOT)window.JFW_SLOT.stop();if(window.JFW_MJ)window.JFW_MJ.stop();
+function picker(){CSND.btn(0);CSND.k='';if(window.JFW_SLOT)window.JFW_SLOT.stop();if(window.JFW_MJ)window.JFW_MJ.stop();
  mode=null;S=null;game=null;ssMode=null;SS=null;scr='pick';show();if(!g3st)want3();$('bdT').textContent='遊戲';$('bdM').textContent='';
  $('bdB').innerHTML=(g3st==-1?ROOM:'')+'<div class="pick"><div class="gms"><button type="button" class="gt" id="bdPick"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true">'+bkIc(4,6,20,28,'rotate(-12 14 20)')+bkIc(15,6,20,28,'')+'<rect x="16.6" y="7.6" width="11" height="7.4" rx="2" fill="#fff"/><text x="22.1" y="13.4" font-size="6.2" font-weight="800" text-anchor="middle" fill="#d0021b">2♥</text></svg><b>大老二</b></button><button type="button" class="gt" id="bdPick2"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true">'+bkIc(3,9,14,21,'rotate(-16 10 20)')+bkIc(23,9,14,21,'rotate(16 30 20)')+bkIc(13,7,14,21,'')+'<rect x="14.2" y="8.2" width="8" height="6.2" rx="1.6" fill="#fff"/><text x="18.2" y="13" font-size="5.4" font-weight="800" text-anchor="middle" fill="#1b1b1b">13</text></svg><b>十三支</b></button><button type="button" class="gt" id="bdPick3"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><rect x="5" y="6" width="27" height="30" rx="6" fill="#7a4fb0" stroke="#fff" stroke-width="1.6"/><rect x="8" y="14" width="21" height="11" rx="2.5" fill="#2a1640"/>'+[0,1,2].map(i=>'<rect x="'+(9.4+i*6.6)+'" y="15.4" width="5.6" height="8.2" rx="1.2" fill="#fffaf0"/><circle cx="'+(12.2+i*6.6)+'" cy="19.5" r="2.2" fill="#9be36a"/><circle cx="'+(12.2+i*6.6)+'" cy="19.1" r="1" fill="#fff"/><circle cx="'+(12.4+i*6.6)+'" cy="19.3" r=".45" fill="#1b1b1b"/>').join('')+'<rect x="34" y="13" width="2.4" height="15" rx="1.2" fill="#c9d1db"/><circle cx="35.2" cy="11" r="3" fill="#e6261f"/><circle cx="18.5" cy="10" r="2.4" fill="#9be36a"/></svg><b>拉霸</b></button><button type="button" class="gt" id="bdPick4"><svg viewBox="0 0 40 40" width="54" height="54" aria-hidden="true"><g transform="rotate(-10 12 22)"><rect x="4" y="9" width="15" height="21" rx="2.6" fill="#fbf6e9" stroke="#c9bfa6"/><rect x="4" y="27" width="15" height="4" rx="1.6" fill="#1f7a5a"/><text x="11.5" y="24" font-size="11" font-weight="800" text-anchor="middle" fill="#c8281e">中</text></g><g transform="rotate(8 28 22)"><rect x="20" y="8" width="15" height="21" rx="2.6" fill="#fbf6e9" stroke="#c9bfa6"/><rect x="20" y="26" width="15" height="4" rx="1.6" fill="#1f7a5a"/><text x="27.5" y="23" font-size="11" font-weight="800" text-anchor="middle" fill="#1a8a4a">發</text></g></svg><b>麻將</b></button></div>'+
   '<p class="pmore">更多遊戲之後再加。</p></div><p class="pcr">醜萌怪、招財貓機長等角色 © JP Walking（melvinpy），未經同意請勿使用</p>';
@@ -248,13 +248,13 @@ function picker(){if(window.JFW_SLOT)window.JFW_SLOT.stop();if(window.JFW_MJ)win
 }
 // ---------- 拉霸（slot.js，第一次按才載入；單人、分數只存手機、跟大老二十三支分開） ----------
 const SLV='slot.js?v=7';
-function slotOpen(){const go=()=>{game='slot';mode=null;S=null;ssMode=null;SS=null;scr='slot';show();$('bdT').textContent='拉霸';$('bdM').textContent='自己玩';
+function slotOpen(){CSND.btn(0);const go=()=>{game='slot';mode=null;S=null;ssMode=null;SS=null;scr='slot';show();$('bdT').textContent='拉霸';$('bdM').textContent='自己玩';
   window.JFW_SLOT.open($('bdB'),{PIL:F.PIL||'',bg:()=>g3st==-1?ROOM:'',parade:()=>{if(!g3st)want3();parade()},back:()=>picker()})};
  if(window.JFW_SLOT)return go();const s=document.createElement('script');s.src=SLV;s.onload=go;
  s.onerror=()=>{$('bdB').insertAdjacentHTML('beforeend','<div class="pm" id="bdPm"><div class="pmb"><p>拉霸沒有載入成功，請連上網路再試一次。</p><button type="button" class="sec" onclick="this.closest(\'.pm\').remove()">好</button></div></div>')};document.body.appendChild(s)}
 // ---------- 台灣麻將 16 張（mahjong.js，第一次按才載入；自己跟 3 個電腦打，分數只存手機、跟其他遊戲分開） ----------
-const MJV='mahjong.js?v=2';
-function mjOpen(){const go=()=>{game='mj';mode=null;S=null;ssMode=null;SS=null;scr='mj';show();$('bdT').textContent='麻將';$('bdM').textContent='台灣 16 張 · 自己跟電腦打';
+const MJV='mahjong.js?v=3';
+function mjOpen(){CSND.btn(0);const go=()=>{game='mj';mode=null;S=null;ssMode=null;SS=null;scr='mj';show();$('bdT').textContent='麻將';$('bdM').textContent='台灣 16 張 · 自己跟電腦打';
   if(!g3st)want3();if(g3st==2){root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');G3.setMode('table');$('bd3').hidden=false;g3key=''}
   window.JFW_MJ.open($('bdB'),{g3:()=>g3st==2?G3:null,bg:()=>ROOM,back:()=>picker()})};
  if(window.JFW_MJ)return go();const s=document.createElement('script');s.src=MJV;s.onload=go;
@@ -312,7 +312,26 @@ function table(){
 function winBox(){const w=S.winner,you=w==S.me;
  return '<div class="win"><div><svg viewBox="0 0 64 40" aria-hidden="true">'+(F.PIL||'')+'</svg><b>'+(you?'你贏了！':esc(nm(S,w))+' 贏了')+'</b><div class="pts">'+(you?'拿到 300 分，':'')+'你現在 '+pts(S,S.me)+' 分</div>'+
   '<div class="row"><button type="button" class="pri" id="bdAgain">再來一局</button><button type="button" class="sec" id="bdLeave2" style="color:#2b2118;background:#eee">離開</button></div></div></div>'}
-function render(){if(!S)return;if(S.status=='wait')lobby();else table()}
+// ---------- 大老二／十三支的打牌音效（Web Audio 自己合成，沒有音檔；Melvin 2027-01-01 要的）----------
+const CSND={mute:(()=>{try{return localStorage.getItem('jfw_card_mute')==='1'}catch(e){return false}})(),ac:null,k:'',
+ ctx(){if(this.mute)return null;try{if(!this.ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;this.ac=new A()}if(this.ac.state==='suspended')this.ac.resume()}catch(e){return null}return this.ac},
+ nz(f,q,vol,at,d){const a=this.ctx();if(!a)return;const t=a.currentTime+(at||0),n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+  const s=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();s.buffer=b;bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;g.gain.value=vol;s.connect(bp).connect(g).connect(a.destination);s.start(t)},
+ tone(f,d,vol,at){const a=this.ctx();if(!a)return;const t=a.currentTime+(at||0),o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)},
+ play(n){for(let i=0;i<Math.min(n||1,5);i++)this.nz(1500,1.2,.55,i*.035,.09)},             // 出牌：牌甩到桌上
+ pass(){this.nz(700,2,.35,0,.05);this.nz(700,2,.3,.12,.05)},                                  // 過：敲兩下桌子
+ deal(){for(let i=0;i<14;i++)this.nz(2400+Math.random()*600,1.5,.22,i*.045,.03)},              // 洗牌發牌
+ place(){this.nz(1900,1.4,.3,0,.05)},                                                          // 十三支擺一張牌
+ win(){[523,659,784,1047].forEach((f,i)=>this.tone(f,.18,.08,i*.1))},
+ lose(){[392,330,262].forEach((f,i)=>this.tone(f,.2,.06,i*.14))},
+ // 大老二：比對上一次畫面，有人出牌、過、結束就出聲
+ b2(S){if(!S||S.status=='wait')return;const k=S.id+'|'+(S.status||'')+'|'+JSON.stringify(S.last||null)+'|'+(S.passes||0)+'|'+(S.turn);if(k===this.k)return;const o=this.k;this.k=k;if(!o||o.split('|')[0]!==String(S.id)){this.deal();return}
+  const op=o.split('|');if(op[1]=='done'&&S.status!='done'){this.deal();return}if(S.status=='done'&&op[1]!='done'){S.winner==S.me?this.win():this.lose();return}
+  const lst=JSON.stringify(S.last||null);if(lst!==op[2]&&S.last&&S.last.c&&S.last.c.length)this.play(S.last.c.length);else if((S.passes||0)>+op[3])this.pass()},
+ ss(SS){if(!SS)return;const k=(SS.id||'solo')+'|'+SS.status+'|'+(SS.hand||[]).join(',');if(k===this.k)return;const o=this.k.split('|');this.k=k;
+  if(SS.status=='arrange'&&(o[1]!='arrange'||o[2]!==(SS.hand||[]).join(',')))this.deal();else if(SS.status=='done'&&o[1]=='arrange')this.play(3)},
+ btn(on){const b=$('b2S');if(!b)return;b.hidden=!on;b.textContent=this.mute?'聲音：關':'聲音：開'}};
+function render(){if(!S)return;if(S.status=='wait'){CSND.btn(0);lobby()}else{CSND.btn(1);CSND.b2(S);table()}}
 
 // ---------- 自己跟電腦玩 ----------
 function deal(){const d=[...Array(52).keys()];for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
@@ -369,6 +388,7 @@ function askLeave(){
   '<div class="row"><button type="button" class="sec" style="color:#2b2118;background:#eee" id="bdNo">繼續玩</button><button type="button" class="pri" id="bdYes">離開</button></div></div>';
  root.appendChild(box);$('bdNo').onclick=()=>box.remove();$('bdYes').onclick=()=>{box.remove();game=='ss'?ssLeave():leave()}}
 $('b2X').onclick=askLeave;
+$('b2S').onclick=()=>{CSND.mute=!CSND.mute;try{localStorage.setItem('jfw_card_mute',CSND.mute?'1':'')}catch(e){}CSND.btn(1);if(!CSND.mute)CSND.play(1)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden||root.hidden)return;if(game=='ss'&&ssMode=='online')ssTick();else if(mode=='online')tick()});
 addEventListener('popstate',()=>{if(!root.hidden)hide()});
 
@@ -414,7 +434,7 @@ function ssPlace(){if(g3st!=2||!SS||SS.status=='wait')return;root.style.setPrope
  els.forEach((el,k)=>{if(!el)return;el.style.left=best.P[k].x+'px';el.style.top=best.P[k].y+'px';el.style.transform='translate(-50%,-50%) scale('+best.s.toFixed(2)+')'})}
 addEventListener('resize',()=>{if(!root.hidden&&game=='ss'&&g3st==2&&SS&&SS.status!='wait')requestAnimationFrame(ssPlace)});
 function ssPick(){needSS(()=>pickMode('ss'))}
-function ssRender(){if(!SS)return;if(SS.status=='wait')return ssLobby();ssTable()}
+function ssRender(){if(!SS)return;if(SS.status=='wait'){CSND.btn(0);return ssLobby()}CSND.btn(1);CSND.ss(SS);ssTable()}
 function ssLobby(){
  scr='lobby';$('bdT').textContent='十三支';$('bdM').textContent='同團牌桌';if(!g3st)want3();
  const hum=SS.seats.filter(s=>s&&s.m).length,AV=g3st==-1?ssAva(SS):['','','',''];

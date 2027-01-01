@@ -36,9 +36,9 @@ export function buildMon(T, buf, m, tex) {
   return me;
 }
 // 載入第 t 隻（0–9），回傳高度 1 的模型（腳底在 y=0，臉朝 +z）
-export async function loadMon(T, t) {
+export async function loadMon(T, t, nocard) { // nocard：麻將用，手上沒拿撲克牌的版本（m*n.webp）
   if (!META) META = fetch(DIR + 'vh.json' + VQ).then(r => r.json());
-  const [m, buf, tex] = await Promise.all([META, fetch(DIR + 'm' + t + '.bin' + VQ).then(r => r.arrayBuffer()), new T.TextureLoader().loadAsync(DIR + 'm' + t + '.webp' + VQ)]);
+  const [m, buf, tex] = await Promise.all([META, fetch(DIR + 'm' + t + '.bin' + VQ).then(r => r.arrayBuffer()), new T.TextureLoader().loadAsync(DIR + 'm' + t + (nocard ? 'n' : '') + '.webp' + VQ)]);
   const mm = m[t], me = buildMon(T, buf, mm, tex), g = new T.Group(), k = 1 / mm.top;
   me.scale.setScalar(k / 16); g.add(me); g.userData.meta = mm; return g;
 }

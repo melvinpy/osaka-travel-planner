@@ -87,11 +87,6 @@ function botDiscard(hand,nMelds){const need=SETS-nMelds,c=cnt(hand);let best=nul
   const iso=HONOR(t)?(c[t]===1?3:0):((NUM(t)===0||NUM(t)===8)?1:0)+(c[t]===1&&!(t<27&&((NUM(t)>0&&c[t-1])||(NUM(t)<8&&c[t+1])||(NUM(t)>1&&c[t-2])||(NUM(t)<7&&c[t+2])))?2:0);
   const sc=s*10-iso;if(!best||sc<best.sc)best={t,sc}}
  return best.t}
-const ENGINE={NAMES,SUIT,NUM,HONOR,FLOWER,newWall,cnt,decomps,canWin,waits,shanten,tai,pay,botDiscard,BASE,PER,SETS,DEAD};
-if(typeof module!=='undefined'&&module.exports){module.exports=ENGINE;return}
-
-// ====================== 牌面圖（SVG，自己畫的） ======================
-const $=id=>document.getElementById(id);
 const CN='一二三四五六七八九';
 const DOT=[[[15,20]],[[15,12],[15,28]],[[9,10],[15,20],[21,30]],[[9,12],[21,12],[9,28],[21,28]],[[9,11],[21,11],[15,20],[9,29],[21,29]],[[10,9],[20,9],[10,20],[20,20],[10,31],[20,31]],[[8,8],[15,11],[22,14],[10,24],[20,24],[10,32],[20,32]],[[10,7],[20,7],[10,16],[20,16],[10,25],[20,25],[10,33],[20,33]],[[8,9],[15,9],[22,9],[8,20],[15,20],[22,20],[8,31],[15,31],[22,31]]];
 const DOTC=['#1f6fb0','#1a8a4a','#c8281e'];
@@ -107,6 +102,14 @@ function face(t){if(FACE[t])return FACE[t];let g='';
  else if(t===33)g='<rect x="7" y="8" width="16" height="24" rx="2" fill="none" stroke="#1f6fb0" stroke-width="2"/>';
  else{const k=t-34,ch='春夏秋冬梅蘭竹菊'[k];g='<text x="15" y="25" font-size="16" font-weight="800" text-anchor="middle" fill="'+(k<4?'#c8281e':'#1a8a4a')+'">'+ch+'</text><text x="25" y="36" font-size="7" font-weight="800" text-anchor="middle" fill="#1b2a5a">'+(k%4+1)+'</text>'}
  return FACE[t]=g}
+// 3D 牌桌用的牌面圖集：7 欄 × 6 列，一格 64×86，牌號 t 在第 t%7 欄、第 floor(t/7) 列
+function atlasSVG(){let g='';for(let t=0;t<42;t++){const c=t%7,r=Math.floor(t/7);g+='<g transform="translate('+(c*64)+','+(r*86)+') scale(2.1333,2.15)"><rect x=".3" y=".3" width="29.4" height="39.4" rx="3" fill="#fbf6e9"/>'+face(t)+'</g>'}
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="448" height="516" viewBox="0 0 448 516" font-family="PingFang TC,Heiti TC,Noto Sans CJK TC,Noto Sans TC,Microsoft JhengHei,sans-serif">'+g+'</svg>'}
+const ENGINE={face,atlasSVG,NAMES,SUIT,NUM,HONOR,FLOWER,newWall,cnt,decomps,canWin,waits,shanten,tai,pay,botDiscard,BASE,PER,SETS,DEAD};
+if(typeof module!=='undefined'&&module.exports){module.exports=ENGINE;return}
+
+// ====================== 牌面圖（SVG，自己畫的） ======================
+const $=id=>document.getElementById(id);
 // w：寬度 px；flat：平放（牌河、吃碰）
 function tileH(t,w,cls){const h=Math.round(w*1.36);return '<span class="mjt'+(cls?' '+cls:'')+'" style="width:'+w+'px;height:'+h+'px"><svg viewBox="0 0 30 40" width="'+w+'" height="'+h+'"><rect x=".6" y=".6" width="28.8" height="38.8" rx="4" fill="#fbf6e9" stroke="#c9bfa6" stroke-width="1"/>'+face(t)+'</svg></span>'}
 function backH(w,cls){const h=Math.round(w*1.36);return '<span class="mjt bk'+(cls?' '+cls:'')+'" style="width:'+w+'px;height:'+h+'px"><svg viewBox="0 0 30 40" width="'+w+'" height="'+h+'"><rect x=".6" y=".6" width="28.8" height="38.8" rx="4" fill="#7a4fb0" stroke="#5a3690"/><circle cx="15" cy="20" r="7" fill="#9be36a"/><circle cx="15" cy="18.4" r="3.2" fill="#fff"/><circle cx="15.6" cy="19" r="1.4" fill="#1b1b1b"/></svg></span>'}
@@ -133,7 +136,7 @@ css.textContent=
 '#bdg .mjt.bk{box-shadow:0 1px 0 #5a3690,0 2px 3px rgba(0,0,0,.3)}#bdg .mjt.nw{outline:2px solid #ffd24a;outline-offset:1px}'+
 '#bdg .mjtop{position:absolute;left:8px;right:8px;top:6px;display:flex;justify-content:space-between;gap:6px;z-index:5}#bdg .mjtop button{min-height:32px!important;font-size:13px;background:rgba(40,24,12,.72)!important;color:#fff;padding:0 10px}'+
 '#bdg .mjo{position:absolute;z-index:4;transform:translateX(-50%);background:rgba(30,18,40,.78);border-radius:10px;padding:4px 7px;font-size:11px;line-height:1.35;text-align:center;min-width:76px;max-width:46vw}'+
-'#bdg .mjo b{font-size:12px}#bdg .mjo.on{box-shadow:0 0 0 2px #ffd24a}#bdg .mjo .ml{display:flex;flex-wrap:wrap;gap:1px;justify-content:center;margin-top:2px}#bdg .mjo .dl{color:#ffd24a;font-weight:800}'+
+'#bdg .mjo.s3{min-width:0;padding:3px 7px}#bdg .mjo b{font-size:12px}#bdg .mjo.on{box-shadow:0 0 0 2px #ffd24a}#bdg .mjo .ml{display:flex;flex-wrap:wrap;gap:1px;justify-content:center;margin-top:2px}#bdg .mjo .dl{color:#ffd24a;font-weight:800}'+
 '#bdg .mjc{position:absolute;z-index:3;transform:translate(-50%,-50%);width:var(--rv);height:var(--rv)}'+
 '#bdg .mjc .cc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,12,30,.72);border-radius:10px;padding:4px 8px;font-size:11px;text-align:center;white-space:nowrap;line-height:1.4}'+
 '#bdg .mjc .cc b{font-size:13px;color:#ffd24a}'+
@@ -143,7 +146,7 @@ css.textContent=
 '#bdg .mjr .mjt.last{outline:2px solid #ff6b57;outline-offset:1px}'+
 '#bdg .mjme{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px}'+
 '#bdg .mjmm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:flex-end;min-height:20px}#bdg .mjmm .g{display:flex;gap:1px}'+
-'#bdg .mjh{display:flex;gap:1px;align-items:flex-end;justify-content:center;padding:0 6px}#bdg .mjh .mjt{cursor:pointer;transition:transform .12s}#bdg .mjh .mjt.sel{transform:translateY(-10px)}#bdg .mjh .gap{width:8px;flex:none}'+
+'#bdg .mjh{display:flex;gap:1px;align-items:flex-end;justify-content:center;padding:0 2px}#bdg .mjh .mjt{cursor:pointer;transition:transform .12s}#bdg .mjh .mjt.sel{transform:translateY(-10px)}#bdg .mjh .gap{width:8px;flex:none}'+
 '#bdg .mjh.off .mjt{cursor:default}'+
 '#bdg .mja{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:42px;align-items:center}#bdg .mja button{min-height:40px!important;min-width:64px;font-size:16px;font-weight:800;border-radius:12px}'+
 '#bdg .mja .hu{background:#e6261f!important;color:#fff}#bdg .mja .pg{background:#ffd24a!important;color:#3a2a05}#bdg .mja .ch{display:flex;align-items:center;gap:2px;padding:2px 6px}'+
@@ -163,14 +166,14 @@ function load(){try{const o=JSON.parse(localStorage.getItem('jfw_mj')||'null');i
 function save(){try{localStorage.setItem('jfw_mj',JSON.stringify(W))}catch(e){}}
 let W=load();
 const later=(f,ms)=>{const t=setTimeout(()=>{timers=timers.filter(x=>x!==t);f()},ms);timers.push(t);return t};
-function stop(){timers.forEach(clearTimeout);timers=[];G=null;busy=false;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function stop(){timers.forEach(clearTimeout);timers=[];G=null;busy=false;if(G3used){try{G3used.setMahjong(false);G3used.setLayout('b2')}catch(e){}G3used=null}place.key='';try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 const sortH=h=>h.sort((a,b)=>a-b);
 
 // ---- 一局 ----
 function newHand(keep){
  const prev=G;const dealer=keep?keep.dealer:Math.floor(Math.random()*4),lian=keep?keep.lian:0,round=keep?keep.round:0,dealt=keep?keep.dealt:0;
  const wall=newWall();G={wall,head:0,tail:wall.length,hands:[[],[],[],[]],melds:[[],[],[],[]],flowers:[[],[],[],[]],rivers:[[],[],[],[]],dealer,lian,round,dealt,
-  turn:dealer,phase:'deal',last:null,drawn:null,claims:0,firstGo:[true,true,true,true],anyClaim:false,kongDraw:false,msg:''};
+  turn:dealer,phase:'deal',last:null,brk:Math.floor(Math.random()*72),lastTaken:false,drawn:null,claims:0,firstGo:[true,true,true,true],anyClaim:false,kongDraw:false,msg:''};
  for(let r=0;r<4;r++)for(let k=0;k<4;k++){const p=(dealer+k)%4;for(let i=0;i<4;i++)G.hands[p].push(G.wall[G.head++])}
  G.hands[dealer].push(G.wall[G.head++]);
  for(let k=0;k<4;k++){const p=(dealer+k)%4;buhua(p,true)}
@@ -221,7 +224,7 @@ function botClaim(p,t,from){const o=claimOptions(p,t,from);if(o.hu)return {k:'hu
  return null}
 
 // ---- 出牌、吃碰槓 ----
-function discard(p,t){if(!G)return;const h=G.hands[p],i=h.indexOf(t);if(i<0)return;h.splice(i,1);sortH(h);G.rivers[p].push(t);G.last={t,from:p};G.drawn=null;G.firstGo[p]=false;sel=-1;
+function discard(p,t){if(!G)return;const h=G.hands[p],i=h.indexOf(t);if(i<0)return;h.splice(i,1);sortH(h);G.rivers[p].push(t);G.last={t,from:p};G.lastTaken=false;G.drawn=null;G.firstGo[p]=false;sel=-1;
  SND.discard();G.phase='claim';render();later(()=>claims(t,p),260)}
 function claims(t,from){if(!G)return;const order=[1,2,3].map(k=>(from+k)%4);const lastTile=left()<=DEAD;
  // 先看誰能胡（從下家開始，最近的先）
@@ -232,7 +235,7 @@ function claims(t,from){if(!G)return;const order=[1,2,3].map(k=>(from+k)%4);cons
  const botBest=()=>{let b=null;for(const p of order){const it=intents[p];if(!it)continue;if(!b||rank(it.k)>rank(b.it.k))b={p,it}}return b};
  const resolve=meIt=>{if(!G)return;if(meIt)intents[0]=meIt;let best=null;for(const p of order){const it=intents[p];if(!it)continue;if(!best||rank(it.k)>rank(best.it.k))best={p,it}}
   if(!best){if(lastTile)return drawGame();return nextDraw((from+1)%4)}
-  G.msg='';const {p,it}=best;G.anyClaim=true;if(it.k!=='hu')G.claimed=true;G.rivers[from].pop();
+  G.msg='';const {p,it}=best;G.anyClaim=true;if(it.k!=='hu')G.claimed=true;G.rivers[from].pop();G.lastTaken=true;
   if(it.k==='hu')return win(p,from,{self:false,last:lastTile});
   if(p)G.msg=SEATN[p]+' '+({pong:'碰',kong:'槓',chi:'吃'}[it.k]||'')+' '+NAMES[t];
   if(it.k==='pong'){take(p,t,[t,t],'pong');SND.call('碰')}
@@ -277,26 +280,32 @@ function drawGame(){if(!G)return;G.phase='end';G.delta=[0,0,0,0];G.nextKeep=next
 
 // ---- 畫面 ----
 function pickMons(){const all=[...Array(11).keys()];for(let i=10;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}mons=[0,1,2,3].map(i=>({seed:(Math.random()*1e9)|0,type:all[i]}))}
-function tw(){const w=host.clientWidth||360;return Math.max(18,Math.min(34,Math.floor((w-16)/17.6)))}
+function tw(){const w=host.clientWidth||360;return Math.max(18,Math.min(36,Math.floor((w-10)/17.35)))}
 function meldH(m,w){const L=m.k==='chi'?[m.t,m.t+1,m.t+2]:m.k==='ankong'?[m.t,m.t,m.t,m.t]:m.k==='kong'?[m.t,m.t,m.t,m.t]:[m.t,m.t,m.t];
  return '<span class="g">'+L.map((t,i)=>m.k==='ankong'&&(i===0||i===3)?backH(w):tileH(t,w)).join('')+'</span>'}
 const WIND='東南西北';
-function render(){if(!host||!G)return;const g3=api.g3&&api.g3();
- const w=tw(),rt=Math.max(13,Math.min(19,Math.floor(w*.72)));
+let ATL=null,ATLbusy=false,G3used=null;
+function atlas(g3){if(ATL){if(g3.__mjAtl!==ATL){g3.__mjAtl=ATL;g3.mjFaces(ATL)}return}if(ATLbusy)return;ATLbusy=true;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=896;c.height=1032;try{c.getContext('2d').drawImage(img,0,0,896,1032)}catch(e){ATLbusy=false;return}ATL=c;const g=api&&api.g3&&api.g3();if(g&&g.mjFaces){g.__mjAtl=ATL;g.mjFaces(ATL)}};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(atlasSVG())}
+function st3(){return {head:G.head,tail:G.tail,brk:G.brk,hands:G.hands.map(h=>h.length),drawn:G.phase==='discard'&&G.drawn!=null?G.turn:-1,
+ rivers:G.rivers,melds:G.melds.map(ms=>ms.map(m=>({k:m.k,t:m.t}))),flowers:G.flowers,last:G.last&&!G.lastTaken?{k:G.last.from}:null,reveal:G.phase==='end'?G.hands:null}}
+function render(){if(!host||!G)return;let g3=api.g3&&api.g3();if(g3&&!g3.setMahjong)g3=null;
+ const w=tw(),rt=Math.max(15,Math.min(24,Math.floor(w*.9)));
  let h='<div class="mjw" id="mjW">'+(g3?'':api.bg())+'<div class="mjtop"><button type="button" class="sec" id="mjBack">← 換遊戲</button><button type="button" class="sec" id="mjHelp">怎麼算台</button><button type="button" class="sec" id="mjSnd">'+(SND.mute?'聲音：關':'聲音：開')+'</button></div>';
- for(let k=1;k<4;k++){const ms=G.melds[k];h+='<div class="mjo o'+k+(G.turn===k&&G.phase!=='end'?' on':'')+'" id="mjO'+k+'"><b>'+SEATN[k]+'</b> '+(G.dealer===k?'<span class="dl">莊'+(G.lian?'連'+G.lian:'')+'</span> ':'')+WIND[seatWind(k)]+'<br>'+G.hands[k].length+' 張'+(G.flowers[k].length?' · 花 '+G.flowers[k].length:'')+
-  (ms.length?'<div class="ml">'+ms.map(m=>meldH(m,11)).join('')+'</div>':'')+'</div>'}
+ for(let k=1;k<4;k++){const ms=G.melds[k];h+='<div class="mjo o'+k+(G.turn===k&&G.phase!=='end'?' on':'')+(g3?' s3':'')+'" id="mjO'+k+'"><b>'+SEATN[k]+'</b> '+(G.dealer===k?'<span class="dl">莊'+(G.lian?'連'+G.lian:'')+'</span> ':'')+WIND[seatWind(k)]+
+  (g3?'':'<br>'+G.hands[k].length+' 張'+(G.flowers[k].length?' · 花 '+G.flowers[k].length:'')+(ms.length?'<div class="ml">'+ms.map(m=>meldH(m,11)).join('')+'</div>':''))+'</div>'}
  h+='<div class="mjc" id="mjC" style="--rv:'+(rt*6+80)*1.0+'px;--rt:'+rt+'px"><div class="cc">'+WIND[G.round]+'風 '+WIND[G.dealt%4]+'局<br><b>剩 '+Math.max(0,left()-DEAD)+'</b> 張</div>';
- for(let k=0;k<4;k++){const rv=G.rivers[k];h+='<div class="mjr s'+k+'" id="mjR'+k+'">'+rv.map((t,i)=>tileH(t,rt,G.last&&G.last.from===k&&i===rv.length-1&&G.phase!=='discard'?'last':'')).join('')+'</div>'}
+ if(!g3)for(let k=0;k<4;k++){const rv=G.rivers[k];h+='<div class="mjr s'+k+'" id="mjR'+k+'">'+rv.map((t,i)=>tileH(t,rt,G.last&&G.last.from===k&&i===rv.length-1&&G.phase!=='discard'?'last':'')).join('')+'</div>'}
  h+='</div>';
  // 我
  const me=G.hands[0],myTurn=G.turn===0&&G.phase==='discard';const opts=myTurn?selfOptions(0):null;
  h+='<div class="mjme"><div class="mjmsg" id="mjMsg">'+(G.msg||'')+'</div><div class="mja" id="mjA">'+actions(opts)+'</div>';
- h+='<div class="mjmm">'+(G.flowers[0].length?'<span class="g">'+G.flowers[0].map(t=>tileH(t,Math.round(w*.62))).join('')+'</span>':'')+G.melds[0].map(m=>meldH(m,Math.round(w*.72))).join('')+'</div>';
+ if(!g3)h+='<div class="mjmm">'+(G.flowers[0].length?'<span class="g">'+G.flowers[0].map(t=>tileH(t,Math.round(w*.62))).join('')+'</span>':'')+G.melds[0].map(m=>meldH(m,Math.round(w*.72))).join('')+'</div>';
  const dr=myTurn&&G.drawn!=null&&me.includes(G.drawn)?G.drawn:null;let shown=me.slice(),tail=null;if(dr!=null){shown.splice(shown.lastIndexOf(dr),1);tail=dr}
  h+='<div class="mjh'+(myTurn?'':' off')+'" id="mjH">'+shown.map((t,i)=>tileH(t,w,i===sel?'sel':'').replace('<span class="mjt','<span data-i="'+i+'" class="mjt')).join('')+(tail!=null?'<span class="gap"></span>'+tileH(tail,w,'nw'+(sel===shown.length?' sel':'')).replace('<span class="mjt','<span data-i="'+shown.length+'" class="mjt'):'')+'</div>';
  h+='<div class="mjbar"><span>'+(G.dealer===0?'<b>莊'+(G.lian?'連'+G.lian:'')+'</b> ':'')+'門風 '+WIND[seatWind(0)]+'</span><span>分數 <b>'+W.p.toLocaleString('en-US')+'</b></span></div></div></div>';
- host.innerHTML=h;wire(shown,tail);place()}
+ host.innerHTML=h;wire(shown,tail);place(g3)}
 function actions(opts){if(G.phase==='ask'||G.phase==='rob'){const o=G.ask.o;let b='';if(o.hu)b+='<button type="button" class="hu" data-a="hu">胡</button>';
   if(o.kong)b+='<button type="button" class="pg" data-a="kong">槓</button>';if(o.pong)b+='<button type="button" class="pg" data-a="pong">碰</button>';
   for(const s of o.chi||[])b+='<button type="button" class="pg ch" data-a="chi" data-s="'+s+'">吃 '+[s,s+1,s+2].map(t=>tileH(t,14)).join('')+'</button>';
@@ -314,17 +323,18 @@ function wire(shown,tail){const all=tail!=null?shown.concat([tail]):shown;
    if(a==='pass')return d(null);if(a==='hu')return d({k:'hu'});if(a==='pong')return d({k:'pong'});if(a==='kong')return d({k:'kong'});if(a==='chi')return d({k:'chi',s:+b.dataset.s})}
   if(a==='tsumo')return win(0,null,{self:true,kongDraw:G.kongDraw});
   if(a==='k'){const t=+b.dataset.t;return doKong(0,t,cnt(G.hands[0])[t]===4?'ankong':'addkong')}})}
-function place(){const g3=api.g3&&api.g3(),W0=host.clientWidth,H0=host.clientHeight,c=$('mjC');if(!c)return;
+function place(g3){const W0=host.clientWidth,H0=host.clientHeight,c=$('mjC');if(!c)return;
  const meTop=host.querySelector('.mjme').offsetTop;
- if(g3){try{g3.setMode('table');if(g3.setLayout)g3.setLayout('b2');if(g3.setLook)g3.setLook(-1);const key=JSON.stringify(mons);if(place.key!==key){place.key=key;if(g3.setRoom)g3.setRoom(mons[0].seed%3);g3.setChars(mons)}g3.setActive(G&&G.phase!=='end'?G.turn:-1)}catch(e){}}
+ if(g3){try{G3used=g3;g3.setMode('table');g3.setMahjong(true);atlas(g3);g3.setLayout('mj');g3.mjState(st3());if(g3.setLook)g3.setLook(-1);const key=JSON.stringify(mons);if(place.key!==key){place.key=key;if(g3.setRoom)g3.setRoom(mons[0].seed%3);g3.setChars(mons)}g3.setActive(G&&G.phase!=='end'?G.turn:-1)}catch(e){}}
  let cx=W0/2,cy=Math.min(H0*0.45,meTop-((parseFloat(c.style.getPropertyValue('--rv'))||200)/2)-6);
  if(g3){try{const p=g3.screen(0,'fc');if(p&&p.y>60)cy=Math.min(cy,p.y);cx=p&&p.x?p.x:cx}catch(e){}}
- c.style.left=cx+'px';c.style.top=Math.max(150,cy)+'px';
+ c.style.left=cx+'px';c.style.top=(g3?cy:Math.max(150,cy))+'px';
  // 三家的名牌：有 3D 就放在萌怪頭上，沒有就放左、上、右
  for(let k=1;k<4;k++){const el=$('mjO'+k);if(!el)continue;let x,y;
   if(g3){try{const p=g3.screen(k,'head');x=p.x;y=p.y-el.offsetHeight-2}catch(e){}}
   if(x==null){x=[0,W0-60,W0/2,60][k];y=[0,Math.max(120,cy-40),52,Math.max(120,cy-40)][k]}
   el.style.left=Math.max(50,Math.min(W0-50,x))+'px';el.style.top=Math.max(44,y)+'px'}
+ if(g3)return;
  // 牌河朝向每家：用名牌位置決定上下左右
  const side=k=>{if(k===0)return 0;const el=$('mjO'+k);const r=el.getBoundingClientRect(),hr=host.getBoundingClientRect();const dx=r.left+r.width/2-hr.left-cx,dy=r.top+r.height/2-hr.top-cy;return Math.abs(dx)>Math.abs(dy)*1.1?(dx>0?1:3):2};
  const used={};for(let k=1;k<4;k++){let s=side(k);if(used[s])s=[1,2,3].find(v=>!used[v]);used[s]=1;const r=$('mjR'+k);if(r)r.className='mjr s'+s}}
