@@ -217,7 +217,7 @@ splash.innerHTML=rail+'<div class="hm-cl" style="left:36px;top:150px;width:88px;
  '<button type="button" id="hmGo">出發！</button><small>醜萌怪、招財貓機長等角色 © JP Walking</small>';
 document.body.appendChild(splash);
 
-// 孩童可愛的合成音：往上滑的「咻」＋四聲高音叮＋亮晶晶，再用手機語音最高音喊「Japan Free Walking!」
+// 孩童可愛的合成音：往上滑的「咻」＋四聲高音叮＋亮晶晶（語音目前關掉，見下面 VOICE）
 function jingle(){
  try{
   const A=window.AudioContext||window.webkitAudioContext;const a=new A();const out=a.createGain();out.gain.value=.9;out.connect(a.destination);
@@ -228,7 +228,9 @@ function jingle(){
   [2637,3136,3520].forEach((f,i)=>note(f,t0+.7+i*.05,.25,'sine',.06));
   setTimeout(()=>{try{a.close()}catch(e){}},3000);
  }catch(e){}
- try{
+ // 語音「Japan Free Walking」2027-01-02 照 Melvin 的話先關掉（不夠自然）；要加回來把 VOICE 改成 true
+ const VOICE=false;
+ if(VOICE)try{
   const ss=window.speechSynthesis;if(!ss)return;
   ss.cancel();const w=new SpeechSynthesisUtterance(' ');w.volume=0;ss.speak(w); // iPhone：在按下的當下先開通語音
   // 語音：照 Melvin 示範的念法（2027-01-02 錄音只拿來量音調，不放進網站）：
