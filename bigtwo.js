@@ -196,7 +196,7 @@ function ava(seed,sp){
  return o+'</svg>'}
 let soloSeed=null;
 // ---------- 3D 牌桌（醜萌怪）：有 WebGL2 才用，第一次進牌桌才載入；載不到就用平面版 ----------
-const BV3='bigtwo3d.js?v=25';let G3=null,g3st=0,g3key='';
+const BV3='bigtwo3d.js?v=26';let G3=null,g3st=0,g3key='';
 // 12/30 起正式版是照 Melvin 六視圖建的 3D 萌怪（bigtwo3d.js 的 vh 模式，四家平均圍圓桌）。
 // 舊版 3D（makeMel 手捏的那版）留著可以切回：網址加 ?old3d=1 或遊戲選單按「改用舊版」，?old3d=0 或再按一次換回新版
 // 12/30 Melvin：遊戲選單的「改用舊版」按鈕拿掉；之前切到舊版的手機也一律回新版，只剩網址加 ?old3d=1 能暫時看舊版
@@ -253,7 +253,7 @@ function slotOpen(){CSND.btn(0);const go=()=>{game='slot';mode=null;S=null;ssMod
  if(window.JFW_SLOT)return go();const s=document.createElement('script');s.src=SLV;s.onload=go;
  s.onerror=()=>{$('bdB').insertAdjacentHTML('beforeend','<div class="pm" id="bdPm"><div class="pmb"><p>拉霸沒有載入成功，請連上網路再試一次。</p><button type="button" class="sec" onclick="this.closest(\'.pm\').remove()">好</button></div></div>')};document.body.appendChild(s)}
 // ---------- 台灣麻將 16 張（mahjong.js，第一次按才載入；自己跟 3 個電腦打，分數只存手機、跟其他遊戲分開） ----------
-const MJV='mahjong.js?v=3';
+const MJV='mahjong.js?v=4';
 function mjOpen(){CSND.btn(0);const go=()=>{game='mj';mode=null;S=null;ssMode=null;SS=null;scr='mj';show();$('bdT').textContent='麻將';$('bdM').textContent='台灣 16 張 · 自己跟電腦打';
   if(!g3st)want3();if(g3st==2){root.style.setProperty('--bh',root.querySelector('.bh').offsetHeight+'px');G3.setMode('table');$('bd3').hidden=false;g3key=''}
   window.JFW_MJ.open($('bdB'),{g3:()=>g3st==2?G3:null,bg:()=>ROOM,back:()=>picker()})};

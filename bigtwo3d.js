@@ -483,7 +483,7 @@ export function createTable(host, opts = {}) {
   let look = -1; // 十三支比牌時大家轉頭看的那家（-1 = 跟著 active）
   let W = 1, H = 1, active = -1, raf = 0, last = 0, alive = true;
   // 鏡頭：從自己座位右後方斜上看整桌，四隻都看得到（Melvin 12/30 選的斜角全景）
-  const VIEWS = { mj: { x: 0, y: 5.2, z: 3.8, tx: 0, ty: 0, tz: .05 }, b2: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: -.3 }, ss: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: -.3 } }; // 十三支也往下移（Melvin 12/30）
+  const VIEWS = { mj: { x: 0, y: 5.2, z: 3.8, tx: 0, ty: 0, tz: .05 }, mjz: { x: 0, y: 3.5, z: .9, tx: 0, ty: 0, tz: .05 }, b2: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: -.3 }, ss: { x: 0, y: 7.0, z: 5.6, tx: 0, ty: 0, tz: -.3 } }; // 十三支也往下移（Melvin 12/30）
   const view = vh ? Object.assign({}, VIEWS.ss) : { x: 3.6, y: 5.6, z: 4.6, tx: 0, ty: .15, tz: -.1 };
   function fit() {
     pDone = false; W = host.clientWidth || 1; H = host.clientHeight || 1; R.setSize(W, H, false); cam.aspect = W / H;
@@ -508,7 +508,7 @@ export function createTable(host, opts = {}) {
     draw(performance.now());
   }
   function setChars(list) { // list[k] = {seed, type}；k=0 是自己
-    lastList = list; if (vh) return setCharsV(list);
+    lastList = list; if (mjOn && MG) buildArms(list); if (vh) return setCharsV(list);
     for (let k = 0; k < 4; k++) {
       if (chars[k]) { S.remove(chars[k]); chars[k] = null; }
       const v = list[k]; if (!v) continue;
@@ -532,7 +532,8 @@ export function createTable(host, opts = {}) {
       c.position.y = .66 + (on ? Math.abs(Math.sin(ph)) * .12 : 0);
       c.scale.y = c.userData.sc * (1 + Math.sin(ph) * .02);
     }
-    if (mjOn && mjMark && mjMark.visible) mjMark.position.y = MJT + .23 + Math.sin(t / 250) * .025;
+    if (mjOn && ARMS.length) poseArms(t);
+    if (mjOn && mjMark && mjMark.visible) mjMark.position.y = MJT + .27 + Math.sin(t / 250) * .025;
     R.render(S, cam);
   }
   function loop(t) { if (!alive) return; raf = requestAnimationFrame(loop); if (mode === 'parade' && pDone) return; // 大廳背景是靜的，畫一次就好
@@ -548,7 +549,7 @@ export function createTable(host, opts = {}) {
   // ---------- 麻將（Melvin 2027-01-01）：方桌、萌怪不拿撲克牌、每家面前立著自己的手牌、中間四面牌墩、牌河 ----------
   // 牌的大小（公尺感覺的單位）：寬 TW、高 TH、厚 TD；一面牌墩 18 墩×2 層＝36 張，四面 144 張
   const TW = .12, TH = .16, TD = .086, MJT = vh ? TOP : 1.09;
-  let SQ = null, MG = null, faceTex = null, mjKey = '', mjLast = null, mjMark = null;
+  let SQ = null, MG = null, faceTex = null, mjKey = '', mjLast = null, mjMark = null, mjLastPos = [0, 0], ARMS = [], reach = [0, 0, 0, 0];
   function squareTable() {
     const g = new T.Group(), wood = matte(0xa8703f, .55), woodD = matte(0x6e4527, .6), Y = MJT;
     g.add(mesh(G.box, wood, [0, Y - .07, 0], [3.6, .12, 3.6]));
@@ -561,14 +562,45 @@ export function createTable(host, opts = {}) {
   const IB = new T.InstancedMesh(new T.BoxGeometry(TW * .96, TH, TD * .64).translate(0, 0, TD * .18), matte(0xf7f1df, .45), 320);
   const IK = new T.InstancedMesh(new T.BoxGeometry(TW * .96, TH, TD * .36).translate(0, 0, -TD * .32), matte(0x7a4fb0, .5), 320);
   for (const m of [IB, IK]) { m.castShadow = true; m.receiveShadow = true; m.count = 0; }
-  const FM = new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ color: 0xffffff, roughness: .5, transparent: true, alphaTest: .05 }));
+  const FM = new T.Mesh(new T.BufferGeometry(), new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 })); // 牌面不吃燈光，顏色和原圖一樣清楚
   FM.renderOrder = 2;
-  function mjFaces(src) { if (!src) return; faceTex = src.isTexture ? src : new T.CanvasTexture(src); faceTex.colorSpace = T.SRGBColorSpace; faceTex.anisotropy = 4; FM.material.map = faceTex; FM.material.needsUpdate = true; mjKey = ''; if (mjLast) mjState(mjLast); }
+  function mjFaces(src) { if (!src) return; faceTex = src.isTexture ? src : new T.CanvasTexture(src); faceTex.colorSpace = T.SRGBColorSpace; faceTex.anisotropy = 8; faceTex.generateMipmaps = true; faceTex.minFilter = T.LinearMipmapLinearFilter; FM.material.map = faceTex; FM.material.needsUpdate = true; mjKey = ''; if (mjLast) mjState(mjLast); }
+
+  // 萌怪的手（Melvin 2027-01-01 要的）：顏色取自他六視圖正面圖上手的顏色；兩隻手從身體兩側伸到桌上，放在自己的牌後面，打牌時伸手到牌河
+  const ARMC = ['#e9e0d6', '#b6b681', '#edd4b7', '#afbbcc', '#d6bbc9', '#e5c196', '#efaa98', '#a9c3b5', '#cac7c2', '#e6c681', '#e9c698'];
+  const CAP = new T.CapsuleGeometry(1, 1, 6, 12), PAW = new T.SphereGeometry(1, 20, 14);
+  function buildArms(list) {
+    for (const a of ARMS) if (a) MG.remove(a.g); ARMS = [];
+    for (let k = 0; k < 4; k++) { const v = list && list[k]; if (!v || k === 0) { ARMS.push(null); continue; } // 自己那隻在鏡頭前，手看不到
+      const col = new T.Color(ARMC[((v.type % NV) + NV) % NV]), m = new T.MeshStandardMaterial({ color: col, roughness: .85, toneMapped: false, emissive: col.clone().multiplyScalar(.38) });
+      const g = new T.Group(), parts = [];
+      for (let sd = 0; sd < 2; sd++) { const up = new T.Mesh(CAP, m), lo = new T.Mesh(CAP, m), paw = new T.Mesh(PAW, m); for (const o of [up, lo, paw]) { o.castShadow = true; g.add(o); } parts.push({ up, lo, paw }); }
+      MG.add(g); ARMS.push({ g, parts });
+    }
+    poseArms(performance.now());
+  }
+  const V = (k, along, dist, y) => { const [ox, oz] = O(k); return new T.Vector3(ox * dist + oz * along, y, oz * dist - ox * along); };
+  function seg(o, A, B, r) { const d = B.clone().sub(A), L = Math.max(.001, d.length()); o.position.copy(A).add(B).multiplyScalar(.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); o.scale.set(r, Math.max(.001, L - 2 * r) , r); }
+  function poseArms(t) {
+    for (let k = 1; k < 4; k++) { const a = ARMS[k]; if (!a) continue; const sd0 = chars[k] ? 2.42 : 2.42;
+      const rt = reach[k] ? Math.max(0, 1 - (t - reach[k]) / 700) : 0, rr = rt > 0 ? Math.sin((1 - rt) * Math.PI) : 0;
+      a.parts.forEach((p, sd) => { const s = sd ? 1 : -1, back = (k === 1 || k === 3) ? .55 : 0;
+        // 左右兩家往後坐了一點（-z），手要從牠們真正的位置伸出來
+        const base = (along, dist, y) => { const v = V(k, along, dist, y); if (back) v.z -= back * (1 - Math.min(1, (2.42 - dist) / .9)); return v; };
+        const sh = base(s * .4, sd0 - .36, MJT + .3), pw0 = base(s * .6, HDA + .16, MJT + .11);
+        let pw = pw0; if (sd && rr > 0) pw = pw0.clone().lerp(new T.Vector3(mjLastPos[0], MJT + .16, mjLastPos[1]), rr * .8).setY(MJT + .11 + rr * .12);
+        const el = sh.clone().lerp(pw, .5).add(new T.Vector3(0, .07, 0));
+        seg(p.up, sh, el, .13); seg(p.lo, el, pw, .12); p.paw.position.copy(pw); p.paw.scale.set(.15, .11, .16); p.paw.lookAt(sh.x, pw.y, sh.z); });
+    }
+  }
+  const HDA = 9 * .12 + .16 / 2 + .012 + .16 + .03 + .16 / 2 + .086 / 2 + .04; // 手牌那排到桌子中心的距離（跟 mjState 的 HD 一樣）
+  function mjReach(k) { reach[k] = performance.now(); }
   function setMahjong(on) {
     on = !!on; if (on === mjOn) return; mjOn = on;
     if (on) { if (!SQ) SQ = squareTable(); S.add(SQ); TB.visible = false; if (!MG) { MG = new T.Group(); MG.add(IB, IK, FM); mjMark = mesh(new T.ConeGeometry(.045, .09, 12), matte(0xff5a3c, .4), [0, 0, 0], 1, [Math.PI, 0, 0]); mjMark.visible = false; MG.add(mjMark); } S.add(MG); }
     else { if (SQ) S.remove(SQ); if (MG) S.remove(MG); TB.visible = true; mjKey = ''; }
     if (vh && lastList) { vkey = ''; setCharsV(lastList); }
+    if (on && lastList) buildArms(lastList);
     draw(performance.now());
   }
   const O = k => { const s = SEATV[k]; return [s[0] / VR, s[1] / VR]; };
@@ -586,7 +618,7 @@ export function createTable(host, opts = {}) {
         for (const [x, yy, u, v] of [[-FW / 2, -FH / 2, u0, v0], [FW / 2, -FH / 2, u1, v0], [FW / 2, FH / 2, u1, v1], [-FW / 2, FH / 2, u0, v1]]) { const q = new T.Vector3(x, yy, TD / 2 + .0015).applyMatrix4(M4); pos.push(q.x, q.y, q.z); uv.push(u, v); }
         idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
     };
-    const flatY = MJT + TD / 2, standY = MJT + TH / 2, WD = 9 * TW + TH / 2 + .012, RS = 1.25, RV = WD - TH / 2 - TH * RS / 2 - .04, MD = WD + TH + .03, HD = MD + TH / 2 + TD / 2 + .04;
+    const flatY = MJT + TD / 2, standY = MJT + TH / 2, WD = 9 * TW + TH / 2 + .012, RS = 1.5, PW = -.2, RV = WD - TH / 2 - TH * RS / 2 - .03, MD = WD + TH + .03, HD = MD + TH / 2 + TD / 2 + .04;
     // 牌墩：從斷牌的那一墩開始往下摸；補花、補槓從尾巴拿
     const order = [0, 3, 2, 1];
     for (let d = st.head; d < st.tail; d++) { const s = ((st.brk || 0) + (d >> 1)) % 72, side = order[Math.floor(s / 18)], j = s % 18, top = !(d & 1);
@@ -594,7 +626,7 @@ export function createTable(host, opts = {}) {
     for (let k = 0; k < 4; k++) {
       // 牌河：每排 6 張，從那家的左邊往右、一排一排往中間
       const rv = st.rivers[k] || [];
-      rv.forEach((t, i) => { const r = Math.floor(i / 6), c = i % 6; put(k, (c - 2.5) * TW * RS, RV - r * (TH + .006) * RS, MJT + TD * RS / 2, 1, t, RS); });
+      rv.forEach((t, i) => { const r = Math.floor(i / 6), c = i % 6; put(k, (c - 2.5) * TW * RS + PW, RV - r * (TH + .006) * RS, MJT + TD * RS / 2, 1, t, RS); });
       // 手牌立在自己面前（牌背朝桌子中間）；自己的手牌在畫面下方放大，這裡不畫；一局結束時攤開
       const rev = st.reveal && st.reveal[k], hn = rev ? rev.length : (st.hands[k] || 0), dr = st.drawn === k;
       if (k !== 0) for (let i = 0; i < hn; i++) { const last = dr && i === hn - 1; if (rev) put(k, (i - (hn - 1) / 2) * TW, HD - .03, flatY, 1, rev[i]); else put(k, (i - (hn - 1) / 2) * TW + (last ? .05 : 0), HD, standY, 0, -1); }
@@ -606,19 +638,20 @@ export function createTable(host, opts = {}) {
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     FM.geometry.dispose(); FM.geometry = g; FM.visible = !!faceTex;
     // 最後打出的那張上面放一個紅色小箭頭
-    if (st.last && st.rivers[st.last.k] && st.rivers[st.last.k].length) { const k = st.last.k, i = st.rivers[k].length - 1, r = Math.floor(i / 6), c = i % 6, [ox, oz] = O(k), RS = 1.25, WD = 9 * TW + TH / 2 + .012, along = (c - 2.5) * TW * RS, dist = WD - TH / 2 - TH * RS / 2 - .04 - r * (TH + .006) * RS;
-      mjMark.position.set(ox * dist + oz * along, MJT + .24, oz * dist - ox * along); mjMark.visible = true; } else mjMark.visible = false;
+    if (st.last && st.rivers[st.last.k] && st.rivers[st.last.k].length) { const k = st.last.k, i = st.rivers[k].length - 1, r = Math.floor(i / 6), c = i % 6, [ox, oz] = O(k), RS = 1.5, WD = 9 * TW + TH / 2 + .012, along = (c - 2.5) * TW * RS - .2, dist = WD - TH / 2 - TH * RS / 2 - .03 - r * (TH + .006) * RS;
+      mjLastPos = [ox * dist + oz * along, oz * dist - ox * along];
+      mjMark.position.set(mjLastPos[0], MJT + .28, mjLastPos[1]); mjMark.visible = true; } else mjMark.visible = false;
     draw(performance.now());
   }
   return {
-    setMahjong, mjFaces, mjState,
+    setMahjong, mjFaces, mjState, mjReach,
     // setMode('parade', 房間) 大廳背景；setMode('table') 回牌桌
     setMode(m, n) { if (m === 'parade') { const k = n == null ? Math.floor(Math.random() * ROOMF.length) : n; if (!P || k !== pRoom) buildParade(k); } pDone = false; mode = m; draw(performance.now()); },
     setChars, setRoom, screen, setActive(k) { active = k; }, view, refit: fit,
     // 大老二牌桌整個往下移，對家頭上留位置給名牌和出的牌（Melvin 12/30）；十三支照舊
     setLook(k) { look = k == null ? -1 : k; },
     bump(k) { const c = chars[k]; if (c && c.userData) c.userData.bt = performance.now(); },
-    setLayout(g) { if (!vh) return; const v = VIEWS[g] || VIEWS.ss; if (v.tz === view.tz) return; Object.assign(view, v); fit(); },
+    setLayout(g) { if (!vh) return; const v = VIEWS[g] || VIEWS.ss; if (v.tz === view.tz && v.y === view.y && v.z === view.z) return; Object.assign(view, v); fit(); },
     dispose() { alive = false; cancelAnimationFrame(raf); ro.disconnect(); R.dispose(); R.domElement.remove(); },
   };
 }
