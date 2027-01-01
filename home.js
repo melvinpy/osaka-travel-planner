@@ -44,9 +44,16 @@ css.textContent=
 '.hm-city{position:relative;margin-left:auto}.hm-city select{-webkit-appearance:none;appearance:none;min-height:40px;padding:0 30px 0 16px;border-radius:999px;border:0;background:#e6261f;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}'+
 '.hm-city::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);pointer-events:none}'+
 '.hm-t{padding:6px 20px 0}.hm-t b{display:block;font-size:26px;font-weight:900;line-height:1.15;letter-spacing:-.4px}.hm-t span{display:block;font-size:13px;color:var(--mute);margin-top:4px}'+
-'.hm-area{position:relative;margin-top:8px}.hm-area>.jp-sky{position:absolute;inset:0;height:auto;margin:0;font-size:34px;z-index:0}'+
-'.hm-area .jp-cloud.c1{top:4%}.hm-area .jp-cloud.c2{top:46%}.hm-area .jp-cloud.c3{top:78%}.hm-area .jp-pilot{top:28%}.hm-area .jp-ufo{top:62%}.hm-area .jp-moon{top:3%}.hm-area .jp-meteor{top:18%}'+
-'.hm-area .jp-star.t1{top:6%}.hm-area .jp-star.t2{top:30%}.hm-area .jp-star.t3{top:52%}.hm-area .jp-star.t4{top:70%}.hm-area .jp-star.t5{top:14%}.hm-area .jp-star.t6{top:88%}.hm-area .jp-star.t7{top:40%}'+
+'.hm-area{position:relative;margin-top:8px}'+
+'#hmBg{position:fixed;inset:0;height:auto;margin:0;font-size:34px;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:none;mask-image:none}'+
+'.hm-w{position:relative;z-index:1}'+
+'#hmBg .hm-c{position:absolute;left:0;top:0;aspect-ratio:2/1;height:auto;animation:none;will-change:transform}'+
+'#hmBg .hm-fp{position:absolute;left:0;top:0;width:3.2em;height:2em;will-change:transform}#hmBg .hm-fp svg{display:block;width:100%;height:100%;overflow:visible}'+
+'#hmBg .jp-ufo{top:58%}#hmBg .jp-moon{top:calc(64px + env(safe-area-inset-top));right:7%}'+
+'#hmBg .hm-st{position:absolute;display:none;width:4px;height:4px;border-radius:50%;background:#f7c948;box-shadow:0 0 4px 1px rgba(247,201,72,.75);animation:jpTwinkle 2.4s ease-in-out infinite}#hmBg.night .hm-st{display:block}'+
+'#hmBg .hm-met{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(247,201,72,0),#f7c948 70%,#fff);transform:rotate(164deg);transform-origin:right center;opacity:0}'+
+'.hm-app b{text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg)}#hmHome.night .hm-app b{text-shadow:0 0 3px #12204a,0 0 3px #12204a,0 0 6px #12204a}'+
+'.hm-t b,.hm-t span{text-shadow:0 0 3px var(--bg),0 0 6px var(--bg)}#hmHome.night .hm-t b,#hmHome.night .hm-t span{text-shadow:0 0 3px #0b1533,0 0 6px #0b1533}'+
 '.hm-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px;column-gap:10px;padding:14px 18px 8px}'+
 '@media(min-width:620px){.hm-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}'+
 '.hm-app{all:unset;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
@@ -92,9 +99,60 @@ home.innerHTML='<div class="hm-w">'+rail+
  '<div class="hm-foot">醜萌怪、招財貓機長等角色 © JP Walking，未經同意請勿使用</div>'+
  '</div>';
 document.body.appendChild(home);
-if(skySrc){const sk=skySrc.cloneNode(true);sk.classList.remove('night','ufo-demo');home.querySelector('.hm-area').insertBefore(sk,home.querySelector('.hm-grid'))}
-const sky=home.querySelector('.hm-area>.jp-sky');
-
+// 背景：原版的雲、UFO、月亮、星星和招財貓機長（原版 SVG），蓋在圖示後面，不會擋到圖示
+const CLOUD='<path d="M9 19h23a6 6 0 0 0 .6-12A8.5 8.5 0 0 0 16.4 5 6 6 0 0 0 7.2 11 4 4 0 0 0 9 19z"/>';
+const bgEl=document.createElement('div');bgEl.id='hmBg';bgEl.className='jp-sky';bgEl.setAttribute('aria-hidden','true');
+(function(){let h='';
+ const moon=skySrc&&skySrc.querySelector('.jp-moon'),ufo=skySrc&&skySrc.querySelector('.jp-ufo');
+ for(let k=0;k<8;k++)h+='<svg class="jp-cloud hm-c" viewBox="0 0 40 20" focusable="false">'+CLOUD+'</svg>';
+ for(let k=0;k<16;k++){const sz=k%3?3:4;h+='<i class="hm-st" style="left:'+(4+Math.random()*92).toFixed(1)+'%;top:'+(3+Math.random()*92).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-delay:-'+(Math.random()*2.4).toFixed(2)+'s"></i>'}
+ h+=(moon?moon.outerHTML:'')+(ufo?ufo.outerHTML:'')+'<div class="hm-fp">'+pilot+'</div>';
+ bgEl.innerHTML=h})();
+home.insertBefore(bgEl,home.firstChild);
+const sky=bgEl;
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fp=bgEl.querySelector('.hm-fp'),clouds=[...bgEl.querySelectorAll('.hm-c')];
+let W=0,H=0;function size(){W=bgEl.clientWidth||innerWidth;H=bgEl.clientHeight||innerHeight}
+const R=(a,b)=>a+Math.random()*(b-a);
+// 雲：大小、高度、速度都隨機，從右飄到左，飄出去再從右邊進來
+const CS=clouds.map((el,k)=>{const c={el,w:0,x:0,y:0,v:0};return c});
+function newCloud(c,first){c.w=R(60,130);c.x=first?R(-c.w,W):W+R(0,W*.4);c.y=R(.02,.92)*H;c.v=R(8,22);c.el.style.width=c.w+'px';c.el.style.opacity=R(.7,1).toFixed(2)}
+// 機長：在整個頁面裡隨機找下一個點，慢慢轉彎飛過去，往左飛時轉頭
+const P={x:0,y:0,vx:0,vy:0,tx:0,ty:0,face:1};
+function newTarget(){const pw=fp.offsetWidth||110,ph=fp.offsetHeight||70;P.tx=R(0,Math.max(10,W-pw));P.ty=R(Math.min(70,H*.08),Math.max(80,H-ph-10))}
+let last=0,raf=0,started=false;
+function step(t){
+ raf=0;if(home.hidden||document.hidden)return;
+ const dt=Math.min(.05,last?(t-last)/1000:0);last=t;
+ if(!bgEl.classList.contains('night'))for(const c of CS){c.x-=c.v*dt;if(c.x<-c.w-10)newCloud(c,false);c.el.style.transform='translate('+c.x.toFixed(1)+'px,'+c.y.toFixed(1)+'px)'}
+ const dx=P.tx-P.x,dy=P.ty-P.y,d=Math.hypot(dx,dy)||1,sp=55;
+ if(d<30)newTarget();
+ P.vx+=(dx/d*sp-P.vx)*Math.min(1,dt*1.2);P.vy+=(dy/d*sp-P.vy)*Math.min(1,dt*1.2);
+ P.x+=P.vx*dt;P.y+=P.vy*dt;
+ if(P.vx<-6)P.face=-1;else if(P.vx>6)P.face=1;
+ fp.style.transform='translate('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px) scaleX('+P.face+')';
+ raf=requestAnimationFrame(step);
+}
+function startBg(){
+ size();
+ if(!started){started=true;CS.forEach(c=>newCloud(c,true));P.x=R(0,Math.max(10,W-110));P.y=R(80,Math.max(90,H*.6));newTarget()}
+ if(RM){CS.forEach(c=>c.el.style.transform='translate('+c.x+'px,'+c.y+'px)');fp.style.transform='translate('+P.x+'px,'+P.y+'px)';return}
+ last=0;if(!raf)raf=requestAnimationFrame(step);metTimer();
+}
+addEventListener('resize',()=>{if(!home.hidden)size()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!home.hidden)startBg()});
+// 流星：晚上隨機出現，一次一到兩顆，長短、位置、速度都不一樣
+let mt=0;
+function meteor(){
+ const m=document.createElement('i');m.className='hm-met';const len=R(60,150);
+ m.style.width=len+'px';m.style.left=R(W*.25,W*1.05)+'px';m.style.top=R(0,H*.6)+'px';bgEl.appendChild(m);
+ const dist=R(160,320),dur=R(600,1100);
+ try{const a=m.animate([{opacity:0,translate:'0 0'},{opacity:1,offset:.12},{opacity:0,translate:(-dist)+'px '+(dist*.286).toFixed(0)+'px'}],{duration:dur,easing:'ease-in'});a.onfinish=()=>m.remove()}catch(e){m.remove()}
+}
+function metTimer(){
+ clearTimeout(mt);if(RM)return;
+ mt=setTimeout(()=>{if(home.hidden||document.hidden)return;if(bgEl.classList.contains('night')){meteor();if(Math.random()<.35)setTimeout(meteor,R(150,500))}metTimer()},R(900,3200));
+}
 function night(){const f=qs.get('night'),h=new Date().getHours(),n=f==='1'?true:f==='0'?false:(h>=18||h<6);home.classList.toggle('night',n);if(sky)sky.classList.toggle('night',n)}
 function cities(){
  const cs=$('citySel'),hc=$('hmCity');if(!cs||!hc)return;
@@ -108,7 +166,7 @@ let fromHome=false,skipPop=false;
 function showHome(){
  if(document.body.dataset.view&&window.JFW_NAV)window.JFW_NAV.hide(true);
  try{window.JFW_MAP&&window.JFW_MAP.close(true)}catch(e){}
- refresh();home.hidden=false;home.scrollTop=0;fromHome=true;
+ refresh();home.hidden=false;home.scrollTop=0;fromHome=true;startBg();
 }
 function hideHome(){home.hidden=true}
 function toMain(){hideHome();try{history.pushState({jfwMain:1},'')}catch(e){}}
