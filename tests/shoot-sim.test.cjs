@@ -14,7 +14,7 @@ async function run(god,seed){
  const document={createElement:el,head:el('head'),body:el('body'),documentElement:el('html'),addEventListener(){},removeEventListener(){},hidden:false};
  class Image{set src(v){this._s=v;setTimeout(()=>this.onload&&this.onload(),0)}get src(){return this._s}}
  let r=seed;Math.random=()=>{r=(r*16807)%2147483647;return r/2147483647};
- const c=Object.assign(win,{window:win,document,Image,localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v},performance:{now:()=>now},setTimeout,Math,JSON,Promise,console});
+ const c=Object.assign(win,{window:win,document,Image,localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v},performance:{now:()=>now},setTimeout,Math,JSON,Promise,console,URLSearchParams,location:{search:""}});
  vm.createContext(c);vm.runInContext(src,c);
  const S=c.JFW_SHOOT;await S.open({back(){}});await new Promise(r=>setTimeout(r,5));
  const T=S._t;T.start();T.god=god;

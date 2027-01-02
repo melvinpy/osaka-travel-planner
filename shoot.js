@@ -11,6 +11,7 @@
 const W=360,CH=480; // 邏輯寬度（畫面一律當 360 寬來算）、地圖一塊的高度
 const LV_NEED=[6,10,14,18]; // 升到 Lv.2、3、4、5 各要吃幾顆星星
 const HPMAX=100;
+const SW=78,SH=SW*50/60; // 機長飛機在畫面上的大小
 // 招財貓機長正面照：跟 flight.js 起飛鈕同一份（頭、護目鏡、招財手、項圈鈴鐺照首頁 .jp-pilot 原版畫法），螺旋槳在畫布上另外轉
 const K='stroke="#2a1d16"';
 const CAT='<svg viewBox="6 0 60 50" aria-hidden="true">'+
@@ -75,13 +76,13 @@ css.textContent=
 '#shg .shtop button,#shg .shov button{font:700 13px/1 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;border:0;border-radius:999px;cursor:pointer}'+
 '#shg .shtop button{min-height:32px;padding:0 12px;background:rgba(20,14,8,.6);color:#fff}'+
 '#shg .shsk{position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:70px;height:70px;border-radius:50%;border:3px solid #fff;padding:0;cursor:pointer;background:conic-gradient(#ffb400 var(--p,0%),rgba(20,14,8,.55) 0);box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}'+
-'#shg .shsk svg{width:36px;height:36px;margin-top:-2px}#shg .shsk b{font:800 12px/1 -apple-system,sans-serif;text-shadow:0 1px 2px #000}'+
+'#shg .shsk svg{width:34px;height:34px;margin-top:2px;display:block}#shg .shsk b{font:800 12px/1 -apple-system,sans-serif;text-shadow:0 1px 2px #000}'+
 '#shg .shsk.rdy{animation:shPulse .9s ease-in-out infinite}@keyframes shPulse{50%{box-shadow:0 0 0 6px rgba(255,180,0,.45),0 0 18px #ffb400}}'+
 '#shg .shov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,14,26,.45);padding:20px}'+
 '#shg .shov[hidden]{display:none}'+
 '#shg .shp{width:min(100%,320px);background:#fffaf0;border-radius:20px;padding:18px 18px 14px;text-align:center;color:#2a1d16;box-shadow:0 8px 30px rgba(0,0,0,.35);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}'+
 '#shg .shp h2{margin:2px 0 6px;font-size:24px}#shg .shp p{margin:6px 0;font-size:14px;line-height:1.55}#shg .shp .big{font-size:30px;font-weight:800;color:#e6261f;margin:4px 0}'+
-'#shg .shp ul{text-align:left;margin:6px 0 8px;padding-left:20px;font-size:13.5px;line-height:1.6}'+
+'#shg .shp ul{text-align:left;margin:6px 0 8px;padding-left:20px;list-style:disc;font-size:13.5px;line-height:1.6}'+
 '#shg .shp .bts{display:flex;flex-direction:column;gap:8px;margin-top:12px}#shg .shp .bts button{min-height:44px;font-size:16px}'+
 '#shg .shp .pri{background:#e6261f;color:#fff}#shg .shp .sec{background:#efe4cf;color:#2a1d16}'+
 '#shg .shp .cr{margin-top:10px;font-size:10.5px;color:#8a7a66}'+
@@ -167,7 +168,7 @@ function buildSprites(){
  if(CATB)buildShip();
 }
 let CATB=null,CATT=null;
-async function buildShip(){const w=64*R,h=64*50/60*R;const [a,b]=await Promise.all([svgImg(CATB,w,h),svgImg(CATT,w,h)]);
+async function buildShip(){const w=SW*R,h=SH*R;const [a,b]=await Promise.all([svgImg(CATB,w,h),svgImg(CATT,w,h)]);
  if(a){SHIP=mk(w,h);SHIP.getContext('2d').drawImage(a,0,0,w,h)}if(b){SHIPTOP=mk(w,h);SHIPTOP.getContext('2d').drawImage(b,0,0,w,h)}}
 
 // ---------- 地圖（大阪：海港 → 街道 → 河邊 → 街道 → 公園；每塊 360×480，用到才畫） ----------
@@ -186,12 +187,12 @@ function drawChunk(k){const c=mk(W*R,CH*R),x=c.getContext('2d');x.scale(R,R);con
  const blocks=(y0,y1,left,right)=>{[[left[0],left[1]],[right[0],right[1]]].forEach(([x0,x1])=>{x.fillStyle='#f3ecdb';x.fillRect(x0,y0,x1-x0,y1-y0);
    for(let yy=y0+4;yy<y1-10;yy+=34){for(let xx=x0+4;xx<x1-10;xx+=34){const p=r();const w=Math.min(30,x1-4-xx),h=Math.min(30,y1-4-yy);if(w<14||h<14)continue;
     if(p<.12){x.fillStyle='#9fd67e';x.fillRect(xx,yy,w,h);tree(xx+w/2,yy+h/2,Math.min(w,h)*.36)}else if(p<.18){x.fillStyle='#c9ccd3';x.fillRect(xx,yy,w,h);car(xx+8,yy+h/2,true);if(w>22)car(xx+w-8,yy+h/2,true)}else house(xx,yy,w,h,ROOF[Math.floor(r()*ROOF.length)])}}})};
- if(reg=='sea'){water(0,CH,'#4fb6ea','#3aa3dc');for(let i=0;i<3;i++)boat(R2(30,330),R2(40,440),['#e6261f','#0a5cff','#ffb400'][i]);
+ if(reg=='sea'){water(0,CH,'#46aee4','#46aee4');for(let i=0;i<3;i++)boat(R2(30,330),R2(40,440),['#e6261f','#0a5cff','#ffb400'][i]);
   if(k==1){x.fillStyle='rgba(0,0,0,.18)';x.fillRect(236,164,124,170);x.fillStyle='#c9ccd3';x.fillRect(232,160,128,170);x.fillStyle='#b9bdc4';for(let i=0;i<8;i++)x.fillRect(232,166+i*21,128,2);
    x.fillStyle='#5fa8d3';x.fillRect(300,180,48,40);x.fillStyle='#8fd0ff';x.fillRect(304,184,40,14);tree(250,300,8);tree(344,308,8);
    // 觀覽車
    const fx=276,fy=250;x.strokeStyle='#e6261f';x.lineWidth=3;x.beginPath();x.moveTo(fx-14,fy+46);x.lineTo(fx,fy);x.lineTo(fx+14,fy+46);x.stroke();x.strokeStyle='#ffffff';x.lineWidth=2.4;x.beginPath();x.arc(fx,fy,34,0,7);x.stroke();x.lineWidth=1;for(let i=0;i<12;i++){const a=i*Math.PI/6;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+Math.cos(a)*34,fy+Math.sin(a)*34);x.stroke();x.fillStyle=ROOF[i%ROOF.length];x.beginPath();x.arc(fx+Math.cos(a)*34,fy+Math.sin(a)*34,3.6,0,7);x.fill()}x.fillStyle='#ffb400';x.beginPath();x.arc(fx,fy,4,0,7);x.fill()}}
- else if(reg=='shore'){water(300,CH,'#4fb6ea','#4fb6ea');x.fillStyle='#e9d7a8';x.beginPath();x.moveTo(0,310);for(let i=0;i<=12;i++)x.lineTo(i*30,300+Math.sin(i*1.3)*6);x.lineTo(W,0);x.lineTo(0,0);x.fill();
+ else if(reg=='shore'){water(300,CH,'#46aee4','#46aee4');x.fillStyle='#e9d7a8';x.beginPath();x.moveTo(0,310);for(let i=0;i<=12;i++)x.lineTo(i*30,300+Math.sin(i*1.3)*6);x.lineTo(W,0);x.lineTo(0,0);x.fill();
   x.fillStyle='#b9bdc4';x.fillRect(0,0,W,292);x.fillStyle='#d7dade';x.fillRect(0,286,W,8);
   road(162,0,36,250,true);x.fillStyle='#6b6f78';x.beginPath();x.arc(180,262,30,0,7);x.fill();x.fillStyle='#9fd67e';x.beginPath();x.arc(180,262,16,0,7);x.fill();tree(180,262,9);
   [[20,30],[20,110],[20,190],[250,30],[250,110],[250,190]].forEach(([wx,wy],i)=>{house(wx,wy,i<3?120:90,60,['#4a7bb7','#8a8f98','#3f9a9a','#5a9e6f','#c8553d','#4a7bb7'][i]);});
@@ -359,20 +360,20 @@ function drawEnemy(e){const im=IMG[e.img];const s=e.size,bob=Math.sin(G.time*4+e
  // 花盆底下的小火焰
  const fl=.8+Math.sin(G.time*30+e.ph)*.2;g.fillStyle='rgba(255,140,0,.85)';g.beginPath();g.ellipse(x,y+s*.5+4*fl,s*.11,s*.16*fl,0,0,7);g.fill();g.fillStyle='rgba(255,240,140,.95)';g.beginPath();g.ellipse(x,y+s*.48+3*fl,s*.055,s*.1*fl,0,0,7);g.fill();
  if(im)g.drawImage(im,x-s/2,y-s/2,s,s);else{g.fillStyle='#9be36a';g.beginPath();g.arc(x,y,s*.4,0,7);g.fill()}
- if(e.flash>0&&WHITE[e.img]){g.globalAlpha=.7;g.drawImage(WHITE[e.img],x-s/2,y-s/2,s,s);g.globalAlpha=1}
+ if(e.flash>0&&WHITE[e.img]){g.globalAlpha=.38;g.drawImage(WHITE[e.img],x-s/2,y-s/2,s,s);g.globalAlpha=1}
  if(e.k!='s'&&e.k!='boss'&&e.hp<e.maxhp){g.fillStyle='rgba(0,0,0,.45)';g.fillRect(x-s*.35,y-s*.56,s*.7,4);g.fillStyle='#7be36a';g.fillRect(x-s*.35,y-s*.56,s*.7*Math.max(0,e.hp/e.maxhp),4)}}
 function drawShip(){const x=G.x,y=G.y;if(G.inv>0&&Math.floor(G.inv*12)%2==0&&G.paw<=0)return;
- const w=64,h=64*50/60;
- g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(x+10,y+34,22,6,0,0,7);g.fill();
+ const w=SW,h=SH;
+ g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(x+12,y+40,26,7,0,0,7);g.fill();
  // 尾焰
  const fl=.8+Math.sin(G.time*40)*.2;g.fillStyle='rgba(120,200,255,.55)';g.beginPath();g.ellipse(x,y+h*.5+6*fl,5,10*fl,0,0,7);g.fill();
  if(SHIP)g.drawImage(SHIP,x-w/2,y-h/2,w,h);else{g.fillStyle='#e6261f';g.fillRect(x-30,y+4,60,6);g.beginPath();g.arc(x,y+8,10,0,7);g.fill()}
  // 螺旋槳（在飛機正中央轉）
- const px=x,py=y-h/2+32.6*64/60;g.fillStyle='rgba(207,214,221,.55)';g.beginPath();g.arc(px,py,11.5,0,7);g.fill();
- g.save();g.translate(px,py);g.rotate(G.time*38);g.fillStyle='rgba(91,100,112,.85)';g.fillRect(-11.5,-1.1,23,2.2);g.restore();
+ const k=SW/60,px=x,py=y-h/2+32.6*k;g.fillStyle='rgba(207,214,221,.55)';g.beginPath();g.arc(px,py,11*k,0,7);g.fill();
+ g.save();g.translate(px,py);g.rotate(G.time*38);g.fillStyle='rgba(91,100,112,.85)';g.fillRect(-11*k,-1.1*k,22*k,2.2*k);g.restore();
  if(SHIPTOP)g.drawImage(SHIPTOP,x-w/2,y-h/2,w,h);
  // 血條
- const bw=54;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x-bw/2,y+h/2+6,bw,6);g.fillStyle=G.hp>50?'#5ee36a':G.hp>25?'#ffc21a':'#ff4d4d';g.fillRect(x-bw/2+1,y+h/2+7,(bw-2)*G.hp/HPMAX,4)}
+ const bw=60;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x-bw/2,y+h/2+6,bw,6);g.fillStyle=G.hp>50?'#5ee36a':G.hp>25?'#ffc21a':'#ff4d4d';g.fillRect(x-bw/2+1,y+h/2+7,(bw-2)*G.hp/HPMAX,4)}
 function panel(x,y,w,h){g.fillStyle='rgba(20,14,8,.58)';g.beginPath();g.moveTo(x+8,y);g.arcTo(x+w,y,x+w,y+h,8);g.arcTo(x+w,y+h,x,y+h,8);g.arcTo(x,y+h,x,y,8);g.arcTo(x,y,x+w,y,8);g.fill()}
 const FONT='-apple-system,"PingFang TC","Noto Sans TC",sans-serif';
 function hud(){const y0=topPad;g.textBaseline='middle';
@@ -417,7 +418,7 @@ function frame(t){if(!running)return;raf=requestAnimationFrame(frame);let dt=(t-
  if(!paused){let n=dt>1/45?2:1;for(let i=0;i<n;i++)step(dt/n)}draw()}
 
 // ---------- 畫面和按鈕 ----------
-const PAW='<svg viewBox="-34 -62 68 84" aria-hidden="true"><path d="M0 18V-8" stroke="#2a1d16" stroke-width="20" stroke-linecap="round"/><path d="M0 18V-8" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cy="-26" r="22" fill="#fff" stroke="#2a1d16" stroke-width="3"/><ellipse cy="-20" rx="9" ry="7" fill="#f7a8b8"/><g fill="#f7a8b8"><ellipse cx="-12" cy="-36" rx="4" ry="5"/><ellipse cx="-4" cy="-42" rx="4" ry="5"/><ellipse cx="4" cy="-42" rx="4" ry="5"/><ellipse cx="12" cy="-36" rx="4" ry="5"/></g></svg>';
+const PAW='<svg viewBox="-30 -30 60 60" aria-hidden="true"><g fill="#fff" stroke="#2a1d16" stroke-width="2.4"><ellipse cx="0" cy="8" rx="17" ry="15"/><circle cx="-17" cy="-10" r="7.5"/><circle cx="-6" cy="-19" r="7.5"/><circle cx="6" cy="-19" r="7.5"/><circle cx="17" cy="-10" r="7.5"/></g><g fill="#f7a8b8"><ellipse cx="0" cy="10" rx="9" ry="7.5"/><circle cx="-17" cy="-10" r="3.6"/><circle cx="-6" cy="-19" r="3.6"/><circle cx="6" cy="-19" r="3.6"/><circle cx="17" cy="-10" r="3.6"/></g></svg>';
 const CR='招財貓機長、醜萌怪等角色 © JP Walking（melvinpy），未經同意請勿使用';
 function catSmall(){return CATB?CATB.replace('</svg>','')+CATT.replace(/^<svg[^>]*>/,''):''}
 function ov(html){const o=root.querySelector('#shOv');if(!html){o.hidden=true;o.innerHTML='';return}o.innerHTML='<div class="shp">'+html+'</div>';o.hidden=false;
@@ -426,7 +427,7 @@ function title(){st='title';paused=false;if(!G)newGame(0);
  ov(catSmall().replace('<svg ','<svg class="pil" ')+'<h2>機長出擊</h2><p>大阪上空出現一大群醜萌怪！</p><ul><li>手指按住畫面拖曳，移動機長的飛機，會自動射出金幣</li><li>打倒萌怪會掉星星，吃滿升級子彈（最高 Lv.5）</li><li>愛心可以補血</li><li>左下角招財手充滿了按一下，畫面上的子彈全部變金幣</li><li>一關 10 波，最後打倒頭目就過關</li></ul>'+
   (REC.best?'<p>最高分 <b>'+REC.best+'</b></p>':'')+'<div class="bts"><button class="pri" data-a="start">開始</button><button class="sec" data-a="exit">← 換遊戲</button></div><p class="cr">只是遊戲分數，只存在這支手機，跟其他遊戲分開。<br>'+CR+'</p>')}
 function act(a){SND.ctx();
- if(a=='start'){newGame(0);castleY=null;scroll=0;REC.plays++;save();st='play';paused=false;ov('')}
+ if(a=='start'){const dw=+(new URLSearchParams(location.search).get('shootw')||0);newGame(Math.min(dw,WAVES.length));castleY=null;scroll=dw?CH*9:0;REC.plays++;save();st='play';paused=false;ov('')}
  else if(a=='resume'){paused=false;ov('')}
  else if(a=='retry'){const w=G.wave,sn=G.snap;const keepCastle=w>=WAVES.length;newGame(w,sn);if(!keepCastle)castleY=null;st='play';paused=false;ov('')}
  else if(a=='again'){act('start')}
