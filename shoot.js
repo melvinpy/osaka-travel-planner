@@ -1,7 +1,8 @@
 // JAPAN FREE Walking：遊戲「機長出擊」（直向捲動的飛機射擊，單人）
 // 遊戲選單按「機長出擊」才載入。手指按住拖曳移動飛機，飛機會自動射擊；一共 10 關（大阪、京都、奈良、東京、富士山、北海道、福岡、廣島、沖繩、東京夜晚），
 // 每關 10 波加頭目（Melvin 的 10 隻醜萌怪 m0–m9 各當一關的頭目），過關開放下一關（記在 jfw_shoot.stage）。
-// 地面怪：醜萌怪會從地上冒出來（碰到的房子大樓垮掉），有的還會邊走邊撞；右下角「低飛」鈕按了機長飛低一點，子彈才打得到地面怪，地面怪都沒了會自己拉高。
+// 地面怪：醜萌怪會從地上冒出來（碰到的房子大樓垮掉），有的還會邊走邊撞；右下角「低飛」鈕按了機長飛低一點，子彈才打得到地面怪，
+// 低飛時打不到空中的萌怪和頭目（Melvin 1/2 要的），要按「拉高」才打得到；地面怪都沒了會自己拉高。
 // 打倒萌怪會掉星星，吃滿升級子彈（Lv.1–5）；大隻的會掉愛心補血。左下角招財手充滿後按一下：招財貓舉手，畫面上的敵人子彈全部變成金幣。
 // 分數只存在這支手機（localStorage jfw_shoot），跟其他遊戲分開；不上 Supabase、不用登入。聲音開關存 jfw_shoot_mute。
 // 玩家飛機：招財貓機長的俯視圖（機頭朝上），跟 flight.js「飛行中」航線地圖上那架機長飛機同一份 SVG，螺旋槳在畫布上轉。
@@ -327,7 +328,7 @@ function spawnGround(d){const K=KIND.g,D=DIFF(G.stage);
   const e={k:'g',img:d.img,size:K.size,hp:Math.round((K.hp+K.hpw*G.wave)*D.hp),gx,gm:m,st:'warn',t:0,up:0,walk:!!d.walk,vx:(gx<180?1:-1)*rnd(18,28),wT:0,
    fire:{every:2.6*D.fire,sp:130*D.sp},next:1.1,score:K.score,stars:K.stars,heal:K.heal,flash:0,ph:Math.random()*6,alive:true,counted:false,x:0,y:0,r:10,gs:1};
   e.maxhp=e.hp;groundPos(e);G.en.push(e);G.gsp=(G.gsp||0)+1;SND.rumble();
-  if(!G.hinted&&(REC.lowHint||0)<3){G.hinted=true;REC.lowHint=(REC.lowHint||0)+1;save();floatTxt(W/2,H*.5,'地面怪！按右下角「低飛」才打得到','#7dffb0',2.6)}return true}return false}
+  if(!G.hinted&&(REC.lowHint||0)<3){G.hinted=true;REC.lowHint=(REC.lowHint||0)+1;save();floatTxt(W/2,H*.5,'地面怪！按右下角「低飛」才打得到','#7dffb0',2.6);floatTxt(W/2,H*.5+20,'低飛時打不到天上的','#ffffff',2.6)}return true}return false}
 function wreckAt(gx,m,r){if(GR){try{GR.destroyAt(gx,m,r)}catch(x){}}DEST2.push({gx,m,r});if(DEST2.length>300)DEST2.shift();const k=Math.floor(m/CH);for(const kk of [k-1,k,k+1])chunks.delete(kk)}
 function groundUpdate(e,dt){e.t+=dt;
  if(e.st=='warn'){if(e.t>.75){e.st='rise';e.t=0;wreckAt(e.gx,e.gm,36);SND.crash();G.shake=Math.max(G.shake,.18);groundPos(e);burstDirt(e)}}
@@ -432,7 +433,7 @@ function step(dt){if(!G)return;G.time+=dt;
  G.en=G.en.filter(e=>e.alive&&!e.gone);
  // 玩家子彈
  for(const b of G.pb){b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y<-20||b.x<-20||b.x>W+20){b.dead=true;continue}
-  for(const e of G.en){if(!e.alive||e.y<-e.size*.3)continue;if(e.k=='g'&&(!b.gnd||e.up<.5))continue;if(Math.abs(b.x-e.x)<e.r+4&&Math.abs(b.y-e.y)<e.r+6){if(e.k=='boss'&&e.enter)continue;damage(e,b.dmg);b.dead=true;if(Math.random()<.35)G.fx.push({t:'spark',x:b.x,y:b.y,vx:rnd(-40,40),vy:rnd(-60,0),life:.2,max:.3,col:'#fff'});break}}}
+  for(const e of G.en){if(!e.alive||e.y<-e.size*.3)continue;if(e.k=='g'?(!b.gnd||e.up<.5):b.gnd)continue;if(Math.abs(b.x-e.x)<e.r+4&&Math.abs(b.y-e.y)<e.r+6){if(e.k=='boss'&&e.enter)continue;damage(e,b.dmg);b.dead=true;if(Math.random()<.35)G.fx.push({t:'spark',x:b.x,y:b.y,vx:rnd(-40,40),vy:rnd(-60,0),life:.2,max:.3,col:'#fff'});break}}}
  G.pb=G.pb.filter(b=>!b.dead);
  // 敵人子彈
  const hx=G.x,hy=G.y+2;
@@ -515,7 +516,7 @@ function draw(){
  for(const it of G.it){const sp=it.t=='star'?SPR.star:it.t=='heart'?SPR.heart:SPR.coin;const s=it.t=='star'?18+Math.sin(G.time*8+it.x)*2:it.t=='heart'?22:12;g.drawImage(sp,it.x-s/2,it.y-s/2*(it.t=='coin'?16/12:1),s,it.t=='coin'?16:s*(it.t=='heart'?22/24:1))}
  for(const e of G.en)if(e.alive&&e.k=='g')drawGround(e);
  for(const e of G.en)if(e.alive&&e.k!='g')drawEnemy(e);
- for(const b of G.pb){const sp=b.big?SPR.coinB:SPR.coin;b.big?g.drawImage(sp,b.x-8,b.y-10,16,20):g.drawImage(sp,b.x-6,b.y-8,12,16)}
+ for(const b of G.pb){const sp=b.big?SPR.coinB:SPR.coin,k=b.gnd?.75:1;if(b.gnd)g.globalAlpha=.85;b.big?g.drawImage(sp,b.x-8*k,b.y-10*k,16*k,20*k):g.drawImage(sp,b.x-6*k,b.y-8*k,12*k,16*k);g.globalAlpha=1}
  if(st!='over')drawShip();
  for(const b of G.eb){b.big?g.drawImage(SPR.ebB,b.x-10,b.y-10,20,20):g.drawImage(SPR.eb,b.x-7,b.y-7,14,14)}
  for(const f of G.fx){const a=Math.max(0,f.life/f.max);g.globalAlpha=a;if(f.t=='puff'){const s=40*f.s*(1.4-a*.6);g.drawImage(f.dirt?SPR.dust:SPR.puff,f.x-s/2,f.y-s/2,s,s)}else if(f.dirt){g.fillStyle='#7a5a3c';g.fillRect(f.x-2,f.y-2,4,4)}else g.drawImage(SPR.spark,f.x-6,f.y-6,12,12)}g.globalAlpha=1;
@@ -541,12 +542,12 @@ function ov(html){const o=root.querySelector('#shOv');if(!html){o.hidden=true;o.
 function stageGrid(){let h='<div class="stg">';for(let i=0;i<STAGES.length;i++){const ok=i<=REC.stage;h+='<button type="button" data-a="st'+i+'"'+(ok?'':' disabled')+(i==Math.min(REC.stage,9)?' class="cur"':'')+'><b>'+(i+1)+'</b>'+(ok?STAGES[i].name:'未開放')+'</button>'}return h+'</div>'}
 function title(){st='title';paused=false;if(!G){newGame(0);G.intro=0}
  const nx=Math.min(REC.stage,STAGES.length-1);
- ov(PLANE.replace('<svg ','<svg class="pil" ')+'<h2>機長出擊</h2><p>醜萌怪佔領了日本 10 個地方！</p><ul><li>手指按住畫面拖曳移動機長的飛機，會自動射出金幣</li><li>打倒萌怪會掉星星，吃滿升級子彈（最高 Lv.5）；愛心補血</li><li>左下角招財手充滿了按一下，畫面上的子彈全部變金幣</li><li>地面怪會從地上冒出來，撞壞房子。按右下角「低飛」飛低一點才打得到它</li><li>一關 10 波加頭目，過關打下一個地方，一共 10 關</li></ul>'+
+ ov(PLANE.replace('<svg ','<svg class="pil" ')+'<h2>機長出擊</h2><p>醜萌怪佔領了日本 10 個地方！</p><ul><li>手指按住畫面拖曳移動機長的飛機，會自動射出金幣</li><li>打倒萌怪會掉星星，吃滿升級子彈（最高 Lv.5）；愛心補血</li><li>左下角招財手充滿了按一下，畫面上的子彈全部變金幣</li><li>地面怪會從地上冒出來，撞壞房子。按右下角「低飛」飛低一點才打得到它；低飛時打不到天上的，要按「拉高」</li><li>一關 10 波加頭目，過關打下一個地方，一共 10 關</li></ul>'+
   (REC.best?'<p>最高分 <b>'+REC.best+'</b></p>':'')+'<div class="bts"><button class="pri" data-a="st'+nx+'">'+(nx?'從第 '+(nx+1)+' 關 '+STAGES[nx].name+' 開始':'開始')+'</button></div>'+(REC.stage>0?'<p style="margin-top:10px">選關（過關才會開放下一關）</p>'+stageGrid():'')+'<div class="bts"><button class="sec" data-a="exit">← 換遊戲</button></div><p class="cr">只是遊戲分數，只存在這支手機，跟其他遊戲分開。<br>'+CR+'</p>')}
 // 開始第 s 關：snap 是帶過來的子彈等級、分數（過關接下一關時用）
 function startStage(s,snap,fromWave){setMap(s);newGame(s,fromWave||0,snap);G.stSnap=snap||null;if(fromWave)scroll=CH*9;st='play';paused=false;ov('')}
 function act(a){SND.ctx();
- if(/^st\d+$/.test(a)){const n=+a.slice(2);if(n>REC.stage)return;const q=new URLSearchParams(location.search),dw=+(q.get('shootw')||0);REC.plays++;save();startStage(n,null,Math.min(dw,WAVES.length))}
+ if(/^st\d+$/.test(a)){const q=new URLSearchParams(location.search),dw=+(q.get('shootw')||0);let n=+a.slice(2);if(q.get('shoots'))n=clamp(+q.get('shoots')-1,0,9);else if(n>REC.stage)return;REC.plays++;save();startStage(n,null,Math.min(dw,WAVES.length))}
  else if(a=='start'){const q=new URLSearchParams(location.search),ds=clamp((+(q.get('shoots')||1))-1,0,9),dw=+(q.get('shootw')||0);REC.plays++;save();startStage(ds,null,Math.min(dw,WAVES.length))}
  else if(a=='resume'){paused=false;ov('')}
  else if(a=='retry'){const w=G.wave,sn=G.snap,ss=G.stSnap,s0=G.stage;const keepCastle=w>=WV.length;newGame(s0,w,sn);G.stSnap=ss;G.intro=0;if(!keepCastle)castleY=null;st='play';paused=false;ov('')}
