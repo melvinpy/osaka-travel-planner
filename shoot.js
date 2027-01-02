@@ -4,7 +4,7 @@
 // 分數只存在這支手機（localStorage jfw_shoot），跟其他遊戲分開；不上 Supabase、不用登入。聲音開關存 jfw_shoot_mute。
 // 玩家飛機：招財貓機長的俯視圖（機頭朝上），跟 flight.js「飛行中」航線地圖上那架機長飛機同一份 SVG，螺旋槳在畫布上轉。
 // 敵人：Melvin 的 11 隻醜萌怪（slot/m0–m10.webp，跟拉霸同一批，從他的六視圖正面切下來，沒有重畫）；頭目是放大的同一批萌怪。
-// 地面的房子、車子、樹都畫成斜斜往下看的立體樣子（屋頂＋正面牆＋影子）。
+// 地面是真的 3D（shoot3d.js，three.js）：斜上方往下看，房子大樓高低不同、河和港口往下凹、公園有小山、頭目時大阪城捲進來，有影子和雲。手機不支援時用 2D 地面（房子畫成屋頂＋正面牆＋影子）。
 // 遊戲類型參考一般的直向射擊遊戲，名字、畫面、角色和介面都是這個網站自己的。
 // 角色版權：招財貓機長、醜萌怪的設計 © 2026 melvinpy，保留所有權利。不在 LICENSE 的非商業授權範圍內，未經作者書面同意，任何人不得使用、複製、修改或改作。詳見 NOTICE.md。
 (function(){
@@ -67,7 +67,7 @@ const css=document.createElement('style');
 css.textContent=
 '#shg{position:fixed;inset:0;z-index:2600;background:#0d1a2b;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}'+
 '#shg .shw{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);overflow:hidden}'+
-'#shg canvas{display:block;width:100%;height:100%;touch-action:none}'+
+'#shg canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}'+
 '#shg .shtop{position:absolute;top:0;right:0;display:flex;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 8px) 8px 0 0}'+
 '#shg .shtop button,#shg .shov button{font:700 13px/1 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;border:0;border-radius:999px;cursor:pointer}'+
 '#shg .shtop button{min-height:32px;padding:0 12px;background:rgba(20,14,8,.6);color:#fff}'+
@@ -75,7 +75,7 @@ css.textContent=
 '#shg .shsk svg{width:34px;height:34px;margin-top:2px;display:block}#shg .shsk b{font:800 12px/1 -apple-system,sans-serif;text-shadow:0 1px 2px #000}'+
 '#shg .shsk.rdy{animation:shPulse .9s ease-in-out infinite}@keyframes shPulse{50%{box-shadow:0 0 0 6px rgba(255,180,0,.45),0 0 18px #ffb400}}'+
 '#shg .shov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,14,26,.45);padding:20px}'+
-'#shg .shov[hidden]{display:none}'+
+'#shg .shov[hidden],#shg canvas[hidden]{display:none}'+
 '#shg .shp{width:min(100%,320px);background:#fffaf0;border-radius:20px;padding:18px 18px 14px;text-align:center;color:#2a1d16;box-shadow:0 8px 30px rgba(0,0,0,.35);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}'+
 '#shg .shp h2{margin:2px 0 6px;font-size:24px}#shg .shp p{margin:6px 0;font-size:14px;line-height:1.55}#shg .shp .big{font-size:30px;font-weight:800;color:#e6261f;margin:4px 0}'+
 '#shg .shp ul{text-align:left;margin:6px 0 8px;padding-left:20px;list-style:disc;font-size:13.5px;line-height:1.6}'+
@@ -117,7 +117,7 @@ function svgImg(svg,w,h){return new Promise(res=>{const im=new Image();im.onload
 function loadImg(src){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src})}
 
 // ---------- 狀態 ----------
-let root=null,cv=null,g=null,api=null,raf=0,lastT=0,running=false;
+let GR=null,cv3=null,gr3=0,S3V='shoot3d.js?v=1',root=null,cv=null,g=null,api=null,raf=0,lastT=0,running=false;
 let gw=360,gh=640,S=1,H=640,R=2,topPad=10;
 let IMG=[],WHITE=[],SHIP=null,SPR={},CASTLE=null;
 let st='title',paused=false;
@@ -144,6 +144,7 @@ function layout(){if(!root)return;
  cv.width=Math.round(gw*dpr);cv.height=Math.round(gh*dpr);
  const pr=document.createElement('div');pr.style.cssText='position:absolute;top:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden';root.appendChild(pr);topPad=(pr.offsetHeight||0)/S+8;pr.remove();
  if(Math.abs(nR-R)>.01||!SPR.coin){R=nR;chunks.clear();buildSprites()}
+ if(GR){GR.resize(gw,gh,dpr);GR.setView(W,H);gr3=0}
  if(G){G.x=clamp(G.x,20,W-20);G.y=clamp(G.y,topPad+60,H-40)}
 }
 
@@ -403,9 +404,11 @@ function drawPaw(){if(G.paw<=0)return;const u=1-G.paw/1.6;const a=u<.15?u/.15:u>
  g.fillStyle='#fff';g.strokeStyle='#2a1d16';g.lineWidth=3;g.beginPath();g.arc(0,-28,30,0,7);g.fill();g.stroke();
  g.fillStyle='#f7a8b8';g.beginPath();g.ellipse(0,-20,12,10,0,0,7);g.fill();[[-17,-42],[-6,-50],[6,-50],[17,-42]].forEach(([px,py])=>{g.beginPath();g.ellipse(px,py,5,6,0,0,7);g.fill()});
  g.restore();g.font='900 24px '+FONT;g.textAlign='center';g.lineWidth=6;g.strokeStyle='#2a1d16';g.fillStyle='#ffd21f';g.strokeText('招財！',W/2,H*.3);g.fillText('招財！',W/2,H*.3);g.textAlign='left';g.globalAlpha=1}
-function draw(){g.setTransform(R,0,0,R,0,0);
+function draw(){
+ if(GR){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);if(!(paused&&gr3)){try{GR.render(scroll,castleY,performance.now()/1000);gr3=1}catch(e){drop3d()}}}
+ g.setTransform(R,0,0,R,0,0);
  let sx=0,sy=0;if(G&&G.shake>0){sx=rnd(-3,3);sy=rnd(-3,3)}g.translate(sx,sy);
- mapDraw();
+ if(!GR)mapDraw();
  if(!G){return}
  for(const it of G.it){const sp=it.t=='star'?SPR.star:it.t=='heart'?SPR.heart:SPR.coin;const s=it.t=='star'?18+Math.sin(G.time*8+it.x)*2:it.t=='heart'?22:12;g.drawImage(sp,it.x-s/2,it.y-s/2*(it.t=='coin'?16/12:1),s,it.t=='coin'?16:s*(it.t=='heart'?22/24:1))}
  for(const e of G.en)if(e.alive)drawEnemy(e);
@@ -453,11 +456,16 @@ function pmove(e){if(!drag||e.pointerId!==drag.id)return;e.preventDefault();cons
 function pup(e){if(drag&&e.pointerId===drag.id)drag=null}
 function noTouch(e){if(e.target.closest&&e.target.closest('button'))return;e.preventDefault()}
 
+// ---------- 3D 地面（shoot3d.js，three.js）：手機不支援或載入失敗就用 2D 地面；網址加 ?shoot2d=1 強制 2D ----------
+function try3d(){if(GR||/[?&]shoot2d=1/.test(location.search)||!root)return;const box=root;
+ let pr;try{pr=import('./'+S3V)}catch(e){return}pr.then(m=>{if(root!==box||GR)return;let gr;try{gr=m.createGround(cv3,{W,CH})}catch(e){return}
+  GR=gr;cv3.hidden=false;cv3.addEventListener('webglcontextlost',drop3d,{once:true});layout()}).catch(()=>{})}
+function drop3d(){if(GR){try{GR.dispose()}catch(e){}}GR=null;gr3=0;if(cv3)cv3.hidden=true}
 async function open(a){api=a||{};stop();
  root=document.createElement('div');root.id='shg';
- root.innerHTML='<div class="shw"><canvas id="shc" aria-label="機長出擊遊戲畫面，用手指拖曳移動飛機"></canvas><div class="shtop"><button type="button" id="shSnd"></button><button type="button" id="shPause">暫停</button></div><button type="button" class="shsk" id="shSk" aria-label="招財技能"><span>'+PAW+'</span><b>0%</b></button><div class="shov" id="shOv" hidden></div></div>';
+ root.innerHTML='<div class="shw"><canvas id="shg3" hidden></canvas><canvas id="shc" aria-label="機長出擊遊戲畫面，用手指拖曳移動飛機"></canvas><div class="shtop"><button type="button" id="shSnd"></button><button type="button" id="shPause">暫停</button></div><button type="button" class="shsk" id="shSk" aria-label="招財技能"><span>'+PAW+'</span><b>0%</b></button><div class="shov" id="shOv" hidden></div></div>';
  document.body.appendChild(root);document.documentElement.style.overflow='hidden';
- cv=root.querySelector('#shc');g=cv.getContext('2d');
+ cv=root.querySelector('#shc');g=cv.getContext('2d');cv3=root.querySelector('#shg3');
  root.querySelector('#shSnd').onclick=()=>{SND.mute=!SND.mute;try{localStorage.setItem('jfw_shoot_mute',SND.mute?'1':'')}catch(e){}sndBtn();if(!SND.mute)SND.tone(880,.08,'sine',.1)};sndBtn();
  root.querySelector('#shPause').onclick=()=>act(paused?'resume':'pause');
  root.querySelector('#shSk').onclick=e=>{e.stopPropagation();useSkill()};
@@ -466,8 +474,8 @@ async function open(a){api=a||{};stop();
  document.addEventListener('visibilitychange',onVis);addEventListener('resize',layout);addEventListener('keydown',onKey);addEventListener('keyup',onKey);
  if(!IMG.length)IMG=await Promise.all([...Array(11).keys()].map(i=>loadImg('slot/m'+i+'.webp')));
  if(!root)return;SPR.coin=null;layout();G=null;scroll=0;castleY=null;skLast=-1;title();
- running=true;lastT=performance.now();raf=requestAnimationFrame(frame)}
-function stop(){running=false;cancelAnimationFrame(raf);drag=null;keys={};later.length=0;
+ running=true;lastT=performance.now();raf=requestAnimationFrame(frame);try3d()}
+function stop(){running=false;cancelAnimationFrame(raf);drop3d();cv3=null;drag=null;keys={};later.length=0;
  document.removeEventListener('visibilitychange',onVis);removeEventListener('resize',layout);removeEventListener('keydown',onKey);removeEventListener('keyup',onKey);
  if(root){root.remove();root=null;document.documentElement.style.overflow=''}G=null;st='title'}
 // 測試用（tests/shoot-sim.test.cjs）：不畫畫面直接跑
