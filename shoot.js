@@ -176,8 +176,8 @@ function drawChunk(k){const c=mk(W*R,CH*R),x=c.getContext('2d');x.scale(R,R);con
   const cy=ty-tr*.45,gr=x.createRadialGradient(tx-tr*.35,cy-tr*.4,tr*.15,tx,cy,tr);gr.addColorStop(0,shade(col,1.35));gr.addColorStop(.7,col);gr.addColorStop(1,shade(col,.72));x.fillStyle=gr;x.beginPath();x.arc(tx,cy,tr,0,7);x.fill()};
  const sakura=(tx,ty,tr)=>{tree(tx,ty,tr,'#f0a0bf');x.fillStyle='#fde0ea';for(let i=0;i<4;i++){x.beginPath();x.arc(tx+R2(-tr*.5,tr*.4),ty-tr*.45+R2(-tr*.6,tr*.3),tr*.24,0,7);x.fill()}};
  // 立體的房子：從南邊斜斜往下看，上面是屋頂，下面看得到正面的牆（有窗戶），右邊有影子
- const house=(hx,hy,w,h,col,z,flat)=>{z=Math.min(z==null?Math.round(R2(7,12)):z,h-9);const rh=h-z;
-  x.fillStyle='rgba(0,0,0,.24)';x.beginPath();x.moveTo(hx+w,hy+2);x.lineTo(hx+w+z*.55,hy+2+z*.35);x.lineTo(hx+w+z*.55,hy+h+z*.2);x.lineTo(hx+z*.55,hy+h+z*.2);x.lineTo(hx,hy+h);x.closePath();x.fill();
+ const house=(hx,hy,w,h,col,z,flat)=>{z=Math.min(z==null?Math.round(R2(9,14)):z,h-9);const rh=h-z;
+  x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.moveTo(hx+w,hy+2);x.lineTo(hx+w+z*.55,hy+2+z*.35);x.lineTo(hx+w+z*.55,hy+h+z*.2);x.lineTo(hx+z*.55,hy+h+z*.2);x.lineTo(hx,hy+h);x.closePath();x.fill();
   x.fillStyle=shade(col,.62);x.fillRect(hx,hy+rh,w,z);
   x.fillStyle='rgba(255,236,170,.85)';const fl=Math.max(1,Math.floor((z-3)/6));for(let f=0;f<fl;f++)for(let wx=hx+3;wx<hx+w-4;wx+=7)x.fillRect(wx,hy+rh+3+f*6,3.4,3);
   if(!flat&&z>=7){x.fillStyle='#5a3a22';x.fillRect(hx+w/2-2.5,hy+h-5,5,5)}
@@ -194,7 +194,7 @@ function drawChunk(k){const c=mk(W*R,CH*R),x=c.getContext('2d');x.scale(R,R);con
     if(p<.12){x.fillStyle='#9fd67e';x.fillRect(xx,yy,w,h);tree(xx+w/2,yy+h/2,Math.min(w,h)*.36)}else if(p<.18){x.fillStyle='#c9ccd3';x.fillRect(xx,yy,w,h);car(xx+8,yy+h/2,true);if(w>22)car(xx+w-8,yy+h/2,true)}else if(p<.3)house(xx,yy,w,h,['#b9bdc4','#d9c7a8','#a9c4d6','#e0b98a'][Math.floor(r()*4)],Math.round(R2(12,16)),true);else house(xx,yy,w,h,ROOF[Math.floor(r()*ROOF.length)])}}})};
  if(reg=='sea'){water(0,CH,'#46aee4','#46aee4');for(let i=0;i<3;i++)boat(R2(30,330),R2(40,440),['#e6261f','#0a5cff','#ffb400'][i]);
   if(k==1){x.fillStyle='rgba(0,0,0,.18)';x.fillRect(236,164,124,170);x.fillStyle='#c9ccd3';x.fillRect(232,160,128,170);x.fillStyle='#b9bdc4';for(let i=0;i<8;i++)x.fillRect(232,166+i*21,128,2);
-   x.fillStyle='#5fa8d3';x.fillRect(300,180,48,40);x.fillStyle='#8fd0ff';x.fillRect(304,184,40,14);tree(250,300,8);tree(344,308,8);
+   house(298,176,52,50,'#5fa8d3',16,true);tree(250,300,8);tree(344,308,8);
    // 觀覽車
    const fx=276,fy=250;x.strokeStyle='#e6261f';x.lineWidth=3;x.beginPath();x.moveTo(fx-14,fy+46);x.lineTo(fx,fy);x.lineTo(fx+14,fy+46);x.stroke();x.strokeStyle='#ffffff';x.lineWidth=2.4;x.beginPath();x.arc(fx,fy,34,0,7);x.stroke();x.lineWidth=1;for(let i=0;i<12;i++){const a=i*Math.PI/6;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx+Math.cos(a)*34,fy+Math.sin(a)*34);x.stroke();x.fillStyle=ROOF[i%ROOF.length];x.beginPath();x.arc(fx+Math.cos(a)*34,fy+Math.sin(a)*34,3.6,0,7);x.fill()}x.fillStyle='#ffb400';x.beginPath();x.arc(fx,fy,4,0,7);x.fill()}}
  else if(reg=='shore'){water(300,CH,'#46aee4','#46aee4');x.fillStyle='#e9d7a8';x.beginPath();x.moveTo(0,310);for(let i=0;i<=12;i++)x.lineTo(i*30,300+Math.sin(i*1.3)*6);x.lineTo(W,0);x.lineTo(0,0);x.fill();
