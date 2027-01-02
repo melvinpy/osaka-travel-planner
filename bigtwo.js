@@ -260,7 +260,7 @@ function mjOpen(){CSND.btn(0);const go=()=>{game='mj';mode=null;S=null;ssMode=nu
  if(window.JFW_MJ)return go();const s=document.createElement('script');s.src=MJV;s.onload=go;
  s.onerror=()=>{$('bdB').insertAdjacentHTML('beforeend','<div class="pm" id="bdPm"><div class="pmb"><p>麻將沒有載入成功，請連上網路再試一次。</p><button type="button" class="sec" onclick="this.closest(\'.pm\').remove()">好</button></div></div>')};document.body.appendChild(s)}
 // ---------- 機長出擊（shoot.js，第一次按才載入；直向捲動的飛機射擊，單人，分數只存手機、跟其他遊戲分開） ----------
-const SHV='shoot.js?v=2';
+const SHV='shoot.js?v=3';
 function shootOpen(){CSND.btn(0);const go=()=>window.JFW_SHOOT.open({back:()=>picker()});
  if(window.JFW_SHOOT)return go();const s=document.createElement('script');s.src=SHV;s.onload=go;
  s.onerror=()=>{$('bdB').insertAdjacentHTML('beforeend','<div class="pm" id="bdPm"><div class="pmb"><p>機長出擊沒有載入成功，請連上網路再試一次。</p><button type="button" class="sec" onclick="this.closest(\'.pm\').remove()">好</button></div></div>')};document.body.appendChild(s)}

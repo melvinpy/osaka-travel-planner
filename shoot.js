@@ -275,7 +275,7 @@ function fireEnemy(e,dt){const f=e.fire;if(!f||e.y<16||e.y>H*.72||!e.alive)retur
 // ---------- 頭目 ----------
 function spawnBoss(){const b={k:'boss',img:BOSS.img,size:BOSS.size,r:BOSS.size*.34,hp:BOSS.hp,maxhp:BOSS.hp,x:W/2,y:-BOSS.size,t:0,flash:0,alive:true,score:BOSS.score,stars:10,heal:0,ph:0,enter:true,aT:1.5,rT:3.5,sT:0,spin:0,sumT:6,counted:false};
  G.boss=b;G.en.push(b)}
-function bossUpdate(b,dt){b.t+=dt;const ty=topPad+100;
+function bossUpdate(b,dt){b.t+=dt;const ty=topPad+150;
  if(b.enter){b.y+=(ty-b.y)*Math.min(1,dt*1.4);if(Math.abs(b.y-ty)<2){b.enter=false;b.t=0}return}
  b.x=W/2+Math.sin(b.t*.55)*(W/2-90);b.y=ty+Math.sin(b.t*1.1)*14;
  const p2=b.hp<b.maxhp*.5,ang=()=>Math.atan2(G.y-b.y,G.x-b.x);
