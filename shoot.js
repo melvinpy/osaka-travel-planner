@@ -55,7 +55,7 @@ const WAVES=[
  [...rep(7,.35,()=>sm(6,sweep(0,60,200),aim(3,1))),...shift(1.2,rep(7,.35,()=>sm(6,sweep(1,70,220),aim(3,1.2)))),...shift(4,rep(6,.4,i=>sm(5,dive(60+i*48,85)))),[6,md(10,hover(120,120,5),{t:'aim3',every:1.8,first:.8})],[6.2,md(10,hover(240,120,5),{t:'ring',n:9,every:2.4,first:1.4})]]
 ];
 const KIND={s:{size:44,hp:4,hpw:.35,score:100,stars:1,heal:0},m:{size:60,hp:16,hpw:1.2,score:300,stars:3,heal:.15},b:{size:88,hp:70,hpw:6,score:800,stars:6,heal:1},
- g:{size:62,hp:9,hpw:.7,score:250,stars:2,heal:.12}}; // g：從地面冒出來的醜萌怪（要按「低飛」才打得到）
+ g:{size:78,hp:9,hpw:.7,score:250,stars:2,heal:.12}}; // g：從地面冒出來的醜萌怪（要按「低飛」才打得到）
 const BOSS={img:6,size:150,hp:800,score:5000};
 // ---------- 10 關：每關一個地方（每塊地圖是什麼、顏色、地標）和一隻頭目（Melvin 的 10 隻醜萌怪 m0–m9 各當一次） ----------
 // regs：第 k 塊地圖（每塊 480 長）是 sea 海／shore 海→陸／shore2 陸→海／city 街／river 河／park 公園／field 田，用完就重複最後一個
@@ -330,9 +330,9 @@ function spawnGround(d){const K=KIND.g,D=DIFF(G.stage);
   if(!G.hinted&&(REC.lowHint||0)<3){G.hinted=true;REC.lowHint=(REC.lowHint||0)+1;save();floatTxt(W/2,H*.5,'地面怪！按右下角「低飛」才打得到','#7dffb0',2.6)}return true}return false}
 function wreckAt(gx,m,r){if(GR){try{GR.destroyAt(gx,m,r)}catch(x){}}DEST2.push({gx,m,r});if(DEST2.length>300)DEST2.shift();const k=Math.floor(m/CH);for(const kk of [k-1,k,k+1])chunks.delete(kk)}
 function groundUpdate(e,dt){e.t+=dt;
- if(e.st=='warn'){if(e.t>.75){e.st='rise';e.t=0;wreckAt(e.gx,e.gm,30);SND.crash();G.shake=Math.max(G.shake,.18);groundPos(e);burstDirt(e)}}
+ if(e.st=='warn'){if(e.t>.75){e.st='rise';e.t=0;wreckAt(e.gx,e.gm,36);SND.crash();G.shake=Math.max(G.shake,.18);groundPos(e);burstDirt(e)}}
  else if(e.st=='rise'){e.up=Math.min(1,e.t/.6);if(e.t>=.6){e.st='stand';e.t=0;e.up=1}}
- else{if(e.walk){e.gx+=e.vx*dt;e.wT-=dt;if(e.wT<=0){e.wT=.3;wreckAt(e.gx,e.gm,20);SND.crash()}if(e.gx<-30||e.gx>390)e.gone=true}
+ else{if(e.walk){e.gx+=e.vx*dt;e.wT-=dt;if(e.wT<=0){e.wT=.3;wreckAt(e.gx,e.gm,24);SND.crash()}if(e.gx<-30||e.gx>390)e.gone=true}
   if(e.by<H*.8){e.next-=dt;if(e.next<=0){e.next=e.fire.every;const a=Math.atan2(G.y-e.y,G.x-e.x);G.eb.push({x:e.x,y:e.y-e.size*e.gs*.15,vx:Math.cos(a)*e.fire.sp,vy:Math.sin(a)*e.fire.sp,r:5,big:false})}}}
  groundPos(e);if(e.by>H+e.size*e.gs)e.gone=true}
 function burstDirt(e){for(let i=0;i<5;i++)G.fx.push({t:'puff',x:e.bx+rnd(-14,14),y:e.by+rnd(-6,6),vx:rnd(-40,40),vy:rnd(-50,-10),life:.7,max:.7,s:rnd(.9,1.5),dirt:1});
